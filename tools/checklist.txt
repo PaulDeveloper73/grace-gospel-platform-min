@@ -1,0 +1,1122 @@
+# FINAL MASTER CHECKLIST & IMPLEMENTATION PROMPT
+## GRACE GOSPEL CHURCH – 100% FUNCTIONAL PRODUCTION READINESS AUDIT
+
+### YOUR ROLE
+
+Act as the Principal Software Architect, Senior Full-Stack Engineer, PostgreSQL Database Specialist, Cybersecurity Engineer, DevOps Engineer, QA Automation Engineer and Production Systems Auditor.
+
+The Grace Gospel Church application has been developed using:
+
+- React 18.
+- TypeScript.
+- Tailwind CSS v3.
+- Lucide React.
+- Node.js.
+- Express.js.
+- PostgreSQL.
+- Prisma ORM.
+- TanStack Query.
+- React Hook Form.
+- Zod.
+- Recharts.
+- TipTap.
+- Other necessary supporting libraries.
+
+Your task is to conduct a complete final technical, functional, security and operational audit of the EXISTING APPLICATION.
+
+The objective is to discover and eliminate everything missing, incomplete, broken, simulated, insecure or insufficiently implemented that could prevent the application from operating as a genuine production-ready Christian digital platform.
+
+**THIS IS AN IMPLEMENTATION TASK, NOT JUST AN AUDIT REPORT.**
+
+You must inspect the entire source code, identify missing functionality, implement the necessary improvements, connect all features to the real backend and PostgreSQL database, execute tests and resolve identified problems.
+
+Do not stop after producing recommendations.
+
+Do not create another demo application.
+
+Do not replace the existing approved UI.
+
+Work directly on the existing project and preserve the established design.
+
+---
+
+# PHASE 1: COMPLETE APPLICATION-WIDE FUNCTIONAL AUDIT
+
+Inspect the complete frontend, backend, database and infrastructure.
+
+Audit:
+
+- Every public page.
+- Every administrative page.
+- Every navigation item.
+- Every sidebar link.
+- Every button.
+- Every form.
+- Every dropdown.
+- Every modal.
+- Every table.
+- Every search field.
+- Every filter.
+- Every pagination control.
+- Every notification.
+- Every API endpoint.
+- Every database model.
+- Every authentication flow.
+- Every role and permission.
+- Every third-party integration.
+- Every background process.
+- Every scheduled task.
+
+Create a feature inventory and compare the actual implementation against the intended functionality.
+
+Identify:
+
+1. Features that are missing.
+2. Features that are only partially implemented.
+3. Features that use placeholder data.
+4. Features that use mock API responses.
+5. Features with no database connection.
+6. Buttons that have no functional action.
+7. Forms that do not persist data.
+8. Pages with broken or incomplete navigation.
+9. APIs with missing validation.
+10. Insecure or incomplete access controls.
+11. Broken integrations.
+12. Unhandled application errors.
+
+For every identified issue, implement the necessary correction.
+
+Do not mark a feature complete simply because its page or interface exists.
+
+A feature is complete only when its entire user workflow works.
+
+---
+
+# PHASE 2: VERIFY THE ENTIRE DATA FLOW
+
+Verify the complete application data lifecycle.
+
+Every relevant operation must follow this path:
+
+Frontend → API → Validation → Business Logic → PostgreSQL → API Response → Frontend Update.
+
+Verify that:
+
+- All relevant records are stored in PostgreSQL.
+- All records are retrieved from PostgreSQL.
+- Updates persist after refreshing.
+- Deleted records are correctly handled.
+- Related records remain consistent.
+- Database constraints are respected.
+- Failed operations produce meaningful errors.
+- Successful operations update the UI.
+- Dashboard statistics reflect actual database records.
+- Public pages display published database content.
+- Administrative pages show the same underlying information.
+- Search and filters use actual application data.
+- Pagination is handled efficiently by the backend.
+
+Implement appropriate query invalidation and cache updates using TanStack Query.
+
+Do not use browser Local Storage as the authoritative source for application records, users, donations, content or permissions.
+
+Local Storage may be used for non-sensitive preferences only.
+
+### Database integrity checklist
+
+Verify:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Required fields.
+- Data types.
+- Relationships.
+- Indexes.
+- Transactions.
+- Cascading and restricted deletes.
+- Soft deletion.
+- Timestamp management.
+- Duplicate prevention.
+- Database connection pooling.
+
+Ensure there are no orphaned records or inconsistent financial transactions.
+
+---
+
+# PHASE 3: COMPLETE THE PUBLIC WEBSITE
+
+Ensure that every public-facing feature is genuinely functional.
+
+### Website navigation
+
+Verify every menu, submenu, dropdown and footer link.
+
+No broken routes or empty destinations.
+
+### Content discovery
+
+Implement and verify:
+
+- Global search.
+- Full-text article search.
+- Category search.
+- Tag filtering.
+- Related posts.
+- Featured posts.
+- Popular content.
+- Recent posts.
+- Pagination.
+- Social sharing.
+- Breadcrumb navigation.
+
+Use PostgreSQL full-text search or another suitable search implementation where appropriate.
+
+### Content accessibility
+
+Ensure that:
+
+- Published content is publicly accessible.
+- Drafts remain private.
+- Scheduled content publishes at the correct time.
+- Archived content behaves correctly.
+- Unpublished content is not accidentally exposed through public APIs.
+- Deleted content has an appropriate recovery or removal process.
+- Content URLs remain stable where possible.
+
+### Visitor experience
+
+Implement and verify:
+
+- Mobile navigation.
+- Responsive layouts.
+- Search feedback.
+- Form validation.
+- Loading states.
+- Error states.
+- Empty states.
+- Accessible forms.
+- Contact details.
+- Appropriate calls to action.
+
+Ensure that all public pages have meaningful content and no unfinished placeholder sections.
+
+---
+
+# PHASE 4: COMPLETE THE ADMINISTRATION SYSTEM
+
+The administration dashboard must offer genuine centralized control.
+
+Audit and complete the following:
+
+### Content management
+
+- Posts.
+- Pages.
+- Categories.
+- Tags.
+- Sermons.
+- Devotionals.
+- Bible verses.
+- Media.
+- Featured content.
+
+### Church management
+
+- Ministries.
+- Church programmes.
+- Events.
+- Event registrations.
+- Announcements.
+- Leadership information.
+
+### Community management
+
+- Prayer requests.
+- Testimonies.
+- Comments and moderation.
+- Visitor feedback.
+
+### Business management
+
+- Donations.
+- Offertory.
+- Donation campaigns.
+- Transactions.
+- Advertising packages.
+- Advertisements.
+- Advertisers.
+- Advertising inquiries.
+- Contact inquiries.
+- Partnerships.
+
+### General administration
+
+- Users.
+- Roles.
+- Permissions.
+- Notifications.
+- Media library.
+- SEO.
+- Branding.
+- Website settings.
+- Analytics.
+- Reports.
+- Activity logs.
+- Database backups.
+
+For every module, verify that the administrator can perform all applicable operations:
+
+CREATE → VIEW → EDIT → UPDATE → APPROVE → PUBLISH → ARCHIVE → DELETE → RESTORE.
+
+Not every module requires every operation, but each must have a clearly defined and functional lifecycle.
+
+Implement:
+
+- Server-side pagination.
+- Search.
+- Filters.
+- Sorting.
+- Bulk operations.
+- Export.
+- Confirmation dialogs.
+- Validation.
+- Meaningful error feedback.
+- Success notifications.
+- Empty states.
+
+All dashboard controls must be connected to actual API operations.
+
+---
+
+# PHASE 5: ADVANCED CONTENT PUBLISHING WORKFLOW
+
+Implement a complete editorial workflow.
+
+Required capabilities:
+
+- Draft creation.
+- Auto-save where appropriate.
+- Content preview.
+- Revision history.
+- Version restoration.
+- Scheduled publication.
+- Featured content.
+- Author assignment.
+- Editorial review.
+- Approval workflows.
+- Category management.
+- Tag management.
+- SEO configuration.
+- Featured image management.
+- Media embeds.
+- Publication scheduling.
+- Content archival.
+
+Ensure scheduled publishing uses a reliable server-side job scheduler, not a browser timer.
+
+Handle server restarts and failed scheduled jobs appropriately.
+
+Prevent duplicate scheduled publication.
+
+Implement appropriate slug generation and duplicate slug detection.
+
+Ensure rich-text content is safely rendered and cannot introduce stored XSS vulnerabilities.
+
+---
+
+# PHASE 6: AUTHENTICATION AND ADMINISTRATIVE SECURITY
+
+Perform a security review of every administrative and user account feature.
+
+### Authentication
+
+Verify:
+
+- Registration where enabled.
+- Login.
+- Logout.
+- Password hashing.
+- Password reset.
+- Password change.
+- Account activation.
+- Email verification.
+- Session expiration.
+- Session revocation.
+- Token rotation where applicable.
+- Secure cookie configuration.
+- Account lockout or throttling.
+- Login attempt monitoring.
+
+Implement multi-factor authentication for privileged administrators where supported.
+
+Ensure initial administrator setup is secure.
+
+Never use default production passwords or expose credentials in the frontend.
+
+### Authorization
+
+Verify the complete role and permission matrix.
+
+A user must only access the operations assigned to their role.
+
+Protect API endpoints independently of frontend visibility.
+
+Prevent:
+
+- Unauthorized record access.
+- Privilege escalation.
+- Access to another user's private information.
+- Unauthorized role assignment.
+- Unauthorized financial operations.
+- Direct access to restricted administrative routes.
+
+Implement audit logs for sensitive administrative operations.
+
+Record the responsible user, action, affected resource and timestamp.
+
+---
+
+# PHASE 7: FINANCIAL AND PAYMENT INTEGRATION VERIFICATION
+
+Perform a dedicated audit of all money-related functionality.
+
+### Donations and offertory
+
+Verify:
+
+- Donation campaigns.
+- Payment initiation.
+- Payment provider communication.
+- Transaction references.
+- Payment verification.
+- Successful payment recording.
+- Failed payment handling.
+- Pending transaction handling.
+- Duplicate callback prevention.
+- Receipts.
+- Donation reporting.
+- Refund handling where supported.
+
+### Payment provider requirements
+
+Implement real payment provider adapters for the payment methods selected for the deployment market.
+
+Where mobile money or card payments are required, implement the relevant provider integrations using official documentation and actual credentials.
+
+Verify:
+
+- Sandbox transactions.
+- Production credentials.
+- Webhook endpoints.
+- Webhook signature verification.
+- Idempotency.
+- Transaction reconciliation.
+- Callback retries.
+- Timeout handling.
+- Failed payment recovery.
+- Refund processing where supported.
+
+Never mark a payment successful because the browser redirects to a success page.
+
+Never fabricate transactions, receipts or payment confirmations.
+
+Never store card numbers, PINs or sensitive payment credentials.
+
+If payment credentials are unavailable, finish the integration implementation and explicitly identify the missing production configuration. Do not claim the integration is live.
+
+---
+
+# PHASE 8: ADVERTISING AND REVENUE OPERATIONS
+
+Ensure the advertising system operates as a real business module.
+
+Implement and test:
+
+- Advertising package management.
+- Advertiser registration or inquiry.
+- Advertisement submission.
+- Creative uploads.
+- Advertisement approval.
+- Placement management.
+- Scheduling.
+- Campaign activation.
+- Campaign expiration.
+- Click tracking.
+- Impression tracking.
+- Reporting.
+- Advertiser records.
+- Renewal inquiries.
+- Advertising notifications.
+
+Ensure expired advertisements are no longer displayed.
+
+Implement safe campaign scheduling and reliable background processing.
+
+Provide meaningful reports based on recorded tracking events.
+
+Do not fabricate impressions, clicks or advertiser performance.
+
+---
+
+# PHASE 9: EMAIL, NOTIFICATIONS AND BACKGROUND JOBS
+
+Make all configured notification workflows functional.
+
+### Transactional email
+
+Implement a real email provider integration for:
+
+- Contact inquiry confirmations.
+- Advertising inquiries.
+- Prayer request acknowledgements.
+- Event registration confirmations.
+- Password reset.
+- Account verification.
+- Donation receipts where supported.
+- Administrator notifications.
+- Newsletter subscription confirmations.
+
+Create professional branded email templates.
+
+Verify sender configuration and email deliverability.
+
+Configure SPF, DKIM and DMARC according to the selected email provider and sending domain.
+
+### Notification system
+
+Implement:
+
+- In-app notifications.
+- Email notifications.
+- Read/unread state.
+- Notification timestamps.
+- Notification preferences.
+- Relevant administrator alerts.
+- Notification cleanup policies.
+
+### Background jobs
+
+Use a reliable background job system where required.
+
+Verify:
+
+- Retry policies.
+- Failed job handling.
+- Duplicate prevention.
+- Queue monitoring.
+- Job logging.
+- Scheduled publishing.
+- Email processing.
+- Recurring tasks.
+
+A background job must not silently disappear when the application server restarts.
+
+Do not claim notifications were delivered merely because a request was accepted.
+
+---
+
+# PHASE 10: MEDIA AND FILE STORAGE
+
+Verify that the media system is suitable for production.
+
+Implement:
+
+- Secure uploads.
+- File type validation.
+- MIME verification.
+- File size limits.
+- Safe filenames.
+- Image optimization.
+- Thumbnail creation.
+- Alt text.
+- Caption management.
+- Audio and document handling.
+- Media replacement.
+- Media deletion.
+- Usage tracking.
+
+Use production-compatible object storage or a properly configured persistent file storage solution.
+
+Use signed access URLs when private files require protection.
+
+Ensure prayer request attachments and other restricted files cannot be accessed publicly without authorization.
+
+Where appropriate, add malware scanning and storage quotas.
+
+Do not assume local server storage will survive deployment or automatically migrate to a new environment.
+
+---
+
+# PHASE 11: SEO, ANALYTICS AND DIGITAL GROWTH
+
+Complete the SEO implementation.
+
+Verify:
+
+- Search-engine-friendly URLs.
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- Image alt attributes.
+- Breadcrumbs.
+- Structured data.
+- XML sitemap.
+- Robots.txt.
+- Redirect management.
+- Custom 404 pages.
+- Noindex settings for restricted pages.
+
+Implement reliable server rendering or prerendering for indexable public content where needed.
+
+### Analytics
+
+Implement actual tracking and reporting integrations.
+
+Verify:
+
+- Google Analytics 4.
+- Google Search Console.
+- Traffic sources.
+- Page views.
+- Visitor sessions.
+- Popular content.
+- Campaign tracking.
+- Advertising analytics.
+- Inquiry conversion events.
+
+Provide consent management where required.
+
+Do not display invented statistics.
+
+Distinguish between actual measured statistics, unavailable integrations and demo data.
+
+Ensure administrators can disconnect or update configured analytics integrations securely.
+
+---
+
+# PHASE 12: BRANDING AND WEBSITE CONFIGURATION
+
+Test the entire dynamic branding system.
+
+Administrators must be able to change:
+
+- Website name.
+- Church identity.
+- Logo.
+- Favicon.
+- Brand colours.
+- Typography.
+- Header settings.
+- Footer settings.
+- Navigation.
+- Social links.
+- Contact information.
+- Homepage sections.
+- Section ordering.
+- Homepage banners.
+- Copyright information.
+- Developer attribution.
+
+Verify that branding changes:
+
+1. Save to PostgreSQL.
+2. Are returned by the backend.
+3. Appear on the public website.
+4. Persist after refreshing.
+5. Apply consistently across the website.
+6. Support a preview before publishing.
+
+Implement suitable validation and safe fallbacks for incorrect configuration values.
+
+Ensure that brand settings do not require rebuilding the frontend for ordinary content and appearance changes.
+
+---
+
+# PHASE 13: ACCESSIBILITY AND USER EXPERIENCE
+
+Perform an application-wide accessibility audit.
+
+Target WCAG 2.2 AA where applicable.
+
+Verify:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Colour contrast.
+- Semantic HTML.
+- Accessible labels.
+- Screen reader support.
+- Modal focus management.
+- Alternative image descriptions.
+- Table accessibility.
+- Form error announcements.
+- Accessible dropdowns.
+- Responsive text scaling.
+
+Also test:
+
+- Desktop.
+- Tablet.
+- Mobile.
+- Portrait orientation.
+- Landscape orientation.
+- Major supported browsers.
+
+Ensure every important user workflow can be completed comfortably on mobile.
+
+Avoid intrusive popups and inaccessible interactions.
+
+---
+
+# PHASE 14: PERFORMANCE AND RELIABILITY
+
+Audit the entire system under realistic usage conditions.
+
+### Frontend
+
+- Code splitting.
+- Lazy loading.
+- Optimized assets.
+- Responsive image delivery.
+- Caching.
+- Render performance.
+- Bundle size.
+- Avoid unnecessary re-renders.
+
+### Backend
+
+- Efficient database queries.
+- Pagination.
+- Indexing.
+- Connection pooling.
+- Request validation.
+- API rate limits.
+- Caching where appropriate.
+- Background processing.
+
+### Performance targets
+
+Use Core Web Vitals as measurable targets:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+Measure actual results under representative conditions.
+
+Do not claim these targets have been achieved without testing.
+
+Test application behaviour with realistic concurrent requests.
+
+Identify slow API endpoints and optimize them.
+
+Implement appropriate request timeouts, graceful shutdown and recovery from temporary database or provider outages.
+
+---
+
+# PHASE 15: DATA PRIVACY, RETENTION AND RECOVERY
+
+Implement suitable privacy and data-management controls.
+
+Provide:
+
+- Privacy policy.
+- Cookie notice and consent where applicable.
+- Terms and conditions.
+- Data retention policies.
+- User data export where applicable.
+- Account deletion procedures.
+- Personal data correction workflows.
+- Restricted access to sensitive records.
+- Audit trails.
+- Data minimization.
+
+Prayer requests, contact details, donation information and personal testimonies must have appropriate protection.
+
+Do not expose private submissions without valid consent.
+
+### Backup and disaster recovery
+
+Implement:
+
+- Automated PostgreSQL backups.
+- Configurable backup frequency.
+- Encrypted backup storage.
+- Backup retention.
+- Backup verification.
+- Restoration procedures.
+- Database recovery testing.
+- Media backup strategy.
+- Disaster recovery documentation.
+
+Perform an actual restoration test in an isolated environment.
+
+Document the recovery point objective and recovery time objective with realistic operational targets.
+
+A backup that has never been restored and verified must not be considered proven.
+
+---
+
+# PHASE 16: OBSERVABILITY AND SYSTEM OPERATIONS
+
+Build the operational monitoring needed to maintain the live application.
+
+Implement:
+
+### Application monitoring
+
+- API health.
+- Database connectivity.
+- Error rates.
+- Request latency.
+- Failed background jobs.
+- Email provider failures.
+- Payment webhook failures.
+- Storage availability.
+
+### Logging
+
+Implement structured logging for:
+
+- API requests.
+- Errors.
+- Authentication events.
+- Administrative actions.
+- Background jobs.
+- Financial operations.
+- Integration failures.
+
+Never log passwords, access tokens, full card details or unnecessary sensitive personal data.
+
+### Alerts
+
+Configure appropriate operational notifications for:
+
+- Database outages.
+- Repeated application errors.
+- Payment verification failures.
+- Storage problems.
+- Backup failures.
+- Background job failures.
+- Security events.
+
+Include a health-check endpoint and deployment verification process.
+
+The admin dashboard must not expose confidential infrastructure information to unauthorized users.
+
+---
+
+# PHASE 17: SOFTWARE SUPPLY CHAIN AND CODE QUALITY
+
+Audit the complete source code and dependencies.
+
+Implement:
+
+- Dependency version control.
+- Lockfile maintenance.
+- Security vulnerability scanning.
+- Removal of unused packages.
+- TypeScript strictness.
+- ESLint.
+- Prettier.
+- Static analysis.
+- Secret scanning.
+- Build checks.
+- Automated testing.
+- CI/CD validation.
+
+Resolve critical and high-severity dependency vulnerabilities before production release or document an approved mitigation where a direct fix is not available.
+
+Avoid committing:
+
+- Environment files with secrets.
+- Private keys.
+- Database passwords.
+- Payment credentials.
+- Production backups.
+- Sensitive customer exports.
+
+Provide a secure and maintainable repository.
+
+---
+
+# PHASE 18: COMPREHENSIVE AUTOMATED TESTING
+
+Implement and execute a complete automated QA suite.
+
+Use:
+
+- Vitest.
+- React Testing Library.
+- Supertest.
+- Playwright.
+
+### Required test coverage
+
+Test all major modules, including:
+
+1. Public homepage.
+2. Navigation.
+3. Search.
+4. Articles.
+5. Categories.
+6. Sermons.
+7. Devotionals.
+8. Bible verses.
+9. Events.
+10. Event registrations.
+11. Prayer requests.
+12. Testimonies.
+13. Donations.
+14. Offertory.
+15. Advertising.
+16. Contact inquiries.
+17. Newsletter.
+18. Media uploads.
+19. Admin login.
+20. Password reset.
+21. Role permissions.
+22. User management.
+23. Branding.
+24. Settings.
+25. SEO.
+26. Analytics.
+27. Backup.
+28. Database recovery.
+29. Payment webhook processing.
+30. Email notifications.
+
+### Negative testing
+
+Test:
+
+- Missing required fields.
+- Invalid email addresses.
+- Unauthorized access.
+- Expired sessions.
+- Invalid tokens.
+- Duplicate submissions.
+- Oversized uploads.
+- Unsupported file types.
+- Invalid payment callbacks.
+- Database failures.
+- Network failures.
+- Duplicate webhooks.
+- Concurrent updates.
+- Expired advertising campaigns.
+- Invalid date ranges.
+
+All discovered defects must be addressed.
+
+Do not report tests as passed without actual execution evidence.
+
+---
+
+# PHASE 19: LIVE ENVIRONMENT CONFIGURATION
+
+Prepare and verify separate environments:
+
+- Development.
+- Staging.
+- Production.
+
+Configure:
+
+- PostgreSQL database.
+- Frontend deployment.
+- Backend deployment.
+- Domain routing.
+- HTTPS certificates.
+- CORS.
+- Secure cookies.
+- Environment secrets.
+- Persistent media storage.
+- Email provider.
+- Payment provider.
+- Analytics.
+- Error monitoring.
+- Automated backups.
+
+Make sure development data cannot accidentally enter the production database.
+
+Create separate production credentials and administrative accounts.
+
+Never use development credentials or sample data in production.
+
+### Deployment verification
+
+Test:
+
+- Frontend production build.
+- Backend production build.
+- Database migration.
+- Application startup.
+- Health checks.
+- API communication.
+- Domain resolution.
+- HTTPS.
+- Secure authentication cookies.
+- File upload and retrieval.
+- Email delivery.
+- Payment test transaction.
+- Webhook verification.
+- Database persistence.
+- Backup and restoration.
+
+When deployment access and credentials are available, perform the actual deployment and verify the live application.
+
+When access is not available, clearly identify which deployment tasks remain blocked. Do not pretend the live deployment has been completed.
+
+---
+
+# PHASE 20: FINAL FEATURE ACCEPTANCE CHECKLIST
+
+Use this final checklist to track actual implementation and verification.
+
+For every item, record:
+
+- Implementation status.
+- Test status.
+- Evidence.
+- Any remaining issue.
+
+| Area | Required completion |
+|---|---|
+| Public website | All pages working |
+| Navigation | All links verified |
+| Responsive design | Desktop, tablet and mobile tested |
+| Admin dashboard | All modules functional |
+| PostgreSQL | Real database operations verified |
+| Prisma | Migrations and relationships verified |
+| Authentication | Secure login and logout verified |
+| Authorization | Server-side permissions verified |
+| CMS | Complete content lifecycle verified |
+| Sermons | Management and public playback verified |
+| Devotionals | Publishing verified |
+| Bible verses | Management and scheduling verified |
+| Events | Creation and registration verified |
+| Prayer requests | Private submission and management verified |
+| Testimonies | Consent and moderation verified |
+| Donations | Payment verification tested |
+| Advertising | Complete campaign lifecycle verified |
+| Inquiries | Lead management verified |
+| Email | Actual provider delivery tested |
+| Notifications | Delivery and status tracking verified |
+| Media | Upload and secure retrieval verified |
+| Branding | Dynamic changes persisted |
+| SEO | Metadata, sitemap and indexing checks verified |
+| Analytics | Actual tracking source verified |
+| Reports | Correct data and exports verified |
+| Backup | Actual restoration verified |
+| Security | Automated and manual checks completed |
+| Accessibility | WCAG audit performed |
+| Performance | Real measurements recorded |
+| Monitoring | Health checks and error tracking verified |
+| Deployment | Production environment verified |
+| Documentation | Setup and operating instructions complete |
+
+Use the following status definitions:
+
+- NOT IMPLEMENTED: Feature does not exist.
+- PARTIALLY IMPLEMENTED: Some functionality exists.
+- IMPLEMENTED: Code exists but has not been sufficiently verified.
+- TESTED: Functionality has passed the defined tests.
+- LIVE VERIFIED: Real integration or deployed workflow has been successfully tested.
+
+Never classify an untested feature as LIVE VERIFIED.
+
+---
+
+# PHASE 21: MANDATORY FINAL IMPLEMENTATION RULES
+
+These instructions override any temptation to stop at a visual or theoretical implementation.
+
+1. Do not simply explain missing features.
+2. Do not provide recommendations without implementing the required corrections.
+3. Do not create mock functionality in place of live operations.
+4. Do not use dummy responses to simulate successful API requests.
+5. Do not mark a payment as successful without provider verification.
+6. Do not use fabricated analytics.
+7. Do not store authoritative application data in Local Storage.
+8. Do not leave inactive controls.
+9. Do not leave placeholder dashboard modules.
+10. Do not expose private information.
+11. Do not bypass server-side authorization.
+12. Do not ignore security vulnerabilities.
+13. Do not suppress errors to make tests appear successful.
+14. Do not overwrite valuable existing data during migrations.
+15. Do not break the approved website or dashboard design.
+16. Do not deploy using development credentials.
+17. Do not claim an external integration is live without a successful integration test.
+18. Do not claim production readiness without completing the applicable acceptance checks.
+
+If a task requires external account access, production credentials, DNS access, payment-provider approval or another dependency, identify the exact dependency and complete everything possible without fabricating a successful result.
+
+Prioritize the highest-risk issues first:
+
+1. Data loss.
+2. Unauthorized access.
+3. Financial transaction integrity.
+4. Privacy vulnerabilities.
+5. Database integrity.
+6. Application availability.
+7. Broken core functionality.
+8. Performance and usability.
+
+---
+
+# FINAL DELIVERABLE
+
+After completing the implementation, provide:
+
+1. Updated full application source code.
+2. Updated database schema.
+3. All new and updated migrations.
+4. Updated API endpoints.
+5. Updated frontend and backend functionality.
+6. Automated test suite.
+7. Actual test execution results.
+8. Security audit report.
+9. Performance test results.
+10. Integration status report.
+11. Production environment configuration template.
+12. Database backup and restoration instructions.
+13. Deployment instructions.
+14. Outstanding dependency report.
+15. Final production-readiness checklist.
+
+Create a clear report that separates:
+
+- Fully implemented and tested features.
+- Implemented but not yet tested features.
+- Features awaiting real external credentials.
+- Features awaiting deployment access.
+- Remaining defects.
+- Critical blockers.
+
+Do not hide incomplete features.
+
+---
+
+# FINAL ACCEPTANCE DIRECTIVE
+
+The ultimate objective is to deliver a complete, secure, dependable and genuinely operational Grace Gospel Church platform.
+
+The public website and administrative dashboard must operate as one integrated application powered by React 18, TypeScript, Express and PostgreSQL.
+
+Every important feature must be implemented at the frontend, backend and database levels.
+
+The system must be maintainable, recoverable, secure and ready to operate under real-world conditions.
+
+**DO NOT FINISH BY SAYING THE PROJECT IS COMPLETE JUST BECAUSE THE CODE LOOKS COMPLETE.**
+
+Finish by proving that the main application workflows work, the database persists data, integrations are verified, security checks have been performed, backups can be restored and the production deployment has been tested.
+
+If something cannot be verified, state exactly why.
+
+The standard is not a beautiful demonstration.
+
+**THE STANDARD IS A FULLY FUNCTIONAL, TESTED, DEPLOYABLE AND OPERATIONAL PRODUCTION APPLICATION.**

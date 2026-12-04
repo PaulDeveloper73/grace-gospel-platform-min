@@ -1,0 +1,1587 @@
+# MASTER PROJECT DEVELOPMENT PROMPT
+## GRACE GOSPEL CHURCH – FULL-STACK PRODUCTION APPLICATION
+
+### ROLE AND RESPONSIBILITY
+
+Act as a Senior System Analyst, Software Architect, UI/UX Designer, Senior React Developer, Node.js Backend Engineer, PostgreSQL Database Architect, Security Engineer and Quality Assurance Engineer.
+
+Your responsibility is to transform the existing Grace Gospel Church application into a complete, enterprise-quality, production-ready Christian digital platform.
+
+This is a full application development and engineering assignment.
+
+You must work directly on the existing project, inspect its source code and preserve the approved website and administration dashboard designs.
+
+The reference images already supplied are the primary visual design specifications.
+
+Do not replace the design with an unrelated template. Do not build only a dashboard prototype. Do not leave important features as placeholders.
+
+The final result must be a fully functional application with real database operations, a professional public website, a comprehensive administration dashboard, secure authentication, and deployment-ready infrastructure.
+
+---
+
+# 1. REQUIRED TECHNOLOGY STACK
+
+Use the following technology stack.
+
+### Frontend
+
+- React 18.
+- TypeScript.
+- Tailwind CSS v3.
+- Vite.
+- React Router DOM.
+- Lucide React for icons.
+- TanStack Query for API data fetching and caching.
+- Zustand or React Context for shared application state where appropriate.
+- React Hook Form for forms.
+- Zod for form and API validation.
+- Recharts for dashboard analytics.
+- TipTap for rich-text editing.
+- React Helmet Async or an appropriate SEO solution.
+- Axios or native Fetch API for backend communication.
+
+### Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- RESTful API architecture.
+- Prisma ORM.
+- PostgreSQL.
+- Zod for server-side validation.
+- Argon2 for password hashing.
+- Secure HTTP-only authentication cookies.
+- JWT access and refresh-token strategy where appropriate.
+- Helmet for security headers.
+- Express rate limiting.
+- Pino for structured logging.
+
+### Infrastructure and supporting tools
+
+- PostgreSQL as the primary application database.
+- Prisma migrations and seed management.
+- Docker and Docker Compose where useful.
+- S3-compatible media storage architecture.
+- Redis and BullMQ where background jobs and caching justify their use.
+- SMTP or transactional email provider integration.
+- Vitest and React Testing Library.
+- Supertest for API testing.
+- Playwright for end-to-end testing.
+- ESLint and Prettier.
+
+Use current stable library versions that are compatible with React 18 and the selected Node.js runtime. Maintain a consistent dependency strategy and a lockfile.
+
+Do not introduce libraries unnecessarily.
+
+---
+
+# 2. FIRST PHASE: AUDIT THE EXISTING APPLICATION
+
+Before implementation, thoroughly inspect the existing source code.
+
+The existing application contains a public church website and administration dashboard.
+
+Analyse:
+
+1. Existing project structure.
+2. Existing page layouts.
+3. Existing components.
+4. Existing colour palette.
+5. Navigation and routing.
+6. Responsive behaviour.
+7. Existing forms and interactions.
+8. Local Storage data structures.
+9. Existing demo content.
+10. Existing assets and images.
+11. Existing CSS and styling.
+12. Functional weaknesses and incomplete features.
+
+Prepare a technical implementation plan.
+
+Then execute the plan directly in the existing project.
+
+### Important preservation requirements
+
+- Preserve the existing website's visual identity.
+- Preserve the approved dashboard layout.
+- Maintain the original section structure where practical.
+- Preserve existing useful content.
+- Reuse existing images and assets.
+- Improve responsiveness without compromising the desktop design.
+- Replace Local Storage application data with PostgreSQL-backed operations.
+- Do not remove working features without a valid technical reason.
+
+The new application must remain recognizably the same platform, only substantially more professional and functional.
+
+---
+
+# 3. PROFESSIONAL APPLICATION ARCHITECTURE
+
+Implement a maintainable full-stack architecture.
+
+Recommended monorepo structure:
+
+grace-gospel-platform/
+  
+  apps/
+    web/
+      src/
+        app/
+        assets/
+        components/
+        layouts/
+        pages/
+        features/
+        hooks/
+        services/
+        routes/
+        store/
+        types/
+        utils/
+        styles/
+      public/
+      index.html
+      package.json
+      vite.config.ts
+      tailwind.config.js
+      tsconfig.json
+
+    api/
+      src/
+        config/
+        controllers/
+        services/
+        repositories/
+        routes/
+        middleware/
+        validators/
+        schemas/
+        utils/
+        types/
+        jobs/
+        integrations/
+        app.ts
+        server.ts
+      prisma/
+        schema.prisma
+        migrations/
+        seed.ts
+      tests/
+      package.json
+      tsconfig.json
+
+  packages/
+    shared/
+      types/
+      schemas/
+      constants/
+
+  infrastructure/
+    docker/
+    scripts/
+    deployment/
+
+  docs/
+    architecture.md
+    database.md
+    api-documentation.md
+    deployment.md
+    security.md
+
+  .env.example
+  .gitignore
+  docker-compose.yml
+  package.json
+  README.md
+
+You may adjust this architecture when technically justified, but keep frontend, backend, database and shared types properly separated.
+
+Implement reusable components, shared validation schemas and consistent API response structures.
+
+---
+
+# 4. DATABASE DESIGN AND POSTGRESQL INTEGRATION
+
+PostgreSQL is already installed on the development machine.
+
+Connect the actual application to PostgreSQL.
+
+Do not merely create a theoretical database configuration. The application must perform real database operations.
+
+### Database requirements
+
+- Create a properly normalized relational schema.
+- Configure Prisma ORM.
+- Create migration files.
+- Implement initial database seeding.
+- Establish relationships and foreign keys.
+- Add appropriate unique constraints.
+- Add indexes for frequently searched fields.
+- Use database transactions where necessary.
+- Implement pagination at database level.
+- Support filtering, searching and sorting.
+- Handle database failures gracefully.
+- Prevent duplicate transactions and records where appropriate.
+- Implement reliable database connection management.
+
+### Required database entities
+
+Create appropriate relational models for:
+
+1. Users.
+2. Roles.
+3. Permissions.
+4. User roles.
+5. Posts.
+6. Categories.
+7. Tags.
+8. Post tags.
+9. Authors.
+10. Sermons.
+11. Devotionals.
+12. Bible verses.
+13. Events.
+14. Event registrations.
+15. Church programmes.
+16. Announcements.
+17. Ministries.
+18. Testimonials.
+19. Prayer requests.
+20. Donation campaigns.
+21. Donations.
+22. Payment transactions.
+23. Advertising packages.
+24. Advertisers.
+25. Advertisements.
+26. Advertising inquiries.
+27. General inquiries.
+28. Newsletter subscriptions.
+29. Media assets.
+30. Website pages.
+31. Navigation menus.
+32. Website branding.
+33. Website settings.
+34. SEO metadata.
+35. Notifications.
+36. Activity logs.
+37. Visitor analytics.
+38. Backup records.
+
+Use proper timestamps, statuses, relational integrity and suitable deletion policies.
+
+Implement soft deletion where records should be recoverable.
+
+Never store uploaded image files or large media binaries directly in PostgreSQL. Store media in an appropriate storage service and maintain secure metadata and file references in the database.
+
+### Database operations
+
+Provide commands for:
+
+- Database initialization.
+- Running migrations.
+- Rolling out migrations in production.
+- Seeding demo content.
+- Creating an initial administrator.
+- Resetting the development database.
+- Backing up the database.
+- Restoring backups.
+
+All database credentials must be configured through environment variables.
+
+Do not commit real secrets.
+
+---
+
+# 5. PUBLIC-FACING CHURCH WEBSITE
+
+Rebuild the public website using React 18, TypeScript and Tailwind CSS v3.
+
+The public interface must follow the supplied reference design.
+
+### Visual identity
+
+Retain the modern-classic Christian design:
+
+- Deep navy.
+- Rich purple.
+- Warm gold.
+- White.
+- Soft ivory.
+- Appropriate neutral colours.
+
+The colour scheme must be centrally configurable through the branding settings.
+
+Use professional typography, attractive cards, appropriate visual hierarchy, generous spacing and consistent component styling.
+
+### Homepage structure
+
+Create a complete dynamic homepage containing:
+
+1. Professional header.
+2. Church logo and tagline.
+3. Top contact and social media bar.
+4. Main navigation.
+5. Hero slider.
+6. Church introduction.
+7. Welcome and mission section.
+8. Church family.
+9. Daily Bible verse.
+10. Featured devotionals.
+11. Latest Christian articles.
+12. Featured sermons.
+13. Upcoming events.
+14. Church programmes.
+15. Prayer request call to action.
+16. Testimony highlights.
+17. Donation and ministry support.
+18. Advertising opportunities.
+19. Newsletter subscription.
+20. Contact section.
+21. Comprehensive footer.
+
+Administrators must be able to control the homepage content, featured sections, display order and section visibility from the dashboard.
+
+Do not hardcode content that should be dynamically managed.
+
+### Public website pages
+
+Implement:
+
+- Home.
+- About Us.
+- Our Mission and Vision.
+- Church Leadership.
+- Ministries.
+- Sermons.
+- Sermon Details.
+- Daily Devotionals.
+- Devotional Details.
+- Bible Study.
+- Bible Verses.
+- Christian News.
+- Articles.
+- Article Details.
+- Events.
+- Event Details.
+- Church Programmes.
+- Testimonies.
+- Prayer Requests.
+- Donations.
+- Offertory.
+- Advertise With Us.
+- Contact Us.
+- Frequently Asked Questions.
+- Privacy Policy.
+- Terms and Conditions.
+- Search Results.
+- 404 Page.
+
+All pages must have working routes and real content retrieval.
+
+### Content discovery
+
+Implement:
+
+- Global search.
+- Category filtering.
+- Tag filtering.
+- Related articles.
+- Related sermons.
+- Popular content.
+- Featured content.
+- Recently published content.
+- Social sharing.
+- Reading-time information.
+- Pagination.
+
+Design an experience that encourages visitors to discover useful Christian resources and return voluntarily through regularly updated, relevant content.
+
+Do not use intrusive popups, deceptive notifications or manipulative engagement techniques.
+
+---
+
+# 6. COMPLETE ADMINISTRATIVE DASHBOARD
+
+Rebuild the existing administration dashboard while preserving the reference design.
+
+This dashboard must be the central control system for the entire application.
+
+### Dashboard layout
+
+Implement:
+
+- Collapsible sidebar.
+- Professional top navigation.
+- Global search.
+- Notification centre.
+- Administrator profile menu.
+- Breadcrumb navigation.
+- Page headings.
+- Main content area.
+- Responsive mobile menu.
+
+Use the approved deep purple, navy, gold and white colour system.
+
+### Sidebar navigation
+
+Provide functional navigation for:
+
+1. Dashboard.
+2. Content Management.
+   - Posts.
+   - Categories.
+   - Tags.
+   - Pages.
+   - Sermons.
+   - Devotionals.
+   - Bible Verses.
+3. Church Management.
+   - Ministries.
+   - Events.
+   - Programmes.
+   - Announcements.
+4. Community.
+   - Testimonies.
+   - Prayer Requests.
+   - Comments.
+5. Donations and Finance.
+   - Donations.
+   - Offertory.
+   - Campaigns.
+   - Transactions.
+6. Advertising.
+   - Advertising Packages.
+   - Advertisements.
+   - Advertisers.
+   - Advertising Inquiries.
+7. Communications.
+   - General Inquiries.
+   - Newsletter Subscribers.
+   - Notifications.
+8. Users and Permissions.
+   - Users.
+   - Roles.
+   - Permissions.
+9. Media Library.
+10. Website Management.
+    - Homepage Sections.
+    - Navigation Menus.
+    - Branding and Appearance.
+    - Website Settings.
+11. Analytics and Reporting.
+12. SEO Management.
+13. Activity Logs.
+14. Backup and Restore.
+15. System Settings.
+
+Every navigation item must open its actual page.
+
+Do not leave decorative, empty or non-functional sidebar links.
+
+---
+
+# 7. DASHBOARD OVERVIEW AND ANALYTICS
+
+Create a professional analytics dashboard with database-backed data and clearly labelled reporting sources.
+
+### Summary statistics
+
+Display:
+
+- Total website visitors.
+- Total page views.
+- New visitors.
+- Returning visitors.
+- Published posts.
+- Draft posts.
+- Total sermons.
+- Total devotional articles.
+- Upcoming events.
+- Registered users.
+- New prayer requests.
+- Published testimonies.
+- Advertising inquiries.
+- Newsletter subscribers.
+- Confirmed donations.
+
+### Visual analytics
+
+Use Recharts for:
+
+- Website traffic.
+- Visitor growth.
+- Page views.
+- Popular content.
+- Content category distribution.
+- Donation trends.
+- Advertising performance.
+- Inquiry conversion.
+
+Implement date filters:
+
+- Today.
+- Yesterday.
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom date range.
+
+Connect analytics to actual data sources.
+
+Do not fabricate visitor activity or display demo statistics as actual traffic.
+
+Where analytics integrations are unavailable, clearly indicate that the data source is not yet configured.
+
+---
+
+# 8. CONTENT MANAGEMENT SYSTEM
+
+Create a complete CMS.
+
+### Post management
+
+Implement:
+
+- Add post.
+- Edit post.
+- View post.
+- Delete post.
+- Draft.
+- Publish.
+- Schedule publication.
+- Archive.
+- Feature post.
+- Pin post.
+- Assign author.
+- Assign categories.
+- Assign tags.
+- Upload featured image.
+- Manage image galleries.
+- Embed videos.
+- Embed audio.
+- Add SEO metadata.
+
+Use TipTap as the rich-text content editor.
+
+Include content preview before publishing.
+
+### Content editor
+
+Provide:
+
+- Headings.
+- Paragraphs.
+- Bold.
+- Italics.
+- Underline.
+- Links.
+- Lists.
+- Quotations.
+- Images.
+- Embeds.
+- Tables where appropriate.
+- Undo and redo.
+
+Use secure image handling and validate all uploaded files.
+
+### Category management
+
+Allow administrators to:
+
+- Add categories.
+- Edit categories.
+- Delete categories.
+- Reorder categories.
+- Upload category images.
+- Manage descriptions.
+- Configure category slugs.
+- Configure SEO metadata.
+
+All content management pages must support search, filters, sorting, pagination and bulk actions.
+
+---
+
+# 9. SERMONS, DEVOTIONALS AND BIBLE RESOURCES
+
+Create dedicated management modules.
+
+### Sermons
+
+Support:
+
+- Sermon title.
+- Preacher.
+- Description.
+- Scripture reference.
+- Sermon date.
+- Audio file.
+- Video URL.
+- Featured image.
+- Category.
+- Tags.
+- Publication status.
+
+Provide an attractive public sermon library with playable audio and embedded video where available.
+
+### Devotionals
+
+Support:
+
+- Devotional title.
+- Bible passage.
+- Main message.
+- Reflection.
+- Prayer.
+- Author.
+- Publication date.
+- Featured image.
+- SEO information.
+
+### Bible verses
+
+Allow administrators to manage:
+
+- Verse.
+- Bible book.
+- Chapter.
+- Verse number.
+- Translation.
+- Inspirational message.
+- Display date.
+- Featured status.
+
+Provide the ability to schedule daily verses.
+
+---
+
+# 10. EVENTS AND CHURCH PROGRAMMES
+
+Build a complete event management system.
+
+Administrators must be able to:
+
+- Create events.
+- Edit events.
+- Delete events.
+- Publish events.
+- Schedule events.
+- Upload event banners.
+- Configure venues.
+- Configure registration.
+- Manage event capacity.
+- Set registration deadlines.
+- Manage event participants.
+- Export participant lists.
+
+Support:
+
+- Sunday worship.
+- Prayer meetings.
+- Bible study.
+- Youth fellowship.
+- Conferences.
+- Worship nights.
+- Crusades.
+- Special services.
+- Community outreach.
+- Church leadership programmes.
+
+Create a professional public events calendar.
+
+Build a functional event registration process.
+
+---
+
+# 11. PRAYER REQUESTS AND TESTIMONIES
+
+### Prayer requests
+
+Provide a public submission form.
+
+Support:
+
+- Full name or anonymous submission.
+- Prayer request title.
+- Request details.
+- Optional contact information.
+- Privacy preference.
+- Consent.
+- Submission date.
+- Moderation status.
+
+Prayer requests must remain private unless explicit consent and administrative approval authorize publication.
+
+### Testimonies
+
+Provide:
+
+- Testimony title.
+- Name or anonymous submission.
+- Testimony details.
+- Optional image.
+- Consent to publication.
+- Approval workflow.
+- Featured testimony status.
+
+Administrators must be able to review, approve, reject, feature and publish testimonies.
+
+Do not automatically expose submitted personal information.
+
+---
+
+# 12. DONATIONS AND OFFERTORY
+
+Develop a secure giving and donation management system.
+
+### Public functionality
+
+- Donation page.
+- Offertory information.
+- Donation campaigns.
+- Ministry support.
+- Mission contributions.
+- Fundraising campaigns.
+- Donation inquiry form.
+- Payment instructions.
+
+### Admin functionality
+
+- Create campaigns.
+- Edit campaigns.
+- Set fundraising goals.
+- Manage donation records.
+- View transactions.
+- Track payment status.
+- Generate reports.
+- Export transaction records.
+- Issue payment confirmations and receipts where supported.
+
+### Payment integration
+
+Build a payment-provider adapter architecture that allows payment methods to be configured.
+
+Support integration with suitable payment providers for the deployment market, including mobile money where available.
+
+Security requirements:
+
+- Verify payment webhooks.
+- Validate provider signatures.
+- Use idempotency protection.
+- Never trust payment confirmation from the browser.
+- Record transaction references.
+- Keep an auditable transaction history.
+- Distinguish pending, successful, failed and refunded transactions.
+- Never store card numbers, PINs or sensitive payment credentials.
+
+Never represent a donation as confirmed until its payment has been independently verified.
+
+---
+
+# 13. ADVERTISING AND PARTNERSHIP MANAGEMENT
+
+Build a professional advertising management system to generate revenue.
+
+### Public pages
+
+- Advertise With Us.
+- Advertising Packages.
+- Advertising Opportunities.
+- Partnership Opportunities.
+- Sponsored Content.
+- Advertising Inquiry Form.
+
+### Admin functionality
+
+- Create advertising packages.
+- Edit advertising packages.
+- Configure prices.
+- Manage banner positions.
+- Upload banner creatives.
+- Configure start dates.
+- Configure expiration dates.
+- Schedule advertisements.
+- Activate or deactivate campaigns.
+- Manage advertisers.
+- Track impressions.
+- Track clicks.
+- Review advertising inquiries.
+- Export reports.
+
+Provide advertising management controls for:
+
+- Homepage banners.
+- Sidebar placements.
+- Article placements.
+- Featured content.
+- Sponsored articles.
+- Newsletter placements.
+
+Track advertising statistics accurately and distinguish measured data from estimates.
+
+---
+
+# 14. MEDIA LIBRARY
+
+Create a centralized media management system.
+
+Support:
+
+- Image uploads.
+- Image previews.
+- Audio files.
+- Video embeds.
+- Documents.
+- File details.
+- Media search.
+- File type filtering.
+- Folder or category organization.
+- Alt text.
+- Captions.
+- Media deletion.
+- Media usage information.
+
+Implement:
+
+- File size restrictions.
+- MIME type validation.
+- Safe file naming.
+- Secure upload handling.
+- Image optimization.
+- Thumbnail generation.
+- Responsive image support.
+
+Use S3-compatible storage or another configurable production media storage service.
+
+Use local filesystem storage only as an appropriate development fallback.
+
+Do not assume local uploaded files will automatically migrate when deploying to another server.
+
+---
+
+# 15. DYNAMIC BRANDING AND WEBSITE CUSTOMIZATION
+
+Create a comprehensive Branding and Appearance control centre.
+
+The administrator must be able to modify the entire website's identity from the dashboard.
+
+### Brand identity
+
+- Website name.
+- Church name.
+- Tagline.
+- Primary logo.
+- Secondary logo.
+- Light logo.
+- Dark logo.
+- Favicon.
+- Church description.
+- Copyright information.
+
+### Colour management
+
+Provide colour pickers for:
+
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+- Header background.
+- Footer background.
+- Body background.
+- Text colour.
+- Heading colour.
+- Buttons.
+- Links.
+- Cards.
+
+### Typography
+
+- Heading font.
+- Body font.
+- Font sizes.
+- Font weights.
+- Line height.
+
+### Layout controls
+
+- Header appearance.
+- Footer appearance.
+- Navigation style.
+- Button appearance.
+- Homepage section visibility.
+- Homepage section ordering.
+- Featured content selection.
+- Footer columns.
+- Social media links.
+
+Include a live preview.
+
+Implement centralized theme tokens using CSS custom properties.
+
+Load branding settings from PostgreSQL and apply them consistently to every public-facing page.
+
+Changes must persist after refresh and be applied without modifying source code or rebuilding the frontend for ordinary content and theme changes.
+
+---
+
+# 16. USER MANAGEMENT AND ROLE-BASED ACCESS CONTROL
+
+Implement secure authentication and authorization.
+
+### Roles
+
+Create these initial roles:
+
+1. Super Administrator.
+2. Administrator.
+3. Content Editor.
+4. Author.
+5. Events Manager.
+6. Advertising Manager.
+7. Finance Manager.
+8. Moderator.
+9. Support Staff.
+
+Use permission-based access control.
+
+Administrators must be able to assign and manage permissions.
+
+### Authentication
+
+Implement:
+
+- Secure login.
+- Logout.
+- Password hashing with Argon2.
+- Password reset.
+- Email verification where required.
+- Secure session management.
+- Refresh-token rotation.
+- HTTP-only cookies.
+- Login rate limiting.
+- Brute-force protection.
+- Session revocation.
+- Optional multi-factor authentication.
+
+Protect all administrative API endpoints.
+
+Never rely on hiding frontend buttons as a substitute for server-side authorization.
+
+Create the initial super administrator through a secure setup or seed command.
+
+Never hardcode production administrator passwords.
+
+---
+
+# 17. INQUIRY AND LEAD MANAGEMENT
+
+Create a complete inquiry management centre.
+
+Visitors should be able to submit:
+
+- General inquiries.
+- Advertising inquiries.
+- Partnership inquiries.
+- Donation inquiries.
+- Event inquiries.
+- Ministry inquiries.
+- Support requests.
+
+The dashboard should support:
+
+- View inquiries.
+- Search inquiries.
+- Filter by type.
+- Assign inquiries.
+- Update statuses.
+- Add internal notes.
+- Record follow-up activities.
+- Export inquiry reports.
+
+Suggested statuses:
+
+- New.
+- Contacted.
+- In Progress.
+- Converted.
+- Closed.
+
+Implement email notifications for new inquiries through a configurable transactional email integration.
+
+Include validation, spam protection and consent handling.
+
+---
+
+# 18. NEWSLETTER AND COMMUNICATIONS
+
+Build a newsletter subscription management system.
+
+Features:
+
+- Subscribe.
+- Unsubscribe.
+- Double opt-in where required.
+- Manage subscriber lists.
+- Export subscribers.
+- Segment subscriber groups.
+- Track delivery results through a configured email provider.
+- Manage email templates.
+
+Never claim an email was delivered merely because the application accepted the form submission.
+
+Record provider delivery status where available.
+
+---
+
+# 19. SEO AND SEARCH ENGINE VISIBILITY
+
+Implement SEO throughout the public website.
+
+Each content page should have:
+
+- Custom SEO title.
+- Meta description.
+- Canonical URL.
+- Open Graph metadata.
+- Social sharing image.
+- SEO-friendly slug.
+- Image alt attributes.
+- Breadcrumbs.
+- Structured data where appropriate.
+
+Implement:
+
+- XML sitemap.
+- Robots.txt.
+- Organization structured data.
+- Website structured data.
+- Article structured data.
+- Event structured data.
+- Social sharing metadata.
+
+Use server-side rendering or reliable prerendering for public content pages where necessary to ensure important pages are discoverable by search engines.
+
+React SPA rendering alone must not be assumed to provide the required SEO performance.
+
+Provide dashboard controls for SEO configurations and integrations.
+
+---
+
+# 20. WEBSITE ANALYTICS AND PERFORMANCE MONITORING
+
+Create an analytics dashboard that can integrate with:
+
+- Google Analytics 4.
+- Google Search Console.
+- Advertising tracking.
+- Internal application analytics.
+
+Display:
+
+- Visitors.
+- Page views.
+- Returning users.
+- Top articles.
+- Top categories.
+- Traffic sources.
+- Device information.
+- Geography where available.
+- Advertising performance.
+- Inquiry submissions.
+- Newsletter growth.
+
+Implement privacy-conscious analytics and appropriate consent controls.
+
+### Technical monitoring
+
+Monitor where supported:
+
+- API response times.
+- Application errors.
+- Database connectivity.
+- Failed requests.
+- Background job failures.
+- Storage availability.
+- System health.
+
+Provide a system status page in the administration dashboard.
+
+Do not claim server CPU, memory, uptime or database metrics without implementing a real monitoring source.
+
+---
+
+# 21. SECURITY AND DATA PROTECTION
+
+Security must be designed into the application.
+
+Implement:
+
+- HTTPS deployment.
+- Helmet security headers.
+- Secure HTTP-only cookies.
+- CSRF protection when cookie-based authentication requires it.
+- CORS restrictions.
+- SQL injection protection.
+- XSS protection.
+- Input validation.
+- Output escaping.
+- File upload validation.
+- Rate limiting.
+- Brute-force protection.
+- Password hashing.
+- RBAC.
+- API authorization.
+- Secure password reset.
+- Audit logging.
+- Secret management.
+- Error handling without exposing stack traces publicly.
+
+Protect personal data in prayer requests, testimonies, donation records, inquiries and user accounts.
+
+Implement suitable privacy notices, retention policies and deletion workflows.
+
+Do not expose sensitive administrative or financial records through public APIs.
+
+---
+
+# 22. API DEVELOPMENT
+
+Create a properly structured REST API.
+
+Use consistent endpoint naming and versioning, for example:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/roles
+/api/v1/posts
+/api/v1/categories
+/api/v1/tags
+/api/v1/sermons
+/api/v1/devotionals
+/api/v1/bible-verses
+/api/v1/events
+/api/v1/programmes
+/api/v1/testimonials
+/api/v1/prayer-requests
+/api/v1/donations
+/api/v1/payments
+/api/v1/advertisements
+/api/v1/advertising-inquiries
+/api/v1/contact-inquiries
+/api/v1/newsletter
+/api/v1/media
+/api/v1/branding
+/api/v1/settings
+/api/v1/analytics
+/api/v1/seo
+/api/v1/notifications
+/api/v1/backups
+
+Each endpoint must have:
+
+- Proper validation.
+- Authentication where required.
+- Authorization where required.
+- Consistent responses.
+- Correct HTTP status codes.
+- Error handling.
+- Pagination where appropriate.
+- Proper logging.
+
+Use a standard response format.
+
+Implement API documentation with OpenAPI/Swagger.
+
+Separate controllers, business services, database access and validation logic.
+
+Do not place the entire backend inside a single Express route file.
+
+---
+
+# 23. FRONTEND USER EXPERIENCE
+
+Create a reusable professional design system.
+
+Implement:
+
+- Reusable buttons.
+- Cards.
+- Tables.
+- Inputs.
+- Select fields.
+- Modals.
+- Drawers.
+- Dropdowns.
+- Tooltips.
+- Toast notifications.
+- Confirmation dialogs.
+- Pagination.
+- Search controls.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Responsive navigation.
+
+Every interactive element must be functional.
+
+The administration interface must have consistent layouts across every module.
+
+Provide clear page titles, breadcrumbs, action buttons, data tables and appropriate content forms.
+
+Ensure strong desktop, tablet and mobile experiences.
+
+Use Lucide React icons consistently.
+
+Avoid emoji as substitutes for professional interface icons.
+
+Follow accessibility principles, including keyboard navigation, focus states, suitable contrast and accessible form labels.
+
+---
+
+# 24. APPLICATION PERFORMANCE
+
+Optimize both frontend and backend.
+
+Implement where appropriate:
+
+- Lazy loading.
+- Code splitting.
+- Route-based chunks.
+- Optimized images.
+- Responsive image sizes.
+- Browser caching.
+- API caching.
+- Database indexes.
+- Efficient pagination.
+- Query optimization.
+- Background jobs for expensive operations.
+- Asset compression.
+- Gzip or Brotli support.
+- Efficient database connection pooling.
+
+Avoid unnecessary frontend re-renders and oversized dependencies.
+
+Ensure the homepage and common content pages load efficiently on ordinary mobile connections.
+
+Measure actual performance rather than claiming arbitrary performance scores.
+
+---
+
+# 25. TESTING AND QUALITY ASSURANCE
+
+The application must be tested systematically.
+
+### Frontend tests
+
+Use Vitest and React Testing Library.
+
+Test:
+
+- Components.
+- Form validation.
+- Routing.
+- Authentication states.
+- Admin permission-based UI.
+- Data rendering.
+- User interactions.
+
+### Backend tests
+
+Use Vitest or Jest and Supertest.
+
+Test:
+
+- Authentication.
+- Authorization.
+- CRUD endpoints.
+- Database operations.
+- Data validation.
+- File uploads.
+- Payment webhook verification.
+- Inquiry submissions.
+- Error handling.
+
+### End-to-end tests
+
+Use Playwright to test complete user workflows.
+
+Test these scenarios:
+
+1. Public visitor opens homepage.
+2. Visitor searches for an article.
+3. Visitor opens a sermon.
+4. Visitor submits a prayer request.
+5. Visitor submits a testimony.
+6. Visitor registers for an event.
+7. Visitor submits an advertising inquiry.
+8. Visitor initiates a donation.
+9. Administrator logs in.
+10. Administrator creates an article.
+11. Administrator edits an article.
+12. Administrator publishes content.
+13. Administrator manages categories.
+14. Administrator creates an event.
+15. Administrator reviews inquiries.
+16. Administrator changes branding.
+17. Administrator creates another user.
+18. Administrator assigns permissions.
+19. Administrator reviews analytics.
+20. Administrator exports reports.
+21. Unauthorized user attempts to open a protected route.
+22. Administrator logs out.
+
+Fix discovered issues before declaring completion.
+
+Do not mark tests successful unless they have actually been executed.
+
+---
+
+# 26. MIGRATION FROM THE EXISTING LOCAL STORAGE APPLICATION
+
+Where the existing HTML application contains Local Storage demo records, preserve useful information.
+
+Create an optional data migration utility to export and import existing records.
+
+The importer must:
+
+- Validate the data.
+- Map existing fields to the new PostgreSQL schema.
+- Detect duplicates.
+- Report failed imports.
+- Preserve supported relationships.
+- Provide a migration summary.
+
+Do not automatically trust or import malformed Local Storage data.
+
+Seed the development environment with realistic sample data, clearly identified as demonstration content.
+
+Production environments must not display demonstration analytics or fake payment transactions.
+
+---
+
+# 27. DEPLOYMENT AND PRODUCTION INFRASTRUCTURE
+
+Prepare the project for deployment to a proper production environment.
+
+Provide:
+
+- Development configuration.
+- Staging configuration.
+- Production configuration.
+- PostgreSQL deployment instructions.
+- Environment variable documentation.
+- Database migration commands.
+- Frontend production build.
+- Backend production build.
+- Process management instructions.
+- Reverse proxy configuration.
+- HTTPS configuration.
+- Media storage configuration.
+- Email integration.
+- Payment integration.
+- Backup configuration.
+- Database restore procedure.
+- Application logging.
+- Health-check endpoint.
+
+Create Dockerfiles and Docker Compose configuration where useful.
+
+Keep database credentials, JWT secrets, payment credentials and email credentials out of source code.
+
+Implement automated production database backup procedures and document restoration testing.
+
+Include CI/CD configuration for linting, testing, building and deployment checks.
+
+The app must be deployable to a suitable Linux server or cloud platform without depending on the development computer.
+
+---
+
+# 28. WEBSITE OWNERSHIP AND DEVELOPER ATTRIBUTION
+
+Clearly identify the platform developer in appropriate places.
+
+Developer:
+
+**Ebeneza Tech Solution Ltd.**
+
+Include a professional developer attribution in the footer, for example:
+
+"Developed by Ebeneza Tech Solution Ltd."
+
+The developer attribution must not overpower the church branding.
+
+Provide an administrative setting for:
+
+- Developer name.
+- Developer website.
+- Developer contact email.
+- Developer contact details.
+- Copyright notice.
+
+Use verified company information only. Do not invent telephone numbers, physical addresses, websites or email addresses.
+
+Provide an About page that explains the platform's purpose, Christian mission and ownership.
+
+---
+
+# 29. FINAL DELIVERABLES
+
+Deliver the complete working source code, including:
+
+1. React 18 frontend.
+2. Tailwind CSS v3 design system.
+3. TypeScript implementation.
+4. Lucide React icons.
+5. Complete public church website.
+6. Complete administration dashboard.
+7. Express backend.
+8. PostgreSQL database integration.
+9. Prisma schema.
+10. Database migrations.
+11. Seed data.
+12. Secure authentication.
+13. Role-based permissions.
+14. Complete REST API.
+15. Content management.
+16. Sermon and devotional management.
+17. Events and programme management.
+18. Prayer request management.
+19. Testimony management.
+20. Donations and offertory.
+21. Advertising management.
+22. Inquiry and lead management.
+23. Media library.
+24. Branding and appearance management.
+25. SEO tools.
+26. Analytics integration.
+27. Backup and restore functionality.
+28. Automated tests.
+29. API documentation.
+30. Deployment documentation.
+31. Environment configuration examples.
+32. Production build configuration.
+
+---
+
+# 30. STRICT DEVELOPMENT RULES
+
+These instructions are mandatory.
+
+1. Work directly on the existing project.
+2. Preserve the approved reference design.
+3. Do not build an unrelated design.
+4. Do not replace PostgreSQL with Local Storage.
+5. Do not use mock arrays as permanent application data.
+6. Do not fake API responses.
+7. Do not create non-functional navigation links.
+8. Do not leave important features as placeholder pages.
+9. Do not implement fake payment success responses.
+10. Do not expose administrator credentials.
+11. Do not bypass backend authorization.
+12. Do not store passwords in plaintext.
+13. Do not hardcode brand settings that should be configurable.
+14. Do not expose private prayer requests.
+15. Do not fabricate analytics results.
+16. Do not ignore browser console errors.
+17. Do not silence errors without resolving the underlying issue.
+18. Do not sacrifice the approved design for convenience.
+19. Keep code modular, readable and maintainable.
+20. Verify every major module before proceeding to the next.
+
+Work in manageable implementation phases, but complete the entire project.
+
+When a third-party service requires credentials, implement the integration architecture and provide clear configuration instructions. Never claim an integration is live until it has been configured and tested.
+
+When a production infrastructure feature requires server-level access, document the deployment requirement and provide an executable implementation where possible.
+
+---
+
+# 31. FINAL ACCEPTANCE CRITERIA
+
+The project is only ready for production handover when all applicable criteria below have been verified.
+
+### Design
+- Public website closely matches the approved reference.
+- Admin dashboard closely matches the approved reference.
+- Colour system and typography are consistent.
+- Mobile, tablet and desktop layouts work.
+- All pages follow the same design system.
+
+### Functionality
+- All navigation routes work.
+- All forms submit correctly.
+- All CRUD operations work.
+- Search and filtering work.
+- Pagination works.
+- Uploads work.
+- Admin permissions work.
+- Branding changes persist.
+- Dashboard data updates correctly.
+- Reports export correctly.
+
+### Backend
+- Express API runs correctly.
+- PostgreSQL connection works.
+- Database migrations run successfully.
+- Database relationships are enforced.
+- Authentication works.
+- Authorization works.
+- API validation works.
+- Errors are handled correctly.
+
+### Security
+- Passwords are securely hashed.
+- Sensitive endpoints are protected.
+- Permissions are enforced server-side.
+- Secrets are not exposed.
+- Payment webhooks are verified.
+- File uploads are validated.
+- Sensitive personal information is protected.
+
+### Production
+- Frontend production build succeeds.
+- Backend production build succeeds.
+- Tests pass.
+- Database backup and restoration are verified.
+- Environment configuration is documented.
+- HTTPS deployment guidance is provided.
+- Logging and health checks work.
+- Deployment documentation is complete.
+
+Produce a final QA report indicating:
+
+- Completed features.
+- Successfully executed tests.
+- Outstanding issues.
+- External credentials still required.
+- Deployment requirements.
+- Any limitations that prevent production launch.
+
+Never declare the application 100% production-ready merely because the code has been generated.
+
+Only declare it ready for production when its functionality, security, database integration, external integrations and deployment requirements have been verified.
+
+# ULTIMATE PROJECT OBJECTIVE
+
+Build Grace Gospel Church into a premium, scalable, secure and engaging Christian digital platform.
+
+It must provide a beautiful public experience where people can access:
+
+- Christian teachings.
+- Daily devotionals.
+- Bible verses.
+- Sermons.
+- Church announcements.
+- Events.
+- Prayer.
+- Testimonies.
+- Christian resources.
+- Donations and offertory.
+- Church programmes.
+
+It must also provide a comprehensive administration system where authorized staff can manage every aspect of the website without needing to modify source code.
+
+The platform must support sustainable advertising, partnerships, community engagement and measurable digital growth.
+
+**The final result must be a genuine full-stack application, not a visual prototype.**
+
+Build it to professional software engineering standards, prioritize security and maintainability, and ensure the final product is ready for a properly configured production deployment.

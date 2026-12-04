@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Grace Gospel Church — worship, grow and serve. Find sermons, devotionals, events and ways to connect." />
+  <meta name="theme-color" content="#21104b" />
+  <title>Grace Gospel Church | Worship • Grow • Serve</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      church: { purple: '#4b1e87', deep: '#21104b', ink: '#17152b', gold: '#f5b51b', cream: '#fffaf0', lilac: '#f2edff' }
+    }, fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'], display: ['Georgia','serif'] }, boxShadow: { soft: '0 14px 40px rgba(31,18,69,.10)' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div class="bg-church-deep text-white text-xs sm:text-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span class="inline-flex items-center gap-2"><span class="text-church-gold">●</span> Sunday Service: <strong>9:00 AM</strong></span>
+        <a href="tel:+256700123456" class="inline-flex items-center gap-2 hover:text-church-gold">☎ Prayer Line: +256 700 123 456</a>
+        <a href="mailto:info@gracegospel.org" class="hidden items-center gap-2 hover:text-church-gold sm:inline-flex">✉ info@gracegospel.org</a>
+      </div>
+      <div class="flex items-center gap-3 text-base" aria-label="Social media links"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="YouTube">▶</a><a href="#contact" aria-label="Instagram">◎</a></div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-violet-100 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="Grace Gospel Church home">
+        <span class="brand-mark" aria-hidden="true"><span>✝</span><i>✦</i></span>
+        <span class="leading-tight"><strong id="brandName" class="block text-lg font-extrabold tracking-tight text-church-deep sm:text-xl">Grace Gospel Church</strong><small id="brandTagline" class="text-[10px] font-semibold uppercase tracking-[.16em] text-church-purple">Worship • Grow • Serve</small></span>
+      </a>
+      <button id="mobileNavToggle" class="rounded-xl border border-violet-100 p-2 text-church-deep md:hidden" aria-label="Open navigation" aria-expanded="false"><span class="text-xl">☰</span></button>
+      <nav id="mainNav" class="absolute left-0 right-0 top-full hidden border-b border-violet-100 bg-white px-5 py-4 shadow-lg md:static md:flex md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+        <a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#about">About</a><a class="nav-link" href="#sermons">Sermons</a><a class="nav-link" href="#events">Events</a><a class="nav-link" href="#ministries">Ministries</a><a class="nav-link" href="#resources">Resources</a><a class="nav-link" href="#contact">Contact</a>
+        <button class="btn-gold mt-3 md:mt-0" data-open-modal="donation">Donate <span>♥</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="relative mx-auto grid min-h-[500px] max-w-7xl items-center px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div class="relative z-10 max-w-2xl text-white">
+          <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-amber-200 backdrop-blur">A place to belong · A faith to live</p>
+          <h1 class="font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">Experience God’s <span class="text-church-gold">Unconditional Love.</span></h1>
+          <p class="mt-5 max-w-xl text-lg leading-8 text-white/85 sm:text-xl">Join us in worship, grow in faith, and discover your purpose in Christ. There is a place for you in our church family.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#about" class="btn-gold">Join Us Today <span>→</span></a><a href="#sermons" class="btn-outline-light"><span class="mr-2">▶</span> Watch Sermons</a></div>
+          <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-white/80"><span>✦ Christ-centred teaching</span><span>✦ Welcoming community</span><span>✦ Faith in action</span></div>
+        </div>
+        <div class="relative z-10 mt-10 hidden lg:block"><div class="hero-photo-frame"><img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1100&q=85" alt="Congregation worshipping together" onerror="this.style.display='none'"><div class="hero-photo-caption"><span class="text-xs uppercase tracking-[.2em] text-amber-200">Together in faith</span><strong>“Let everything that has breath praise the Lord.”</strong><small>Psalm 150:6</small></div></div></div>
+      </div>
+      <div class="hero-wave"></div>
+    </section>
+
+    <section class="relative z-10 mx-auto -mt-1 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-3 rounded-3xl border border-violet-100 bg-white p-3 shadow-soft md:grid-cols-3 lg:grid-cols-6 lg:p-4">
+        <a href="#about" class="shortcut-card"><span class="shortcut-icon">♜</span><strong>Our Church Family</strong><small>Who we are</small></a>
+        <a href="#resources" class="shortcut-card"><span class="shortcut-icon">▤</span><strong>Daily Devotionals</strong><small>Grow every day</small></a>
+        <a href="#sermons" class="shortcut-card"><span class="shortcut-icon">▷</span><strong>Sermons & Teaching</strong><small>Be encouraged</small></a>
+        <a href="#events" class="shortcut-card"><span class="shortcut-icon">▦</span><strong>Upcoming Events</strong><small>Worship together</small></a>
+        <button data-open-modal="donation" class="shortcut-card"><span class="shortcut-icon">♥</span><strong>Make a Donation</strong><small>Support the ministry</small></button>
+        <a href="#contact" class="shortcut-card"><span class="shortcut-icon">✉</span><strong>Contact Us</strong><small>We are here for you</small></a>
+      </div>
+    </section>
+
+    <section id="about" class="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:px-8 lg:py-20">
+      <div class="verse-card"><div class="relative z-10"><span class="section-kicker text-amber-200">A word for today</span><h2 class="mt-3 font-display text-3xl font-bold text-white">Today’s Bible Verse</h2><p id="dailyVerse" class="mt-6 text-xl leading-9 text-white">“For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.”</p><strong id="verseReference" class="mt-4 block text-sm text-amber-200">Jeremiah 29:11</strong><a href="#resources" class="mt-7 inline-flex rounded-full bg-church-gold px-5 py-2.5 text-sm font-bold text-church-deep hover:bg-amber-300">Read More →</a></div><div class="verse-book" aria-hidden="true">✝</div></div>
+      <div class="flex flex-col justify-center">
+        <span class="section-kicker">Welcome to our family</span><h2 class="section-title">A church where faith <span>comes alive.</span></h2><p class="mt-4 max-w-2xl leading-8 text-slate-600">Grace Gospel Church is a Christ-centred community committed to worship, biblical teaching, genuine fellowship and serving our neighbours. Whether you are exploring faith or have followed Jesus for years, you are welcome here.</p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2"><div class="flex gap-3"><span class="feature-icon">✦</span><div><strong class="text-church-deep">Our Mission</strong><p class="mt-1 text-sm leading-6 text-slate-500">To make disciples, nurture faith and share the love of Christ.</p></div></div><div class="flex gap-3"><span class="feature-icon">♡</span><div><strong class="text-church-deep">Our Community</strong><p class="mt-1 text-sm leading-6 text-slate-500">A welcoming family growing and serving together.</p></div></div></div>
+        <div class="mt-8"><a href="#contact" class="btn-purple">Discover Our Church <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section id="events" class="bg-[#faf8ff] py-16 lg:py-20"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="section-heading"><div><span class="section-kicker">Mark your calendar</span><h2 class="section-title">Upcoming <span>Events</span></h2><p class="mt-2 text-slate-500">Find a gathering, get connected and grow with us.</p></div><a href="#contact" class="text-sm font-bold text-church-purple hover:text-church-deep">View all events →</a></div><div id="publicEvents" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div></div></section>
+
+    <section id="resources" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"><div class="section-heading"><div><span class="section-kicker">Be inspired and equipped</span><h2 class="section-title">Latest News & <span>Resources</span></h2><p class="mt-2 text-slate-500">Biblical encouragement and stories to strengthen your walk with God.</p></div><a href="#sermons" class="text-sm font-bold text-church-purple hover:text-church-deep">Explore resources →</a></div><div id="publicPosts" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div></section>
+
+    <section id="sermons" class="bg-church-deep py-16 text-white lg:py-20"><div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-8"><div><span class="section-kicker text-amber-300">Listen. Learn. Live it.</span><h2 class="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">Messages that <span class="text-church-gold">inspire</span> your everyday faith.</h2><p class="mt-5 leading-8 text-white/70">Explore practical biblical teaching, worship messages and conversations that point you towards a deeper relationship with Jesus.</p><a href="#contact" class="btn-gold mt-7">Explore Sermons <span>→</span></a></div><div id="publicSermons" class="grid gap-4 sm:grid-cols-2"></div></div></section>
+
+    <section id="ministries" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"><div class="text-center"><span class="section-kicker">Find your place</span><h2 class="section-title">Life is better <span>together.</span></h2><p class="mx-auto mt-3 max-w-2xl text-slate-500">Use your gifts, build friendships and make a difference through our church ministries.</p></div><div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div class="ministry-card"><span>♬</span><h3>Worship Ministry</h3><p>Lead the church in heartfelt praise and worship.</p></div><div class="ministry-card"><span>☼</span><h3>Youth Ministry</h3><p>Helping young people grow in purpose and faith.</p></div><div class="ministry-card"><span>⌂</span><h3>Family & Community</h3><p>Strengthening homes and serving our neighbours.</p></div><div class="ministry-card"><span>✧</span><h3>Prayer & Discipleship</h3><p>Growing deeper through prayer and God's Word.</p></div></div></section>
+
+    <section class="support-band"><div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 text-center sm:px-6 md:flex-row md:text-left lg:px-8"><div class="flex items-center gap-5"><div class="support-heart">♡</div><div><span class="text-xs font-bold uppercase tracking-[.2em] text-amber-200">Give with a joyful heart</span><h2 class="mt-1 font-display text-3xl font-bold text-white">Support the Ministry</h2><p class="mt-1 text-sm text-white/70">Your generosity helps us share the Gospel and serve our community.</p></div></div><button data-open-modal="donation" class="btn-gold shrink-0">Donate Now <span>→</span></button></div></section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"><div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4"><button data-open-modal="prayer" class="engage-card engage-amber"><span>🙏</span><strong>Prayer Request</strong><small>Let us pray with you</small><b>Send Request →</b></button><button data-open-modal="testimony" class="engage-card engage-purple"><span>✧</span><strong>Share Your Testimony</strong><small>Inspire someone today</small><b>Share Story →</b></button><a href="#contact" class="engage-card engage-green"><span>▣</span><strong>Advertise With Us</strong><small>Reach our faith community</small><b>Learn More →</b></a><form id="newsletterForm" class="engage-card engage-blue"><span>✉</span><strong>Stay Connected</strong><small>Get updates and devotionals</small><div class="mt-3 flex w-full gap-1"><input name="email" type="email" required placeholder="Your email address" class="min-w-0 flex-1 rounded-lg border-0 px-2 py-2 text-xs text-slate-800"><button class="rounded-lg bg-white px-3 text-xs font-bold text-blue-700">Join</button></div></form></div></section>
+
+    <section id="contact" class="bg-[#faf8ff] py-16"><div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8"><div><span class="section-kicker">We would love to hear from you</span><h2 class="section-title">Let's <span>connect.</span></h2><p class="mt-4 max-w-md leading-8 text-slate-600">Have a question, want to visit, or need someone to pray with you? Send us a message and our team will be glad to connect.</p><div class="mt-8 space-y-4 text-sm"><p>☎ <strong class="ml-2 text-church-deep">+256 700 123 456</strong></p><p>✉ <strong class="ml-2 text-church-deep">info@gracegospel.org</strong></p><p>⌖ <strong class="ml-2 text-church-deep">Kampala, Uganda</strong></p></div></div><form id="contactForm" class="rounded-3xl border border-violet-100 bg-white p-6 shadow-soft sm:p-8"><h3 class="font-display text-2xl font-bold text-church-deep">Send us a message</h3><div class="mt-6 grid gap-4 sm:grid-cols-2"><label class="form-label">Your name<input name="name" required class="form-input" placeholder="Full name"></label><label class="form-label">Email address<input name="email" required type="email" class="form-input" placeholder="you@example.com"></label><label class="form-label sm:col-span-2">How can we help?<select name="subject" class="form-input"><option>General inquiry</option><option>Church visit</option><option>Events and programmes</option><option>Advertising and partnership</option><option>Donation support</option></select></label><label class="form-label sm:col-span-2">Message<textarea name="message" required rows="4" class="form-input" placeholder="Write your message..."></textarea></label></div><button class="btn-purple mt-5">Send Message <span>→</span></button></form></div></section>
+  </main>
+
+  <footer class="bg-[#160d35] text-white"><div class="mx-auto grid max-w-7xl gap-9 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8"><div><div class="flex items-center gap-3"><span class="brand-mark brand-mark-footer"><span>✝</span><i>✦</i></span><div><strong class="block text-lg">Grace Gospel Church</strong><small class="text-[10px] uppercase tracking-[.16em] text-amber-200">Worship • Grow • Serve</small></div></div><p class="mt-4 max-w-xs text-sm leading-7 text-white/60">A Christ-centred church passionate about spreading the Gospel and transforming lives.</p><div class="mt-4 flex gap-3 text-sm"><a href="#contact" class="social-dot">f</a><a href="#contact" class="social-dot">▶</a><a href="#contact" class="social-dot">◎</a><a href="#contact" class="social-dot">in</a></div></div><div><h3 class="footer-title">Quick Links</h3><div class="footer-links"><a href="#about">About Us</a><a href="#sermons">Sermons</a><a href="#events">Events</a><a href="#resources">Blog & Resources</a><a href="#contact">Contact</a></div></div><div><h3 class="footer-title">Our Ministries</h3><div class="footer-links"><a href="#ministries">Sunday Service</a><a href="#ministries">Prayer Meeting</a><a href="#ministries">Bible Study</a><a href="#ministries">Youth Ministry</a><a href="#ministries">Community Outreach</a></div></div><div><h3 class="footer-title">Contact Information</h3><div class="footer-links"><a href="tel:+256700123456">+256 700 123 456</a><a href="mailto:info@gracegospel.org">info@gracegospel.org</a><span>Kampala, Uganda</span><a href="#contact">Send an inquiry →</a></div></div></div><div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs text-white/50 sm:px-6 md:flex-row lg:px-8"><p>© <span id="year"></span> Grace Gospel Church. All rights reserved. <span class="mx-1">|</span> Developed by <strong class="text-white/75">Ebenezer Tech Solutions Ltd.</strong></p><div class="flex gap-4"><a href="#contact">Privacy Policy</a><a href="#contact">Terms & Conditions</a><a href="admin.html">Administration</a></div></div></div></footer>
+
+  <div id="publicModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="publicModalTitle"><div class="modal-panel max-w-xl"><div class="flex items-start justify-between gap-4"><div><span class="section-kicker">Grace Gospel Church</span><h2 id="publicModalTitle" class="mt-1 font-display text-2xl font-bold text-church-deep">Connect with us</h2></div><button class="modal-close" data-close-modal aria-label="Close">×</button></div><div id="publicModalBody" class="mt-5"></div></div></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/public.js"></script>
+</body>
+</html>

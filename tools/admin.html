@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#21104b" />
+  <title>Administration | Grace Gospel Church</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{church:{purple:'#4b1e87',deep:'#21104b',ink:'#17152b',gold:'#f5b51b',cream:'#fffaf0',lilac:'#f2edff'}},fontFamily:{sans:['Inter','ui-sans-serif','system-ui'],display:['Georgia','serif']},boxShadow:{soft:'0 14px 40px rgba(31,18,69,.10)'}}}};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="admin-body antialiased">
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card"><a href="index.html" class="mb-8 flex items-center gap-3"><span class="brand-mark"><span>✝</span><i>✦</i></span><span><strong class="block text-lg text-church-deep">Grace Gospel Church</strong><small class="text-xs text-slate-500">Administration Portal</small></span></a><span class="section-kicker">Secure workspace</span><h1 class="mt-2 font-display text-3xl font-bold text-church-deep">Welcome back.</h1><p class="mt-2 text-sm leading-6 text-slate-500">Sign in to manage your church website and community.</p><form id="loginForm" class="mt-7 space-y-4"><label class="form-label">Email address<input class="form-input" name="email" type="email" value="admin@gracegospel.org" autocomplete="username" required></label><label class="form-label">Password<input class="form-input" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required></label><div class="flex items-center justify-between text-xs"><label class="flex items-center gap-2 text-slate-500"><input type="checkbox" checked> Remember this device</label><span class="font-semibold text-church-purple">Demo access</span></div><button class="btn-purple w-full justify-center">Sign In <span>→</span></button><p id="loginError" class="hidden rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">The email or password is incorrect.</p></form><div class="mt-6 rounded-xl bg-violet-50 p-3 text-xs leading-5 text-violet-900"><strong>Local demo credentials</strong><br>admin@gracegospel.org<br>Password: <strong>Grace2026!</strong><br><span class="text-violet-700">Demo-only access — not suitable for a public production deployment.</span></div><a href="index.html" class="mt-6 inline-flex text-sm font-semibold text-church-purple hover:underline">← Return to public website</a></div>
+  </div>
+
+  <div id="adminApp" class="admin-shell hidden">
+    <aside id="adminSidebar" class="admin-sidebar">
+      <div class="sidebar-brand"><a href="index.html" class="flex items-center gap-3"><span class="brand-mark brand-mark-sidebar"><span>✝</span><i>✦</i></span><span class="leading-tight"><strong id="sidebarBrandName" class="block text-sm font-extrabold text-white">Grace Gospel</strong><small class="text-[10px] uppercase tracking-[.16em] text-violet-200">Admin Panel</small></span></a><button id="sidebarClose" class="ml-auto rounded-lg p-1 text-white/70 hover:bg-white/10 md:hidden" aria-label="Close menu">×</button></div>
+      <div class="sidebar-scroll"><p class="sidebar-caption">Workspace</p><button class="sidebar-link active" data-page="dashboard"><span class="side-icon">▦</span><span>Dashboard</span></button>
+        <p class="sidebar-caption">Content management</p>
+        <button class="sidebar-link" data-page="posts"><span class="side-icon">▤</span><span>Posts</span><span class="side-chevron">›</span></button>
+        <button class="sidebar-link" data-page="sermons"><span class="side-icon">▷</span><span>Sermons</span></button>
+        <button class="sidebar-link" data-page="devotionals"><span class="side-icon">✧</span><span>Devotionals</span></button>
+        <button class="sidebar-link" data-page="events"><span class="side-icon">▦</span><span>Events</span></button>
+        <button class="sidebar-link" data-page="programmes"><span class="side-icon">▣</span><span>Programmes</span></button>
+        <button class="sidebar-link" data-page="announcements"><span class="side-icon">◉</span><span>Announcements</span></button>
+        <p class="sidebar-caption">Community & giving</p>
+        <button class="sidebar-link" data-page="donations"><span class="side-icon">♥</span><span>Donations</span></button>
+        <button class="sidebar-link" data-page="advertisements"><span class="side-icon">⚑</span><span>Advertising</span></button>
+        <button class="sidebar-link" data-page="testimonials"><span class="side-icon">❞</span><span>Testimonials</span></button>
+        <button class="sidebar-link" data-page="prayerRequests"><span class="side-icon">♡</span><span>Prayer Requests</span></button>
+        <button class="sidebar-link" data-page="inquiries"><span class="side-icon">✉</span><span>Inquiries</span><span id="inquiryBadge" class="side-count">3</span></button>
+        <button class="sidebar-link" data-page="newsletter"><span class="side-icon">☷</span><span>Newsletter</span></button>
+        <p class="sidebar-caption">Administration</p>
+        <button class="sidebar-link" data-page="users"><span class="side-icon">♙</span><span>Users</span></button>
+        <button class="sidebar-link" data-page="media"><span class="side-icon">▧</span><span>Media Library</span></button>
+        <button class="sidebar-link" data-page="analytics"><span class="side-icon">▥</span><span>Analytics</span></button>
+        <button class="sidebar-link" data-page="seo"><span class="side-icon">⌕</span><span>SEO Tools</span></button>
+        <button class="sidebar-link" data-page="appearance"><span class="side-icon">◈</span><span>Appearance</span></button>
+        <button class="sidebar-link" data-page="settings"><span class="side-icon">⚙</span><span>Settings</span></button>
+        <button class="sidebar-link" data-page="activity"><span class="side-icon">◷</span><span>Activity Logs</span></button>
+        <button class="sidebar-link" data-page="backup"><span class="side-icon">▣</span><span>Backup & Restore</span></button>
+      </div>
+      <div class="sidebar-bottom"><a href="index.html" class="sidebar-link"><span class="side-icon">↗</span><span>View Website</span></a><button id="logoutButton" class="sidebar-link logout-link"><span class="side-icon">⇥</span><span>Logout</span></button></div>
+    </aside>
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+
+    <div class="admin-main"><header class="admin-topbar"><div class="flex min-w-0 items-center gap-3"><button id="sidebarToggle" class="icon-button" aria-label="Toggle sidebar">☰</button><div class="hidden min-w-0 sm:block"><p class="text-[10px] font-bold uppercase tracking-[.17em] text-violet-400">Grace Gospel Church</p><p class="truncate text-xs font-semibold text-slate-500">Website Management</p></div></div><div class="topbar-tools"><label class="top-search"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Search current page"></label><div class="relative"><button id="notificationButton" class="icon-button notification-button" aria-label="Notifications">♧<i></i></button><div id="notificationMenu" class="top-dropdown hidden"><strong class="block text-sm text-church-deep">Notifications</strong><p class="mt-3 text-xs text-slate-500">You have new items to review.</p><button data-goto="inquiries" class="notification-item">✉ <span><strong>3 new inquiries</strong><small>Visitors are waiting for a response</small></span></button><button data-goto="prayerRequests" class="notification-item">♡ <span><strong>2 prayer requests</strong><small>Submitted recently</small></span></button></div></div><div class="relative"><button id="profileButton" class="profile-trigger"><span class="avatar">AD</span><span class="hidden text-left sm:block"><strong class="block text-xs text-slate-800">Admin</strong><small class="text-[10px] text-slate-500">Super Admin</small></span><span class="text-xs text-slate-400">⌄</span></button><div id="profileMenu" class="top-dropdown hidden"><button data-goto="settings">Account settings</button><button data-goto="activity">Activity log</button><button id="profileLogout">Logout</button></div></div></div></header>
+      <main id="adminContent" class="admin-content"><div class="page-loader">Loading your workspace…</div></main>
+      <footer class="admin-footer"><span>© <span id="adminYear"></span> Grace Gospel Church</span><span>Developed by <strong>Ebenezer Tech Solutions Ltd.</strong></span><a href="index.html">Open public website ↗</a></footer>
+    </div>
+  </div>
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle"><div class="modal-panel max-w-2xl"><div class="flex items-start justify-between gap-4"><div><span class="section-kicker">Content management</span><h2 id="adminModalTitle" class="mt-1 font-display text-2xl font-bold text-church-deep">Add record</h2><p id="adminModalDescription" class="mt-1 text-sm text-slate-500"></p></div><button class="modal-close" data-close-admin-modal aria-label="Close">×</button></div><div id="adminModalBody" class="mt-5"></div></div></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="assets/js/core.js"></script><script src="assets/js/admin.js"></script>
+</body>
+</html>
