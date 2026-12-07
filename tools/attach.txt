@@ -1,0 +1,821 @@
+# GRACE GOSPEL CHURCH APP — MASTER IMPLEMENTATION PROMPT
+## PROFESSIONAL CONTACT & INQUIRY FORMS WITH SECURE MULTIPLE FILE ATTACHMENTS
+
+### OBJECTIVE
+
+Enhance the existing Grace Gospel Church App by adding a professional, secure and fully functional document and image attachment capability to its public Contact Form and Inquiry Forms.
+
+Visitors must be able to submit enquiries together with supporting documents, PDF files, Word documents and images.
+
+Examples include:
+
+- PDF documents.
+- Microsoft Word documents (.doc and .docx).
+- JPG/JPEG images.
+- PNG images.
+- WebP images.
+- Other explicitly approved document formats where appropriate.
+
+The implementation must cover the complete frontend, backend, database, file storage, validation, security, administrative management, notifications and user workflows.
+
+**This is a direct implementation assignment. Do not just describe the functionality or create a visual attachment field. Implement the complete working feature in the existing application.**
+
+# 1. INSPECT THE EXISTING APPLICATION FIRST
+
+Before making modifications, inspect:
+
+1. Existing contact forms.
+2. Existing inquiry forms.
+3. Any quotation or consultation enquiry forms that share the same functionality.
+4. Frontend form components.
+5. Backend submission endpoints.
+6. Database schema and enquiry records.
+7. Existing email notification services.
+8. File upload infrastructure, if available.
+9. Admin dashboard and enquiry management.
+10. Existing authentication and authorization.
+11. Existing validation libraries.
+12. Deployment and storage configuration.
+
+Reuse existing architecture, components, database conventions and integrations.
+
+Do not create duplicate forms or an unrelated upload management system.
+
+Preserve all existing working form functionality.
+
+# 2. ENHANCE THE PUBLIC CONTACT AND INQUIRY FORMS
+
+Add a professionally designed attachment field to the relevant public forms.
+
+Suggested field heading:
+
+**Attach Supporting Documents**
+
+Supporting description:
+
+"Upload any relevant documents or images to help us understand and respond to your enquiry. You can attach PDF documents, Word files and supported images."
+
+## 2.1 Attachment functionality
+
+Allow visitors to:
+
+- Select one file.
+- Select multiple files.
+- Drag and drop files into the upload area.
+- Browse files from their devices.
+- View selected filenames.
+- View file extensions and sizes.
+- Remove individual selected files.
+- Replace selected files.
+- Add additional files before submission.
+- See upload progress.
+- Cancel or remove an attachment before submission.
+- See successful and failed upload states.
+
+Support multiple attachments in a single enquiry.
+
+Use a configurable default policy:
+
+- Maximum 5 files per submission.
+- Maximum 10 MB per file.
+- Maximum 25 MB combined attachment size.
+
+Make these limits configurable through secure backend configuration rather than hardcoding them throughout the frontend.
+
+Display the accepted formats and maximum sizes clearly beside the upload field.
+
+## 2.2 Accepted file formats
+
+Configure an explicit allowlist.
+
+**Documents:**
+- PDF (.pdf)
+- Microsoft Word (.doc)
+- Microsoft Word Open XML (.docx)
+
+**Images:**
+- JPEG (.jpg, .jpeg)
+- PNG (.png)
+- WebP (.webp)
+
+Additional document formats may be enabled deliberately if required by the existing church workflow.
+
+Do not automatically accept every file type.
+
+Explicitly reject:
+
+- Executable files.
+- JavaScript files.
+- HTML files.
+- PHP files.
+- Shell scripts.
+- SVG files unless a secure sanitization process is deliberately implemented.
+- Macro-enabled Office documents.
+- ZIP and other archives unless separately approved.
+- Unknown and unsupported formats.
+
+Never trust the extension or MIME type supplied by the browser.
+
+# 3. PROFESSIONAL ATTACHMENT UI/UX
+
+Design an attractive, accessible upload component that follows the existing Grace Gospel Church design system.
+
+The component should include:
+
+- Drag-and-drop upload area.
+- Upload icon.
+- Clear upload instructions.
+- Browse files button.
+- Supported file formats.
+- Maximum individual file size.
+- Maximum combined upload size.
+- Maximum attachment count.
+- Selected file list.
+- File type icons.
+- Human-readable file sizes.
+- Remove attachment controls.
+- Upload progress indicators.
+- Validation error messages.
+- Successful attachment indicators.
+
+Use suitable icons for:
+
+- PDF documents.
+- Word documents.
+- Images.
+- Generic supported files.
+
+Do not rely exclusively on color to communicate file status.
+
+## 3.1 Responsive behavior
+
+Ensure the upload field works correctly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+- Narrow mobile screens.
+
+Mobile requirements:
+
+- File selection opens the appropriate device picker.
+- Multiple file selection works where supported.
+- Upload controls are touch-friendly.
+- Selected filenames do not overflow.
+- File lists remain readable.
+- Remove buttons are accessible.
+- Upload progress is visible.
+- The form does not develop horizontal overflow.
+
+## 3.2 Accessibility
+
+Implement:
+
+- Proper form labels.
+- Keyboard accessible file selection.
+- Visible focus states.
+- Screen-reader-friendly status messages.
+- Accessible error announcements.
+- Logical tab order.
+- Appropriate ARIA attributes.
+- Clear instructions for supported formats.
+
+# 4. FRONTEND VALIDATION
+
+Validate files immediately when visitors select them.
+
+Check:
+
+1. File extension.
+2. File MIME type.
+3. Individual file size.
+4. Combined file size.
+5. Maximum attachment count.
+6. Duplicate selections where appropriate.
+7. Empty or invalid file metadata.
+8. Unsupported formats.
+
+Display specific error messages.
+
+Examples:
+
+- "This file format is not supported. Please upload PDF, Word or an approved image."
+- "This file exceeds the maximum allowed size of 10 MB."
+- "You can attach a maximum of 5 files."
+- "Your total attachments exceed the maximum combined size."
+- "This file could not be added. Please try another file."
+
+Do not rely on frontend validation for security.
+
+The backend must repeat all critical validation checks independently.
+
+# 5. BACKEND FILE UPLOAD IMPLEMENTATION
+
+Implement actual file upload processing in the existing backend.
+
+Use the established backend framework and existing upload infrastructure where possible.
+
+Requirements:
+
+- Multipart/form-data handling.
+- Secure file parsing.
+- Server-side format validation.
+- File signature or magic-byte verification.
+- File-size restrictions.
+- Maximum attachment count.
+- Combined upload limits.
+- Safe temporary file handling.
+- Secure final storage.
+- Consistent API responses.
+- Proper error handling.
+- Cleanup of failed or abandoned uploads.
+
+Never trust:
+
+- Browser MIME type.
+- Browser filename.
+- Browser file extension.
+- Client-side validation.
+- Client-provided storage paths.
+
+Generate unique storage filenames using cryptographically secure random identifiers.
+
+Preserve the original filename only as sanitized metadata for administrative display.
+
+Prevent:
+
+- Path traversal.
+- Directory traversal.
+- Overwriting existing files.
+- Executable file uploads.
+- Double-extension abuse.
+- MIME spoofing.
+- Malicious filenames.
+- Uncontrolled file storage.
+- Unauthorized file access.
+
+# 6. ADVANCED FILE SECURITY
+
+This is one of the most important parts of the implementation.
+
+## 6.1 File validation
+
+Implement layered validation.
+
+Every uploaded file must pass:
+
+1. Extension allowlist validation.
+2. MIME type validation.
+3. File signature verification.
+4. File size validation.
+5. File content parsing or decoding where practical.
+6. Configured malware scanning.
+
+A file must not be accepted simply because it is named document.pdf or image.jpg.
+
+For images:
+
+- Verify that the file is genuinely decodable as an image.
+- Verify the actual image format.
+- Enforce reasonable width and height limits.
+- Reject malformed images.
+- Generate safe optimized previews where necessary.
+- Consider re-encoding images to remove potentially unsafe embedded content and unnecessary EXIF metadata.
+
+For PDF and Office documents:
+
+- Validate their file signatures and structural integrity where practical.
+- Reject unsupported or malformed files.
+- Do not execute or automatically render uploaded Office documents.
+- Treat PDFs and Office files as untrusted user-supplied content.
+
+## 6.2 Malware scanning
+
+Where the deployment environment supports it, integrate an actual malware-scanning service or antivirus engine such as ClamAV.
+
+Implement the following workflow:
+
+- Upload to temporary or quarantine storage.
+- Validate the file.
+- Scan the file.
+- Accept the file only after it passes the configured security checks.
+- Reject or quarantine suspicious files.
+- Record the scanning result.
+- Notify the visitor appropriately.
+- Log security failures without logging document contents.
+
+If malware scanning is unavailable in the deployment environment:
+
+- Do not falsely claim that files have been malware-scanned.
+- Keep the scanning capability configurable.
+- Clearly distinguish validated files from scanned files.
+- Document the external infrastructure needed to enable scanning.
+- Do not expose unscanned uploads as publicly accessible resources.
+
+Consider content disarm and reconstruction (CDR) where available and appropriate for Office documents and PDFs.
+
+## 6.3 Secure storage
+
+Store attachments outside the publicly accessible website directory.
+
+Use the existing secure file-storage architecture or a private object-storage bucket.
+
+Requirements:
+
+- Private storage.
+- Random internal filenames.
+- No directory listing.
+- No publicly guessable file URLs.
+- No direct public execution or rendering.
+- Restricted filesystem permissions.
+- Safe storage paths.
+- Secure deletion handling.
+- Storage capacity monitoring.
+
+If local disk storage is used, ensure files are outside the public web root.
+
+If object storage is used, configure private access and short-lived authorized download links where appropriate.
+
+Do not put binary file contents directly into the enquiry database.
+
+Store attachment metadata and secure storage references in the database.
+
+# 7. DATABASE IMPLEMENTATION
+
+Inspect the current enquiry database structure and extend it appropriately.
+
+Use the existing database and migration system.
+
+Create or adapt an attachment entity with fields similar to:
+
+**inquiry_attachments**
+
+- id
+- inquiry_id
+- original_filename
+- stored_filename
+- storage_key
+- file_extension
+- detected_mime_type
+- file_size
+- checksum
+- attachment_status
+- scan_status
+- scan_result
+- uploaded_at
+- created_at
+- updated_at
+
+Adapt these fields to the existing database architecture.
+
+Requirements:
+
+- Proper primary keys.
+- Foreign key to the enquiry record.
+- Appropriate indexes.
+- Safe attachment relationships.
+- Unique storage identifiers.
+- Consistent timestamps.
+- Appropriate deletion behavior.
+- No accidental deletion of unrelated files.
+
+Create database migrations.
+
+Ensure multiple attachments can belong to one enquiry.
+
+The database must accurately reflect the actual stored files.
+
+# 8. CONTACT AND INQUIRY SUBMISSION WORKFLOW
+
+Implement a complete, reliable submission process.
+
+Expected visitor workflow:
+
+1. Visitor opens the contact or inquiry form.
+2. Visitor enters the required information.
+3. Visitor selects one or more supporting documents.
+4. Frontend validates selected files.
+5. Visitor reviews the selected attachments.
+6. Visitor removes or replaces files if needed.
+7. Visitor submits the enquiry.
+8. Backend receives the form and files.
+9. Backend validates all input fields.
+10. Backend validates all files independently.
+11. Files are stored in temporary or quarantine storage.
+12. Malware scanning and other configured checks are performed.
+13. Accepted files are moved to private permanent storage.
+14. Enquiry record is saved.
+15. Attachment records are associated with the enquiry.
+16. Submission is confirmed.
+17. Authorized administrators can review the enquiry and its attachments.
+
+**Critical data integrity requirement:**
+
+Do not report an enquiry as successfully submitted until the enquiry record and all required attachment records have been successfully saved.
+
+Implement a safe staged-upload and cleanup strategy.
+
+If a database operation fails after file storage, clean up or reconcile the staged files.
+
+If an attachment fails validation, clearly inform the visitor and prevent silent partial submission.
+
+Prevent duplicate enquiries caused by repeated form submissions or network retries. Use an appropriate idempotency strategy.
+
+# 9. ADMIN DASHBOARD — INQUIRY ATTACHMENT MANAGEMENT
+
+Enhance the existing admin dashboard and contact/inquiry management system.
+
+Every enquiry that has attachments must clearly indicate the number of attached files.
+
+Example:
+
+**Attachments (3)**
+
+Provide an attachment section within each enquiry detail page.
+
+Display:
+
+- Original filename.
+- File type.
+- File size.
+- Upload date.
+- Validation status.
+- Malware scan status where available.
+- Attachment availability.
+
+Allow authorized administrators to:
+
+- View attachment metadata.
+- Download documents.
+- Download images.
+- Preview approved images safely.
+- Open PDF previews through a controlled mechanism where appropriate.
+- Download individual files.
+- Download multiple attachments through a securely generated archive if implemented.
+- Identify unavailable files.
+- Review rejected or quarantined attachments according to permissions.
+
+Do not expose storage paths or internal storage keys in the public interface.
+
+## 9.1 Secure download endpoint
+
+Create a secure backend download mechanism.
+
+Example route:
+
+GET /api/admin/inquiries/:inquiryId/attachments/:attachmentId/download
+
+Adapt this to the existing API conventions.
+
+The endpoint must:
+
+1. Authenticate the requesting administrator.
+2. Verify the required enquiry-management permission.
+3. Verify the attachment belongs to the specified enquiry.
+4. Verify the attachment is approved for access.
+5. Resolve the file using a trusted internal storage key.
+6. Verify the file exists.
+7. Return the file securely.
+
+Use appropriate response headers:
+
+- Content-Disposition: attachment.
+- X-Content-Type-Options: nosniff.
+- Correct detected Content-Type.
+- Appropriate cache restrictions.
+
+Do not allow arbitrary paths or filenames in download requests.
+
+Do not expose confidential attachments through permanent public URLs.
+
+## 9.2 Administrative permissions
+
+Ensure only authorized personnel can access attachments.
+
+- Contact manager can access assigned enquiries if the existing permission model supports assignment.
+- Authorized administrator can access enquiry records and attachments.
+- Unauthorized users cannot access any attachment.
+- Public visitors cannot download private enquiry attachments.
+- Administrators without relevant permissions cannot access restricted records.
+- All sensitive downloads are logged appropriately.
+
+Enforce every permission server-side.
+
+# 10. EMAIL NOTIFICATIONS
+
+Integrate attachment information with the existing email notification system.
+
+When an enquiry is successfully submitted:
+
+- Send the normal enquiry notification.
+- Include the enquiry reference.
+- Include the visitor's relevant contact information.
+- Include the number of uploaded attachments.
+- Include attachment filenames and types where appropriate.
+- Provide an authenticated administrative link to the enquiry.
+
+Important security rules:
+
+- Do not send confidential documents as email attachments by default.
+- Do not include permanent public file URLs.
+- Do not send unverified or quarantined files.
+- Avoid exposing sensitive information through email logs.
+- Ensure email delivery failure does not corrupt a successfully saved enquiry.
+
+If the email provider supports secure authenticated attachments or private temporary links, implement these only when there is a clear operational requirement and appropriate access protection.
+
+# 11. ADMINISTRATIVE ENQUIRY MANAGEMENT
+
+Ensure the full enquiry workflow works:
+
+- View enquiries.
+- Search enquiries.
+- Filter enquiries.
+- Categorize enquiries.
+- Review attached documents.
+- Update enquiry status.
+- Assign enquiries where supported.
+- Add internal notes where supported.
+- Record administrative actions.
+- Mark enquiries as resolved.
+- Archive enquiries according to policy.
+
+Suggested statuses:
+
+- New.
+- In Review.
+- Awaiting Response.
+- Resolved.
+- Archived.
+
+Only authorized administrators should access internal notes and confidential information.
+
+# 12. ABUSE PREVENTION AND RATE LIMITING
+
+Because the forms are publicly accessible, implement appropriate protection.
+
+- Rate-limit submissions.
+- Apply reasonable upload frequency limits.
+- Enforce per-file and total-size restrictions.
+- Prevent excessive file counts.
+- Prevent repeated duplicate submissions.
+- Reject malformed multipart requests.
+- Apply spam protection.
+- Integrate CAPTCHA or an existing anti-spam mechanism where appropriate.
+- Limit temporary storage consumption.
+- Implement cleanup of abandoned temporary uploads.
+- Protect upload endpoints from automated abuse.
+
+Do not make the upload feature dependent on an insecure client-only restriction.
+
+# 13. FILE RETENTION AND PRIVACY
+
+Treat uploaded documents as potentially confidential.
+
+Implement:
+
+- Private access by default.
+- Defined retention policy.
+- Secure deletion procedures.
+- Access logging for sensitive downloads.
+- Backup protection.
+- Controlled data exports.
+- Appropriate data deletion handling.
+- Storage cleanup.
+- Secure handling of orphaned files.
+
+Ensure deletion of an enquiry follows its configured retention policy and does not accidentally leave sensitive files permanently accessible.
+
+Review relevant privacy and data protection requirements applicable to the application's operation in Uganda.
+
+# 14. ERROR HANDLING
+
+Implement user-friendly messages for:
+
+- Unsupported file format.
+- File too large.
+- Total size exceeded.
+- Attachment count exceeded.
+- Corrupted file.
+- MIME mismatch.
+- Failed image decoding.
+- Malware scan failure.
+- Malware detection.
+- Upload interruption.
+- Network failure.
+- Storage unavailable.
+- Database failure.
+- Unauthorized access.
+- Missing attachment.
+- Expired upload session.
+
+Do not display internal filesystem paths, stack traces, database details, secrets or infrastructure information to visitors.
+
+Preserve useful form input when a recoverable upload error occurs.
+
+Provide safe retry behavior without creating duplicate submissions.
+
+# 15. TESTING AND QUALITY ASSURANCE
+
+Implement real tests against the actual application.
+
+## 15.1 Frontend tests
+
+- [ ] Attachment field is visible.
+- [ ] File browser works.
+- [ ] Multiple selection works.
+- [ ] Drag and drop works.
+- [ ] Filename display works.
+- [ ] File-size display works.
+- [ ] File removal works.
+- [ ] File replacement works.
+- [ ] Progress indicators work.
+- [ ] Invalid formats show errors.
+- [ ] Oversized files show errors.
+- [ ] Excessive file counts are rejected.
+- [ ] Combined-size validation works.
+- [ ] Mobile upload controls work.
+- [ ] Accessibility works.
+
+## 15.2 Backend tests
+
+- [ ] Valid PDF upload.
+- [ ] Valid DOC upload.
+- [ ] Valid DOCX upload.
+- [ ] Valid JPEG upload.
+- [ ] Valid PNG upload.
+- [ ] Valid WebP upload.
+- [ ] Invalid extension rejected.
+- [ ] MIME spoofing rejected.
+- [ ] Signature mismatch rejected.
+- [ ] Oversized file rejected.
+- [ ] Excessive file count rejected.
+- [ ] Combined upload size enforced.
+- [ ] Malformed file rejected.
+- [ ] Malicious filename safely handled.
+- [ ] Path traversal rejected.
+- [ ] Duplicate submissions handled.
+- [ ] Unauthorized upload requests rejected.
+- [ ] File storage failure handled.
+- [ ] Database failure handled.
+- [ ] Cleanup after failed operations works.
+
+## 15.3 Security tests
+
+- [ ] Attempt to upload an executable renamed as PDF.
+- [ ] Attempt to upload HTML renamed as an image.
+- [ ] Attempt to upload JavaScript.
+- [ ] Attempt to upload SVG.
+- [ ] Attempt double-extension filenames.
+- [ ] Attempt malicious path characters.
+- [ ] Attempt unauthorized download.
+- [ ] Attempt access to another enquiry's attachment.
+- [ ] Attempt direct public URL access.
+- [ ] Attempt excessive upload requests.
+- [ ] Verify scan/quarantine handling.
+- [ ] Verify secure download headers.
+- [ ] Verify attachments are not executed or rendered as active content.
+
+Use safe test fixtures only. Where antivirus testing is configured, use its officially documented harmless test signature rather than actual malware.
+
+## 15.4 End-to-end visitor workflow
+
+1. Open the contact form.
+2. Enter visitor information.
+3. Attach a PDF.
+4. Attach a Word document.
+5. Attach an image.
+6. Review all attachments.
+7. Remove one attachment.
+8. Add a replacement image.
+9. Submit the enquiry.
+10. Verify confirmation.
+11. Confirm enquiry exists in the database.
+12. Confirm all approved attachments exist in private storage.
+13. Confirm attachment records are linked correctly.
+14. Confirm administrative notification works.
+
+## 15.5 End-to-end administrator workflow
+
+1. Log in as an authorized administrator.
+2. Open the inquiry management dashboard.
+3. Locate the submitted enquiry.
+4. Open its details.
+5. View attachment metadata.
+6. Download the PDF.
+7. Download the Word document.
+8. Download the image.
+9. Verify file contents.
+10. Update enquiry status.
+11. Verify the audit log.
+12. Attempt access using an unauthorized account.
+13. Confirm access is denied.
+
+## 15.6 Responsive testing
+
+Verify attachment uploads and enquiry submissions on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android mobile.
+- iPhone.
+- Narrow mobile screens.
+
+# 16. PERFORMANCE AND STORAGE MANAGEMENT
+
+Ensure:
+
+- Uploads do not block unrelated application functionality.
+- Large uploads are handled within configured limits.
+- Images are optimized appropriately.
+- PDF and Office files are not unnecessarily transformed.
+- Storage capacity is monitored.
+- Temporary files are cleaned up.
+- Failed uploads do not create permanent orphaned files.
+- Database metadata remains consistent.
+- Multiple simultaneous enquiries are handled safely.
+- The form is protected against duplicate submissions.
+
+# 17. FINAL IMPLEMENTATION REQUIREMENTS
+
+Mandatory rules:
+
+1. Modify the existing application directly.
+2. Reuse existing forms and backend architecture.
+3. Implement actual multipart upload processing.
+4. Implement server-side validation.
+5. Implement private file storage.
+6. Implement database-backed attachment records.
+7. Connect attachments to the correct enquiry.
+8. Implement secure administrative downloads.
+9. Implement upload error handling.
+10. Implement appropriate security protections.
+11. Implement responsive UI.
+12. Implement automated and manual tests.
+13. Do not create fake upload progress.
+14. Do not simulate successful storage.
+15. Do not store confidential files in public directories.
+16. Do not trust file extensions or browser MIME types.
+17. Do not allow arbitrary public attachment downloads.
+18. Do not report malware scanning as implemented when no scanner is configured.
+19. Do not break existing enquiry notifications or contact submissions.
+20. Do not mark the feature complete without verifying the complete workflow.
+
+# 18. FINAL DELIVERABLES
+
+After implementation, provide:
+
+1. Summary of attachment functionality implemented.
+2. Frontend components created or updated.
+3. Backend upload endpoints implemented.
+4. Database migrations and schema changes.
+5. Secure storage configuration.
+6. Allowed file types and size limits.
+7. Malware scanning implementation and actual availability.
+8. Administrative attachment management implementation.
+9. Secure download implementation.
+10. Email notification updates.
+11. Security protections implemented.
+12. Automated test results.
+13. End-to-end workflow results.
+14. Responsive verification results.
+15. Any remaining infrastructure requirements.
+
+Distinguish between features implemented, tested, externally blocked and incomplete.
+
+# FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+- Visitors can attach multiple documents and images.
+- All supported formats are correctly validated.
+- File limits are enforced on the server.
+- Malicious or unsupported uploads are rejected.
+- Files are securely stored outside the public web root or in private object storage.
+- Attachment metadata persists in the database.
+- Each attachment is correctly linked to its enquiry.
+- Enquiries are submitted reliably.
+- Authorized administrators can review and download attachments.
+- Unauthorized users cannot access attachments.
+- Email notifications reflect the attachment information safely.
+- Mobile and desktop uploads work.
+- Failed uploads are handled properly.
+- Temporary and orphaned files are cleaned up.
+- Security and end-to-end tests pass.
+
+**FINAL COMMAND:**
+
+Implement the entire secure attachment functionality now in the existing Grace Gospel Church App.
+
+Inspect, modify, integrate, test, debug and verify the actual code.
+
+Do not return a design proposal or another checklist instead of implementation.
+
+Do not stop after adding the frontend upload field.
+
+The final result must be a fully operational, secure, professionally designed, database-connected document and image attachment system for all applicable contact and inquiry forms.
+
+A feature is complete only when a visitor can submit an enquiry with real attachments and an authorized administrator can securely retrieve those exact files through the existing dashboard.

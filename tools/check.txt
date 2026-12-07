@@ -1,0 +1,1411 @@
+# GRACE GOSPEL CHURCH APP
+# ULTIMATE FINAL PRODUCTION READINESS AUDIT
+
+**Audit:** Full Application, Functional, Integration, Security, Database, Media and User Acceptance Audit
+
+**Release objective:** 100% of applicable requirements implemented and verified.
+
+**Audit principle:** No feature is considered complete until its actual implementation and end-to-end functionality have been verified.
+
+---
+
+# PHASE 1 — COMPLETE CODEBASE AND ARCHITECTURE INSPECTION
+
+## 1.1 Inspect the entire repository
+
+- [ ] Inspect every frontend directory.
+- [ ] Inspect every backend directory.
+- [ ] Inspect all application routes.
+- [ ] Inspect all reusable components.
+- [ ] Inspect all page components.
+- [ ] Inspect all API endpoints.
+- [ ] Inspect all database tables and relationships.
+- [ ] Inspect all migrations and database initialization scripts.
+- [ ] Inspect all authentication and authorization implementations.
+- [ ] Inspect all administrative functionality.
+- [ ] Inspect all environment variables and configuration files.
+- [ ] Inspect every third-party integration.
+- [ ] Inspect media storage and upload functionality.
+- [ ] Inspect automated tests.
+- [ ] Inspect deployment configuration.
+- [ ] Inspect package manifests and lockfiles.
+
+## 1.2 Identify implementation gaps
+
+For each feature, establish whether it is:
+
+- [ ] Fully implemented.
+- [ ] Partially implemented.
+- [ ] Frontend-only.
+- [ ] Backend-only.
+- [ ] Database-only.
+- [ ] Simulated or using dummy data.
+- [ ] Broken.
+- [ ] Missing.
+- [ ] Outside the approved scope.
+
+Produce a feature inventory identifying the actual implementation status.
+
+## 1.3 Architecture verification
+
+- [ ] Confirm consistent frontend and backend architecture.
+- [ ] Verify API communication works correctly.
+- [ ] Confirm database access follows established application conventions.
+- [ ] Confirm environment configurations are separated.
+- [ ] Remove redundant implementations.
+- [ ] Remove unnecessary dependencies.
+- [ ] Resolve conflicting package versions.
+- [ ] Confirm reusable components are used appropriately.
+- [ ] Confirm centralized error handling exists.
+- [ ] Confirm consistent API response handling.
+- [ ] Confirm critical operations use appropriate database transactions.
+- [ ] Remove unfinished development code.
+- [ ] Remove exposed debugging statements.
+- [ ] Confirm production behavior does not depend on development-only features.
+
+**Acceptance:** The actual application architecture is understood, consistent, maintainable and suitable for production operation.
+
+---
+
+# PHASE 2 — PUBLIC HOMEPAGE AND CHURCH WEBSITE
+
+## 2.1 Homepage verification
+
+- [ ] Homepage loads successfully.
+- [ ] Church logo displays correctly.
+- [ ] Church branding is consistent.
+- [ ] Homepage navigation works.
+- [ ] Hero section displays correctly.
+- [ ] Welcome message is accurate.
+- [ ] Church information is correct.
+- [ ] Service schedules display correctly.
+- [ ] Upcoming events display published records.
+- [ ] Featured sermons display actual content.
+- [ ] All homepage buttons work.
+- [ ] All internal links work.
+- [ ] All external links work.
+- [ ] Contact details are correct.
+- [ ] Homepage images load successfully.
+- [ ] No placeholder sections remain.
+- [ ] No broken image assets remain.
+- [ ] No console errors occur during normal use.
+
+## 2.2 Public information pages
+
+For every page included in the application:
+
+- [ ] About the church.
+- [ ] Vision and mission.
+- [ ] Church beliefs.
+- [ ] Leadership information.
+- [ ] Ministries and departments.
+- [ ] Service schedules.
+- [ ] Church location.
+- [ ] Contact information.
+- [ ] Events.
+- [ ] Sermons and media.
+- [ ] Visitor information.
+
+Verify that each applicable page loads, contains correct information, has working links and respects publication permissions.
+
+## 2.3 Homepage content management
+
+- [ ] Administrators can edit supported homepage content.
+- [ ] Content is stored in the database.
+- [ ] Changes persist after refresh.
+- [ ] Public homepage displays updated information.
+- [ ] Unpublished content remains hidden.
+- [ ] Deleted content is no longer publicly accessible.
+- [ ] Content previews work.
+- [ ] Invalid content is rejected.
+- [ ] Unauthorized users cannot make content changes.
+
+---
+
+# PHASE 3 — ADVANCED HOMEPAGE VIDEO CAROUSEL
+
+## 3.1 Unified TikTok and YouTube section
+
+Verify the new section:
+
+**Watch & Experience Grace Gospel Church**
+
+- [ ] Section appears in the correct homepage position.
+- [ ] Section heading is correct.
+- [ ] Section description displays correctly.
+- [ ] Video cards are retrieved from the backend.
+- [ ] Video cards are not hardcoded into the frontend.
+- [ ] TikTok and YouTube videos appear in the SAME carousel.
+- [ ] Both platforms have appropriate identification.
+- [ ] Cards have consistent dimensions.
+- [ ] Video thumbnails display correctly.
+- [ ] Titles and descriptions display correctly.
+- [ ] Published videos appear.
+- [ ] Unpublished videos remain hidden.
+- [ ] Video display order is respected.
+- [ ] Empty gallery state is professional.
+- [ ] Loading state works.
+- [ ] Error state works.
+
+## 3.2 TikTok video integration
+
+- [ ] Administrator can add a TikTok URL.
+- [ ] Valid TikTok URLs are accepted.
+- [ ] Invalid TikTok URLs are rejected.
+- [ ] Video identifier is extracted correctly where applicable.
+- [ ] Official TikTok embed configuration is generated.
+- [ ] Official embedding functionality loads correctly.
+- [ ] Video appears inside the church website.
+- [ ] Playback works where TikTok allows embedding.
+- [ ] TikTok attribution is preserved.
+- [ ] Provider controls remain functional.
+- [ ] External scripts are not loaded repeatedly.
+- [ ] Lazy loading works.
+- [ ] Deleted or private videos are handled.
+- [ ] Restricted or unavailable videos display a useful message.
+- [ ] Mobile playback is verified.
+- [ ] Desktop playback is verified.
+- [ ] No arbitrary administrator-supplied iframe scripts are accepted.
+
+**Important:** Normal TikTok video embedding is not equivalent to TikTok LIVE streaming. Do not mark actual TikTok LIVE broadcasting as implemented unless the relevant official functionality and account eligibility are verified.
+
+## 3.3 YouTube video integration
+
+- [ ] Administrator can add a YouTube URL.
+- [ ] Standard YouTube watch URLs work.
+- [ ] Shortened youtu.be URLs work.
+- [ ] Supported Shorts URLs work.
+- [ ] Supported embed URLs work.
+- [ ] Invalid URLs are rejected.
+- [ ] Correct YouTube video ID is extracted.
+- [ ] Correct official player URL is generated.
+- [ ] Embedded playback works.
+- [ ] Thumbnail displays correctly.
+- [ ] Video title displays correctly.
+- [ ] Unavailable videos are handled.
+- [ ] Private videos are handled.
+- [ ] Restricted videos are handled.
+- [ ] Mobile playback works.
+- [ ] Desktop playback works.
+- [ ] Privacy-enhanced embedding is used where compatible.
+- [ ] Lazy loading works.
+- [ ] No automatic sound playback occurs.
+
+## 3.4 Horizontal video carousel
+
+This is a critical requirement.
+
+- [ ] All video cards occupy ONE horizontal row.
+- [ ] Videos never wrap into multiple rows.
+- [ ] Autoplay sliding works.
+- [ ] Slide transition is smooth.
+- [ ] Previous arrow works.
+- [ ] Next arrow works.
+- [ ] Touch navigation works.
+- [ ] Swipe navigation works.
+- [ ] Keyboard navigation works.
+- [ ] Pause control works.
+- [ ] Resume control works.
+- [ ] Pause-on-hover works where applicable.
+- [ ] Carousel pauses while keyboard focus is inside.
+- [ ] Carousel does not unexpectedly move a video while a visitor interacts with it.
+- [ ] Carousel handles a single video.
+- [ ] Carousel handles two videos.
+- [ ] Carousel handles many videos.
+- [ ] No blank slides appear.
+- [ ] No uncontrolled duplicate cards appear.
+- [ ] Continuous looping works where supported.
+- [ ] Reduced-motion preferences are respected.
+- [ ] Autoplay interval uses saved administrator settings.
+
+### Responsive verification
+
+**Desktop**
+- [ ] Approximately 3–4 visible cards, according to available width.
+- [ ] Cards have balanced spacing.
+- [ ] Controls are accessible.
+
+**Tablet**
+- [ ] Approximately 2 visible cards.
+- [ ] Horizontal sliding remains functional.
+
+**Mobile**
+- [ ] Approximately one complete card with optional partial preview of the next.
+- [ ] Cards remain horizontally arranged.
+- [ ] Touch gestures work.
+- [ ] The page does not develop unwanted horizontal overflow.
+- [ ] Embedded players fit the available width.
+
+---
+
+# PHASE 4 — INTERACTIVE CHURCH PHOTO GALLERY
+
+## 4.1 Gallery homepage section
+
+Verify the section:
+
+**Moments at Grace Gospel Church**
+
+- [ ] Gallery appears in the correct homepage position.
+- [ ] Heading displays correctly.
+- [ ] Description displays correctly.
+- [ ] Gallery content comes from the database.
+- [ ] Only published images are displayed.
+- [ ] Featured image handling works.
+- [ ] Gallery categories work.
+- [ ] Image titles display correctly.
+- [ ] Captions display correctly.
+- [ ] Image ordering is respected.
+- [ ] Empty states work.
+- [ ] Loading states work.
+- [ ] Broken image states work.
+
+## 4.2 Horizontal gallery carousel
+
+- [ ] All gallery images appear in one horizontal row.
+- [ ] Images never wrap into multiple rows.
+- [ ] Automatic sliding works.
+- [ ] Continuous looping works where supported.
+- [ ] Previous and next controls work.
+- [ ] Swipe navigation works.
+- [ ] Touch navigation works.
+- [ ] Pause and resume work.
+- [ ] Carousel pauses when the image popup opens.
+- [ ] Keyboard navigation works.
+- [ ] Images retain their intended proportions.
+- [ ] Images are not distorted.
+- [ ] Image spacing is consistent.
+- [ ] Mobile layout works.
+- [ ] Tablet layout works.
+- [ ] Desktop layout works.
+- [ ] Reduced-motion settings are respected.
+
+### Responsive gallery layout
+
+**Desktop:** Approximately 4–5 images visible.
+
+**Tablet:** Approximately 2–3 images visible.
+
+**Mobile:** Approximately 1–1.5 images visible.
+
+These are target behaviors, not fixed values. Use responsive layout calculations.
+
+## 4.3 Interactive image popup and lightbox
+
+Test by selecting every type of gallery image.
+
+- [ ] Clicking an image opens the popup.
+- [ ] Popup opens without navigating away.
+- [ ] Selected image is displayed correctly.
+- [ ] Actual image aspect ratio is preserved.
+- [ ] Image fits the screen.
+- [ ] Full-size viewing works.
+- [ ] Zoom in works.
+- [ ] Zoom out works.
+- [ ] Reset zoom works.
+- [ ] Fit-to-screen works.
+- [ ] Drag-to-pan works when zoomed.
+- [ ] Previous image navigation works.
+- [ ] Next image navigation works.
+- [ ] Image title is displayed.
+- [ ] Caption is displayed.
+- [ ] Relevant metadata is displayed.
+- [ ] Close button works.
+- [ ] Escape key closes the popup.
+- [ ] Left arrow navigates to the previous image.
+- [ ] Right arrow navigates to the next image.
+- [ ] Plus or equals increases zoom.
+- [ ] Minus decreases zoom.
+- [ ] Zero resets zoom.
+- [ ] Focus moves appropriately into the dialog.
+- [ ] Focus returns to the triggering image after closing.
+- [ ] Background scrolling is prevented while the popup is open.
+- [ ] Keyboard controls do not conflict with text inputs or other interactive elements.
+- [ ] The modal is not clipped by parent containers.
+- [ ] The modal does not extend beyond the viewport.
+
+### Mobile lightbox tests
+
+- [ ] Viewer fits mobile viewport.
+- [ ] Close button remains accessible.
+- [ ] Pinch-to-zoom works where supported.
+- [ ] Swipe navigation works.
+- [ ] Zoomed images can be panned.
+- [ ] Background scrolling remains locked.
+- [ ] Navigation controls do not cover the important image area.
+- [ ] Popup remains usable in portrait and landscape orientations.
+
+---
+
+# PHASE 5 — ADMIN VIDEO MANAGEMENT
+
+## 5.1 Admin dashboard
+
+- [ ] Homepage Media navigation exists.
+- [ ] Video Management navigation works.
+- [ ] Gallery Management navigation works.
+- [ ] Media Settings navigation works.
+- [ ] Access is restricted to authorized personnel.
+- [ ] Dashboard statistics use actual database records.
+- [ ] Video count is accurate.
+- [ ] Published video count is accurate.
+- [ ] Draft video count is accurate.
+- [ ] TikTok count is accurate.
+- [ ] YouTube count is accurate.
+- [ ] Search works.
+- [ ] Filtering works.
+- [ ] Pagination works.
+
+## 5.2 Add video
+
+- [ ] Title field works.
+- [ ] Description field works.
+- [ ] Platform selection works.
+- [ ] TikTok URL validation works.
+- [ ] YouTube URL validation works.
+- [ ] Correct provider is identified.
+- [ ] Video preview works.
+- [ ] Category selection works.
+- [ ] Display order works.
+- [ ] Publication status works.
+- [ ] Featured status works.
+- [ ] Optional scheduling works if implemented.
+- [ ] Form validation works.
+- [ ] Duplicate submissions are prevented.
+- [ ] Database record is created.
+- [ ] Correct success message appears only after saving succeeds.
+
+## 5.3 Edit and delete video
+
+- [ ] Existing videos can be edited.
+- [ ] Titles update.
+- [ ] Descriptions update.
+- [ ] URLs can be replaced.
+- [ ] Platform configuration updates correctly.
+- [ ] Categories update.
+- [ ] Display order updates.
+- [ ] Publication status updates.
+- [ ] Deleted videos disappear from the public carousel.
+- [ ] Delete confirmation works.
+- [ ] Database reflects changes.
+- [ ] Public cache refreshes appropriately.
+- [ ] Changes remain after refreshing the application.
+
+## 5.4 Video ordering
+
+- [ ] Drag-and-drop reordering works.
+- [ ] Move-up controls work if provided.
+- [ ] Move-down controls work if provided.
+- [ ] Save order works.
+- [ ] Ordering persists in database.
+- [ ] Homepage reflects the saved order.
+- [ ] Order remains consistent across devices.
+
+---
+
+# PHASE 6 — ADMIN GALLERY MANAGEMENT
+
+## 6.1 Gallery dashboard
+
+- [ ] Total image statistics are correct.
+- [ ] Published image statistics are correct.
+- [ ] Draft image statistics are correct.
+- [ ] Featured image statistics are correct.
+- [ ] Categories display correctly.
+- [ ] Search works.
+- [ ] Category filters work.
+- [ ] Publication filters work.
+- [ ] Pagination works.
+- [ ] Image grid displays correctly.
+
+## 6.2 Image upload
+
+- [ ] Single-image upload works.
+- [ ] Multiple-image upload works.
+- [ ] Drag-and-drop works.
+- [ ] Image preview works.
+- [ ] Upload progress works.
+- [ ] Upload success is verified.
+- [ ] Upload failure is handled.
+- [ ] JPG/JPEG uploads work.
+- [ ] PNG uploads work.
+- [ ] WebP uploads work.
+- [ ] Invalid formats are rejected.
+- [ ] Oversized uploads are rejected.
+- [ ] File type is verified server-side.
+- [ ] File names are safely generated.
+- [ ] Image thumbnails are generated where configured.
+- [ ] Original images are retained where required.
+- [ ] Image storage paths are secure.
+- [ ] Unauthorized uploads are rejected.
+
+## 6.3 Image information and management
+
+- [ ] Titles can be edited.
+- [ ] Descriptions can be edited.
+- [ ] Alternative text can be edited.
+- [ ] Captions can be edited.
+- [ ] Categories can be assigned.
+- [ ] Event names can be added.
+- [ ] Event dates can be added.
+- [ ] Featured status can be changed.
+- [ ] Publication status can be changed.
+- [ ] Display order can be changed.
+- [ ] Images can be replaced.
+- [ ] Images can be previewed.
+- [ ] Images can be deleted.
+- [ ] Delete confirmation works.
+- [ ] Associated files are handled safely.
+- [ ] Public gallery updates after changes.
+- [ ] Database records persist correctly.
+
+## 6.4 Gallery ordering
+
+- [ ] Drag-and-drop works.
+- [ ] Saved order persists.
+- [ ] Homepage reflects the new order.
+- [ ] New uploads do not unexpectedly destroy the existing order.
+- [ ] Featured images appear according to the configured rules.
+
+---
+
+# PHASE 7 — CENTRALIZED MEDIA SETTINGS
+
+## 7.1 Video settings
+
+- [ ] Enable video section.
+- [ ] Disable video section.
+- [ ] Change section heading.
+- [ ] Change description.
+- [ ] Enable autoplay.
+- [ ] Disable autoplay.
+- [ ] Change slide interval.
+- [ ] Change transition speed.
+- [ ] Enable and disable navigation controls.
+- [ ] Change display limit.
+- [ ] Change section order if supported.
+- [ ] Save settings.
+- [ ] Refresh and verify persistence.
+
+## 7.2 Gallery settings
+
+- [ ] Enable gallery.
+- [ ] Disable gallery.
+- [ ] Edit gallery heading.
+- [ ] Edit gallery description.
+- [ ] Enable and disable autoplay.
+- [ ] Change sliding interval.
+- [ ] Change transition speed.
+- [ ] Change image display limit.
+- [ ] Configure responsive image counts.
+- [ ] Change aspect ratio where supported.
+- [ ] Configure navigation controls.
+- [ ] Save changes.
+- [ ] Refresh and verify persistence.
+
+## 7.3 Shared settings
+
+- [ ] Theme integration works.
+- [ ] Public section visibility works.
+- [ ] Settings are stored in the database.
+- [ ] Unauthorized setting changes are rejected.
+- [ ] Invalid settings are rejected.
+- [ ] Settings update without requiring a source-code edit.
+- [ ] Caching does not show stale media indefinitely.
+
+---
+
+# PHASE 8 — AUTHENTICATION AND USER ACCOUNTS
+
+## 8.1 Registration
+
+Where member registration is included:
+
+- [ ] Valid registration works.
+- [ ] Required fields are validated.
+- [ ] Invalid emails are rejected.
+- [ ] Duplicate registrations are handled.
+- [ ] Password requirements work.
+- [ ] Passwords are securely hashed.
+- [ ] Account information is stored correctly.
+- [ ] Verification works if enabled.
+- [ ] Default role is assigned correctly.
+- [ ] Users cannot assign themselves admin privileges.
+
+## 8.2 Login and logout
+
+- [ ] Correct credentials authenticate successfully.
+- [ ] Incorrect credentials are rejected.
+- [ ] Session is created correctly.
+- [ ] Session persists through legitimate navigation.
+- [ ] Protected routes are inaccessible without authentication.
+- [ ] Logout invalidates the session.
+- [ ] Expired sessions are rejected.
+- [ ] Login rate limiting works.
+- [ ] Unauthorized access attempts are handled safely.
+
+## 8.3 Password recovery
+
+- [ ] Recovery request works.
+- [ ] Secure recovery token is generated.
+- [ ] Token expires.
+- [ ] Token cannot be reused.
+- [ ] Recovery email or configured channel works.
+- [ ] New password is saved.
+- [ ] Old password no longer works.
+- [ ] Relevant sessions are invalidated.
+
+---
+
+# PHASE 9 — ADMINISTRATIVE DASHBOARD
+
+- [ ] Admin login works.
+- [ ] Admin routes are protected.
+- [ ] Backend authorization is enforced.
+- [ ] Admin dashboard statistics are accurate.
+- [ ] Recent activity uses real data.
+- [ ] Administrative content management works.
+- [ ] Church branding settings work.
+- [ ] Church logo can be updated if supported.
+- [ ] Contact information can be updated.
+- [ ] Service schedules can be updated.
+- [ ] Social media links can be updated.
+- [ ] Configuration persists.
+- [ ] Admin actions are recorded in audit logs.
+- [ ] Unauthorized users cannot perform administrative operations.
+- [ ] Admin session expiry works.
+
+---
+
+# PHASE 10 — MEMBER AND CHURCH MANAGEMENT
+
+Where these modules are part of the approved application scope:
+
+## 10.1 Member records
+
+- [ ] Member registration works.
+- [ ] Unique member identifiers are generated.
+- [ ] Member details are saved.
+- [ ] Duplicate records are handled.
+- [ ] Member profiles can be viewed by authorized personnel.
+- [ ] Profile editing works.
+- [ ] Search works.
+- [ ] Filters work.
+- [ ] Pagination works.
+- [ ] Deactivation works according to policy.
+- [ ] Exports work where authorized.
+- [ ] Private information is not publicly accessible.
+
+## 10.2 Ministries and departments
+
+- [ ] Ministry records can be created.
+- [ ] Ministry records can be edited.
+- [ ] Ministry records can be published.
+- [ ] Leaders can be assigned with appropriate permissions.
+- [ ] Members can be associated with the correct ministry.
+- [ ] Ministry content displays correctly.
+- [ ] Changes persist.
+
+---
+
+# PHASE 11 — EVENTS AND REGISTRATIONS
+
+## 11.1 Event administration
+
+- [ ] Events can be created.
+- [ ] Events can be edited.
+- [ ] Events can be published.
+- [ ] Events can be unpublished.
+- [ ] Events can be cancelled.
+- [ ] Dates and times are validated.
+- [ ] Time-zone handling is correct.
+- [ ] Venue information is accurate.
+- [ ] Event images upload.
+- [ ] Display ordering works.
+
+## 11.2 Public event experience
+
+- [ ] Published events appear publicly.
+- [ ] Event descriptions display correctly.
+- [ ] Event dates display correctly.
+- [ ] Venue information displays correctly.
+- [ ] Registration works where applicable.
+- [ ] Unpublished events are hidden.
+- [ ] Cancelled events are identified.
+
+## 11.3 Event registration and attendance
+
+- [ ] Registration records are saved.
+- [ ] Duplicate registrations are handled.
+- [ ] Confirmation works.
+- [ ] Administrators can view registrants.
+- [ ] Attendance can be recorded if supported.
+- [ ] Reports use actual records.
+- [ ] Capacity restrictions work where configured.
+
+---
+
+# PHASE 12 — SERMONS, MEDIA AND LIVESTREAMS
+
+## 12.1 Sermon management
+
+- [ ] Sermons can be created.
+- [ ] Sermons can be edited.
+- [ ] Sermons can be categorized.
+- [ ] Speaker details display correctly.
+- [ ] Publication status works.
+- [ ] Thumbnails display.
+- [ ] Video and audio links are valid.
+- [ ] Only published sermons appear publicly.
+
+## 12.2 Media playback
+
+- [ ] Audio plays.
+- [ ] Video plays.
+- [ ] Play/pause works.
+- [ ] Seek controls work.
+- [ ] Volume works.
+- [ ] Supported devices can play media.
+- [ ] Unavailable media is handled.
+- [ ] Broken links show an appropriate message.
+
+## 12.3 Livestreams
+
+- [ ] Configured provider is valid.
+- [ ] Actual streaming works.
+- [ ] Upcoming stream status works.
+- [ ] Live status is accurate.
+- [ ] Offline state works.
+- [ ] Mobile playback works.
+- [ ] Expired links are handled.
+- [ ] No fake live indicator is displayed.
+
+---
+
+# PHASE 13 — PRAYER REQUESTS AND PASTORAL SUPPORT
+
+- [ ] Prayer form opens.
+- [ ] Valid submissions work.
+- [ ] Required fields are validated.
+- [ ] Anonymous submission works if supported.
+- [ ] Member submissions associate correctly.
+- [ ] Requests persist in the database.
+- [ ] Confirmation is displayed after successful saving.
+- [ ] Requests are not publicly exposed by default.
+- [ ] Authorized pastoral personnel can access requests.
+- [ ] Unauthorized personnel are denied access.
+- [ ] Request status updates work if implemented.
+- [ ] Sensitive content is excluded from inappropriate logs.
+- [ ] Notifications reach authorized recipients only.
+- [ ] Retention and archive policies are respected.
+
+---
+
+# PHASE 14 — ONLINE GIVING AND PAYMENT INTEGRATIONS
+
+If giving is included:
+
+## 14.1 Donation functionality
+
+- [ ] Giving categories are correct.
+- [ ] Amount validation works.
+- [ ] Currency configuration is correct.
+- [ ] Payment initiation works.
+- [ ] Successful payment is verified.
+- [ ] Failed payment is correctly identified.
+- [ ] Pending payment is correctly identified.
+- [ ] Cancelled payment is handled.
+- [ ] Giving history is correct.
+- [ ] Receipt generation works if supported.
+- [ ] Reports use verified records.
+
+## 14.2 Payment security
+
+- [ ] Test and live credentials are separate.
+- [ ] Credentials are securely stored.
+- [ ] Provider references are recorded.
+- [ ] Webhook signatures are verified.
+- [ ] Duplicate callbacks are handled idempotently.
+- [ ] Repeated requests do not create duplicate donations.
+- [ ] Frontend messages are not trusted as proof of payment.
+- [ ] Payment completion requires authoritative confirmation.
+- [ ] Provider timeouts are handled.
+- [ ] Reconciliation is possible.
+- [ ] Refunds and reversals are handled where supported.
+
+---
+
+# PHASE 15 — CONTACT, NOTIFICATIONS AND COMMUNICATION
+
+## 15.1 Contact
+
+- [ ] Contact form works.
+- [ ] Field validation works.
+- [ ] Submissions persist.
+- [ ] Admin can review enquiries.
+- [ ] Success is shown only after saving.
+- [ ] Spam protection works.
+- [ ] Rate limiting works.
+
+## 15.2 Email
+
+- [ ] Actual SMTP or configured provider is connected.
+- [ ] Sender details are correct.
+- [ ] Registration messages work.
+- [ ] Password recovery works.
+- [ ] Contact notifications work.
+- [ ] Event notifications work where configured.
+- [ ] Prayer notifications follow confidentiality rules.
+- [ ] Delivery failures are logged.
+- [ ] Retry handling works where implemented.
+
+## 15.3 SMS and WhatsApp
+
+Where implemented:
+
+- [ ] SMS provider credentials are correct.
+- [ ] Recipient number validation works.
+- [ ] Actual delivery is tested.
+- [ ] Delivery failures are handled.
+- [ ] WhatsApp destinations are correct.
+- [ ] Communication consent is respected.
+- [ ] Opt-out preferences are respected.
+
+---
+
+# PHASE 16 — DATABASE AND DATA INTEGRITY
+
+## 16.1 Database configuration
+
+- [ ] Production database connection works.
+- [ ] Schema is deployed.
+- [ ] Migrations run successfully.
+- [ ] Foreign keys are configured.
+- [ ] Unique constraints work.
+- [ ] Important indexes exist.
+- [ ] Relationships are correct.
+- [ ] Transactions protect critical operations.
+- [ ] Monetary values use appropriate precision.
+- [ ] Dates and time zones are consistent.
+- [ ] No critical information is stored exclusively in localStorage.
+- [ ] Database failure is handled safely.
+
+## 16.2 Media data integrity
+
+- [ ] Video records persist.
+- [ ] Gallery records persist.
+- [ ] Category relationships are correct.
+- [ ] Display ordering persists.
+- [ ] Publication statuses persist.
+- [ ] Image file paths remain valid.
+- [ ] Missing media files are detected or handled.
+- [ ] Deleting records does not damage unrelated records.
+- [ ] Media files are not accidentally orphaned.
+- [ ] Changes survive a server restart.
+
+## 16.3 Backup and restoration
+
+- [ ] Automated backups are configured.
+- [ ] Backup schedules are appropriate.
+- [ ] Backups are stored separately.
+- [ ] Backup files are protected.
+- [ ] Database backups are verified.
+- [ ] Media files are included in backup arrangements.
+- [ ] Restoration has actually been tested.
+- [ ] Restored media paths work.
+- [ ] Restored database relationships are correct.
+- [ ] Recovery documentation exists.
+
+---
+
+# PHASE 17 — SECURITY AND ACCESS CONTROL
+
+## 17.1 Application security
+
+- [ ] HTTPS is enforced.
+- [ ] Secure session configuration is used.
+- [ ] Passwords are securely hashed.
+- [ ] Secrets are absent from frontend bundles.
+- [ ] Secrets are absent from GitHub.
+- [ ] API input validation works.
+- [ ] SQL injection protections work.
+- [ ] XSS protections work.
+- [ ] CSRF protection is configured where applicable.
+- [ ] Rate limiting works.
+- [ ] Security headers are configured.
+- [ ] CORS restricts approved origins.
+- [ ] Error messages do not expose sensitive details.
+- [ ] Dependency vulnerabilities are checked.
+- [ ] File upload security is verified.
+- [ ] Arbitrary script execution is prevented.
+- [ ] Administrative operations are logged.
+
+## 17.2 Role-based permissions
+
+For every role:
+
+- [ ] Public visitors access only permitted information.
+- [ ] Members access permitted member functionality.
+- [ ] Ministry personnel access only authorized information.
+- [ ] Editors manage approved content.
+- [ ] Administrators access approved management functionality.
+- [ ] Super-administrator privileges are restricted.
+- [ ] Roles cannot be modified by unauthorized users.
+- [ ] API endpoints enforce role permissions.
+- [ ] Private prayer requests remain protected.
+- [ ] Private member records remain protected.
+- [ ] Giving and financial data remain protected.
+- [ ] Media management is protected.
+- [ ] Revoked privileges stop working according to the defined policy.
+
+---
+
+# PHASE 18 — USER INTERFACE AND RESPONSIVENESS
+
+Test every major public and administrative screen.
+
+## 18.1 Desktop
+
+- [ ] Navigation works.
+- [ ] Page layouts are balanced.
+- [ ] Buttons are functional.
+- [ ] Forms fit correctly.
+- [ ] Tables are readable.
+- [ ] Modals are not clipped.
+- [ ] Dropdowns are not clipped.
+- [ ] Sidebars work.
+- [ ] Carousels fit.
+- [ ] Images scale correctly.
+- [ ] No unintended horizontal overflow exists.
+
+## 18.2 Tablet
+
+- [ ] Navigation adapts.
+- [ ] Columns reorganize.
+- [ ] Forms remain usable.
+- [ ] Tables remain accessible.
+- [ ] Modals fit.
+- [ ] Carousels display correctly.
+- [ ] Gallery works.
+- [ ] Video embeds work.
+
+## 18.3 Mobile
+
+- [ ] Mobile navigation works.
+- [ ] Forms fit the viewport.
+- [ ] Buttons are touch-friendly.
+- [ ] Menus open and close.
+- [ ] Modals fit the viewport.
+- [ ] Image zoom works.
+- [ ] Gallery gestures work.
+- [ ] Video playback works.
+- [ ] Neither carousel wraps into multiple rows.
+- [ ] No content is cut off.
+- [ ] No unexpected page overflow exists.
+
+## 18.4 Light and dark mode
+
+- [ ] Light mode works across every page.
+- [ ] Dark mode works across every page.
+- [ ] Video cards follow the theme.
+- [ ] Gallery cards follow the theme.
+- [ ] Lightbox follows the theme appropriately.
+- [ ] Forms follow the theme.
+- [ ] Tables follow the theme.
+- [ ] Admin dashboard follows the theme.
+- [ ] Text contrast remains readable.
+- [ ] Theme preference persists where intended.
+
+## 18.5 Accessibility
+
+- [ ] Proper heading hierarchy.
+- [ ] Accessible form labels.
+- [ ] Useful alternative text.
+- [ ] Keyboard navigation.
+- [ ] Visible focus indicators.
+- [ ] Accessible dialog controls.
+- [ ] Modal focus management.
+- [ ] Reduced-motion support.
+- [ ] Sufficient contrast.
+- [ ] Clear button names.
+- [ ] Screen-reader-friendly status messages.
+
+---
+
+# PHASE 19 — PERFORMANCE AND SCALABILITY
+
+- [ ] Production JavaScript bundle is optimized.
+- [ ] Large images are optimized.
+- [ ] Thumbnails are generated appropriately.
+- [ ] Responsive image delivery works.
+- [ ] Images are lazy-loaded.
+- [ ] TikTok embeds load lazily.
+- [ ] YouTube embeds load lazily.
+- [ ] External scripts are not duplicated.
+- [ ] Public data fetching is optimized.
+- [ ] Database queries are optimized.
+- [ ] Pagination is implemented for large records.
+- [ ] No unnecessary repeated requests occur.
+- [ ] Caching is configured appropriately.
+- [ ] Private information is not publicly cached.
+- [ ] Media changes invalidate relevant stale cache entries.
+- [ ] Network failures are handled.
+- [ ] Slow external media services do not block the entire homepage.
+- [ ] Concurrent usage is tested.
+- [ ] Memory consumption is reasonable.
+- [ ] No major performance regressions exist.
+
+---
+
+# PHASE 20 — SEO AND DISCOVERABILITY
+
+- [ ] Homepage page title is configured.
+- [ ] Page descriptions are configured.
+- [ ] Public pages have suitable titles.
+- [ ] Canonical URLs are correct.
+- [ ] Sitemap works where configured.
+- [ ] robots.txt is correct.
+- [ ] Private pages are not indexed.
+- [ ] Social sharing previews work.
+- [ ] Church branding is represented accurately.
+- [ ] Images have appropriate alternative text.
+- [ ] Broken links are resolved.
+- [ ] Church location information is consistent.
+- [ ] Structured data is accurate where implemented.
+
+---
+
+# PHASE 21 — INTEGRATION VERIFICATION
+
+Create a real integration inventory.
+
+For every integration:
+
+- [ ] Confirm the service account exists.
+- [ ] Verify production credentials.
+- [ ] Verify endpoint configuration.
+- [ ] Verify authentication.
+- [ ] Verify request and response formats.
+- [ ] Test successful operation.
+- [ ] Test failed operation.
+- [ ] Test timeout handling.
+- [ ] Test retry handling where appropriate.
+- [ ] Test duplicate event handling.
+- [ ] Test provider outages.
+- [ ] Confirm safe logging.
+- [ ] Confirm administrative visibility of failures.
+
+Applicable integrations:
+
+- [ ] TikTok video embedding.
+- [ ] YouTube video embedding.
+- [ ] TikTok LIVE capability, only where actually supported.
+- [ ] YouTube livestreaming if used.
+- [ ] Email delivery.
+- [ ] SMS delivery.
+- [ ] WhatsApp.
+- [ ] Payment provider.
+- [ ] Maps.
+- [ ] Analytics.
+- [ ] File/image storage.
+
+---
+
+# PHASE 22 — END-TO-END USER WORKFLOWS
+
+Perform these tests against a staging environment using real backend functionality and authorized test accounts.
+
+## Workflow A — Public visitor
+
+- [ ] Open homepage.
+- [ ] Browse church information.
+- [ ] View service schedules.
+- [ ] View events.
+- [ ] Play a YouTube video.
+- [ ] Play a supported embedded TikTok video.
+- [ ] Navigate video carousel.
+- [ ] Pause and resume video carousel.
+- [ ] Open gallery.
+- [ ] Open an image popup.
+- [ ] Zoom into an image.
+- [ ] Navigate to another image.
+- [ ] Close the popup.
+- [ ] Submit a contact enquiry.
+- [ ] Confirm successful operations.
+
+**Expected:** A visitor can experience the entire public website without broken features or unexpected navigation.
+
+## Workflow B — Registered member
+
+- [ ] Register.
+- [ ] Verify account if required.
+- [ ] Login.
+- [ ] Open member dashboard.
+- [ ] View permitted profile information.
+- [ ] Edit permitted information.
+- [ ] Submit a prayer request if available.
+- [ ] View permitted history.
+- [ ] Logout.
+- [ ] Attempt protected access after logout.
+
+**Expected:** Member information persists and remains private.
+
+## Workflow C — Administrator manages videos
+
+- [ ] Login as an authorized administrator.
+- [ ] Open Homepage Media.
+- [ ] Open Video Management.
+- [ ] Add a TikTok video.
+- [ ] Verify preview.
+- [ ] Save the video.
+- [ ] Add a YouTube video.
+- [ ] Verify preview.
+- [ ] Save the video.
+- [ ] Confirm both appear in the unified carousel.
+- [ ] Reorder videos.
+- [ ] Save order.
+- [ ] Edit a video title.
+- [ ] Unpublish a video.
+- [ ] Confirm it disappears publicly.
+- [ ] Republish it.
+- [ ] Delete a test video.
+- [ ] Confirm deletion.
+
+**Expected:** The administrator controls actual database-backed public video content.
+
+## Workflow D — Administrator manages gallery
+
+- [ ] Login as administrator.
+- [ ] Open Gallery Management.
+- [ ] Upload one image.
+- [ ] Upload multiple images.
+- [ ] Add titles and captions.
+- [ ] Add alternative text.
+- [ ] Assign categories.
+- [ ] Preview images.
+- [ ] Reorder images.
+- [ ] Publish the images.
+- [ ] Open public homepage.
+- [ ] Confirm display order.
+- [ ] Edit an image.
+- [ ] Replace an image.
+- [ ] Unpublish an image.
+- [ ] Confirm it disappears publicly.
+- [ ] Delete a test image.
+- [ ] Confirm correct file handling.
+
+**Expected:** The public gallery reflects the actual administrator-managed records.
+
+## Workflow E — Administrator manages media settings
+
+- [ ] Edit video section heading.
+- [ ] Edit gallery heading.
+- [ ] Change video autoplay interval.
+- [ ] Change gallery autoplay interval.
+- [ ] Disable video section.
+- [ ] Verify it disappears publicly.
+- [ ] Re-enable it.
+- [ ] Disable gallery.
+- [ ] Verify it disappears publicly.
+- [ ] Re-enable it.
+- [ ] Change display limits.
+- [ ] Refresh the homepage.
+- [ ] Verify settings persist.
+
+**Expected:** The administrator can manage the media experience without editing source code or redeploying for routine content updates.
+
+## Workflow F — Event management
+
+- [ ] Create an event.
+- [ ] Publish the event.
+- [ ] Verify public visibility.
+- [ ] Register as a visitor if registration is enabled.
+- [ ] Confirm registration.
+- [ ] View registration from admin.
+- [ ] Edit event.
+- [ ] Cancel event if required.
+- [ ] Verify updated public status.
+
+**Expected:** Event and registration records remain consistent.
+
+## Workflow G — Pastoral support
+
+- [ ] Submit a prayer request.
+- [ ] Verify saved record.
+- [ ] Verify correct administrative access.
+- [ ] Test unauthorized access.
+- [ ] Update status if supported.
+- [ ] Verify privacy and audit records.
+
+**Expected:** Confidential requests are protected and reach authorized personnel.
+
+## Workflow H — Online giving
+
+- [ ] Initiate a test donation.
+- [ ] Confirm provider processing.
+- [ ] Verify authoritative payment confirmation.
+- [ ] Verify transaction is saved once.
+- [ ] Verify receipt if supported.
+- [ ] Test failed payment.
+- [ ] Test pending payment.
+- [ ] Test duplicate webhook.
+- [ ] Verify reports.
+
+**Expected:** Only confirmed payments are recorded as completed.
+
+## Workflow I — Notifications
+
+- [ ] Trigger registration notification.
+- [ ] Trigger password recovery.
+- [ ] Trigger contact notification.
+- [ ] Trigger approved event notification.
+- [ ] Verify actual message delivery.
+- [ ] Test failed delivery.
+- [ ] Verify retry and logging behavior.
+- [ ] Verify recipient permissions and preferences.
+
+**Expected:** Notifications are delivered to the correct recipients with reliable failure handling.
+
+## Workflow J — Unauthorized access
+
+- [ ] Open protected admin route while logged out.
+- [ ] Make an unauthorized admin API request.
+- [ ] Attempt to modify another member's record.
+- [ ] Attempt to access confidential prayer requests.
+- [ ] Attempt unauthorized media upload.
+- [ ] Attempt unauthorized media deletion.
+- [ ] Attempt to modify media settings.
+- [ ] Confirm server-side authorization rejects each action.
+
+**Expected:** Unauthorized users cannot bypass security by manipulating the frontend or calling APIs directly.
+
+---
+
+# PHASE 23 — FAILURE SIMULATION
+
+Test these scenarios in staging:
+
+- [ ] Database unavailable.
+- [ ] Email provider unavailable.
+- [ ] Payment provider unavailable.
+- [ ] TikTok unavailable.
+- [ ] YouTube unavailable.
+- [ ] Media file missing.
+- [ ] Invalid video URL.
+- [ ] Invalid image upload.
+- [ ] Oversized image.
+- [ ] Expired user session.
+- [ ] Malformed API request.
+- [ ] Repeated form submission.
+- [ ] Network disconnection.
+- [ ] Slow network.
+- [ ] Server restart during normal operation.
+- [ ] Concurrent administrator updates.
+
+Verify that:
+
+- Failures are communicated clearly.
+- Data is not silently corrupted.
+- Successful states are not fabricated.
+- The application recovers appropriately.
+- Critical errors are logged safely.
+
+---
+
+# PHASE 24 — BROWSER COMPATIBILITY
+
+- [ ] Google Chrome.
+- [ ] Mozilla Firefox.
+- [ ] Microsoft Edge.
+- [ ] Safari where supported.
+- [ ] Android browsers.
+- [ ] iPhone browsers.
+- [ ] Desktop resolutions.
+- [ ] Tablet resolutions.
+- [ ] Narrow mobile resolutions.
+
+Verify media embeds, carousels, forms, navigation, modals and authentication in supported browsers.
+
+---
+
+# PHASE 25 — PRODUCTION DEPLOYMENT
+
+- [ ] Production domain is correctly configured.
+- [ ] DNS records are verified.
+- [ ] SSL certificate is valid.
+- [ ] HTTPS is enforced.
+- [ ] Frontend production build succeeds.
+- [ ] Backend starts correctly.
+- [ ] Production database connects.
+- [ ] Database migrations are applied.
+- [ ] Environment variables are configured.
+- [ ] No secrets are exposed.
+- [ ] API URLs point to production.
+- [ ] CORS is configured.
+- [ ] Upload directories have correct permissions.
+- [ ] Media files are accessible through authorized paths.
+- [ ] Admin account is initialized securely.
+- [ ] Scheduled tasks run if applicable.
+- [ ] Health checks work.
+- [ ] Logs are accessible to authorized operators.
+- [ ] Rollback process is documented.
+
+---
+
+# PHASE 26 — MONITORING AND MAINTENANCE
+
+- [ ] Application errors are monitored.
+- [ ] API failures are monitored.
+- [ ] Database health is monitored.
+- [ ] Media upload failures are logged.
+- [ ] Third-party integration failures are visible.
+- [ ] Authentication anomalies are monitored.
+- [ ] Administrative actions are audited.
+- [ ] Backup success is verified.
+- [ ] Storage capacity is monitored.
+- [ ] Uptime monitoring is configured.
+- [ ] Critical alerts are configured.
+- [ ] Log retention policy exists.
+- [ ] Incident response procedure exists.
+- [ ] Maintenance instructions exist.
+
+---
+
+# PHASE 27 — DATA PRIVACY AND COMPLIANCE
+
+- [ ] Privacy notice is available.
+- [ ] Data collection is limited to operational requirements.
+- [ ] Member data is protected.
+- [ ] Prayer requests are protected.
+- [ ] Giving information is restricted.
+- [ ] Media upload permissions are enforced.
+- [ ] Consent is obtained where necessary.
+- [ ] Communication preferences are respected.
+- [ ] Data retention is defined.
+- [ ] Access and correction procedures exist.
+- [ ] Data deletion procedures exist.
+- [ ] Data export is protected.
+- [ ] Backups are secured.
+- [ ] Incident handling is documented.
+- [ ] Relevant Ugandan privacy and data protection requirements have been reviewed.
+
+---
+
+# PHASE 28 — USER ACCEPTANCE TESTING
+
+Arrange actual acceptance tests using representative users:
+
+- [ ] Church administrator.
+- [ ] Pastor or pastoral representative.
+- [ ] Content editor.
+- [ ] Member.
+- [ ] First-time visitor.
+- [ ] Finance administrator where giving is included.
+- [ ] Event coordinator where event management is included.
+
+Each tester must:
+
+- [ ] Complete assigned workflows.
+- [ ] Report usability problems.
+- [ ] Verify information accuracy.
+- [ ] Verify access permissions.
+- [ ] Test relevant public and administrative features.
+- [ ] Confirm acceptable performance.
+- [ ] Sign off after resolving applicable defects.
+
+---
+
+# PHASE 29 — FINAL RELEASE EVIDENCE
+
+For every critical requirement, retain evidence such as:
+
+- [ ] Screenshot or recording of successful frontend operation.
+- [ ] API test result.
+- [ ] Database verification.
+- [ ] Automated test result.
+- [ ] Manual end-to-end test result.
+- [ ] Permission test result.
+- [ ] Integration test evidence.
+- [ ] Deployment verification.
+
+For example, proving a gallery upload works requires evidence that the image was uploaded, the database record was saved, the public API returned the published record and the homepage displayed the image.
+
+A screenshot of the upload button alone is not proof.
+
+---
+
+# PHASE 30 — FINAL RELEASE APPROVAL
+
+| Area | Required result |
+|---|---|
+| Architecture | PASS |
+| Homepage | PASS |
+| Public pages | PASS |
+| Authentication | PASS |
+| Admin dashboard | PASS |
+| Member management | PASS / N/A |
+| Events | PASS / N/A |
+| Sermons and media | PASS / N/A |
+| Unified TikTok and YouTube carousel | PASS |
+| TikTok embedded playback | PASS |
+| YouTube embedded playback | PASS |
+| Horizontal video sliding | PASS |
+| Interactive gallery carousel | PASS |
+| Gallery lightbox | PASS |
+| Zoom, pan and image navigation | PASS |
+| Video administration | PASS |
+| Gallery administration | PASS |
+| Media settings | PASS |
+| Prayer requests | PASS / N/A |
+| Online giving | PASS / N/A |
+| Notifications | PASS / N/A |
+| Database integrity | PASS |
+| Security | PASS |
+| Responsive UI | PASS |
+| Accessibility | PASS |
+| Performance | PASS |
+| SEO | PASS |
+| Integrations | PASS |
+| Backups and recovery | PASS |
+| Deployment | PASS |
+| Monitoring | PASS |
+| User acceptance | PASS |
+
+## Final sign-off
+
+**Release decision:**
+
+- [ ] APPROVED FOR PRODUCTION.
+- [ ] APPROVED WITH DOCUMENTED NON-BLOCKING LIMITATIONS.
+- [ ] NOT APPROVED — ADDITIONAL IMPLEMENTATION REQUIRED.
+
+**Technical auditor:** _________________________
+
+**Lead developer:** ____________________________
+
+**Church representative:** _____________________
+
+**Audit date:** _______________________________
+
+**Production release date:** ___________________
+
+---
+
+# NON-NEGOTIABLE FINAL STANDARD
+
+A feature is PASS only when all applicable conditions are met:
+
+1. Frontend implementation exists and works.
+2. Backend implementation exists and works.
+3. Data is stored and retrieved correctly.
+4. Permissions are enforced server-side.
+5. Success and error states are handled.
+6. External integrations function where applicable.
+7. The feature has been tested through its real user workflow.
+8. Evidence is available.
+
+Never mark a feature complete merely because a component exists, a button is visible, a database table has been created, or documentation describes the functionality.
+
+**No fake data. No simulated functionality. No broken controls. No placeholder integrations. No unauthorized information access. No unverified claims of production readiness.**
+
+The application must pass actual implementation, integration, security and end-to-end verification before release approval.

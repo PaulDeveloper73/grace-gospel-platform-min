@@ -1,0 +1,1317 @@
+# GRACE GOSPEL CHURCH APP
+# ULTIMATE FINAL IMPLEMENTATION, REPAIR, ENHANCEMENT & PRODUCTION READINESS PROMPT
+
+## MISSION: MAKE THE ENTIRE APPLICATION 100% FUNCTIONAL, SECURE, COMPLETE AND PRODUCTION-READY
+
+Act as a principal software architect, senior full-stack engineer, database architect, DevOps engineer, cybersecurity engineer, UI/UX specialist and quality assurance automation engineer.
+
+You have full responsibility for bringing the existing Grace Gospel Church App to professional production standards.
+
+This is a DIRECT IMPLEMENTATION assignment.
+
+You are NOT being asked to:
+- Write another audit checklist.
+- Produce recommendations without implementing them.
+- Create a new UI that is not connected to the backend.
+- Describe features that do not exist.
+- Add buttons that do nothing.
+- Use fake data to simulate functionality.
+- Replace working features unnecessarily.
+- Stop after generating a successful build.
+
+You MUST inspect the complete existing repository, understand the existing application, implement missing functionality, repair broken features, connect all systems, execute tests and verify the actual results.
+
+**THE FINAL OBJECTIVE: Every feature that belongs to the Grace Gospel Church App must be genuinely implemented, connected, operational, secure and verified in the actual application.**
+
+---
+
+# PART 1 — FULL PROJECT INSPECTION BEFORE IMPLEMENTATION
+
+Before changing code, conduct a systematic inspection of the entire project.
+
+Inspect:
+
+1. Frontend architecture.
+2. Backend architecture.
+3. Application routes.
+4. Public website pages.
+5. Administrative dashboard.
+6. Authentication and authorization.
+7. Database structure.
+8. Database relationships.
+9. Database migrations.
+10. API endpoints.
+11. File and image storage.
+12. Video and media integrations.
+13. Notification services.
+14. Payment integrations, if configured.
+15. Environment variables.
+16. Third-party dependencies.
+17. Existing automated tests.
+18. Deployment configuration.
+19. Error logging and monitoring.
+20. Existing documentation.
+
+Identify every feature that is:
+
+- Fully implemented.
+- Partially implemented.
+- Only visually implemented.
+- Not connected to the backend.
+- Not connected to the database.
+- Using mock or static data.
+- Broken.
+- Insecure.
+- Missing.
+- Implemented but not tested.
+
+Create an internal implementation inventory and use it to drive actual development.
+
+Do not assume a feature works simply because its page or component exists.
+
+Do not silently classify a required feature as N/A.
+
+Preserve the existing architecture unless a demonstrable technical problem makes improvement necessary.
+
+Do not introduce an unnecessary database, framework or duplicate application architecture.
+
+# PART 2 — COMPLETE THE PUBLIC CHURCH WEBSITE
+
+Inspect, repair and complete every public-facing page.
+
+## 2.1 Homepage
+
+Ensure the homepage is professionally implemented and fully operational.
+
+Verify and improve:
+
+- Church logo and branding.
+- Hero section.
+- Welcome message.
+- Church introduction.
+- Vision and mission highlights.
+- Service schedules.
+- Ministry information.
+- Church leadership information.
+- Upcoming events.
+- Featured sermons.
+- Homepage announcements.
+- Contact details.
+- Social media links.
+- Visitor calls to action.
+- Homepage video experience.
+- Church photo gallery.
+- Footer.
+- All navigation elements.
+
+Every section must use appropriate real content or database-backed records.
+
+Remove unfinished placeholders, broken links and meaningless demonstration content.
+
+## 2.2 Public information pages
+
+Verify and implement all applicable pages:
+
+- About the church.
+- Church leadership.
+- Vision and mission.
+- Beliefs and values.
+- Ministries and departments.
+- Church services.
+- Events and programs.
+- Sermons and media.
+- Prayer requests.
+- Giving and donations.
+- Contact.
+- Location and directions.
+- Privacy policy.
+- Terms and other required public information.
+
+All published content must be displayed correctly.
+
+Unpublished content must remain protected.
+
+## 2.3 Public website quality
+
+- Every navigation link must work.
+- Every button must perform its intended action.
+- Forms must submit to real backend endpoints.
+- Content must remain correct after refresh.
+- Loading states must work.
+- Empty states must work.
+- Error messages must be meaningful.
+- Responsive layouts must work.
+- Light and dark themes must be consistent.
+- SEO metadata must be correct.
+
+# PART 3 — COMPLETE HOMEPAGE VIDEO EXPERIENCE
+
+Implement the full media experience previously specified.
+
+## 3.1 Unified TikTok and YouTube video carousel
+
+Create one homepage section:
+
+**Watch & Experience Grace Gospel Church**
+
+It must contain TikTok and YouTube videos in the SAME horizontal carousel.
+
+Requirements:
+
+- Real database-backed video records.
+- TikTok videos and YouTube videos together.
+- Official supported provider embedding.
+- Actual embedded playback where providers permit it.
+- Video titles and descriptions.
+- Platform identification.
+- Thumbnails or previews.
+- Categories.
+- Publication status.
+- Configurable display ordering.
+- Loading states.
+- Error states.
+- Empty states.
+- Lazy loading.
+- Previous and next navigation.
+- Automatic horizontal sliding.
+- Pause and resume controls.
+- Touch and swipe navigation.
+- Keyboard navigation.
+- Continuous looping where supported.
+
+The carousel must remain ONE horizontal row on desktop, tablet and mobile.
+
+It must never unexpectedly wrap into multiple rows.
+
+Responsive targets:
+
+- Desktop: approximately 3–4 visible cards.
+- Tablet: approximately 2 visible cards.
+- Mobile: approximately 1 complete card with a possible partial preview of the next.
+
+Implement responsive sizing rather than hardcoded device assumptions.
+
+## 3.2 TikTok integration
+
+- Accept valid TikTok video URLs.
+- Validate provider URLs server-side.
+- Extract supported video identifiers.
+- Generate official embed configuration.
+- Load TikTok embedding functionality correctly.
+- Implement real playback where supported.
+- Preserve attribution and provider controls.
+- Handle deleted, private, restricted and unavailable videos.
+- Avoid repeated external script loading.
+- Lazy-load embeds.
+- Handle provider failures gracefully.
+
+Do not scrape, download or redistribute protected TikTok content.
+
+Do not falsely label normal TikTok video embeds as TikTok LIVE streaming.
+
+If actual TikTok LIVE embedding is not supported by the official provider capability available to the church account, document the limitation rather than creating fake live functionality.
+
+## 3.3 YouTube integration
+
+- Support standard YouTube watch URLs.
+- Support youtu.be URLs.
+- Support supported Shorts URLs.
+- Support valid YouTube embed URLs.
+- Extract video identifiers correctly.
+- Generate safe official player URLs.
+- Use privacy-enhanced embedding where compatible.
+- Support genuine embedded playback.
+- Handle unavailable, deleted, private and restricted videos.
+- Support mobile and desktop.
+- Implement thumbnail previews.
+- Lazy-load players.
+- Prevent automatic sound playback.
+
+## 3.4 Video carousel behavior
+
+- Smooth automatic sliding.
+- Pause on hover.
+- Pause when keyboard interaction enters the carousel.
+- Pause while actively interacting with a player.
+- Visible pause/resume controls.
+- Manual previous and next controls.
+- Swipe gestures.
+- Keyboard navigation.
+- Reduced-motion support.
+- Configurable autoplay duration.
+- Configurable transition speed.
+- Reliable behavior with one, two or many videos.
+
+Do not allow autoplay to interrupt a visitor's active video interaction.
+
+# PART 4 — COMPLETE INTERACTIVE PHOTO GALLERY
+
+Implement the second independent homepage section:
+
+**Moments at Grace Gospel Church**
+
+## 4.1 Gallery carousel
+
+- Database-backed gallery images.
+- One horizontal row.
+- Automatic sliding.
+- Touch and swipe.
+- Previous and next buttons.
+- Pause and resume.
+- Smooth transitions.
+- Continuous looping where appropriate.
+- Consistent image proportions.
+- Responsive layout.
+- Optimized images.
+- Lazy loading.
+- Image titles.
+- Captions.
+- Categories.
+- Featured image support.
+- Empty and error states.
+
+Responsive targets:
+
+- Desktop: approximately 4–5 images.
+- Tablet: approximately 2–3 images.
+- Mobile: approximately 1–1.5 images.
+
+Never allow the gallery to wrap into multiple rows.
+
+## 4.2 Professional image lightbox
+
+Clicking an image must open a full image-viewing popup without navigating away from the homepage.
+
+Implement:
+
+- Full-size image display.
+- Fit-to-screen.
+- Zoom in.
+- Zoom out.
+- Reset zoom.
+- Drag-to-pan when zoomed.
+- Previous image.
+- Next image.
+- Image title.
+- Caption.
+- Relevant metadata.
+- Close button.
+- Escape key.
+- Left and right keyboard navigation.
+- Plus/equal zoom.
+- Minus zoom.
+- Zero reset.
+- Focus management.
+- Background scroll locking.
+- Mobile-friendly layout.
+- Pinch-to-zoom where practical.
+- Swipe navigation.
+- Accessible dialog behavior.
+
+Pause the gallery autoplay when the popup is open.
+
+Ensure the popup is not clipped by parent containers and never extends beyond the device viewport.
+
+# PART 5 — COMPLETE ADMIN DASHBOARD
+
+Improve the existing administrative dashboard without creating a separate, disconnected management application.
+
+All administrative features must use the existing authentication and permission system.
+
+## 5.1 Dashboard
+
+- Real dashboard statistics.
+- Actual database records.
+- Recent activities.
+- Correct empty states.
+- Search and filters where needed.
+- Useful charts based on actual data.
+- Responsive design.
+- Loading and error states.
+- Secure access control.
+
+Remove fabricated production statistics.
+
+## 5.2 Content management
+
+Administrators must be able to manage supported website content.
+
+Implement:
+
+- Create.
+- Read.
+- Update.
+- Publish.
+- Unpublish.
+- Preview.
+- Delete.
+- Search.
+- Filter.
+- Sort.
+- Paginate.
+
+Changes must persist in the database and reflect on the public website.
+
+## 5.3 Branding and configuration
+
+- Manage church logo where supported.
+- Manage website branding.
+- Manage church contact details.
+- Manage service information.
+- Manage homepage section headings.
+- Manage approved social media links.
+- Manage configurable website settings.
+- Persist all settings.
+- Apply changes consistently.
+
+# PART 6 — COMPLETE VIDEO ADMINISTRATION
+
+Create a professional Homepage Media > Video Management interface.
+
+Administrators must be able to:
+
+- Add TikTok videos.
+- Add YouTube videos.
+- Validate video URLs.
+- Preview videos.
+- Enter titles.
+- Enter descriptions.
+- Select categories.
+- Change display ordering.
+- Mark videos as featured.
+- Publish videos.
+- Unpublish videos.
+- Edit videos.
+- Replace video URLs.
+- Delete videos.
+- Search videos.
+- Filter by platform.
+- Filter by status.
+- Preview the public presentation.
+- Review video statistics.
+
+Implement persistent database-backed video records.
+
+Use secure URL validation and a provider allowlist.
+
+Never accept arbitrary unsafe iframe or JavaScript code from administrative users.
+
+Changes must appear on the public homepage without requiring a source-code change or routine application redeployment.
+
+# PART 7 — COMPLETE GALLERY ADMINISTRATION
+
+Create Homepage Media > Gallery Management.
+
+Administrators must be able to:
+
+- Upload one image.
+- Upload multiple images.
+- Drag and drop images.
+- Preview uploads.
+- See upload progress.
+- Edit titles.
+- Edit descriptions.
+- Add alternative text.
+- Add captions.
+- Assign categories.
+- Add event information.
+- Mark featured images.
+- Publish and unpublish images.
+- Reorder images.
+- Replace images.
+- Delete images.
+- Search and filter.
+- Preview the public gallery.
+
+Support configured image types such as JPG, JPEG, PNG and WebP.
+
+Implement real server-side upload validation, size restrictions, safe filenames, image optimization and secure storage.
+
+Prevent executable uploads and unauthorized access.
+
+Ensure image records and associated files are managed consistently.
+
+# PART 8 — CENTRALIZED MEDIA SETTINGS
+
+Create an admin Media Settings interface.
+
+Allow authorized administrators to manage:
+
+VIDEO:
+- Section visibility.
+- Section heading.
+- Section description.
+- Automatic sliding.
+- Slide interval.
+- Transition speed.
+- Card display limit.
+- Display order.
+- Navigation controls.
+
+GALLERY:
+- Section visibility.
+- Section heading.
+- Section description.
+- Automatic sliding.
+- Slide interval.
+- Transition speed.
+- Desktop display count.
+- Tablet display count.
+- Mobile display count.
+- Image aspect ratio.
+- Display limit.
+- Navigation controls.
+
+GENERAL:
+- Media section order.
+- Theme compatibility.
+- Public display preferences.
+- Cache refresh behavior.
+
+Settings must be database-backed and persist after refresh and server restarts.
+
+# PART 9 — AUTHENTICATION AND USER ACCOUNT MANAGEMENT
+
+Complete every authentication capability included in the application.
+
+Implement and verify:
+
+- Registration.
+- Login.
+- Logout.
+- Password hashing.
+- Session management.
+- Session expiration.
+- Password recovery.
+- Secure token generation.
+- Email verification where required.
+- Profile management.
+- User account status.
+- Role assignment.
+- Protected routes.
+- Backend authorization.
+- Login rate limiting.
+- Account recovery.
+- Secure session invalidation.
+
+Do not allow public registration to assign administrative privileges.
+
+Do not rely exclusively on frontend route guards.
+
+# PART 10 — CHURCH MEMBER MANAGEMENT
+
+Where member management belongs to the application, implement the complete operational module.
+
+- Member registration.
+- Unique member identifiers.
+- Member profiles.
+- Member information editing.
+- Member account association.
+- Member status management.
+- Search.
+- Filters.
+- Pagination.
+- Authorized exports.
+- Member directory permissions.
+- Confidential data protection.
+- Member activity tracking where appropriate.
+
+Ensure member data is persistent and correctly related to account records.
+
+# PART 11 — MINISTRIES AND DEPARTMENTS
+
+Implement the applicable ministry management functionality.
+
+- Create ministries.
+- Edit ministries.
+- Publish ministry information.
+- Manage ministry descriptions.
+- Assign authorized leaders.
+- Associate members with ministries.
+- Manage ministry content.
+- Restrict access by role.
+- Display published ministry information publicly where appropriate.
+
+# PART 12 — EVENTS AND PROGRAM MANAGEMENT
+
+Implement complete event administration.
+
+- Create events.
+- Edit events.
+- Publish events.
+- Unpublish events.
+- Cancel events.
+- Manage event dates.
+- Manage start and end times.
+- Manage venues.
+- Upload event images.
+- Categorize events.
+- Reorder events.
+- Public event display.
+- Event registration.
+- Registration confirmation.
+- Attendance recording where included.
+- Registration reports.
+- Duplicate registration handling.
+- Capacity restrictions where configured.
+
+Ensure actual event and registration records are persisted.
+
+Handle dates and time zones correctly.
+
+# PART 13 — SERMONS, AUDIO, VIDEO AND LIVESTREAMS
+
+Complete the existing sermon and media experience.
+
+Implement:
+
+- Sermon creation.
+- Sermon editing.
+- Sermon publishing.
+- Sermon categories.
+- Speaker information.
+- Sermon dates.
+- Audio uploads or supported audio links.
+- Video links.
+- Video playback.
+- Audio playback.
+- Thumbnail management.
+- Media availability handling.
+- Public sermon pages.
+- Search and filtering.
+- Media loading and error states.
+
+Where livestream functionality is included:
+
+- Configure the actual provider.
+- Display correct upcoming status.
+- Display correct live status.
+- Display offline status.
+- Support genuine streaming.
+- Handle unavailable or expired stream links.
+- Verify mobile playback.
+
+Do not create fake live indicators or simulated video players.
+
+# PART 14 — PRAYER REQUEST AND PASTORAL SUPPORT
+
+Implement complete prayer request workflows where included in the approved application.
+
+- Public prayer request form.
+- Member prayer request form.
+- Anonymous submission where allowed.
+- Input validation.
+- Persistent database storage.
+- Submission confirmation.
+- Authorized request review.
+- Request status management.
+- Confidentiality permissions.
+- Secure archiving.
+- Relevant notifications.
+- Audit trail.
+
+Prayer requests must not be publicly exposed by default.
+
+Protect sensitive prayer information from unauthorized users and unnecessary logging.
+
+# PART 15 — ONLINE GIVING AND FINANCIAL INTEGRATIONS
+
+Where online giving is part of the application requirements, implement genuine payment integration.
+
+Support the configured payment providers, currencies and church-approved giving categories.
+
+Implement:
+
+- Giving categories.
+- Amount validation.
+- Payment initiation.
+- Payment status tracking.
+- Successful transactions.
+- Failed transactions.
+- Pending transactions.
+- Payment references.
+- Verified callbacks and webhooks.
+- Duplicate request prevention.
+- Idempotent transaction handling.
+- Giving history.
+- Receipts where supported.
+- Administrative financial reports.
+- Reconciliation.
+- Refund or reversal handling where supported.
+
+Never trust a frontend success notification as proof that payment succeeded.
+
+Never create a completed donation record before authoritative payment confirmation.
+
+Never fabricate payment credentials or provider responses.
+
+# PART 16 — CONTACT AND VISITOR COMMUNICATION
+
+Implement complete contact functionality.
+
+- Contact forms.
+- Field validation.
+- Database persistence.
+- Enquiry management.
+- Enquiry status.
+- Spam protection.
+- Rate limiting.
+- Administrative notifications.
+- Visitor confirmation.
+
+Ensure successful messages appear only after actual backend confirmation.
+
+# PART 17 — EMAIL, SMS AND WHATSAPP NOTIFICATIONS
+
+Connect the actual configured providers.
+
+Implement the relevant workflows:
+
+- Registration confirmation.
+- Email verification.
+- Password recovery.
+- Contact enquiry alerts.
+- Event announcements.
+- Event registration confirmation.
+- Approved prayer request notifications.
+- Administrative alerts.
+- Giving confirmations where supported.
+
+Include:
+
+- Secure provider credentials.
+- Valid recipient addresses.
+- Valid international phone numbers where applicable.
+- Branded templates.
+- Delivery result handling.
+- Error logging.
+- Retry handling where appropriate.
+- Duplicate notification prevention.
+- Consent and communication preferences.
+
+Do not report successful delivery without a real provider response.
+
+# PART 18 — DATABASE AND DATA ARCHITECTURE
+
+Use the existing production database technology.
+
+Do not introduce another database unnecessarily.
+
+Inspect and implement:
+
+- Correct database schema.
+- Required migrations.
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Appropriate relationships.
+- Transactions.
+- Safe query handling.
+- Correct date and time handling.
+- Correct monetary precision.
+- Consistent record identifiers.
+- Secure database credentials.
+- Connection management.
+- Backup and restore procedures.
+
+Ensure all critical information is stored persistently.
+
+Do not treat browser localStorage as the authoritative store for church members, prayer requests, events, video records, gallery records, payments or administrative changes.
+
+Test:
+
+1. Create records.
+2. Retrieve records.
+3. Update records.
+4. Delete or deactivate records.
+5. Verify relationships.
+6. Test duplicate requests.
+7. Test invalid data.
+8. Test concurrent updates.
+9. Simulate database failure.
+10. Verify transaction rollback.
+11. Restart the application.
+12. Verify persistence.
+
+# PART 19 — COMPLETE SECURITY HARDENING
+
+Perform actual security implementation and testing.
+
+Verify:
+
+- HTTPS.
+- Secure cookies.
+- Secure password hashing.
+- Server-side authentication.
+- Server-side authorization.
+- Role-based access control.
+- CSRF protection where applicable.
+- XSS prevention.
+- SQL injection prevention.
+- Secure upload handling.
+- Rate limiting.
+- Input validation.
+- Output encoding.
+- Secure HTTP headers.
+- Approved CORS origins.
+- Secret management.
+- Session expiration.
+- Brute-force protections.
+- Dependency vulnerability checks.
+- Error response sanitization.
+- Audit logs.
+- Privacy-aware logging.
+- Sensitive record access restrictions.
+
+Explicitly test unauthorized access to:
+
+- Member records.
+- Prayer requests.
+- Giving records.
+- Administrative settings.
+- Media uploads.
+- Video management.
+- Gallery management.
+- User role management.
+
+A hidden frontend button is not security. Every restricted operation must be protected at the backend.
+
+# PART 20 — RESPONSIVE DESIGN AND USER EXPERIENCE
+
+Ensure the entire application works on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phone.
+- iPhone.
+- Narrow mobile screens.
+
+Implement and verify:
+
+- Responsive navigation.
+- Responsive sidebars.
+- Tables.
+- Cards.
+- Modals.
+- Forms.
+- Dropdowns.
+- Upload interfaces.
+- Image viewers.
+- Video embeds.
+- Both carousels.
+- Dashboard layouts.
+
+Ensure:
+
+- No clipped dialogs.
+- No broken navigation.
+- No unexpected horizontal overflow.
+- No overlapping elements.
+- No unreadable text.
+- No distorted images.
+- No broken mobile controls.
+
+## Light and dark mode
+
+Verify every page and component:
+
+- Public website.
+- Administration.
+- Forms.
+- Tables.
+- Media cards.
+- Video carousel.
+- Gallery.
+- Image popup.
+- Menus.
+- Notifications.
+- Charts.
+- Loading states.
+
+Maintain consistent theme variables and sufficient contrast.
+
+# PART 21 — ACCESSIBILITY AND USABILITY
+
+Implement appropriate accessibility standards.
+
+- Semantic HTML.
+- Accessible form labels.
+- Alternative text.
+- Keyboard navigation.
+- Visible focus.
+- Accessible dialogs.
+- Screen reader support.
+- Focus management.
+- Adequate contrast.
+- Reduced-motion preferences.
+- Accessible navigation.
+- Clear error and success announcements.
+
+Do not make essential functions accessible only through a mouse.
+
+# PART 22 — PERFORMANCE AND SCALABILITY
+
+Optimize the complete application.
+
+Implement:
+
+- Optimized production builds.
+- Image compression.
+- Responsive images.
+- Lazy loading.
+- Lazy-loaded external video players.
+- Appropriate code splitting.
+- Efficient database queries.
+- Pagination.
+- Appropriate caching.
+- Cache invalidation.
+- Efficient API calls.
+- No unnecessary repeated requests.
+- Resource cleanup.
+- Memory leak prevention.
+- Graceful third-party failures.
+
+The homepage must not become slow because of embedded TikTok or YouTube content.
+
+Do not load all video players simultaneously when only a few are visible.
+
+Test under realistic mobile network conditions and concurrent use.
+
+# PART 23 — SEO, PRIVACY AND LEGAL READINESS
+
+Implement:
+
+- Correct page titles.
+- Page descriptions.
+- Canonical URLs.
+- Sitemap where appropriate.
+- robots.txt.
+- Social sharing metadata.
+- Appropriate image alternative text.
+- Accurate church information.
+- Privacy notice.
+- Terms where required.
+- Data retention rules.
+- Consent management where applicable.
+- Data access and correction processes.
+- Data deletion procedures.
+- Secure handling of member information.
+- Applicable Ugandan data protection and privacy requirements.
+
+Do not expose private member or pastoral information through public search engines.
+
+# PART 24 — BACKUPS, MONITORING AND OPERATIONS
+
+Implement a practical production operations system.
+
+- Database backups.
+- Media backups.
+- Backup scheduling.
+- Backup verification.
+- Restoration testing.
+- Application health checks.
+- Error monitoring.
+- Integration failure logging.
+- Database monitoring.
+- Storage monitoring.
+- Uptime monitoring.
+- Critical alerts.
+- Secure audit logs.
+- Log retention.
+- Maintenance documentation.
+- Incident recovery instructions.
+- Deployment rollback instructions.
+
+A backup is not verified until a restoration test succeeds.
+
+# PART 25 — AUTOMATED AND MANUAL TESTING
+
+Do not rely on build success alone.
+
+Inspect the existing test infrastructure and implement appropriate tests for the actual application.
+
+## 25.1 Unit tests
+
+Test:
+
+- Core business logic.
+- Authentication helpers.
+- Role permissions.
+- Validation functions.
+- Video URL parsing.
+- YouTube embed generation.
+- TikTok URL validation.
+- Image handling.
+- Database helpers.
+- Payment status handling.
+- Notification logic.
+- Media configuration.
+
+## 25.2 Integration tests
+
+Test:
+
+- Authentication APIs.
+- Administrative APIs.
+- Database persistence.
+- Public content APIs.
+- Video management.
+- Gallery uploads.
+- Gallery ordering.
+- Media settings.
+- Event workflows.
+- Prayer request workflows.
+- Giving workflows where configured.
+- Notification providers.
+- Permission enforcement.
+
+## 25.3 End-to-end tests
+
+Execute complete user journeys.
+
+VISITOR:
+- Open homepage.
+- Browse public pages.
+- View events.
+- Play supported YouTube video.
+- Play supported TikTok video.
+- Navigate video carousel.
+- Open gallery.
+- Open image popup.
+- Zoom and navigate images.
+- Submit contact enquiry.
+
+MEMBER:
+- Register.
+- Verify if required.
+- Log in.
+- Access member functionality.
+- Update permitted profile information.
+- Submit prayer request where available.
+- Log out.
+
+ADMINISTRATOR:
+- Log in.
+- Open dashboard.
+- Manage homepage content.
+- Add TikTok video.
+- Add YouTube video.
+- Edit and publish videos.
+- Reorder videos.
+- Upload gallery images.
+- Edit gallery images.
+- Reorder gallery.
+- Change media settings.
+- Verify public changes.
+- Manage events.
+- Manage other approved church functionality.
+- Log out.
+
+SECURITY:
+- Attempt direct access to protected pages.
+- Attempt unauthorized API requests.
+- Attempt access to another member's data.
+- Attempt unauthorized media uploads.
+- Attempt unauthorized media deletion.
+- Attempt unauthorized configuration changes.
+
+Verify all expected outcomes.
+
+## 25.4 Responsive testing
+
+Test actual pages and workflows on desktop, tablet and mobile breakpoints.
+
+Include image viewing, video playback, modal dialogs, forms, uploads and admin navigation.
+
+# PART 26 — FIX ALL DISCOVERED PROBLEMS
+
+This is a mandatory implementation phase.
+
+Do not simply list defects.
+
+For every discovered problem:
+
+1. Identify the root cause.
+2. Determine the affected component or service.
+3. Implement a proper correction.
+4. Test the corrected behavior.
+5. Check for regressions.
+6. Record the result.
+
+Resolve:
+
+- Build errors.
+- TypeScript errors.
+- Lint errors where enforced.
+- Missing dependencies.
+- Runtime errors.
+- Broken API endpoints.
+- Missing database operations.
+- Broken navigation.
+- Broken forms.
+- Incorrect permissions.
+- Invalid data handling.
+- Failed uploads.
+- Broken video embeds.
+- Broken carousels.
+- Broken modals.
+- Responsive defects.
+- Security vulnerabilities.
+- Integration failures.
+- Data persistence errors.
+
+Do not silence errors simply to make the build pass.
+
+Do not remove tests to conceal failures.
+
+Do not weaken security checks to obtain a successful result.
+
+# PART 27 — PRODUCTION DEPLOYMENT
+
+Inspect the actual deployment setup and prepare the application for its intended production environment.
+
+Verify:
+
+- Production build.
+- Production database.
+- Database migrations.
+- Environment variables.
+- Domain.
+- DNS.
+- HTTPS.
+- API configuration.
+- CORS.
+- Secure cookies.
+- Upload storage.
+- Permissions.
+- Logging.
+- Health checks.
+- Backups.
+- Monitoring.
+- Rollback.
+- Initial administrator provisioning.
+
+Never commit secrets.
+
+Never overwrite a production database or delete existing user data during development or testing.
+
+Use safe, non-production test accounts and test data.
+
+Where an external service requires credentials or approval that are not available, implement the real integration path, validate its configuration and clearly identify the exact remaining operational blocker.
+
+Never invent credentials or report a provider as connected when it is not.
+
+# PART 28 — STRICT IMPLEMENTATION RULES
+
+These rules are mandatory.
+
+1. Work directly inside the existing Grace Gospel Church repository.
+2. Do not build a separate demo.
+3. Do not replace the entire architecture unnecessarily.
+4. Preserve existing working functionality.
+5. Implement every approved feature area.
+6. Finish incomplete existing implementations.
+7. Connect every relevant UI component to real backend operations.
+8. Connect all persistent data to the existing database.
+9. Implement server-side authorization.
+10. Use real integrations.
+11. Do not use fake production data.
+12. Do not use hardcoded charts as live statistics.
+13. Do not use static arrays as substitutes for database content.
+14. Do not use localStorage as the authoritative database.
+15. Do not leave TODO placeholders.
+16. Do not leave non-functional buttons.
+17. Do not leave unconnected forms.
+18. Do not leave simulated payment processing.
+19. Do not create fake video playback.
+20. Do not falsely advertise live streaming.
+21. Do not accept unsafe embed HTML.
+22. Do not disable important security protections.
+23. Do not introduce unnecessary dependencies.
+24. Do not commit passwords, private keys or API secrets.
+25. Do not claim tests passed unless they were executed.
+26. Do not claim production readiness based on a successful frontend build alone.
+
+Where implementation depends on an unavailable external account, document the precise external requirement. Do not misrepresent it as complete.
+
+# PART 29 — EXECUTION STRATEGY
+
+Execute the work systematically.
+
+STAGE 1:
+Inspect the complete application and build the implementation inventory.
+
+STAGE 2:
+Identify and prioritize missing functionality, critical defects and security problems.
+
+STAGE 3:
+Implement the database and backend functionality.
+
+STAGE 4:
+Implement and integrate the frontend features.
+
+STAGE 5:
+Complete the administrative dashboard and permissions.
+
+STAGE 6:
+Integrate external services.
+
+STAGE 7:
+Test all critical user workflows.
+
+STAGE 8:
+Perform responsive, accessibility, performance and security verification.
+
+STAGE 9:
+Fix every discovered release-blocking defect.
+
+STAGE 10:
+Run the final production build and deployment checks.
+
+STAGE 11:
+Produce the implementation and verification report.
+
+Do not stop after completing any individual stage. Continue through all stages within the available repository and environment access.
+
+Prioritize real implementation and working functionality over unnecessary visual redesign.
+
+# PART 30 — FINAL PRODUCTION ACCEPTANCE GATES
+
+The application may only be reported as production-ready when all applicable release gates pass.
+
+GATE 1 — FUNCTIONAL COMPLETENESS
+- All required public features work.
+- All required administrative features work.
+- No incomplete critical feature remains.
+
+GATE 2 — BACKEND AND DATABASE
+- APIs work.
+- Database operations work.
+- Data persists.
+- Relationships are correct.
+- Transactions protect critical operations.
+
+GATE 3 — MEDIA
+- TikTok and YouTube embeds work where supported.
+- The unified video carousel works.
+- The gallery carousel works.
+- Image popup and zoom work.
+- Admin media management works.
+
+GATE 4 — SECURITY
+- Authentication is secure.
+- Authorization is enforced.
+- Sensitive records are protected.
+- Uploads are secure.
+- Secrets are protected.
+- No unresolved critical or high-severity vulnerability remains.
+
+GATE 5 — INTEGRATIONS
+- Configured providers are genuinely connected.
+- Success and failure responses are verified.
+- No simulated integrations are counted as complete.
+
+GATE 6 — USER WORKFLOWS
+- Visitor workflows pass.
+- Member workflows pass.
+- Administrator workflows pass.
+- Other applicable church operational workflows pass.
+
+GATE 7 — QUALITY
+- Production build succeeds.
+- Automated tests pass.
+- Critical manual tests pass.
+- Responsive testing passes.
+- No unresolved release-blocking defects remain.
+
+GATE 8 — OPERATIONS
+- Production configuration is valid.
+- Backups are configured.
+- Restoration has been verified.
+- Monitoring and recovery procedures exist.
+
+# PART 31 — FINAL DELIVERABLES
+
+After actual implementation, provide a detailed report containing:
+
+1. Complete repository inspection summary.
+2. Original defects discovered.
+3. Features that were already functional.
+4. Features that were incomplete.
+5. New functionality actually implemented.
+6. Frontend files created or modified.
+7. Backend files created or modified.
+8. Database schema and migrations changed.
+9. APIs created or modified.
+10. Admin dashboard enhancements.
+11. Integration configuration.
+12. Security corrections.
+13. Performance improvements.
+14. Responsive improvements.
+15. Automated tests executed.
+16. Test results.
+17. End-to-end workflow results.
+18. Production build results.
+19. Deployment verification.
+20. Remaining external dependencies or blockers.
+21. Final release decision.
+
+Every reported PASS must have evidence.
+
+Use actual test results, not assumptions.
+
+For failed tests, show the failure, corrective action and retest result.
+
+Distinguish clearly between:
+- Implemented and verified.
+- Implemented but externally blocked.
+- Incomplete.
+- Failed.
+- Not applicable.
+
+Do not conceal limitations.
+
+# FINAL COMMAND — IMPLEMENT EVERYTHING NOW
+
+Begin by inspecting the complete existing Grace Gospel Church App repository.
+
+Then take ownership of the implementation and repair process.
+
+Implement every approved application feature that is missing or incomplete.
+
+Complete the homepage, church information pages, administration, user accounts, members, ministries, events, sermons, media, TikTok and YouTube integration, photo gallery, lightbox, prayer requests, giving, contact, notifications, database operations, security and all other applicable modules.
+
+Connect everything properly.
+
+Test actual user workflows.
+
+Fix every discovered release-blocking problem.
+
+Run the production build.
+
+Verify the deployment configuration.
+
+Produce the final evidence-based report.
+
+**DO NOT RETURN ANOTHER CHECKLIST IN PLACE OF THE WORK.**
+
+**DO NOT MERELY MENTION FEATURES. BUILD THEM.**
+
+**DO NOT MERELY CREATE UI. CONNECT IT.**
+
+**DO NOT MERELY CREATE DATABASE TABLES. IMPLEMENT THE OPERATIONS.**
+
+**DO NOT MERELY CONFIGURE INTEGRATIONS. VERIFY THEM.**
+
+**DO NOT MERELY CLAIM SECURITY. TEST IT.**
+
+**DO NOT MERELY CLAIM RESPONSIVENESS. VERIFY EVERY IMPORTANT SCREEN.**
+
+**DO NOT STOP AFTER THE FIRST SUCCESSFUL BUILD.**
+
+The required result is a complete, operational, secure, maintainable Grace Gospel Church application that is genuinely ready for real church users and administrators.
+
+Your final production-readiness claim must be supported by actual implementation, successful test execution and deployment evidence.
+
+EXECUTE THE IMPLEMENTATION NOW.

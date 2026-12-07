@@ -1,0 +1,949 @@
+# GRACE GOSPEL CHURCH APP
+# MASTER IMPLEMENTATION PROMPT — ADVANCED SERMONS & DIGITAL RESOURCES MANAGEMENT SYSTEM
+
+## 1. PROJECT OBJECTIVE
+
+Professionally enhance the existing **Sermons & Resources** module of the Grace Gospel Church App.
+
+Transform it into a complete, database-driven digital media and resource library that allows authorized administrators to publish and manage different types of spiritual content and supporting resources.
+
+Administrators must be able to add:
+
+1. Sermons.
+2. Audio messages.
+3. Video messages.
+4. YouTube video links.
+5. TikTok video links where embedding is supported.
+6. Direct audio links.
+7. Direct video links.
+8. Images and image links.
+9. PDF documents and downloadable books.
+10. Bible study notes.
+11. Teaching materials.
+12. Conference and event resources.
+13. Scripture study materials.
+14. Other approved church-related resources.
+
+Each resource must have a professional public presentation with appropriate media playback, document previews, download options and supporting information.
+
+**CRITICAL:** Do not simply add fields to the interface. Implement the entire feature across the frontend, backend, database, admin dashboard, media storage, security and public user experience.
+
+Preserve the existing Grace Gospel Church application architecture and all existing working functionality.
+
+---
+
+# 2. ADMIN DASHBOARD — SERMONS & RESOURCES MANAGEMENT
+
+Enhance the existing administration dashboard.
+
+Under the existing Sermons & Resources navigation, implement:
+
+- All Sermons & Resources.
+- Add New Sermon.
+- Add New Resource.
+- Categories and Topics.
+- Media and Attachments.
+- Resource Settings.
+
+Reuse existing admin layouts, authentication and permissions.
+
+## 2.1 Management dashboard
+
+Create a professional management overview showing:
+
+- Total sermons.
+- Total resources.
+- Published sermons.
+- Published resources.
+- Draft resources.
+- Total audio messages.
+- Total video messages.
+- Total PDF documents.
+- Total downloadable resources.
+- Featured sermons.
+- Most viewed resources.
+- Most downloaded resources.
+- Recently added resources.
+
+All statistics must come from actual database records and tracked activities.
+
+Do not use fabricated statistics.
+
+## 2.2 Management table
+
+Create an organized, searchable and filterable management table.
+
+Suggested columns:
+
+| Column | Details |
+|---|---|
+| Title | Sermon or resource title |
+| Type | Audio, Video, PDF, Image, Article |
+| Topic | Assigned category or topic |
+| Speaker | Pastor or contributor |
+| Thumbnail | Featured image |
+| Media | Number of links and attachments |
+| Status | Published, Draft, Scheduled |
+| Featured | Yes/No |
+| Date | Publication date |
+| Actions | View, Edit, Publish, Delete |
+
+Implement search, filtering, pagination and sorting.
+
+---
+
+# 3. ADD NEW SERMON OR RESOURCE — PROFESSIONAL FORM
+
+Create a comprehensive add/edit form.
+
+The form must allow administrators to publish a resource with different combinations of media links and uploaded attachments.
+
+## 3.1 Main information
+
+Fields:
+
+- Resource title.
+- Subtitle.
+- Resource type.
+- Short description.
+- Full description.
+- Main topic.
+- Subtopic.
+- Scripture reference.
+- Scripture passage or key verses.
+- Speaker or author.
+- Ministry or department.
+- Related event.
+- Publication date.
+- Featured image.
+- Alternative image text.
+- Featured resource status.
+- Publication status.
+- Optional scheduled publication date.
+
+Resource types should include:
+
+- Sermon.
+- Audio Message.
+- Video Message.
+- Bible Study.
+- Teaching Material.
+- PDF Document.
+- Christian Book.
+- Devotional.
+- Conference Resource.
+- Church Announcement.
+- Other Resource.
+
+Allow administrators to customize categories and topics.
+
+## 3.2 Multiple media links
+
+Create a dedicated section titled:
+
+**Media Links & External Resources**
+
+Administrators must be able to add MULTIPLE links to one sermon or resource.
+
+Each link must have:
+
+- Link title.
+- Link description.
+- Media type.
+- URL.
+- Display order.
+- Primary link designation.
+- Publication/visibility status.
+
+Supported media types:
+
+**Audio**
+- Direct audio URL.
+- MP3 or other approved audio format.
+- Approved audio hosting platforms.
+- SoundCloud or other supported providers.
+
+**Video**
+- YouTube.
+- YouTube Shorts where appropriate.
+- Vimeo where supported.
+- TikTok embeds where supported.
+- Direct video URLs.
+- Other approved video providers.
+
+**Image**
+- Direct image URL.
+- Approved image hosting links.
+- Uploaded image references.
+
+**External resources**
+- External website.
+- Reference article.
+- Online reading material.
+- Supporting educational resource.
+
+Provide an intuitive Add Another Link button.
+
+Example:
+
+Media Link 1:
+- Type: YouTube Video
+- Title: Full Sermon
+- URL: [YouTube link]
+
+Media Link 2:
+- Type: Audio
+- Title: Listen to Audio Message
+- URL: [Audio URL]
+
+Media Link 3:
+- Type: External Website
+- Title: Supporting Bible Study
+- URL: [External URL]
+
+Media Link 4:
+- Type: Image
+- Title: Sermon Notes Image
+- URL: [Image URL]
+
+Allow administrators to:
+- Add multiple links.
+- Edit individual links.
+- Remove individual links.
+- Reorder links.
+- Preview supported links.
+- Set the primary media link.
+- Select which links appear publicly.
+
+Automatically detect supported providers where possible.
+
+Validate all URLs and restrict embeds to approved provider domains.
+
+Never accept arbitrary iframe HTML or executable scripts from administrators.
+
+---
+
+# 4. PDF DOCUMENT ATTACHMENTS AND DOWNLOADS
+
+This is a critical requirement.
+
+Add a dedicated section titled:
+
+**PDF Documents & Downloadable Materials**
+
+Administrators must be able to attach one or multiple PDF documents to a sermon or resource.
+
+Examples:
+
+- Full sermon notes.
+- Bible study guides.
+- Conference manuals.
+- Prayer guides.
+- Christian books.
+- Teaching outlines.
+- Study worksheets.
+- Church publications.
+- Supporting reference materials.
+
+## 4.1 PDF upload
+
+Implement:
+
+- PDF file selection.
+- Multiple PDF uploads.
+- Drag-and-drop upload.
+- File preview before submission.
+- Upload progress.
+- Upload validation.
+- Upload failure handling.
+- Remove attachment.
+- Replace attachment.
+- Display original filename.
+- Display file size.
+- Display upload date.
+
+Use configurable file-size and attachment-count limits.
+
+Validate PDF content server-side, not only the extension.
+
+Reject malformed files, executable files disguised as PDFs and unsupported formats.
+
+Use private or appropriately access-controlled storage, depending on the publication permissions.
+
+## 4.2 PDF document metadata
+
+Each attachment should support:
+
+- Document title.
+- Document description.
+- Original filename.
+- File type.
+- File size.
+- Document category.
+- Publication status.
+- Display order.
+- Download availability.
+
+Allow administrators to rename the displayed title without changing the physical filename.
+
+## 4.3 Public PDF preview
+
+When a visitor selects a PDF resource, provide a professional document viewer.
+
+Implement:
+
+- In-page PDF preview.
+- Document loading indicator.
+- PDF page navigation.
+- Previous page.
+- Next page.
+- Page number display.
+- Zoom in.
+- Zoom out.
+- Fit to width.
+- Fit to page.
+- Full-screen document viewing where supported.
+- Download PDF button.
+- Open document in a new tab where appropriate.
+
+The visitor should be able to read the PDF within the church website without being forced to download it first.
+
+Use a secure, maintained PDF rendering solution compatible with the existing application architecture.
+
+Ensure the viewer works on supported desktop and mobile browsers.
+
+For unsupported browsers or failed previews, provide a clear fallback download option.
+
+## 4.4 PDF download
+
+Display a professional Download PDF button.
+
+Requirements:
+
+- Actual file download.
+- Correct filename.
+- Correct content type.
+- Correct document.
+- No broken links.
+- No unauthorized file access.
+- Download count tracking.
+- Secure download endpoint or protected file delivery.
+- Clear download error messages.
+
+Only published and publicly accessible documents should be downloadable by ordinary visitors.
+
+Do not count a download until the server has successfully delivered the requested file.
+
+---
+
+# 5. AUDIO PLAYER IMPLEMENTATION
+
+Implement actual audio playback.
+
+For uploaded or linked audio resources, display a professional audio player.
+
+Features:
+
+- Play.
+- Pause.
+- Progress bar.
+- Seek.
+- Duration.
+- Current playback time.
+- Volume.
+- Playback speed where supported.
+- Audio title.
+- Speaker information.
+- Loading state.
+- Error state.
+
+Support approved audio sources.
+
+Do not pretend a broken or inaccessible audio URL is playable.
+
+For external providers, use their official supported integration methods.
+
+Lazy-load media where appropriate.
+
+---
+
+# 6. VIDEO PLAYER IMPLEMENTATION
+
+For supported video resources, implement genuine playback.
+
+Support:
+
+- YouTube embed.
+- YouTube Shorts where applicable.
+- Vimeo embed where configured.
+- TikTok embed where supported.
+- Direct video playback.
+- Other approved providers through their supported integration methods.
+
+Implement:
+
+- Play and pause.
+- Responsive player sizing.
+- Appropriate aspect ratios.
+- Full-screen support where supported.
+- Loading indicators.
+- Provider identification.
+- Error handling.
+- Unavailable-video fallback.
+
+Never accept arbitrary administrator-provided HTML or iframe code.
+
+Do not use simulated video players.
+
+---
+
+# 7. IMAGE RESOURCES AND GALLERY
+
+Allow administrators to add uploaded images or approved image URLs to sermons and resources.
+
+Support:
+
+- Featured image.
+- Supporting images.
+- Image galleries.
+- Image captions.
+- Alternative text.
+- Image descriptions.
+- Image display ordering.
+
+Public image viewing should include:
+
+- Responsive images.
+- Image zoom where appropriate.
+- Lightbox viewing.
+- Previous and next navigation for galleries.
+- Full-size viewing where available.
+
+Protect uploads through server-side file validation and secure storage.
+
+Do not distort images.
+
+---
+
+# 8. TOPICS, CATEGORIES AND SCRIPTURE REFERENCES
+
+Create a professional resource classification system.
+
+Administrators should be able to create and manage topics such as:
+
+- Faith.
+- Prayer.
+- Worship.
+- Salvation.
+- Holy Spirit.
+- Spiritual Growth.
+- Discipleship.
+- Family.
+- Christian Living.
+- Bible Study.
+- Leadership.
+- Evangelism.
+- Deliverance.
+- Healing.
+- Grace.
+- Spiritual Warfare.
+- Church Teaching.
+
+These are suggested categories. Allow the administrator to customize them.
+
+Implement:
+
+- Category management.
+- Topic management.
+- Subcategories where useful.
+- Scripture references.
+- Speaker filtering.
+- Ministry filtering.
+- Publication-date filtering.
+- Resource-type filtering.
+
+Allow one resource to belong to multiple relevant topics where the application architecture supports it.
+
+---
+
+# 9. PUBLIC SERMONS & RESOURCES PAGE
+
+Enhance the existing public Sermons & Resources page.
+
+Create a professional digital church library experience.
+
+Suggested page heading:
+
+**Sermons & Resources**
+
+Supporting text:
+
+"Grow in faith, deepen your understanding of God's Word and access biblical teachings, messages and resources from Grace Gospel Church."
+
+## 9.1 Resource cards
+
+Each card should display:
+
+- Featured thumbnail.
+- Resource title.
+- Short description.
+- Speaker or author.
+- Topic/category.
+- Publication date.
+- Resource type.
+- Available media indicators.
+- Optional view count.
+- Optional featured status.
+
+Use consistent professional styling.
+
+Provide clear actions such as:
+
+- Watch.
+- Listen.
+- Read.
+- View Resource.
+- Download PDF.
+
+Only display actions for media that actually exist.
+
+## 9.2 Resource discovery
+
+Implement:
+
+- Search by title.
+- Search by description.
+- Filter by category.
+- Filter by topic.
+- Filter by speaker.
+- Filter by resource type.
+- Filter by date.
+- Featured resources.
+- Recent resources.
+- Most viewed resources where tracking exists.
+- Most downloaded resources where tracking exists.
+- Pagination or efficient load-more functionality.
+
+Search and filters must query actual backend records.
+
+## 9.3 Resource detail page
+
+When a visitor opens a sermon or resource, display a dedicated detail page.
+
+Include:
+
+- Resource title.
+- Featured image.
+- Full description.
+- Speaker or author.
+- Publication date.
+- Category and topic.
+- Scripture references.
+- Audio player where available.
+- Video player where available.
+- Images where available.
+- PDF document list.
+- Online PDF preview.
+- PDF download buttons.
+- External media links.
+- Related resources.
+- Share functionality where appropriate.
+
+Allow a single resource to combine different types of content.
+
+Example:
+
+**The Power of Prayer**
+
+- Full sermon description.
+- Main YouTube video.
+- Audio version.
+- Supporting image.
+- PDF sermon notes.
+- Bible study guide.
+- Scripture references.
+- Related teaching materials.
+
+Do not restrict each resource to only one media type.
+
+---
+
+# 10. ADMINISTRATION AND PUBLICATION WORKFLOW
+
+Create a professional publishing process.
+
+Resource statuses:
+
+- Draft.
+- Published.
+- Scheduled.
+- Archived.
+
+Administrators must be able to:
+
+- Save as draft.
+- Preview before publishing.
+- Publish immediately.
+- Schedule publication where supported.
+- Edit published resources.
+- Unpublish.
+- Archive.
+- Restore archived resources.
+- Delete with appropriate confirmation.
+
+Only published resources should be visible to public visitors.
+
+Scheduled publication must use the backend and the application's configured scheduling mechanism.
+
+Do not implement scheduling using frontend-only timers.
+
+---
+
+# 11. DATABASE AND BACKEND IMPLEMENTATION
+
+Use the application's existing database and ORM or query architecture.
+
+Do not create a separate database.
+
+Inspect the current Sermons & Resources schema and extend it properly.
+
+Suggested logical entities:
+
+## sermons_resources
+
+- id
+- title
+- slug
+- subtitle
+- description
+- content
+- resource_type
+- featured_image
+- speaker
+- scripture_reference
+- category_id
+- publication_status
+- is_featured
+- published_at
+- display_order
+- created_by
+- updated_by
+- created_at
+- updated_at
+
+## resource_media_links
+
+- id
+- resource_id
+- media_type
+- provider
+- title
+- description
+- url
+- provider_video_id
+- is_primary
+- is_visible
+- display_order
+- created_at
+- updated_at
+
+## resource_attachments
+
+- id
+- resource_id
+- title
+- description
+- original_filename
+- stored_filename
+- storage_key
+- file_type
+- mime_type
+- file_size
+- file_checksum
+- attachment_status
+- display_order
+- download_count
+- created_at
+- updated_at
+
+## resource_categories
+
+- id
+- name
+- slug
+- description
+- parent_id
+- status
+- created_at
+- updated_at
+
+## resource_topics
+
+- id
+- name
+- slug
+- description
+- status
+- created_at
+- updated_at
+
+Adapt these proposed structures to the existing application. Do not create redundant tables if equivalent entities already exist.
+
+Where multiple topics per resource are required, implement an appropriate relational association.
+
+Implement:
+
+- Database migrations.
+- Foreign keys.
+- Indexes.
+- Validation.
+- Safe transactions.
+- Referential integrity.
+- Appropriate deletion policies.
+- Pagination.
+- Efficient queries.
+
+All uploaded files must have database records and secure storage references.
+
+Do not store binary document content directly in ordinary database fields unless there is a clear, justified architectural requirement.
+
+# 12. API IMPLEMENTATION
+
+Implement endpoints according to the existing API conventions.
+
+Suggested public endpoints:
+
+GET /api/public/resources
+
+GET /api/public/resources/:slug
+
+GET /api/public/resources/categories
+
+GET /api/public/resources/topics
+
+GET /api/public/resources/:id/attachments
+
+GET /api/public/resources/:id/attachments/:attachmentId/download
+
+Suggested administrative endpoints:
+
+GET /api/admin/resources
+
+POST /api/admin/resources
+
+PUT /api/admin/resources/:id
+
+DELETE /api/admin/resources/:id
+
+POST /api/admin/resources/:id/media-links
+
+PUT /api/admin/resources/:id/media-links/:linkId
+
+DELETE /api/admin/resources/:id/media-links/:linkId
+
+POST /api/admin/resources/:id/attachments
+
+DELETE /api/admin/resources/:id/attachments/:attachmentId
+
+PUT /api/admin/resources/:id/publish
+
+GET /api/admin/resources/categories
+
+POST /api/admin/resources/categories
+
+PUT /api/admin/resources/categories/:id
+
+DELETE /api/admin/resources/categories/:id
+
+These are suggested paths. Follow the project's established routing conventions.
+
+Protect every administrative endpoint through server-side authentication and authorization.
+
+# 13. FILE SECURITY AND STORAGE
+
+Apply secure upload practices.
+
+- Explicit file-type allowlists.
+- MIME validation.
+- File-signature verification.
+- Upload size limits.
+- Secure generated filenames.
+- Private storage.
+- Path traversal prevention.
+- File cleanup.
+- Appropriate image verification.
+- Malformed PDF rejection.
+- Malware scanning where configured.
+- Controlled downloads.
+- No public directory listing.
+- No executable uploads.
+
+For publicly published resources, expose documents through a deliberate public publication mechanism or a controlled download route.
+
+Private and unpublished documents must not be accessible publicly.
+
+Do not assume that every uploaded file should be public.
+
+# 14. ACCESS CONTROL
+
+Create and enforce appropriate permissions.
+
+- Only authorized administrators can add resources.
+- Only authorized administrators can edit resources.
+- Only authorized administrators can upload attachments.
+- Only authorized administrators can delete resources.
+- Only authorized administrators can publish resources.
+- Only authorized users can view unpublished resources.
+- Public visitors can access only published public resources.
+- Download access must respect the parent resource's visibility.
+- Administrators without the necessary permission must be denied.
+
+Enforce all permissions on the backend.
+
+# 15. PERFORMANCE AND RESPONSIVENESS
+
+Ensure the complete module works professionally on desktop, tablet and mobile.
+
+Implement:
+
+- Lazy-loaded thumbnails.
+- Responsive media players.
+- Efficient PDF loading.
+- Pagination.
+- Optimized images.
+- Efficient resource APIs.
+- Cached public content with correct invalidation.
+- Accessible controls.
+- Appropriate skeleton loaders.
+- Graceful loading failures.
+
+The media and PDF preview should not block unrelated parts of the website.
+
+PDF viewing should load only the relevant document and pages as appropriate.
+
+Ensure no horizontal overflow occurs.
+
+# 16. TESTING AND REAL WORKFLOW VERIFICATION
+
+You must test actual implementation.
+
+## Admin resource creation
+
+1. Log in as administrator.
+2. Open Sermons & Resources.
+3. Add a new sermon.
+4. Enter its title and description.
+5. Select a category and topic.
+6. Add a YouTube video link.
+7. Add an audio link.
+8. Add an image link.
+9. Upload a PDF sermon notes document.
+10. Preview the content.
+11. Save as draft.
+12. Reopen the resource.
+13. Verify all entered information persists.
+14. Publish the resource.
+15. Verify public availability.
+
+## Visitor resource experience
+
+1. Open the public Sermons & Resources page.
+2. Locate the published sermon.
+3. Open its detail page.
+4. Play the video.
+5. Listen to the audio.
+6. View the image.
+7. Open the PDF preview.
+8. Navigate through PDF pages.
+9. Zoom in and out.
+10. Download the PDF.
+11. Open a related resource.
+12. Verify search and filtering.
+
+## Administrative editing
+
+1. Edit the sermon.
+2. Replace the video link.
+3. Add another PDF.
+4. Remove an attachment.
+5. Reorder media links.
+6. Change the topic.
+7. Unpublish the resource.
+8. Verify public access is removed.
+9. Republish it.
+10. Verify correct content is displayed.
+
+## Security testing
+
+- Attempt unauthorized resource creation.
+- Attempt unauthorized resource editing.
+- Attempt to access unpublished resources.
+- Attempt to download restricted PDFs.
+- Test invalid external URLs.
+- Test malformed PDFs.
+- Test oversized uploads.
+- Test invalid document types.
+- Test file access after resource deletion.
+- Confirm server-side permissions work.
+
+# 17. FINAL ACCEPTANCE REQUIREMENTS
+
+The work is complete only when all applicable requirements are verified:
+
+- Administrators can create sermons and resources.
+- Administrators can assign categories and topics.
+- Administrators can attach multiple audio links.
+- Administrators can attach multiple video links.
+- Administrators can attach image links and images.
+- Administrators can upload multiple PDF documents.
+- A single resource can contain multiple different media types.
+- Audio playback works.
+- Video embedding works where supported.
+- Images display correctly.
+- PDF preview works inside the website.
+- PDF downloading works.
+- Resource editing works.
+- Resource publishing works.
+- Resource deletion works safely.
+- Search works.
+- Filtering works.
+- Public resource detail pages work.
+- Attachments persist in secure storage.
+- All records persist in the database.
+- Only authorized administrators can manage resources.
+- Only published resources are publicly accessible.
+- Desktop and mobile experiences work correctly.
+
+# 18. FINAL IMPLEMENTATION RULES
+
+1. Implement everything directly in the existing Grace Gospel Church App.
+2. Reuse existing architecture and admin authentication.
+3. Do not create a separate resource website.
+4. Do not use static demonstration data as the production resource database.
+5. Do not use fake media players.
+6. Do not use non-functional download buttons.
+7. Do not use placeholder PDF previews.
+8. Do not store uploaded documents in publicly accessible directories without deliberate publication controls.
+9. Do not accept unsafe iframe HTML.
+10. Do not skip database migrations.
+11. Do not leave incomplete forms.
+12. Do not leave non-functional controls.
+13. Do not report untested integrations as successful.
+14. Preserve existing working sermons and resources.
+15. Implement and test the complete workflow.
+
+# FINAL COMMAND
+
+Inspect the existing Sermons & Resources implementation and enhance it directly.
+
+Make the administration dashboard capable of creating professional resources with multiple audio, video and image links, PDF document uploads, document previews and download functionality.
+
+Implement the public digital library, resource detail pages, multimedia players, secure storage, backend APIs, database relationships, category management, topic management and all necessary administrative workflows.
+
+Do not stop after building the interface.
+
+Do not merely explain what needs to be done.
+
+Build the complete functionality, connect it, execute the tests, correct defects and verify the real application.
+
+The final result must be a fully operational, professionally managed Grace Gospel Church Sermons & Digital Resources Library.

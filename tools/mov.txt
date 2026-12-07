@@ -1,0 +1,910 @@
+# MASTER IMPLEMENTATION PROMPT — GRACE GOSPEL CHURCH
+## Advanced Homepage Video Carousels, TikTok & YouTube Integration, Interactive Media Gallery and Complete Admin Management
+
+Act as a senior full-stack software architect, UI/UX designer, frontend engineer, backend engineer, database engineer and QA specialist.
+
+Your assignment is to professionally enhance the existing **Grace Gospel Church App**, focusing on the homepage media experience and its corresponding administration dashboard.
+
+This is an implementation assignment, not a design proposal.
+
+You MUST inspect the entire existing codebase, understand its architecture, identify the existing homepage structure, database schema, admin dashboard, authentication system, permissions, API endpoints and styling conventions before making changes.
+
+Then implement the complete functionality directly into the existing application.
+
+Do not create a separate demo application. Do not replace working existing functionality. Do not introduce unnecessary dependencies or duplicate existing systems.
+
+# 1. PRIMARY OBJECTIVE
+
+Enhance the homepage with two new professionally designed, independently managed media sections:
+
+**SECTION A: Church Video Experience**
+- TikTok videos.
+- YouTube videos.
+- A unified horizontal video carousel.
+- Native or officially supported embedded video playback.
+- Automatic horizontal sliding.
+- Responsive design across desktop, tablets and mobile devices.
+
+**SECTION B: Church Photo Gallery**
+- A dedicated image gallery.
+- An automatically sliding horizontal image carousel.
+- Interactive image popup/lightbox.
+- Image zoom and full-size viewing.
+- Professional image navigation.
+- Complete gallery management from the admin dashboard.
+
+Both sections must be dynamically connected to the backend and database, with all content managed by authorized administrators.
+
+# 2. SECTION A — HOMEPAGE VIDEO CAROUSEL
+
+Create a visually attractive homepage section titled:
+
+**Watch & Experience Grace Gospel Church**
+
+Suggested supporting description:
+
+"Experience our sermons, worship moments, church activities, inspirational messages and special moments from Grace Gospel Church."
+
+Allow the administrator to customize the section heading, description and visibility.
+
+## 2.1 Unified TikTok and YouTube video carousel
+
+Create ONE continuous horizontal carousel containing both TikTok and YouTube videos.
+
+Important requirements:
+
+- TikTok and YouTube must appear together in the same carousel.
+- Do not create separate rows for each platform.
+- Display all videos in one horizontal row.
+- The carousel must automatically slide horizontally.
+- It must never wrap into multiple rows.
+- Video cards must have a consistent, professional appearance.
+- Platform identification must be clear.
+- Each card must have an appropriate thumbnail or embedded preview.
+- Users must be able to play videos without unnecessarily leaving the church website where the provider supports embedded playback.
+
+Example layout:
+
+[ TikTok Video ] [ YouTube Video ] [ TikTok Video ] [ YouTube Video ] [ TikTok Video ] →
+
+The actual number of visible cards must adapt to the screen size.
+
+Desktop:
+- Display approximately 3–4 cards depending on available width.
+- Maintain balanced spacing.
+- Provide smooth automatic sliding.
+
+Tablet:
+- Display approximately 2 cards.
+- Keep the same horizontal carousel behavior.
+
+Mobile:
+- Display approximately 1 card with an optional partial preview of the next card.
+- Allow natural touch/swipe navigation.
+- Never stack the video cards vertically.
+- Avoid horizontal overflow of the entire page.
+
+## 2.2 TikTok integration
+
+Implement genuine TikTok video embedding using the official supported TikTok embedding mechanism.
+
+Administrator should be able to add TikTok videos using their public video URLs.
+
+Requirements:
+
+- Accept valid TikTok video URLs.
+- Validate submitted URLs.
+- Extract the video identifier where supported.
+- Generate or configure the correct official embed.
+- Load the official TikTok embed functionality.
+- Render embedded TikTok content inside its video card.
+- Allow users to play supported videos without navigating away from the church website.
+- Preserve TikTok attribution and provider controls.
+- Support loading, unavailable and error states.
+- Handle deleted, private, restricted or unavailable videos gracefully.
+- Do not download, scrape or illegally redistribute TikTok video content.
+- Do not falsely report a video as playable when TikTok blocks embedding.
+
+Use lazy loading and only initialize the official embedding script when needed. Avoid loading the same external script repeatedly.
+
+**Important distinction:** Standard embedded TikTok videos and TikTok LIVE streaming are different capabilities. Implement actual supported video embedding. Do not claim that TikTok LIVE streams can be embedded unless the relevant official provider functionality, account eligibility and permissions are verified.
+
+## 2.3 YouTube integration
+
+Allow administrators to add YouTube videos through their YouTube URLs.
+
+Support appropriate URL formats, including:
+
+- youtube.com/watch?v=VIDEO_ID
+- youtu.be/VIDEO_ID
+- youtube.com/embed/VIDEO_ID
+- YouTube Shorts URLs.
+
+Requirements:
+
+- Validate URLs.
+- Extract the correct video identifier.
+- Generate a safe embedded player URL.
+- Use official YouTube embedded playback.
+- Prefer privacy-enhanced embedding where compatible.
+- Display a thumbnail before loading the player where appropriate.
+- Implement play controls.
+- Preserve YouTube provider attribution.
+- Handle unavailable, deleted, private and restricted videos.
+- Ensure playback works on supported desktop and mobile browsers.
+- Avoid automatic sound playback.
+- Lazy-load players to minimize homepage loading time.
+
+## 2.4 Video card design
+
+Each video card must include:
+
+- Video thumbnail or embedded preview.
+- Platform identification badge (TikTok or YouTube).
+- Play button when applicable.
+- Video title.
+- Short description where provided.
+- Optional publication date.
+- Optional category.
+- Professional hover and focus effects.
+- Accessible controls.
+- Graceful loading and error states.
+
+Use a consistent aspect ratio and visually balanced layout.
+
+Do not stretch thumbnails or embedded players.
+
+Do not place large amounts of text inside video cards.
+
+## 2.5 Carousel functionality
+
+Implement a fully working horizontal carousel.
+
+Required functionality:
+
+- Automatic sliding.
+- Smooth transitions.
+- Continuous or seamless looping where supported.
+- Previous and next arrows.
+- Touch and swipe navigation.
+- Keyboard navigation.
+- Responsive card sizing.
+- Optional progress indicators or pagination dots.
+- Correct handling of a single video.
+- Correct handling of two videos.
+- Correct handling of many videos.
+- No empty carousel slides.
+- No duplicate content caused by incorrect looping.
+- No layout jumping during loading.
+
+Provide an administrator-configurable autoplay interval and transition speed with sensible defaults.
+
+Accessibility and playback rules:
+
+- Pause automatic sliding when a user hovers over the carousel on desktop.
+- Pause when keyboard focus enters the carousel.
+- Do not unexpectedly move a video away while the visitor is interacting with it.
+- Provide a visible pause/resume control.
+- Respect reduced-motion preferences.
+- Do not autoplay videos with sound.
+- Never force a playing video to disappear without a reasonable way for the visitor to continue watching.
+
+The carousel must be tested with actual TikTok and YouTube embeds, not just placeholder cards.
+
+# 3. SECTION B — INTERACTIVE CHURCH PHOTO GALLERY
+
+Add a second independent homepage section directly below the video carousel.
+
+Suggested section heading:
+
+**Moments at Grace Gospel Church**
+
+Supporting description:
+
+"Explore the special moments, worship experiences, church gatherings, events and fellowship that make our church family special."
+
+Allow administrators to customize this text and control section visibility.
+
+## 3.1 Horizontal gallery carousel
+
+Implement one horizontal image carousel.
+
+The gallery must:
+
+- Automatically slide.
+- Display images in a single horizontal row.
+- Never wrap images into multiple rows.
+- Support continuous looping where possible.
+- Support touch/swipe on phones and tablets.
+- Include previous and next navigation controls.
+- Support pause/resume.
+- Respect reduced-motion preferences.
+- Adapt automatically to desktop, tablet and mobile.
+- Have consistent image dimensions and professional spacing.
+- Avoid image distortion.
+- Load images efficiently.
+
+Suggested responsive behavior:
+
+Desktop: 4–5 visible image cards.
+
+Tablet: 2–3 visible image cards.
+
+Mobile: 1–1.5 visible image cards.
+
+The number of visible images should be responsive rather than hardcoded.
+
+## 3.2 Image card design
+
+Each image card should support:
+
+- High-quality image thumbnail.
+- Image title.
+- Optional short caption.
+- Optional category.
+- Optional event/date information.
+- Optional featured image indicator.
+- Interactive hover effects.
+- A clear image-viewing interaction.
+
+Use professionally styled image cards with consistent visual dimensions, suitable borders and subtle shadows.
+
+Use appropriate object-fit and image optimization.
+
+## 3.3 Interactive image popup / lightbox
+
+When visitors click or tap an image, open a professional image viewer popup.
+
+This is a critical requirement.
+
+The popup must:
+
+- Open without navigating away from the homepage.
+- Display the selected image at a large size.
+- Preserve the actual image aspect ratio.
+- Support full-size viewing.
+- Support zoom in.
+- Support zoom out.
+- Support fit-to-screen.
+- Support resetting the zoom level.
+- Support drag-to-pan when zoomed in.
+- Support moving to the previous image.
+- Support moving to the next image.
+- Display the image title.
+- Display the caption where provided.
+- Display other useful metadata where configured.
+- Include a clearly visible close button.
+
+Keyboard controls:
+
+- Escape closes the popup.
+- Left arrow displays the previous image.
+- Right arrow displays the next image.
+- Plus or equals zooms in.
+- Minus zooms out.
+- Zero resets the zoom.
+
+Mobile behavior:
+
+- The popup must fit the device viewport.
+- Support pinch-to-zoom where practical.
+- Support swipe gestures for image navigation.
+- Keep close and navigation controls accessible.
+- Prevent accidental background scrolling while the modal is open.
+
+Accessibility:
+
+- Use an accessible dialog.
+- Manage keyboard focus.
+- Provide descriptive image alternative text.
+- Ensure visible focus states.
+- Return focus to the original image trigger after closing.
+
+When the popup is open, gallery autoplay must pause.
+
+Do not make the popup larger than the viewport or allow it to be clipped by a parent container.
+
+# 4. ADMIN DASHBOARD — COMPLETE VIDEO MANAGEMENT
+
+Create a dedicated administrative management area for homepage media.
+
+Integrate it into the existing admin dashboard navigation.
+
+Suggested navigation:
+
+**Homepage Media**
+- Video Management
+- Gallery Management
+- Media Settings
+
+Do not create a second unrelated admin dashboard.
+
+Reuse the existing authentication system, layout, permissions and design system.
+
+## 4.1 Video management dashboard
+
+Create a professional video management interface.
+
+Display:
+
+- Total videos.
+- Published videos.
+- Unpublished videos.
+- TikTok videos.
+- YouTube videos.
+- Recently added videos.
+
+Provide a searchable, filterable and paginated video management table.
+
+Suggested columns:
+
+| Column | Description |
+|---|---|
+| Thumbnail | Video preview image |
+| Title | Video title |
+| Platform | TikTok / YouTube |
+| Category | Video category |
+| Display order | Carousel ordering |
+| Status | Published / Draft |
+| Date added | Record creation date |
+| Actions | Edit / Preview / Delete |
+
+## 4.2 Add video functionality
+
+Create a professional add-video form.
+
+Fields:
+
+1. Video title.
+2. Video description.
+3. Platform selection:
+   - TikTok
+   - YouTube
+4. Video URL.
+5. Optional custom thumbnail if permitted.
+6. Category.
+7. Display order.
+8. Publication status.
+9. Optional featured status.
+10. Optional publication scheduling.
+
+After the administrator enters a URL:
+
+- Validate it.
+- Detect the provider.
+- Extract the correct video identifier.
+- Generate the appropriate official embed configuration.
+- Display a preview.
+- Allow the administrator to verify the video.
+- Save the video to the database.
+- Confirm successful saving.
+
+Do not accept arbitrary unsafe iframe HTML from administrators.
+
+Do not allow unauthorized administrators to inject scripts or arbitrary embed code.
+
+## 4.3 Edit and delete videos
+
+Administrators must be able to:
+
+- Edit titles.
+- Edit descriptions.
+- Change categories.
+- Replace video URLs.
+- Update thumbnails where supported.
+- Change display order.
+- Publish videos.
+- Unpublish videos.
+- Feature videos.
+- Preview videos.
+- Delete videos with confirmation.
+
+Changes must persist in the database and immediately reflect on the public homepage according to the application's caching strategy.
+
+## 4.4 Video ordering
+
+Provide an intuitive ordering system.
+
+Allow administrators to:
+
+- Drag and drop videos to reorder them.
+- Move videos up or down.
+- Save the new order.
+- Preview the resulting homepage order.
+
+Ensure ordering is consistent across all devices.
+
+# 5. ADMIN DASHBOARD — COMPLETE GALLERY MANAGEMENT
+
+Create a separate Gallery Management interface.
+
+## 5.1 Gallery dashboard
+
+Display:
+
+- Total images.
+- Published images.
+- Unpublished images.
+- Featured images.
+- Available gallery categories.
+
+Provide filters, search and pagination.
+
+Display gallery images in a professionally designed administrative grid.
+
+## 5.2 Upload images
+
+Support:
+
+- Single-image upload.
+- Multiple-image upload.
+- Drag-and-drop upload.
+- Image preview before saving.
+- Upload progress.
+- Upload validation.
+- Upload failure handling.
+
+Accepted image formats should be explicitly configured, for example:
+
+- JPG/JPEG.
+- PNG.
+- WebP.
+
+Use safe server-side validation, reasonable file-size limits and appropriate image-processing rules.
+
+Do not trust filenames or MIME types supplied by the browser.
+
+Prevent unauthorized file uploads and executable files.
+
+## 5.3 Gallery image information
+
+Each gallery record should support:
+
+- Image title.
+- Image description.
+- Alternative text.
+- Caption.
+- Category.
+- Event name where applicable.
+- Event date where applicable.
+- Featured status.
+- Publication status.
+- Display order.
+- Original image.
+- Optimized thumbnail.
+- Image dimensions.
+- Upload date.
+
+## 5.4 Gallery administration operations
+
+Administrators must be able to:
+
+- Upload images.
+- Upload multiple images.
+- Preview images.
+- Edit image information.
+- Change categories.
+- Reorder gallery items.
+- Feature selected images.
+- Publish and unpublish images.
+- Replace images.
+- Delete images after confirmation.
+- Preview the public gallery.
+- Search and filter images.
+
+All actions must update persistent database records.
+
+Deleting an image must handle the associated stored file safely without accidentally deleting unrelated records or files.
+
+## 5.5 Gallery ordering
+
+Provide drag-and-drop ordering.
+
+The administrator's order must be respected by the public homepage.
+
+New image uploads should not unexpectedly overwrite the previously selected order.
+
+# 6. MEDIA SETTINGS — CENTRALIZED ADMIN CONTROL
+
+Create a Media Settings page.
+
+Administrators should be able to configure:
+
+### Video carousel settings
+
+- Enable/disable the video section.
+- Edit section heading.
+- Edit section description.
+- Enable/disable automatic sliding.
+- Configure slide interval.
+- Configure transition speed.
+- Configure pause-on-hover behavior.
+- Configure navigation arrows.
+- Configure pagination indicators.
+- Set the preferred card aspect ratio where appropriate.
+- Configure the maximum number of published videos displayed.
+
+### Gallery settings
+
+- Enable/disable the gallery section.
+- Edit section heading.
+- Edit section description.
+- Enable/disable automatic sliding.
+- Configure slide interval.
+- Configure transition speed.
+- Configure navigation arrows.
+- Configure pagination indicators.
+- Configure desktop card count.
+- Configure tablet card count.
+- Configure mobile card count.
+- Configure image aspect ratio.
+- Configure the number of published gallery images displayed.
+- Set image-viewer behavior where appropriate.
+
+### General settings
+
+- Section visibility.
+- Section order.
+- Background appearance.
+- Theme compatibility.
+- Public display settings.
+- Caching and refresh behavior.
+
+All settings must persist in the database and be reflected on the homepage.
+
+Do not hardcode administrative settings only in frontend component state.
+
+# 7. DATABASE AND BACKEND IMPLEMENTATION
+
+Inspect the existing database technology and use the application's current database architecture.
+
+Do not introduce another database simply for these modules.
+
+Create or update the required database tables and migrations.
+
+Suggested logical entities:
+
+**homepage_videos**
+- id
+- title
+- description
+- platform
+- video_url
+- provider_video_id
+- thumbnail_url
+- category_id
+- display_order
+- is_featured
+- status
+- published_at
+- created_at
+- updated_at
+- created_by
+- updated_by
+
+**homepage_gallery**
+- id
+- title
+- description
+- alt_text
+- caption
+- image_url
+- thumbnail_url
+- category_id
+- event_name
+- event_date
+- display_order
+- is_featured
+- status
+- created_at
+- updated_at
+- uploaded_by
+
+**media_categories**
+- id
+- name
+- description
+- media_type
+- status
+- created_at
+- updated_at
+
+**homepage_media_settings**
+- id
+- section_type
+- heading
+- description
+- is_enabled
+- autoplay_enabled
+- autoplay_interval
+- transition_speed
+- display_limit
+- display_order
+- settings_json
+- updated_at
+- updated_by
+
+These are proposed logical structures. Adapt them to the existing schema, conventions and ORM. Avoid redundant tables or columns.
+
+Implementation requirements:
+
+- Create proper migrations.
+- Add appropriate indexes.
+- Add foreign keys where appropriate.
+- Add validation.
+- Use parameterized queries or safe ORM operations.
+- Protect administrative operations.
+- Use transactions where multiple related changes must succeed together.
+- Implement safe pagination.
+- Implement filtering and sorting.
+- Validate URLs on the server.
+- Return consistent API responses.
+- Protect media uploads.
+- Ensure public API endpoints only expose published content.
+- Do not expose private administrative metadata through public endpoints.
+
+## 7.1 API endpoints
+
+Implement endpoints compatible with the existing API architecture.
+
+Suggested public endpoints:
+
+- GET /api/public/media/videos
+- GET /api/public/media/gallery
+- GET /api/public/media/settings
+
+Suggested administrative endpoints:
+
+- GET /api/admin/media/videos
+- POST /api/admin/media/videos
+- PUT /api/admin/media/videos/:id
+- DELETE /api/admin/media/videos/:id
+
+- GET /api/admin/media/gallery
+- POST /api/admin/media/gallery
+- PUT /api/admin/media/gallery/:id
+- DELETE /api/admin/media/gallery/:id
+
+- PUT /api/admin/media/videos/reorder
+- PUT /api/admin/media/gallery/reorder
+
+- GET /api/admin/media/settings
+- PUT /api/admin/media/settings
+
+These paths are examples. Follow the application's existing route conventions where they differ.
+
+# 8. HOMEPAGE LAYOUT AND VISUAL DESIGN
+
+Maintain the existing Grace Gospel Church identity.
+
+Do not unnecessarily redesign unrelated homepage sections.
+
+Integrate the two new sections naturally into the existing page.
+
+Recommended placement:
+
+1. Existing homepage hero and introductory content.
+2. Existing church information and primary homepage content.
+3. New unified TikTok + YouTube video carousel.
+4. Existing relevant homepage sections.
+5. New church photo gallery carousel.
+6. Existing footer.
+
+Adjust placement to maintain an excellent visual flow without disrupting existing important content.
+
+Design requirements:
+
+- Professional church branding.
+- Clean typography.
+- Balanced whitespace.
+- Consistent section headings.
+- Subtle animations.
+- Consistent card sizes.
+- Modern carousel controls.
+- Strong mobile experience.
+- Proper light and dark mode support.
+- No excessive rounded corners.
+- No visual clutter.
+- No duplicated sections.
+- No awkward empty spaces.
+
+Use the application's existing theme variables and component conventions.
+
+# 9. PERFORMANCE AND USER EXPERIENCE
+
+The homepage must remain fast even with many videos and images.
+
+Implement:
+
+- Lazy loading of video players.
+- Lazy loading of gallery images.
+- Optimized image thumbnails.
+- Appropriate image sizes.
+- Responsive image delivery.
+- Deferred third-party scripts.
+- Avoidance of duplicate embed scripts.
+- Proper loading skeletons.
+- Efficient data fetching.
+- Appropriate caching for public media.
+- Cache invalidation when administrators modify media.
+- Error boundaries or equivalent failure protection.
+- Empty states.
+- Graceful fallback when an external provider is unavailable.
+
+Do not load every external video player immediately on initial homepage load.
+
+Do not allow a slow TikTok or YouTube response to block the entire homepage.
+
+# 10. SECURITY AND ADMINISTRATIVE PERMISSIONS
+
+All media management operations must be protected.
+
+Verify:
+
+- Only authorized administrators can add videos.
+- Only authorized administrators can edit videos.
+- Only authorized administrators can delete videos.
+- Only authorized administrators can upload gallery images.
+- Only authorized administrators can modify media settings.
+- Only published content appears publicly.
+- URLs are validated and restricted to approved provider domains.
+- Arbitrary iframe HTML is not accepted.
+- Uploads cannot execute server-side.
+- File access follows the configured storage permissions.
+- CSRF and authentication protections follow existing application architecture.
+- Audit logs record important administrative changes.
+
+Enforce authorization on the backend, not merely by hiding buttons in the dashboard.
+
+# 11. TESTING AND QUALITY ASSURANCE
+
+You MUST test actual implementations.
+
+## Video functionality tests
+
+- [ ] Add a TikTok video.
+- [ ] Verify the official TikTok embed.
+- [ ] Play the video inside the website where supported.
+- [ ] Add a YouTube video.
+- [ ] Verify the YouTube embed.
+- [ ] Play the video inside the website.
+- [ ] Test mixed TikTok and YouTube videos in the same carousel.
+- [ ] Test automatic sliding.
+- [ ] Test previous and next controls.
+- [ ] Test swipe navigation.
+- [ ] Test pause and resume.
+- [ ] Test invalid URLs.
+- [ ] Test unavailable videos.
+- [ ] Test mobile playback.
+- [ ] Test administrator editing.
+- [ ] Test administrator deletion.
+- [ ] Test ordering persistence.
+- [ ] Test published and unpublished states.
+
+## Gallery functionality tests
+
+- [ ] Upload a single image.
+- [ ] Upload multiple images.
+- [ ] Verify thumbnails.
+- [ ] Verify image optimization.
+- [ ] Open the lightbox.
+- [ ] Close the lightbox.
+- [ ] Zoom in.
+- [ ] Zoom out.
+- [ ] Reset zoom.
+- [ ] Pan when zoomed.
+- [ ] Navigate between images.
+- [ ] Test mobile gestures.
+- [ ] Test keyboard controls.
+- [ ] Test carousel autoplay.
+- [ ] Test pause and resume.
+- [ ] Test image ordering.
+- [ ] Test editing.
+- [ ] Test deletion.
+- [ ] Test unpublished images.
+- [ ] Test invalid uploads.
+
+## Administrative settings tests
+
+- [ ] Change video section heading.
+- [ ] Change gallery heading.
+- [ ] Disable video section.
+- [ ] Re-enable video section.
+- [ ] Disable gallery section.
+- [ ] Re-enable gallery section.
+- [ ] Change autoplay settings.
+- [ ] Change display limits.
+- [ ] Change media ordering.
+- [ ] Refresh the homepage and verify persisted settings.
+
+## Responsive tests
+
+Test the complete experience on:
+
+- [ ] Large desktop.
+- [ ] Standard desktop.
+- [ ] Tablet.
+- [ ] Android mobile.
+- [ ] iPhone-sized mobile.
+- [ ] Narrow mobile screens.
+
+Confirm that BOTH carousels remain single horizontal rows at every supported screen size.
+
+# 12. FINAL IMPLEMENTATION RULES
+
+Follow these mandatory rules throughout implementation.
+
+1. Inspect the existing project before modifying anything.
+2. Preserve all existing working functionality.
+3. Reuse existing authentication and authorization.
+4. Reuse the established database and API architecture.
+5. Do not create duplicate admin dashboards.
+6. Do not create fake video data for production.
+7. Do not simulate media playback.
+8. Do not use static arrays as substitutes for database records.
+9. Do not create frontend-only settings.
+10. Do not hardcode the video or gallery content.
+11. Do not accept arbitrary embed scripts from admin users.
+12. Do not introduce unnecessary package dependencies.
+13. Do not break existing homepage sections.
+14. Do not remove existing features to make room for new ones.
+15. Do not mark features as complete without testing them.
+16. Do not leave broken buttons, placeholder forms or TODO implementations.
+17. Do not expose environment secrets.
+18. Do not claim TikTok LIVE integration unless actual supported functionality has been verified.
+
+When any requirement conflicts with the existing architecture, use the safest compatible implementation and document the decision.
+
+# 13. DELIVERABLES
+
+Complete all implementation work in the existing repository.
+
+At the end, provide:
+
+1. A summary of the homepage enhancements.
+2. A list of new frontend components.
+3. A list of updated frontend components.
+4. A list of backend APIs created or modified.
+5. A list of database changes and migrations.
+6. A list of admin dashboard features implemented.
+7. A list of integrations configured.
+8. A list of automated tests executed.
+9. Results of responsive testing.
+10. Results of actual TikTok and YouTube playback testing.
+11. Results of image upload and lightbox testing.
+12. Any remaining limitations or external dependencies.
+13. Instructions for administrators on how to add, edit, publish and manage videos and gallery images.
+
+# 14. FINAL ACCEPTANCE CRITERIA
+
+The assignment is complete only when all of the following are verified:
+
+- The homepage displays one unified TikTok and YouTube video carousel.
+- TikTok videos use real, supported embedded playback.
+- YouTube videos use real embedded playback.
+- Both providers appear together in the same horizontal row.
+- The video carousel automatically slides and has working user controls.
+- The video carousel remains a single row on desktop, tablet and mobile.
+- The homepage displays a separate photo gallery carousel beneath the video experience.
+- The gallery automatically slides in one horizontal row across devices.
+- Clicking an image opens a professional lightbox.
+- Zoom, reset, pan and image navigation work.
+- Both sections are fully manageable from the existing admin dashboard.
+- All media records persist in the database.
+- Administrative changes immediately or reliably reflect on the public homepage.
+- Publication status and ordering work correctly.
+- Media uploads and URL validation are secure.
+- The existing website remains functional.
+- No major responsive, accessibility, performance or security regressions are introduced.
+
+**FINAL INSTRUCTION:**
+
+Implement the complete solution now. Inspect, develop, integrate, test, debug and verify every feature.
+
+Do not respond with another checklist or a proposal instead of implementation.
+
+Do not stop after creating the UI.
+
+The final result must be a fully operational, professional Grace Gospel Church homepage media experience with genuine video embedding, interactive photo viewing, automated carousels and complete administrative control.
+
+Every feature must be implemented and verified in the actual application before being reported as complete.
