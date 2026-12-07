@@ -1,0 +1,937 @@
+# GRACE GOSPEL CHURCH APP
+# ADVANCED CENTRALIZED CUSTOM CSS & JAVASCRIPT ENGINE
+## Global Application Customization, Secure Code Injection, Live Preview & Instant Publishing
+
+### PROJECT OBJECTIVE
+
+Act as a principal software architect, senior full-stack engineer, cybersecurity engineer, UI/UX specialist and application performance engineer.
+
+Enhance the existing Grace Gospel Church App by implementing a professional, centralized **Custom CSS & JavaScript Management System** inside the existing administration dashboard.
+
+The objective is to allow authorized administrators to customize the appearance and extend approved functionality throughout the entire application without manually editing source-code files or redeploying the application for routine changes.
+
+Administrators must be able to:
+
+1. Write and manage custom CSS.
+2. Write and manage approved custom JavaScript.
+3. Customize the public website globally.
+4. Customize the administration dashboard where authorized.
+5. Apply different styles to individual pages.
+6. Target selected components and sections.
+7. Configure approved third-party scripts and integrations.
+8. Preview changes before publishing.
+9. Publish changes immediately.
+10. Revert to previous versions.
+11. Disable custom code instantly.
+12. Monitor errors and performance impact.
+
+**This must be an actual working implementation connected to the existing backend and database, not a decorative code editor.**
+
+Do not replace the existing application architecture. Extend the existing system professionally.
+
+---
+
+# PART 1 — ADMIN DASHBOARD NAVIGATION
+
+Add a dedicated navigation section to the existing administration dashboard:
+
+**Appearance & Custom Code**
+
+Subsections:
+
+- Global CSS.
+- Custom JavaScript.
+- Page-Specific CSS.
+- Page-Specific JavaScript.
+- Third-Party Integrations.
+- Theme Customization.
+- Code Preview.
+- Version History.
+- Activity & Error Logs.
+- Code Settings.
+
+Integrate these into the current administration layout.
+
+Do not create a separate, disconnected administrative application.
+
+Only authorized users should see and manage these sections.
+
+# PART 2 — PROFESSIONAL CODE EDITOR
+
+Implement a professional in-browser code editor.
+
+Prefer the existing editor infrastructure if available. Otherwise, use a maintained editor such as Monaco Editor or CodeMirror, selecting the option that provides the best balance between functionality, bundle size and maintainability.
+
+## 2.1 CSS editor
+
+Provide:
+
+- Syntax highlighting.
+- CSS autocomplete.
+- Line numbers.
+- Code formatting.
+- Indentation.
+- Error highlighting.
+- Basic linting.
+- Find and replace.
+- Search.
+- Undo and redo.
+- Full-screen editing.
+- Copy and paste.
+- Unsaved changes indicator.
+- Save draft.
+- Preview.
+- Publish.
+- Reset.
+- Version history.
+
+Support modern CSS:
+
+- CSS variables.
+- Flexbox.
+- CSS Grid.
+- Responsive breakpoints.
+- Media queries.
+- Transitions.
+- Animations.
+- Typography.
+- Colors.
+- Backgrounds.
+- Borders.
+- Spacing.
+- Shadows.
+- Layout customization.
+
+## 2.2 JavaScript editor
+
+Provide:
+
+- JavaScript syntax highlighting.
+- Code formatting.
+- Autocomplete.
+- Linting.
+- Syntax error detection.
+- Find and replace.
+- Line numbers.
+- Undo and redo.
+- Save draft.
+- Preview.
+- Publish.
+- Version history.
+- Error reporting.
+
+Use a lightweight editor-loading strategy so that the main website does not download a large code editor bundle unnecessarily.
+
+## 2.3 Code management
+
+Allow administrators to:
+
+- Create code snippets.
+- Rename snippets.
+- Edit snippets.
+- Duplicate snippets.
+- Enable snippets.
+- Disable snippets.
+- Delete snippets.
+- Save drafts.
+- Publish versions.
+- Preview changes.
+- Restore previous versions.
+- Export and import code securely.
+
+Never execute unsaved editor content automatically.
+
+# PART 3 — CENTRALIZED GLOBAL CSS MANAGEMENT
+
+This is one of the primary requirements.
+
+Create a centralized CSS engine allowing administrators to customize the entire application.
+
+## 3.1 Global CSS
+
+Allow authorized administrators to apply CSS across approved application interfaces.
+
+Examples of customizable elements:
+
+- Website header.
+- Navigation.
+- Footer.
+- Homepage.
+- Content pages.
+- Articles.
+- Blog posts.
+- Sermons.
+- Resources.
+- Events.
+- Ministry pages.
+- Contact forms.
+- Inquiry forms.
+- Gallery.
+- Video carousels.
+- Buttons.
+- Cards.
+- Tables.
+- Sidebars.
+- Modals.
+- Forms.
+- Admin dashboard.
+- Login page where authorized.
+- Typography.
+- Spacing.
+- Backgrounds.
+- Borders.
+- Colors.
+- Responsive layouts.
+
+Do not restrict administrators to changing only a few predefined colors.
+
+Allow legitimate custom CSS while preserving application functionality and security boundaries.
+
+## 3.2 CSS scope selection
+
+Provide scope options:
+
+1. Entire public website.
+2. Entire admin dashboard, restricted to the appropriate administrator.
+3. Public and administrative application.
+4. Homepage only.
+5. Sermons and resources.
+6. Articles and posts.
+7. Events.
+8. Ministries.
+9. Contact and inquiry pages.
+10. Individual selected pages.
+11. Specific component groups.
+
+Allow custom URL or route patterns using a safely validated route-matching mechanism.
+
+Prevent style changes from unexpectedly affecting unrelated pages.
+
+## 3.3 CSS variables and theme engine
+
+Create a centralized theme customization system.
+
+Allow editing:
+
+- Primary color.
+- Secondary color.
+- Accent color.
+- Background colors.
+- Text colors.
+- Heading colors.
+- Link colors.
+- Border colors.
+- Button colors.
+- Card backgrounds.
+- Font families.
+- Font sizes.
+- Border radius.
+- Spacing.
+- Shadows.
+- Container widths.
+- Responsive breakpoints where supported.
+
+Use CSS custom properties and integrate them with the existing light and dark theme system.
+
+Custom styles must behave consistently when users switch themes.
+
+## 3.4 CSS safety
+
+Implement CSS parsing and validation.
+
+Protect the application against dangerous or unexpected CSS constructs, including:
+
+- Unapproved external imports.
+- Unsafe external resource references.
+- Malicious URL-based data extraction.
+- Excessively expensive selectors.
+- Extremely expensive animations.
+- Unintended full-screen overlays.
+- CSS that hides essential application controls.
+- CSS that unintentionally breaks dialogs and forms.
+
+Use a maintained CSS parser rather than attempting to secure CSS through regular expressions alone.
+
+Where practical, provide scoped styling using stable application-owned selectors and extension classes.
+
+Never rely on CSS to enforce security or authorization.
+
+# PART 4 — ADVANCED JAVASCRIPT MANAGEMENT
+
+Allow administrators to extend application behavior using JavaScript under a carefully controlled security architecture.
+
+This is a high-privilege capability.
+
+## 4.1 JavaScript use cases
+
+Support approved customization and extensions such as:
+
+- Custom interface enhancements.
+- Third-party analytics.
+- Approved tracking integrations.
+- Consent-aware marketing integrations.
+- Approved chat widgets.
+- Accessibility enhancements.
+- Additional public website widgets.
+- Approved external service integrations.
+- Non-sensitive user interface enhancements.
+- Custom behavior through documented application extension points.
+
+## 4.2 JavaScript execution modes
+
+Implement three distinct execution modes.
+
+### MODE A — Isolated custom extensions
+
+This should be the default execution mode.
+
+Run custom JavaScript inside a sandboxed environment that does not automatically inherit the main application's authentication cookies, local storage, database access or JavaScript execution privileges.
+
+Use a sandboxed iframe or another well-maintained isolation architecture.
+
+Expose a limited, documented communication interface so approved extensions can request permitted operations.
+
+Only allow specific operations through an explicit message bridge.
+
+Validate every message.
+
+Restrict message origins.
+
+Never expose:
+
+- Authentication tokens.
+- Session secrets.
+- Passwords.
+- Private member information.
+- Database credentials.
+- Administrative credentials.
+- Sensitive browser storage.
+- Unrestricted backend APIs.
+
+Do not allow a sandboxed script to escape into the main application through unrestricted DOM manipulation or messaging.
+
+### MODE B — Approved third-party scripts
+
+Provide a dedicated integration manager for trusted services.
+
+Examples:
+
+- Analytics providers.
+- Consent management platforms.
+- Approved chat providers.
+- Approved advertising or marketing services.
+- Other authorized external integrations.
+
+Features:
+
+- Script URL.
+- Provider name.
+- Purpose.
+- Allowed domains.
+- Placement.
+- Loading strategy.
+- Consent requirements.
+- Enable/disable setting.
+- Optional integrity verification.
+- Administrative description.
+
+Only allow approved providers and validated script origins.
+
+Use asynchronous or deferred script loading where appropriate.
+
+Use Subresource Integrity when compatible with the provider's resources and update process.
+
+Do not allow unauthorized third-party scripts to execute automatically.
+
+### MODE C — Trusted first-party JavaScript
+
+For exceptionally privileged administrators, provide an explicitly separate trusted-code capability for first-party code that genuinely requires integration with the main application.
+
+This mode must be disabled by default.
+
+Treat it as equivalent to granting privileged application deployment access.
+
+Requirements:
+
+- Super-administrator permission.
+- Multi-factor authentication where available.
+- Reauthentication before publishing.
+- Explicit security warning.
+- Code review or approval workflow.
+- Staging preview.
+- Versioned deployment.
+- Audit logs.
+- Immediate disable switch.
+- Emergency rollback.
+- Backup of the previous working version.
+- Strict publication controls.
+
+Never make this mode available to ordinary editors or general content managers.
+
+Do not falsely describe arbitrary same-origin JavaScript execution as sandboxed.
+
+If the application cannot safely support the required trusted-code execution architecture, retain isolated extensions and approved integrations rather than weakening the application security model.
+
+# PART 5 — APPLICATION EXTENSION API
+
+Create a documented extension interface for approved JavaScript functionality.
+
+Prefer stable, explicit extension points instead of relying on fragile DOM selectors or unrestricted access to internal React components.
+
+Potential supported extension points:
+
+- Public page lifecycle events.
+- Approved widget mounting.
+- Header and footer extension slots.
+- Public content enhancement.
+- Approved analytics events.
+- UI notifications.
+- Approved external links.
+- Consent-aware tracking.
+
+Use a strictly permissioned communication bridge.
+
+Each available operation must have:
+
+- Defined input schema.
+- Defined output.
+- Permission requirement.
+- Error handling.
+- Origin validation.
+- Resource limits.
+
+Do not expose internal implementation details unnecessarily.
+
+Do not expose authentication state or sensitive user information to ordinary extensions.
+
+Document the extension API for developers and administrators.
+
+# PART 6 — PAGE-SPECIFIC CODE MANAGEMENT
+
+Allow administrators to target custom code to selected pages.
+
+Examples:
+
+- Homepage CSS.
+- Sermons page CSS.
+- Individual sermon page CSS.
+- Resources page CSS.
+- Article CSS.
+- Event detail page CSS.
+- Contact page CSS.
+- Ministry page CSS.
+- Custom admin page styling where authorized.
+
+For each snippet, support:
+
+- Snippet name.
+- Description.
+- Code type.
+- Execution mode.
+- Scope.
+- Route or page selection.
+- Loading position.
+- Priority.
+- Status.
+- Publication version.
+- Created by.
+- Updated by.
+- Publication date.
+
+Ensure page-specific code is loaded only where required.
+
+Do not load every page's JavaScript across the entire website.
+
+# PART 7 — IMMEDIATE PUBLISHING AND LIVE EFFECTS
+
+Implement a professional publish mechanism.
+
+When an authorized administrator publishes CSS or an approved extension:
+
+1. Validate the configuration.
+2. Validate the code according to its execution mode.
+3. Save the new version in the database.
+4. Record the publishing administrator.
+5. Create an immutable version record.
+6. Invalidate relevant caches.
+7. Update the active code configuration.
+8. Notify active sessions where supported.
+9. Apply the new code without requiring a full application rebuild or routine redeployment.
+10. Report any execution or loading failure.
+
+## 7.1 Immediate CSS updates
+
+Serve published CSS using versioned, cacheable stylesheets.
+
+Ensure:
+
+- The latest version is loaded.
+- Stale styles are invalidated.
+- Duplicate stylesheets are prevented.
+- Previous styles can be restored.
+- Failed updates can be rolled back.
+
+## 7.2 JavaScript updates
+
+Apply JavaScript updates according to the configured execution mode.
+
+For isolated extensions:
+
+- Reload or replace the relevant sandbox safely.
+- Terminate obsolete instances.
+- Prevent duplicate extensions.
+- Preserve page functionality.
+
+For approved integrations:
+
+- Load the new approved configuration.
+- Avoid duplicate scripts.
+- Respect consent requirements.
+- Handle provider errors.
+
+For trusted first-party extensions:
+
+- Require the appropriate privileged publication process.
+- Roll back automatically if a release causes critical failures where technically feasible.
+
+Never promise that arbitrary code changes will instantly update every existing browser session. Implement a reliable live-refresh mechanism for active sessions and normal configuration refresh on subsequent navigation.
+
+# PART 8 — LIVE PREVIEW AND STAGING
+
+Create a dedicated preview experience.
+
+Administrators must be able to:
+
+- Preview unsaved CSS.
+- Preview unsaved isolated JavaScript.
+- Preview page-specific changes.
+- Preview desktop.
+- Preview tablet.
+- Preview mobile.
+- Compare published and draft versions.
+- Cancel previews.
+- Restore the current production version.
+
+Draft code must never become publicly active merely because it is being previewed.
+
+Do not allow preview mode to compromise production data or authentication.
+
+Provide a staging environment or isolated preview surface where necessary.
+
+# PART 9 — VERSION HISTORY AND INSTANT ROLLBACK
+
+Implement immutable version history.
+
+Track:
+
+- Snippet identifier.
+- Version number.
+- Code type.
+- Previous content.
+- New content.
+- Administrator.
+- Timestamp.
+- Publication status.
+- Code validation result.
+- Execution result.
+- Rollback information.
+
+Allow authorized administrators to:
+
+- View previous versions.
+- Compare versions.
+- Restore an earlier version.
+- Disable a broken snippet.
+- Roll back the latest publication.
+- View who changed what.
+
+Never overwrite historical versions.
+
+A failed publication must not destroy the previous working configuration.
+
+# PART 10 — CUSTOM CODE DATABASE AND BACKEND
+
+Use the application's existing database.
+
+Do not introduce another database.
+
+Implement an appropriate schema.
+
+Suggested logical entities:
+
+**custom_code_snippets**
+
+- id
+- name
+- description
+- code_type
+- execution_mode
+- scope
+- route_patterns
+- placement
+- priority
+- status
+- active_version_id
+- created_by
+- updated_by
+- created_at
+- updated_at
+
+**custom_code_versions**
+
+- id
+- snippet_id
+- version_number
+- code_content
+- validation_status
+- publication_status
+- created_by
+- created_at
+- published_at
+
+**custom_code_audit_logs**
+
+- id
+- snippet_id
+- action
+- actor_id
+- previous_version_id
+- new_version_id
+- execution_mode
+- result
+- created_at
+
+**custom_code_integrations**
+
+- id
+- provider_name
+- script_url
+- approved_domains
+- loading_strategy
+- consent_category
+- integrity_hash
+- status
+- created_by
+- updated_at
+
+These are proposed logical structures. Adapt to the existing schema and avoid redundant tables.
+
+Implement:
+
+- Database migrations.
+- Foreign keys.
+- Indexes.
+- Validation.
+- Transaction handling.
+- Role checks.
+- Version management.
+- Cache invalidation.
+- Audit events.
+
+All administrative changes must persist after server restart.
+
+# PART 11 — SECURITY POLICY AND CONTENT SECURITY POLICY
+
+Implement a deliberate Content Security Policy.
+
+Do not weaken security merely to make custom scripts work.
+
+Requirements:
+
+- Avoid unsafe-inline where possible.
+- Avoid unsafe-eval.
+- Use nonce or hash-based policies where appropriate.
+- Limit script sources.
+- Limit connection sources.
+- Limit frame sources.
+- Control image sources.
+- Control font sources.
+- Restrict object sources.
+- Define appropriate frame ancestors.
+- Restrict base URI.
+- Enforce approved resource origins.
+
+The CSP configuration must explicitly reflect the approved integrations.
+
+Test the real deployed application under the resulting policy.
+
+Do not add unrestricted wildcards such as allowing scripts from every external origin.
+
+Custom code configuration must not become an easy mechanism for bypassing the application's security policy.
+
+# PART 12 — PERFORMANCE ENGINEERING
+
+Performance is a mandatory part of this implementation.
+
+Custom code must not significantly slow down the existing website.
+
+Implement:
+
+- Lazy loading of editors.
+- Deferred execution where appropriate.
+- Async loading of independent third-party scripts.
+- Route-specific loading.
+- Duplicate script detection.
+- Duplicate stylesheet detection.
+- Script execution timeouts.
+- Resource limits for extensions.
+- Error isolation.
+- Memory cleanup.
+- Extension lifecycle management.
+- Cache management.
+- Versioned CSS delivery.
+- Efficient database queries.
+
+Do not load the code editor on public pages.
+
+Do not load all JavaScript snippets globally when they are only needed on one page.
+
+Do not load non-essential integrations until consent requirements are satisfied.
+
+Provide configurable execution budgets.
+
+Measure actual performance before and after introducing custom code.
+
+Use appropriate Core Web Vitals targets:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+These are performance targets, not guarantees.
+
+Record actual measurements and distinguish laboratory measurements from field data.
+
+If an extension exceeds its allowed limits, disable or isolate it without crashing the main application.
+
+# PART 13 — ADMINISTRATOR PERMISSIONS
+
+Implement role-based code management.
+
+Suggested permissions:
+
+**Super Administrator**
+- Manage global CSS.
+- Manage admin CSS.
+- Manage isolated JavaScript.
+- Manage approved integrations.
+- Publish approved code.
+- Manage trusted first-party code.
+- Approve privileged changes.
+- Roll back.
+- Disable code.
+- View all logs.
+
+**Developer / Technical Administrator**
+- Create snippets.
+- Edit drafts.
+- Preview changes.
+- Submit changes for approval.
+- Manage approved integrations according to assigned permissions.
+
+**Content Administrator**
+- Manage permitted theme settings.
+- Cannot publish JavaScript.
+- Cannot execute trusted code.
+- Cannot change security policies.
+
+**Editor**
+- No access to privileged code management unless explicitly granted.
+
+Enforce every permission through the backend.
+
+Do not rely only on hiding dashboard navigation elements.
+
+# PART 14 — CODE QUALITY AND ERROR MONITORING
+
+Implement a monitoring interface displaying:
+
+- Active snippets.
+- Disabled snippets.
+- Published CSS versions.
+- Published JavaScript extensions.
+- Integration status.
+- Validation errors.
+- Runtime errors.
+- Loading failures.
+- Execution duration where measurable.
+- Latest changes.
+- Recent publications.
+
+For JavaScript:
+
+- Capture relevant sandbox errors.
+- Capture extension loading failures.
+- Record timeout events.
+- Avoid logging private data.
+- Avoid exposing sensitive stack traces to ordinary administrators.
+
+Provide an emergency control:
+
+**DISABLE ALL CUSTOM CODE**
+
+This must disable custom CSS, sandboxed extensions and approved third-party scripts without affecting the underlying church application.
+
+A separate controlled action should be required to disable the application’s trusted first-party code.
+
+The emergency control must never require editing source files manually.
+
+# PART 15 — EXPORT, IMPORT AND BACKUP
+
+Allow authorized administrators to:
+
+- Export snippets.
+- Export version history where permitted.
+- Import valid CSS.
+- Import approved isolated JavaScript.
+- Import integration configurations without exposing secrets.
+
+Validate all imported content.
+
+Do not execute imported scripts during import.
+
+Do not import secrets or credentials through untrusted archives.
+
+Maintain backups of active configurations.
+
+# PART 16 — TESTING AND ACCEPTANCE
+
+Execute real tests against the existing application.
+
+## CSS tests
+
+- Add global CSS.
+- Preview it.
+- Save a draft.
+- Publish it.
+- Verify homepage changes.
+- Verify interior page changes.
+- Verify theme consistency.
+- Verify page-specific CSS.
+- Disable CSS.
+- Restore previous version.
+- Refresh browser.
+- Restart server.
+- Verify persistence.
+
+## JavaScript tests
+
+- Create an isolated extension.
+- Validate syntax.
+- Preview in the sandbox.
+- Publish.
+- Verify the extension works through the approved bridge.
+- Attempt unauthorized parent-window access.
+- Attempt access to protected browser storage.
+- Attempt unauthorized API access.
+- Verify isolation.
+- Disable the extension.
+- Verify termination and cleanup.
+- Verify no duplicate loading.
+- Verify errors do not crash the main application.
+
+## Integration tests
+
+- Configure approved external script.
+- Validate its domain.
+- Enable it.
+- Verify correct loading.
+- Test consent behavior.
+- Disable it.
+- Verify removal or deactivation.
+- Test unavailable provider.
+- Verify graceful failure.
+
+## Admin tests
+
+- Test every role.
+- Test unauthorized publishing.
+- Test unauthorized code editing.
+- Test version history.
+- Test rollback.
+- Test emergency disable.
+- Test audit logging.
+
+## Performance tests
+
+Compare before-and-after:
+
+- Homepage load.
+- Public page navigation.
+- Admin dashboard load.
+- JavaScript execution.
+- CSS loading.
+- External script loading.
+- Main thread blocking.
+- Memory use.
+- Core Web Vitals.
+
+Confirm that the editor and code manager do not unnecessarily affect public page loading.
+
+# PART 17 — FINAL ACCEPTANCE REQUIREMENTS
+
+The implementation is complete only when:
+
+1. Administrators have a functioning CSS editor.
+2. Administrators can customize the entire approved application.
+3. Page-specific CSS works.
+4. Theme variables work.
+5. Custom CSS can be previewed.
+6. Custom CSS can be published immediately.
+7. CSS persists in the database.
+8. JavaScript management supports approved isolated extensions.
+9. Approved third-party integrations work.
+10. Privileged trusted JavaScript is separately controlled.
+11. Published changes are reflected without a routine redeployment.
+12. Version history works.
+13. Rollback works.
+14. Permissions are enforced server-side.
+15. Audit logs work.
+16. Emergency code disabling works.
+17. CSP is correctly configured.
+18. The public application remains functional.
+19. Performance is measured and remains within acceptable budgets.
+20. No critical security vulnerability is introduced.
+
+# PART 18 — FINAL IMPLEMENTATION RULES
+
+1. Work directly in the existing Grace Gospel Church repository.
+2. Preserve existing functionality.
+3. Do not create a disconnected code editor.
+4. Do not create a duplicate admin dashboard.
+5. Do not make code settings frontend-only.
+6. Do not use localStorage as the authoritative configuration store.
+7. Do not execute arbitrary JavaScript in the main application by default.
+8. Do not expose authentication tokens to extensions.
+9. Do not weaken CSP for convenience.
+10. Do not allow unrestricted third-party script origins.
+11. Do not allow ordinary editors to publish privileged JavaScript.
+12. Do not leave non-functional controls.
+13. Do not silently swallow extension errors.
+14. Do not introduce unnecessary heavy dependencies.
+15. Do not compromise application performance.
+16. Do not mark features as complete without testing them.
+
+# FINAL COMMAND — IMPLEMENT THE CENTRALIZED CUSTOM CODE ENGINE NOW
+
+Inspect the existing application architecture and implement this feature directly into the current Grace Gospel Church administration dashboard.
+
+Build the CSS management engine, approved JavaScript extension system, third-party integration manager, live preview, immediate publishing, page-specific targeting, version history, rollback, security enforcement, performance controls and administrative permissions.
+
+Ensure the entire system is connected to the existing backend and database.
+
+Do not merely build an editor.
+
+Do not merely save code into the database.
+
+Actually integrate published styles and approved extensions into the application runtime.
+
+Test every security boundary.
+
+Measure the performance impact.
+
+Demonstrate that changes take effect without routine redeployment and that the application remains stable.
+
+The final result must be a professional, centralized, secure and maintainable application customization system that provides administrators with extensive customization capabilities without sacrificing the security, performance or reliability of Grace Gospel Church.
+
+EXECUTE THE IMPLEMENTATION NOW.
