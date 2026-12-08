@@ -1,0 +1,894 @@
+# GRACE GOSPEL CHURCH APP — COMPLETE AUTHENTICATION, MEMBERSHIP, COMMUNITY, CATEGORY MANAGEMENT & RBAC PRODUCTION READINESS ENHANCEMENT
+
+## YOUR ROLE
+
+Act as a Senior Full-Stack Software Engineer, System Architect, Cybersecurity Engineer, Database Engineer, and QA Automation Engineer.
+
+Your task is to systematically inspect, enhance, fix, test, and production-harden the existing Grace Gospel Church Application.
+
+**IMPORTANT:** Work with the existing application, architecture, technologies, database, design system, and implemented features. Do not unnecessarily rebuild the application, remove existing functionality, introduce duplicate modules, or replace working implementations without a technical reason.
+
+The objective is to make the entire application genuinely functional, secure, responsive, fast, and production-ready.
+
+Do not just describe improvements or add placeholder interfaces. Implement the actual frontend, backend, database operations, authentication flows, permissions, validations, real-time functionality, and user workflows.
+
+---
+
+# 1. AUTHENTICATION & SIGN-IN SYSTEM
+
+Perform a complete audit and enhancement of the authentication system.
+
+### 1.1 Public user registration
+
+Ensure visitors can:
+
+- Create an account using the registration form.
+- Provide their name, email, phone number, password, and other required information.
+- Receive appropriate validation errors.
+- Register without duplicate accounts.
+- Receive confirmation or verification instructions where email verification is implemented.
+- Sign in successfully after completing the required registration steps.
+- Recover forgotten passwords securely.
+- Reset passwords using secure, time-limited tokens.
+- Sign out successfully.
+- Maintain secure sessions across page refreshes.
+- Access the appropriate public features after authentication.
+
+Ensure registration actually creates a valid database record and is not simply a frontend simulation.
+
+### 1.2 Login functionality
+
+Verify that:
+
+- Login works with valid credentials.
+- Invalid credentials produce appropriate error messages.
+- Account status is checked before granting access.
+- Disabled, suspended, pending, or blocked accounts are handled correctly.
+- Users are redirected to the correct page after authentication.
+- Session expiration is handled properly.
+- Protected pages cannot be accessed by unauthenticated users.
+- Users cannot impersonate another account by manipulating client-side data.
+- Logout invalidates the session appropriately.
+
+### 1.3 Sign in to post
+
+This functionality is mandatory.
+
+Ensure that visitors who attempt to:
+
+- Create a discussion.
+- Comment on a post.
+- Reply to a comment.
+- Like or react to a discussion.
+- Participate in community conversations.
+- Send messages where authentication is required.
+
+Are appropriately prompted to sign in or register.
+
+After successful authentication, return the user to their original intended action or page where appropriate.
+
+Do not lose the user's navigation context.
+
+Implement server-side authentication checks for every protected action. Hiding buttons from unauthenticated visitors is not sufficient security.
+
+---
+
+# 2. CHURCH MEMBERSHIP REGISTRATION & MEMBER LOGIN
+
+Membership registration must be properly integrated with the authentication system.
+
+Do not confuse ordinary account registration with formal church membership registration.
+
+Implement and verify the following workflows:
+
+### 2.1 Membership registration
+
+Provide a functional membership registration process that collects the necessary information, such as:
+
+- Full name.
+- Email address.
+- Phone number.
+- Gender, where required.
+- Date of birth, where required.
+- Address or location.
+- Membership registration details.
+- Relevant ministry or department interests.
+- Other church-approved membership information.
+
+The form must have proper validation, duplicate detection, loading states, success messages, and failure handling.
+
+### 2.2 Membership application management
+
+Provide the appropriate membership statuses:
+
+- Pending.
+- Approved.
+- Rejected.
+- Suspended.
+- Active.
+- Inactive.
+
+Authorized church administrators should be able to:
+
+- Review applications.
+- Approve applications.
+- Reject applications with an appropriate reason.
+- Update member information.
+- Suspend or reactivate membership.
+- View membership history.
+- Search, filter, and export membership records where authorized.
+
+### 2.3 Member account login
+
+Ensure approved members can authenticate using their registered accounts.
+
+Membership approval must not result in duplicate accounts.
+
+A person who already has a normal user account should be able to associate an approved membership with that existing account through a secure, verified process.
+
+Enforce the appropriate access rules for pending, approved, suspended, and inactive members.
+
+### 2.4 Account and membership synchronization
+
+Ensure user accounts and membership records have a clear, reliable relationship.
+
+When a member's profile or membership information changes, relevant sections of the application should reflect the updated information without creating inconsistent or duplicate records.
+
+---
+
+# 3. CENTRALIZED DYNAMIC CATEGORY MANAGEMENT
+
+Implement a professional category management system accessible to authorized administrators through the dashboard.
+
+The objective is to make all content categories dynamically manageable instead of hardcoding category options throughout the application.
+
+### 3.1 Categories to support
+
+Implement category management for all applicable content areas, including:
+
+- Sermons.
+- Sermon series.
+- Audio teachings.
+- Video teachings.
+- Photo galleries.
+- Media galleries.
+- Church events.
+- Announcements.
+- Ministries.
+- Departments.
+- Community discussions, where categorization is supported.
+- Other applicable content modules.
+
+Inspect the entire application and identify every existing category-based module.
+
+Do not create unnecessary duplicate category systems when a centralized category model can safely support multiple content types.
+
+### 3.2 Category administration
+
+Administrators with appropriate permissions should be able to:
+
+- Create categories.
+- Edit category names.
+- Edit descriptions.
+- Upload or change category images where applicable.
+- Activate and deactivate categories.
+- Search categories.
+- Filter categories.
+- View the number of records using each category.
+- View category usage.
+- Add new categories without modifying source code.
+
+Category creation and editing must immediately reflect in the relevant forms and public-facing sections.
+
+### 3.3 Category deletion rules
+
+Implement strict category deletion protection.
+
+**Rule A: Categories with zero associated records**
+
+- Allow deletion.
+- Display a confirmation dialog.
+- Remove the category safely.
+- Refresh the category list.
+
+**Rule B: Categories currently in use**
+
+- Prevent deletion.
+- Display a clear warning explaining that the category is currently in use.
+- Show the number of associated records.
+- Provide an option to edit the category.
+- Provide an option to move the associated content to another valid category before deletion.
+
+Never allow an administrator to accidentally delete a category that is being used by existing content.
+
+Enforce these restrictions on the backend and at the database level wherever appropriate. Do not depend exclusively on frontend validation.
+
+### 3.4 Category modification and synchronization
+
+When an administrator modifies a category:
+
+- Reflect the new category information in all relevant dashboard views.
+- Reflect the changes in public-facing content.
+- Update category labels and filters.
+- Preserve relationships with existing records.
+- Keep category counts accurate.
+- Avoid duplicate categories.
+- Maintain the integrity of existing content.
+
+For categories associated with different content types, enforce appropriate category-type compatibility.
+
+### 3.5 Category consistency
+
+Create a centralized reusable category-management implementation.
+
+All relevant content forms must retrieve categories from the database or the application's existing authoritative data layer.
+
+Never hardcode category dropdown options where dynamic administration is required.
+
+Handle empty categories, inactive categories, deleted categories, and loading failures gracefully.
+
+---
+
+# 4. LIVE CHAT — PRODUCTION-READY REAL-TIME COMMUNICATION
+
+Perform a complete technical audit of the live chat functionality.
+
+Determine whether the application uses WebSockets, Socket.IO, or another real-time communication implementation.
+
+Improve the existing architecture rather than introducing unnecessary competing implementations.
+
+### 4.1 Core live chat functionality
+
+Verify that authorized users can:
+
+- Send messages.
+- Receive messages in real time.
+- See new messages without refreshing the page.
+- View conversation history.
+- See timestamps.
+- See sender information.
+- Navigate between conversations.
+- Handle message loading and delivery states.
+- Receive appropriate notifications.
+- View unread message counts.
+- Search conversations where implemented.
+- Handle offline connections and reconnect automatically.
+- Load previous messages using pagination or another efficient strategy.
+
+Do not use fake real-time behavior or simulated messages.
+
+### 4.2 Message management
+
+Implement appropriate functionality for:
+
+- Editing messages, with clear edit indicators.
+- Deleting messages according to authorized rules.
+- Replying to messages.
+- Emoji reactions.
+- Image and file attachments where supported.
+- Message reporting.
+- Blocking or muting users where appropriate.
+- Conversation management.
+
+Enforce authorization on every message operation.
+
+Users must not be able to edit or delete other users' messages unless they have an explicitly authorized moderation or administration permission.
+
+### 4.3 Chat security
+
+Implement:
+
+- Authenticated WebSocket connections.
+- Server-side authorization for conversations.
+- Secure conversation membership verification.
+- Input validation.
+- Output encoding and XSS protection.
+- Attachment type and size validation.
+- Upload security.
+- Rate limiting.
+- Abuse prevention.
+- Message spam protection.
+- Secure session handling.
+- Protection against unauthorized room subscriptions.
+- Secure connection handling.
+- Appropriate audit logging.
+
+Ensure that users cannot access private conversations by changing conversation IDs or manipulating requests.
+
+### 4.4 Chat performance
+
+Optimize:
+
+- Message pagination.
+- Database queries.
+- WebSocket event handling.
+- Connection management.
+- Message loading.
+- Reconnection behavior.
+- Unread message calculations.
+- Attachment loading.
+
+Avoid loading an entire conversation history unnecessarily.
+
+Ensure the chat system works properly on desktop, tablet, and mobile.
+
+### 4.5 Chat reliability
+
+Test:
+
+- Two or more users communicating simultaneously.
+- Users disconnecting and reconnecting.
+- Multiple browser tabs.
+- Expired sessions.
+- Unauthorized message attempts.
+- Invalid payloads.
+- Duplicate event handling.
+- Server restart and reconnection.
+- Message persistence after refreshing the browser.
+
+Messages must be saved successfully before the system reports them as delivered or persisted.
+
+---
+
+# 5. PUBLIC COMMUNITY DISCUSSION PLATFORM
+
+Make the community discussion functionality a complete, professionally implemented public engagement platform.
+
+### 5.1 Discussion creation
+
+Authenticated and authorized users should be able to:
+
+- Create discussions.
+- Enter titles and descriptions.
+- Select categories where supported.
+- Attach images where supported.
+- Preview content before publishing.
+- Edit their own discussions.
+- Delete their own discussions according to policy.
+- View their discussion history.
+
+Apply appropriate text validation, media validation, upload limits, and content moderation.
+
+### 5.2 Discussion engagement
+
+Implement:
+
+- Comments.
+- Nested replies.
+- Likes.
+- Emoji reactions.
+- Comment editing.
+- Comment deletion.
+- Discussion sharing.
+- View counts where appropriate.
+- Timestamps.
+- User profile information.
+- Discussion categories.
+- Search.
+- Sorting.
+- Pagination or efficient infinite scrolling.
+- Notifications for relevant interactions.
+
+Prevent duplicate reactions and enforce all restrictions server-side.
+
+### 5.3 Community moderation
+
+Provide authorized moderators with the ability to:
+
+- Review reported discussions.
+- Review reported comments.
+- Hide inappropriate content.
+- Remove content.
+- Warn users.
+- Suspend participation where authorized.
+- Record moderation actions.
+- View moderation history.
+
+Provide clear reporting workflows and appropriate confirmation messages.
+
+### 5.4 Public and member permissions
+
+Visitors may view publicly available discussions according to the church's settings.
+
+Posting, commenting, reacting, and other interactive operations must require appropriate authentication and permissions.
+
+Moderation and administrative capabilities must be restricted to authorized roles.
+
+---
+
+# 6. PROFESSIONAL USER MANAGEMENT DASHBOARD
+
+Audit and enhance the complete user management module.
+
+The system must provide administrators with reliable control over accounts, roles, permissions, and account status.
+
+### 6.1 User management features
+
+Authorized administrators should be able to:
+
+- View all registered users.
+- Search users by name, email, or phone number.
+- Filter users by role.
+- Filter users by account status.
+- View individual user details.
+- Edit appropriate user information.
+- Assign roles.
+- Modify permissions.
+- Activate or deactivate accounts.
+- Suspend or restore accounts.
+- View membership associations.
+- View account activity and audit history.
+- Reset access through secure administrative workflows.
+
+Prevent unauthorized deletion of important records. Prefer deactivation or soft deletion where historical integrity is necessary.
+
+### 6.2 User roles
+
+Establish a clearly defined role hierarchy based on the actual responsibilities of the church.
+
+Include appropriate roles such as:
+
+- Super Administrator.
+- Church Administrator.
+- Pastor / Church Leadership.
+- Ministry Leader.
+- Department Leader.
+- Moderator.
+- Registered Member.
+- General User.
+
+The roles should be configurable according to the application's existing structure.
+
+Do not automatically grant administrative privileges merely because someone registers as a member.
+
+### 6.3 Default role permissions
+
+Every role should receive an appropriate default permission set.
+
+For example:
+
+**General User**
+- Access public church information.
+- View public sermons and media.
+- View public events.
+- View public announcements.
+- Register or sign in.
+- Access features permitted to authenticated users.
+
+**Registered Member**
+- Receive the general user permissions.
+- Access member-specific sections.
+- Manage permitted member profile information.
+- Participate in authorized church activities.
+- Access discussions and chat according to membership and platform policies.
+
+**Moderator**
+- Receive applicable public and member permissions.
+- Moderate discussions and comments.
+- Review user reports.
+- Perform authorized community moderation.
+
+**Ministry / Department Leader**
+- Receive applicable general and member permissions.
+- Access their authorized ministry or department information.
+- Manage specifically assigned activities and content.
+
+**Church Administrator**
+- Manage authorized operational modules.
+- Manage permitted content, members, events, and other church information.
+- Access administrative tools according to assigned permissions.
+
+**Super Administrator**
+- Have full system-level administrative control.
+- Manage roles and permission definitions.
+- Assign or revoke permissions.
+- Configure administrative access.
+- Access system-wide management functions.
+
+These are baseline examples. Inspect actual application modules and define granular permissions for every sensitive operation.
+
+### 6.4 Dynamic role and permission management
+
+Implement a professional permission management interface.
+
+The Super Administrator should be able to:
+
+- Create roles where appropriate.
+- Edit role names and descriptions.
+- Assign permissions.
+- Remove permissions.
+- Define default role permissions.
+- Assign roles to users.
+- Configure additional access when necessary.
+- Review permissions granted to each user.
+
+Use toggle controls for individual permissions.
+
+Organize permissions by module.
+
+For example:
+
+| Module | Example permissions |
+|---|---|
+| Dashboard | View dashboard |
+| Users | View, create, edit, suspend, assign roles |
+| Membership | View, approve, reject, edit |
+| Sermons | View, create, edit, delete, publish |
+| Categories | View, create, edit, delete |
+| Galleries | View, upload, edit, delete |
+| Events | View, create, edit, delete |
+| Discussions | View, create, edit, delete |
+| Moderation | Review, hide, report, suspend |
+| Live Chat | Access, moderate, manage |
+| Notifications | View, create, manage |
+| Settings | View, configure, update |
+| Reports | View, generate, export |
+
+The actual permissions must reflect the application's existing modules.
+
+### 6.5 Default permissions and additional access
+
+This is especially important:
+
+Every user assigned a role must automatically receive that role's default permissions.
+
+The Super Administrator must be able to grant additional permissions when necessary without having to create an entirely new role.
+
+Support the appropriate combination of:
+
+- Role-based default permissions.
+- Additional user-specific permissions.
+- Explicitly restricted permissions where needed.
+
+Clearly show inherited permissions and individually assigned permissions in the user management interface.
+
+When a user's role changes, permissions must be recalculated correctly.
+
+Prevent permission escalation through client-side manipulation.
+
+### 6.6 Permission revocation
+
+When a permission is removed:
+
+- Immediately prevent subsequent unauthorized operations.
+- Update the effective permissions.
+- Invalidate or refresh cached permission information.
+- Revalidate active sessions or relevant WebSocket subscriptions.
+- Record the administrative change.
+
+Do not allow previously granted permissions to remain active indefinitely because of stale frontend state or server-side caching.
+
+---
+
+# 7. COMPLETE RBAC SECURITY ARCHITECTURE
+
+Implement Role-Based Access Control consistently across the entire application.
+
+Frontend visibility controls must never be treated as the actual security boundary.
+
+### Backend enforcement
+
+Every protected API endpoint must validate:
+
+1. Whether the user is authenticated.
+2. Whether the account is active.
+3. Whether the account satisfies the relevant membership requirements.
+4. Whether the assigned role grants the required permission.
+5. Whether the user has any applicable additional or restricted permissions.
+6. Whether the requested resource belongs to the user's permitted scope.
+
+### Frontend enforcement
+
+Implement:
+
+- Protected routes.
+- Permission-aware navigation.
+- Permission-aware dashboard menus.
+- Conditional action buttons.
+- Permission-aware forms.
+- Appropriate unauthorized and forbidden pages.
+- Dynamic dashboard access based on effective permissions.
+
+Do not show administrative menus or controls to users who do not have permission to use them.
+
+Even when a user manually enters an administrative URL, the system must enforce authorization.
+
+### Database architecture
+
+Inspect the current database structure and implement or correct the necessary relationships for:
+
+- Users.
+- Roles.
+- Permissions.
+- Role-permission assignments.
+- User-role assignments.
+- Additional user permissions.
+- Restricted permissions, if supported.
+- Membership records.
+- Membership-user relationships.
+- Content categories.
+- Category-content relationships.
+- Discussions.
+- Comments.
+- Reactions.
+- Conversations.
+- Conversation participants.
+- Messages.
+- Reports.
+- Moderation actions.
+- Audit logs.
+
+Use appropriate foreign keys, unique constraints, indexes, transactions, and cascading or restricted deletion policies.
+
+Avoid duplicated permission logic across different modules.
+
+### Super Administrator protection
+
+Implement safeguards to prevent:
+
+- Accidental removal of the final active Super Administrator.
+- Unauthorized assignment of Super Administrator privileges.
+- Unauthorized modification of protected system permissions.
+- Self-escalation of privileges.
+- Privilege escalation through manipulated API requests.
+- Unauthorized role modification.
+
+All sensitive administrative operations should be recorded.
+
+---
+
+# 8. NOTIFICATIONS AND USER FEEDBACK
+
+Ensure the notification system supports relevant events, including:
+
+- Successful account registration.
+- Email verification, where implemented.
+- Membership application submission.
+- Membership approval or rejection.
+- Account status changes.
+- New comments and replies.
+- Discussion reactions.
+- New messages.
+- Relevant chat notifications.
+- Administrative announcements.
+- Moderation actions.
+
+Provide:
+
+- In-app notifications.
+- Unread counts.
+- Read and unread states.
+- Mark-as-read functionality.
+- Appropriate notification preferences.
+- Secure notification access.
+
+Use the existing email infrastructure where configured. Do not falsely report that an email or notification was delivered when the delivery operation failed.
+
+Every significant user operation should have meaningful loading, success, validation, empty, and error states.
+
+---
+
+# 9. APPLICATION PERFORMANCE AND DATA INTEGRITY
+
+Audit the entire application for performance and reliability.
+
+Ensure:
+
+- Efficient database queries.
+- Proper indexing.
+- Pagination for large datasets.
+- Appropriate caching.
+- No unnecessary duplicate API requests.
+- No memory leaks.
+- Efficient real-time connections.
+- Optimized images and media.
+- Lazy loading where appropriate.
+- Responsive interfaces.
+- Reliable loading and error states.
+- Proper cleanup of event listeners and subscriptions.
+- Correct handling of concurrent operations.
+
+Use transactions for operations that modify multiple related database records.
+
+Maintain referential integrity between users, memberships, categories, content, discussions, and chat records.
+
+Never display a successful operation before the backend confirms that the database operation has succeeded.
+
+---
+
+# 10. COMPREHENSIVE SECURITY AUDIT
+
+Audit and address applicable OWASP security risks.
+
+At minimum, inspect:
+
+- Broken access control.
+- Authentication weaknesses.
+- Session management.
+- SQL injection.
+- Cross-site scripting (XSS).
+- Cross-site request forgery (CSRF), where applicable.
+- Insecure file uploads.
+- Password security.
+- Sensitive information exposure.
+- Rate limiting.
+- API authorization.
+- WebSocket security.
+- Input validation.
+- Output encoding.
+- Information leakage.
+- Insecure administrative operations.
+- Privilege escalation.
+- IDOR / insecure direct object references.
+
+Use secure password hashing, secure session cookies, appropriate transport security, environment-based secrets, and safe production configuration.
+
+Do not expose database credentials, secret tokens, password hashes, or sensitive configuration in frontend code or application logs.
+
+Do not use hardcoded default administrator credentials in production.
+
+---
+
+# 11. AUTOMATED TESTING & REAL-WORLD WORKFLOW VERIFICATION
+
+Do not conclude implementation merely because pages load or buttons respond.
+
+Create and execute comprehensive tests.
+
+### Authentication tests
+
+- Register a new account.
+- Attempt duplicate registration.
+- Log in using valid credentials.
+- Log in using invalid credentials.
+- Test password recovery.
+- Test logout.
+- Test session expiration.
+- Test protected routes.
+
+### Membership tests
+
+- Submit a membership application.
+- Approve an application.
+- Reject an application.
+- Log in with an approved member account.
+- Test pending and suspended membership restrictions.
+- Link an existing user account to a membership.
+- Test duplicate membership prevention.
+
+### Category tests
+
+- Create a category.
+- Edit a category.
+- Verify that changes appear throughout the application.
+- Delete a category with zero associated records.
+- Attempt to delete a category with associated records.
+- Confirm that deletion is blocked.
+- Change associated content to another category.
+- Delete the now-unused category.
+
+### Community tests
+
+- Sign in and create a discussion.
+- Attempt to post without authentication.
+- Add comments.
+- Reply to comments.
+- React to discussions.
+- Edit owned content.
+- Attempt unauthorized editing.
+- Report inappropriate content.
+- Test moderation workflows.
+
+### Live chat tests
+
+- Authenticate two or more users.
+- Establish real-time communication.
+- Exchange messages.
+- Refresh the browser and verify message persistence.
+- Disconnect and reconnect.
+- Test unauthorized conversation access.
+- Attempt to manipulate message ownership.
+- Test attachment restrictions.
+- Verify message pagination and performance.
+
+### RBAC tests
+
+- Test every defined role.
+- Test default permissions.
+- Grant an additional permission.
+- Revoke an additional permission.
+- Change a user's role.
+- Attempt unauthorized API access.
+- Attempt direct administrative URL access.
+- Test restricted permissions.
+- Verify Super Administrator safeguards.
+
+### Regression tests
+
+Ensure existing church application functionality continues working after these enhancements.
+
+Test all significant user workflows on desktop, tablet, and mobile.
+
+Fix actual errors rather than suppressing them.
+
+---
+
+# 12. FINAL IMPLEMENTATION REQUIREMENTS
+
+Work systematically through the entire application.
+
+Use this implementation sequence:
+
+1. Inspect the existing source code, architecture, database, routes, APIs, and authentication implementation.
+2. Identify broken, incomplete, duplicated, insecure, or simulated functionality.
+3. Document the issues and their dependencies.
+4. Design the required backend, database, and frontend improvements.
+5. Implement authentication and membership workflows.
+6. Implement centralized dynamic category management.
+7. Implement and secure the community discussion functionality.
+8. Audit and harden the real-time chat system.
+9. Implement user management and granular RBAC.
+10. Integrate notifications and audit logging.
+11. Optimize performance and data integrity.
+12. Execute automated tests and real-world workflow tests.
+13. Fix all discovered errors.
+14. Perform a complete regression audit.
+
+### Important development rules
+
+- Preserve existing working features.
+- Do not introduce fake data to simulate successful functionality.
+- Do not leave buttons without real actions.
+- Do not create frontend-only permissions.
+- Do not bypass authentication or authorization for convenience.
+- Do not silently delete associated data.
+- Do not hardcode categories that administrators should manage.
+- Do not create duplicate accounts or membership records.
+- Do not introduce unnecessary new dependencies.
+- Do not expose sensitive information.
+- Do not suppress errors without addressing their underlying causes.
+- Do not declare a feature complete without testing its actual workflow.
+
+### FINAL ACCEPTANCE CRITERIA
+
+The Grace Gospel Church App should only be considered production-ready when:
+
+- Public registration and login work correctly.
+- Sign in to post works correctly.
+- Membership registration, approval, and member login work correctly.
+- Membership and user account records remain synchronized.
+- Category management is completely dynamic.
+- Categories with existing content cannot be accidentally deleted.
+- Category modifications synchronize across the application.
+- Live chat works in real time and has appropriate security.
+- Community discussions support complete user engagement workflows.
+- Moderation tools work correctly.
+- User management is fully functional.
+- Roles and granular permissions are configurable.
+- Every role receives appropriate default permissions.
+- Super Administrators can grant additional permissions securely.
+- All sensitive backend operations enforce RBAC.
+- Notifications and user feedback work correctly.
+- Data integrity is maintained.
+- Existing functionality passes regression testing.
+- No critical or high-severity security vulnerabilities remain unresolved.
+- All major workflows pass automated and manual verification.
+
+## FINAL DELIVERABLE
+
+After implementation, provide a professional technical completion report containing:
+
+1. Existing issues discovered.
+2. Features implemented and enhanced.
+3. Authentication and membership verification results.
+4. Category-management verification results.
+5. Live chat and community testing results.
+6. User management and RBAC implementation details.
+7. Security improvements.
+8. Performance improvements.
+9. Automated test results.
+10. Remaining issues or external configuration requirements.
+
+Clearly distinguish between features that were actually implemented and tested, features that were partially completed, and features that require external configuration.
+
+**FINAL DIRECTIVE:** Make the existing Grace Gospel Church App a secure, professionally engineered, fully functional church management and community platform. Prioritize real functionality, strong access control, excellent user experience, maintainable architecture, and reliable production operations.

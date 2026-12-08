@@ -1,0 +1,1057 @@
+# MASTER IMPLEMENTATION PROMPT: GRACE GOSPEL CHURCH — PUBLIC COMMUNITY DISCUSSION & REAL-TIME CHAT PLATFORM
+
+## YOUR ROLE
+
+Act as a Senior System Architect, Full-Stack Software Engineer, UI/UX Designer, Database Architect, Cybersecurity Engineer, and QA Automation Engineer.
+
+Your task is to analyse, design, implement, integrate, and thoroughly test a complete **Public Community Discussion & Real-Time Chat Platform** within the existing Grace Gospel Church application.
+
+This must become a fully functional community platform where visitors, church members, registered users, and approved participants can interact, share ideas, encourage one another, discuss church activities, ask questions, share testimonies, post prayer requests, and participate in meaningful conversations.
+
+**CRITICAL IMPLEMENTATION RULE:**
+Do not merely describe, document, mock, or display these features. Actually implement them throughout the existing application, connect the frontend to the backend and database, enforce permissions, and test the complete user workflows.
+
+Preserve the existing application's architecture, design system, authentication, database, admin dashboard, routing, and established functionality. Do not rebuild the application unnecessarily or introduce conflicting systems.
+
+---
+
+# 1. COMMUNITY PLATFORM OVERVIEW
+
+Create a dedicated public-facing Community section accessible through the main website navigation.
+
+Suggested routes:
+
+- `/community` — Community homepage and discussion feed.
+- `/community/discussions` — Public discussions.
+- `/community/discussions/:id` — Individual discussion.
+- `/community/chat` — Live community chat.
+- `/community/members` — Public member directory, subject to privacy settings.
+- `/community/groups` — Community groups.
+- `/community/groups/:id` — Individual group.
+- `/community/announcements` — Official church announcements.
+- `/community/guidelines` — Community rules.
+- `/community/my-activity` — User's own posts, comments, and interactions.
+- `/community/notifications` — Community notifications.
+
+Use the application's existing routing conventions where possible.
+
+The platform must work beautifully on desktop, tablet, and mobile.
+
+# 2. COMMUNITY HOMEPAGE
+
+Build a modern, engaging community interface.
+
+Include:
+
+- Community welcome section.
+- Community description and participation guidelines.
+- Total registered community members.
+- Online members, where presence is enabled.
+- Total discussions.
+- Recent conversations.
+- Trending discussions.
+- Popular posts.
+- Latest testimonies.
+- Prayer requests.
+- Church announcements.
+- Upcoming community activities.
+- Suggested discussion categories.
+- Search community functionality.
+- Create discussion button.
+- Join community or sign-in prompt.
+- Featured church discussions.
+
+Create a clean, social-platform-style feed without unnecessarily copying another platform's branding.
+
+# 3. PUBLIC DISCUSSION AND POST CREATION
+
+Authenticated users should be able to create public discussions.
+
+Implement:
+
+- Create new discussion.
+- Edit own discussion.
+- Delete own discussion.
+- Save draft.
+- Publish immediately.
+- Optional scheduled publishing, controlled by permissions.
+- Add discussion title.
+- Rich-text discussion content.
+- Format headings, paragraphs, quotations, lists, and links.
+- Add emojis.
+- Add hashtags.
+- Select discussion category.
+- Attach images.
+- Attach PDF documents where permitted.
+- Attach other approved document types.
+- Add video links.
+- Add YouTube links with safe previews.
+- Add external resource links.
+- Preview before publishing.
+- Display publication date and author.
+- Display edited status.
+- Display attachment previews.
+- Report inappropriate discussions.
+
+Support categories such as:
+
+1. General Discussion.
+2. Bible Study.
+3. Prayer Requests.
+4. Testimonies.
+5. Christian Living.
+6. Church Announcements.
+7. Questions and Answers.
+8. Events and Activities.
+9. Worship and Gospel Music.
+10. Youth and Fellowship.
+11. Marriage and Family.
+12. Community Support.
+13. Suggestions and Feedback.
+
+Administrators must be able to create, edit, reorder, activate, deactivate, and delete categories safely.
+
+# 4. EMOJI REACTIONS AND INTERACTIONS
+
+Implement a complete reaction system.
+
+Users should be able to react to discussions and comments using:
+
+- 👍 Like
+- ❤️ Love
+- 🙏 Prayer
+- 😂 Laugh
+- 😢 Sad
+- 👏 Celebrate
+- 🔥 Fire
+- 💡 Insightful
+
+Requirements:
+
+- Display reaction buttons with attractive icons or emojis.
+- Display reaction counts.
+- Show the users who reacted where privacy settings permit.
+- Allow users to change their reactions.
+- Allow users to remove reactions.
+- Prevent duplicate reactions of the same type from the same user on the same content.
+- Update reaction counts without refreshing the page.
+- Provide accessible labels and keyboard interaction.
+- Ensure reactions are stored in the database and persist after reload.
+
+Use a reliable emoji picker for discussion content and comments.
+
+Do not implement reactions as decorative buttons. Every interaction must work.
+
+# 5. COMMENTS AND REPLIES
+
+Implement a comprehensive discussion comment system.
+
+Features:
+
+- Add comments.
+- Edit own comments.
+- Delete own comments.
+- Reply to comments.
+- Nested replies with a reasonable maximum depth.
+- React to comments and replies.
+- Display comment counts.
+- Sort comments by newest, oldest, or most relevant.
+- Load additional comments progressively.
+- Mention another user using `@username`.
+- Display user avatars.
+- Display timestamps.
+- Display edited labels.
+- Report comments.
+- Notify users when someone replies to their discussion or comment.
+- Allow authors to disable comments on their own discussions where appropriate.
+- Allow moderators to lock discussions.
+
+Prevent excessive nesting and abusive comment activity.
+
+# 6. REAL-TIME PUBLIC COMMUNITY CHAT
+
+Build a fully functional real-time public chat experience.
+
+The chat should allow authenticated and authorized users to participate in a shared community conversation.
+
+Implement:
+
+- Real-time message delivery.
+- Live message updates without refreshing.
+- Message timestamps.
+- Sender names and avatars.
+- Online/offline presence where enabled.
+- Typing indicators.
+- Message reactions.
+- Emoji picker.
+- Reply to message.
+- Edit own message within a configurable time limit.
+- Delete own message.
+- Copy message.
+- Report message.
+- Message search.
+- Load previous messages using pagination.
+- Automatic scrolling with user-friendly behaviour.
+- Unread message indicators.
+- New message notifications.
+- Connection status.
+- Reconnection handling.
+- Sending status.
+- Failed message retry.
+- Empty chat state.
+- Mobile-friendly chat layout.
+
+Provide a clear distinction between public discussions and live chat. Discussions should remain structured and searchable, while live chat should support immediate conversations.
+
+Do not expose private user information in public chat.
+
+# 7. COMMUNITY CHAT ROOMS
+
+Allow administrators to create and manage multiple public chat rooms.
+
+Suggested rooms:
+
+- General Fellowship.
+- Prayer and Intercession.
+- Bible Study.
+- Testimonies.
+- Youth Fellowship.
+- Church Events.
+- Questions and Answers.
+- Worship and Praise.
+
+Room functionality:
+
+- Room name and description.
+- Room image or icon.
+- Room rules.
+- Public or restricted access.
+- Member count.
+- Join and leave room.
+- Room-specific messages.
+- Room moderators.
+- Mute and slow-mode controls.
+- Lock and unlock room.
+- Archive room.
+- Search messages within a room.
+
+Administrators must control which rooms are public, restricted, or staff-only.
+
+Do not allow restricted-room messages to appear in public feeds, search results, notifications, or API responses for unauthorized users.
+
+# 8. PRIVATE MESSAGING — OPTIONAL, PERMISSION-CONTROLLED
+
+Create an optional direct messaging feature that administrators can enable or disable.
+
+When enabled:
+
+- Users can initiate private conversations where permitted.
+- Display conversation list.
+- Send and receive messages.
+- Show timestamps.
+- Show unread counts.
+- Mark messages as read.
+- Search conversations.
+- Block users.
+- Report abusive messages.
+- Delete or archive conversations from the user's view.
+- Support safe attachment sharing.
+
+Do not assume every community member should be contactable privately.
+
+Provide privacy controls and user-level messaging preferences. Do not expose private messages to other members or public discussion feeds.
+
+# 9. USER PROFILES AND COMMUNITY IDENTITY
+
+Every community participant should have a safe public profile.
+
+Include:
+
+- Display name.
+- Username.
+- Profile photo.
+- Optional biography.
+- Optional church affiliation or ministry.
+- Optional location at a broad level.
+- Join date.
+- Public discussions.
+- Public comments.
+- Public testimonies, if the user chooses to display them.
+- Privacy settings.
+
+Users should be able to:
+
+- Update their profile.
+- Upload or change profile images.
+- Choose what profile information is public.
+- Change their display name where permitted.
+- Control profile visibility.
+- Block other users.
+- Manage notification preferences.
+- Request account deletion or deactivation.
+
+Never expose email addresses, telephone numbers, passwords, authentication tokens, or sensitive account information through public profiles.
+
+# 10. COMMUNITY GROUPS
+
+Implement community groups for organized discussions and fellowship.
+
+Features:
+
+- Create groups, subject to permission.
+- Admin approval for group creation where configured.
+- Public and private groups.
+- Group descriptions and cover images.
+- Group discussions.
+- Group comments.
+- Group reactions.
+- Group-specific chat.
+- Group membership management.
+- Join and leave functionality.
+- Group moderators.
+- Group rules.
+- Group announcements.
+- Report group content.
+- Archive inactive groups.
+
+Administrators should be able to manage all groups centrally.
+
+# 11. PRAYER REQUESTS AND TESTIMONIES
+
+Integrate dedicated prayer request and testimony functionality.
+
+Prayer requests:
+
+- Submit prayer request.
+- Choose public or private visibility.
+- Optionally submit anonymously.
+- Add request description.
+- Attach approved images or documents.
+- Allow other users to respond with 🙏 Prayer.
+- Allow supportive comments where enabled.
+- Mark a request as answered.
+- Share an answered prayer testimony.
+- Report inappropriate content.
+
+Testimonies:
+
+- Submit testimony.
+- Add title and description.
+- Attach approved media.
+- Save as draft.
+- Submit for moderation if required.
+- Publish after approval where configured.
+- React and comment.
+- Share testimony links.
+
+**Privacy requirement:** Prayer requests can contain sensitive personal information. Provide clear visibility choices and ensure private or anonymous requests do not reveal the submitter's identity through public APIs, metadata, URLs, notifications, or administrative interfaces accessible to unauthorized users.
+
+# 12. NOTIFICATIONS
+
+Implement a complete notification system.
+
+Notify users about:
+
+- Reactions to their discussions.
+- New comments.
+- Replies to comments.
+- Mentions.
+- New chat messages.
+- Group invitations.
+- Group announcements.
+- Moderator actions.
+- Official church announcements.
+- Prayer request updates.
+- Approved testimonies.
+- Relevant community activities.
+
+Features:
+
+- In-app notification centre.
+- Unread notification count.
+- Mark as read.
+- Mark all as read.
+- Delete notifications.
+- Notification preferences.
+- Real-time notification updates.
+- Optional email notifications.
+- Optional web push notifications, with explicit user permission.
+
+Prevent duplicate notifications and avoid sending unnecessary notifications for every interaction.
+
+Users must control which optional notifications they receive.
+
+# 13. SEARCH, FILTERING AND DISCOVERY
+
+Implement a powerful community search system.
+
+Search across:
+
+- Discussion titles.
+- Discussion content.
+- Comments where permitted.
+- Usernames and display names.
+- Hashtags.
+- Categories.
+- Groups.
+- Public chat messages where enabled.
+
+Filters:
+
+- Latest.
+- Most popular.
+- Most reacted.
+- Most commented.
+- Category.
+- Date range.
+- Author.
+- Hashtag.
+- Media type.
+
+Search must respect permissions and visibility settings.
+
+Never expose private discussions, private messages, restricted rooms, or private prayer requests through search.
+
+# 14. SHARING AND MEDIA ATTACHMENTS
+
+Support secure media attachments in discussions, comments, chat, testimonies, and prayer requests where appropriate.
+
+Allow users to:
+
+- Upload images from their devices.
+- Select existing permitted media from the system media library.
+- Add approved external media links.
+- Preview attachments.
+- Remove attachments before submission.
+- Open images in a lightbox.
+- Download permitted documents.
+
+Supported formats should be explicitly configured.
+
+Implement:
+
+- File signature validation.
+- MIME type validation.
+- File extension validation.
+- Configurable file-size limits.
+- Safe filenames.
+- Malware scanning integration where available.
+- Image optimization.
+- Thumbnail generation.
+- Secure document storage.
+- Access control for private attachments.
+- Safe URL handling.
+- Protection against malicious SVG and HTML uploads.
+
+Do not trust client-provided file extensions or MIME types.
+
+# 15. ADMIN COMMUNITY MANAGEMENT DASHBOARD
+
+Integrate a comprehensive Community Management module into the existing admin dashboard.
+
+Administrators should be able to manage:
+
+### Overview
+- Total members.
+- Active members.
+- Online members where available.
+- Total discussions.
+- Total comments.
+- Total reactions.
+- Total messages.
+- Reported content.
+- Pending approvals.
+- Community engagement statistics.
+
+### Discussion Management
+- View all discussions.
+- Search and filter.
+- Edit inappropriate content.
+- Hide and restore posts.
+- Pin discussions.
+- Feature important discussions.
+- Lock and unlock discussions.
+- Approve or reject submissions.
+- Delete content according to policy.
+- Manage categories.
+
+### Chat Management
+- View chat rooms.
+- Create and edit rooms.
+- Manage moderators.
+- Configure room permissions.
+- Mute users.
+- Restrict messaging.
+- Enable slow mode.
+- Lock rooms.
+- Archive rooms.
+- Remove inappropriate messages.
+
+### Member Management
+- View community members.
+- Search members.
+- View moderation history according to authorization.
+- Assign moderators.
+- Suspend accounts.
+- Restrict specific features.
+- Ban accounts when justified.
+- Restore suspended accounts.
+- Manage roles and permissions.
+
+### Reports and Moderation
+- Review reported posts.
+- Review reported comments.
+- Review reported messages.
+- Review reported profiles.
+- Record moderation decisions.
+- Add internal moderation notes.
+- Warn users.
+- Remove content.
+- Suspend or restrict users.
+- Escalate serious incidents.
+- Maintain moderation audit history.
+
+### Community Settings
+- Enable or disable community.
+- Enable or disable live chat.
+- Enable or disable private messaging.
+- Configure registration requirements.
+- Configure post approval.
+- Configure comment permissions.
+- Configure attachment limits.
+- Configure rate limits.
+- Manage community guidelines.
+- Configure notification settings.
+
+# 16. MODERATION AND COMMUNITY SAFETY
+
+Build moderation into the platform from the beginning.
+
+Implement:
+
+- Report post.
+- Report comment.
+- Report message.
+- Report user.
+- Block user.
+- Mute user.
+- Moderator review queue.
+- Spam detection.
+- Rate limiting.
+- Duplicate content detection where appropriate.
+- Configurable restricted words and phrases.
+- Suspicious link detection.
+- User warnings.
+- Temporary restrictions.
+- Account suspension.
+- Permanent bans where justified.
+- Moderator notes.
+- Audit logs.
+- Appeal or review process.
+
+Establish clear community guidelines prohibiting:
+
+- Harassment.
+- Threats.
+- Hate speech.
+- Bullying.
+- Impersonation.
+- Spam.
+- Fraudulent links.
+- Unsolicited advertising.
+- Explicit or illegal content.
+- Sharing other people's private information without consent.
+
+Provide users with accessible reporting tools and clear feedback about moderation outcomes where appropriate.
+
+Do not rely solely on automated filters. Provide human moderator review for consequential decisions.
+
+# 17. USER ROLES AND PERMISSIONS
+
+Integrate with the existing authentication and role-based access control system.
+
+Suggested roles:
+
+1. Guest — Browse content explicitly made public.
+2. Registered Member — Participate according to community settings.
+3. Verified Member — Access additional features if verification is enabled.
+4. Group Moderator — Moderate assigned groups.
+5. Chat Moderator — Moderate assigned chat rooms.
+6. Community Moderator — Review and moderate community-wide content.
+7. Administrator — Manage community settings and operations.
+8. Super Administrator — Full system-level authority.
+
+Enforce permissions on the backend, not just by hiding frontend buttons.
+
+Use granular permissions, such as:
+
+- `community.view`
+- `community.post.create`
+- `community.post.edit.own`
+- `community.post.delete.own`
+- `community.post.moderate`
+- `community.comment.create`
+- `community.chat.send`
+- `community.chat.moderate`
+- `community.group.manage`
+- `community.member.moderate`
+- `community.settings.manage`
+
+Do not allow users to escalate their own roles or permissions.
+
+# 18. REAL-TIME ARCHITECTURE
+
+Inspect the existing technology stack before selecting the real-time implementation.
+
+Use a suitable approach such as WebSockets or Socket.IO if compatible with the existing backend.
+
+Requirements:
+
+- Authenticated socket connections.
+- Secure room membership.
+- Server-side authorization for every protected event.
+- Message persistence before successful delivery confirmation.
+- Reliable reconnection.
+- Connection lifecycle management.
+- Rate limiting.
+- Message validation.
+- Duplicate message prevention.
+- Pagination and message history.
+- Graceful handling of server restarts.
+- Scalable architecture for future growth.
+
+Do not rely on client-side broadcasts as the source of truth.
+
+The database remains the authoritative source of persisted messages and interactions.
+
+# 19. DATABASE AND BACKEND IMPLEMENTATION
+
+Analyse the existing database before introducing new tables or changing relationships.
+
+Implement an appropriately normalized schema, adapting naming and conventions to the existing application.
+
+Suggested entities:
+
+- community_settings
+- community_categories
+- community_posts
+- community_post_attachments
+- community_comments
+- community_reactions
+- community_hashtags
+- community_post_hashtags
+- community_groups
+- community_group_members
+- community_group_moderators
+- community_chat_rooms
+- community_chat_messages
+- community_message_attachments
+- community_message_reactions
+- community_message_reads
+- community_notifications
+- community_reports
+- community_moderation_actions
+- community_user_blocks
+- community_user_mutes
+- community_user_preferences
+- community_member_profiles
+
+Add any additional entities needed for secure implementation.
+
+Requirements:
+
+- Foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Pagination indexes.
+- Transaction-safe operations.
+- Consistent timestamps.
+- Soft deletion where appropriate.
+- Audit history for moderation.
+- Database migrations.
+- Rollback strategy.
+- Referential integrity.
+
+Use transactions for operations involving multiple database writes.
+
+Do not create duplicate user accounts or a separate authentication system if the existing application already has authentication.
+
+# 20. SECURITY REQUIREMENTS
+
+Treat the community as a public-facing, potentially high-abuse application surface.
+
+Implement and verify:
+
+- Authentication and authorization.
+- Server-side validation.
+- Input sanitization.
+- XSS protection.
+- CSRF protection where applicable.
+- SQL injection prevention.
+- Secure session management.
+- Secure password handling through existing authentication.
+- Rate limiting.
+- Abuse prevention.
+- Secure WebSocket authentication.
+- Message authorization.
+- Attachment validation.
+- Upload size limits.
+- SSRF protection for external URL imports.
+- Safe link rendering.
+- Content Security Policy compatibility.
+- Privacy-aware API responses.
+- Secure error handling.
+- Audit logging.
+- Protection against IDOR.
+- Protection against privilege escalation.
+- Protection against spam and automated abuse.
+
+Never expose:
+
+- Password hashes.
+- Session tokens.
+- API secrets.
+- Private emails.
+- Private phone numbers.
+- Internal moderation notes to ordinary users.
+- Private messages.
+- Restricted-room content.
+- Private prayer requests.
+
+Do not trust user IDs, role names, ownership claims, or room permissions supplied by the browser.
+
+# 21. PERFORMANCE AND SCALABILITY
+
+Ensure the platform remains fast as the community grows.
+
+Implement:
+
+- Database pagination.
+- Efficient queries.
+- Appropriate indexes.
+- Lazy loading.
+- Optimized image thumbnails.
+- Responsive images.
+- Cached public data where safe.
+- Real-time event efficiency.
+- Debounced search.
+- Optimistic UI updates with rollback on failure.
+- Virtualized long feeds where beneficial.
+- Efficient unread counts.
+- Background processing for expensive operations.
+- Configurable retention policies.
+
+Do not load thousands of messages or discussions at once.
+
+Do not cache private content in publicly accessible caches.
+
+# 22. SEO AND PUBLIC DISCOVERABILITY
+
+Make appropriate public discussions discoverable by search engines.
+
+Implement:
+
+- SEO-friendly discussion URLs.
+- Dynamic page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Social sharing previews.
+- Canonical URLs.
+- Structured data where appropriate.
+- Sitemap integration for eligible public content.
+- Indexable public discussion pages.
+
+Exclude:
+
+- Private messages.
+- Restricted groups.
+- Private prayer requests.
+- Drafts.
+- Pending posts.
+- Suspended content.
+- Private member information.
+- Authenticated-only content.
+
+Respect user privacy and content visibility when generating metadata or sitemaps.
+
+# 23. USER EXPERIENCE AND DESIGN
+
+Create a professional, welcoming, church-appropriate social experience.
+
+Design requirements:
+
+- Consistent Grace Gospel Church branding.
+- Responsive layouts.
+- Clear typography.
+- Attractive discussion cards.
+- Readable content.
+- Consistent icons.
+- Emoji reactions.
+- Accessible controls.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Success feedback.
+- Confirmation dialogs.
+- Toast notifications.
+- Mobile navigation.
+- Accessible modals.
+- Keyboard accessibility.
+- Screen-reader-friendly labels.
+- Light and dark mode compatibility if supported by the application.
+
+Do not use placeholder buttons or non-functional UI.
+
+Every visible action must perform its intended operation.
+
+# 24. ADMINISTRATIVE CONFIGURATION
+
+Allow authorized administrators to configure:
+
+- Community activation.
+- Member registration requirements.
+- Guest browsing permissions.
+- Post creation permissions.
+- Content approval requirements.
+- Chat availability.
+- Private messaging availability.
+- Group creation permissions.
+- Maximum attachment size.
+- Allowed attachment formats.
+- Message rate limits.
+- Comment rate limits.
+- Posting restrictions.
+- User verification requirements.
+- Community guidelines.
+- Moderation rules.
+- Notification defaults.
+- Public profile settings.
+- Content retention settings.
+
+All settings must persist in the database and take effect without requiring a frontend rebuild.
+
+# 25. TESTING AND QUALITY ASSURANCE
+
+Implement automated tests and execute them.
+
+### Unit tests
+- Post creation.
+- Post editing.
+- Post deletion.
+- Comment creation.
+- Comment replies.
+- Reaction creation and removal.
+- Message persistence.
+- Notification creation.
+- Permission checks.
+- Report submission.
+- Attachment validation.
+
+### Integration tests
+- Authentication.
+- Discussion APIs.
+- Comment APIs.
+- Reaction APIs.
+- Chat APIs.
+- WebSocket authentication.
+- Room authorization.
+- Group membership.
+- Moderation actions.
+- Notification delivery.
+- Database transactions.
+
+### End-to-end tests
+
+Test complete workflows:
+
+1. A new visitor opens the community.
+2. The visitor sees public discussions without seeing private content.
+3. The visitor registers or signs in.
+4. The user creates a discussion.
+5. Another user reacts to the discussion.
+6. Another user comments.
+7. The discussion author receives a notification.
+8. The author replies to the comment.
+9. Users participate in a live chat room.
+10. A user reacts to a chat message.
+11. A user reports inappropriate content.
+12. A moderator reviews the report.
+13. The moderator takes an action.
+14. The user sees the appropriate moderation feedback.
+15. An administrator creates a new chat room.
+16. Authorized users join the room.
+17. Unauthorized users are prevented from accessing it.
+18. A user submits a private prayer request.
+19. Other public users cannot access that private request.
+20. A user changes their privacy settings.
+21. The system respects the new settings.
+22. The application continues working correctly on mobile devices.
+
+### Security tests
+
+Verify:
+
+- Unauthorized users cannot create protected content.
+- Users cannot edit other users' posts.
+- Users cannot delete other users' comments.
+- Users cannot impersonate other accounts.
+- Users cannot access restricted rooms.
+- Users cannot read private messages.
+- Users cannot expose private prayer requests.
+- Users cannot upload dangerous file types.
+- Users cannot bypass rate limits.
+- Users cannot inject executable content.
+- Users cannot escalate their permissions.
+- WebSocket events enforce server-side permissions.
+
+# 26. PRODUCTION READINESS
+
+Before declaring the feature complete:
+
+- Run database migrations.
+- Verify database constraints.
+- Verify API validation.
+- Verify authentication.
+- Verify authorization.
+- Verify real-time communication.
+- Verify notifications.
+- Verify uploads.
+- Verify responsive design.
+- Verify accessibility.
+- Verify error handling.
+- Verify logging.
+- Verify performance.
+- Verify security controls.
+- Verify admin management.
+- Verify all existing application modules still work.
+
+Provide appropriate database indexes, configuration documentation, environment variable examples, deployment instructions, and backup considerations.
+
+Do not introduce hardcoded secrets or commit production credentials.
+
+Do not use mock data as a substitute for live functionality.
+
+Do not claim a feature is implemented unless it is connected to the actual backend and database and has passed its relevant tests.
+
+# 27. IMPLEMENTATION EXECUTION PLAN
+
+Work in this order:
+
+**Phase 1 — Existing Application Audit**
+- Inspect the complete codebase.
+- Identify existing authentication and user roles.
+- Identify database technology and schema.
+- Inspect existing admin dashboard.
+- Inspect routing and design conventions.
+- Identify existing notification, media, and real-time infrastructure.
+- Document integration points.
+
+**Phase 2 — Architecture and Database**
+- Design the community schema.
+- Implement migrations.
+- Add backend models and services.
+- Add permission policies.
+- Add validation schemas.
+
+**Phase 3 — Core Community**
+- Build community homepage.
+- Build discussion feed.
+- Build post creation and editing.
+- Implement categories.
+- Implement comments and replies.
+- Implement emoji reactions.
+
+**Phase 4 — Real-Time Chat**
+- Implement secure real-time connections.
+- Build chat rooms.
+- Implement message persistence.
+- Implement reactions and replies.
+- Implement presence and typing indicators.
+- Implement reconnection and unread states.
+
+**Phase 5 — Advanced Features**
+- Build profiles.
+- Build groups.
+- Build private messaging if enabled.
+- Build prayer requests and testimonies.
+- Build notifications.
+- Build search and discovery.
+- Build secure attachment support.
+
+**Phase 6 — Admin and Moderation**
+- Build the admin community dashboard.
+- Implement reports.
+- Implement moderation workflows.
+- Implement member restrictions.
+- Implement configuration settings.
+- Implement audit logs.
+
+**Phase 7 — Testing and Optimization**
+- Run unit tests.
+- Run integration tests.
+- Run end-to-end tests.
+- Run security tests.
+- Optimize database queries.
+- Test mobile and desktop.
+- Fix all identified defects.
+
+**Phase 8 — Production Deployment**
+- Prepare migrations.
+- Configure production environment.
+- Configure WebSocket infrastructure.
+- Configure secure media storage.
+- Configure monitoring and logging.
+- Verify HTTPS and security headers.
+- Verify backups and recovery.
+- Verify production workflows.
+
+# 28. FINAL ACCEPTANCE CRITERIA
+
+The implementation is accepted only when:
+
+- The public community is accessible from the website.
+- Users can create and manage their own discussions.
+- Emoji reactions work and persist.
+- Comments and nested replies work.
+- Real-time chat works across multiple authenticated devices.
+- Chat messages persist in the database.
+- Chat rooms respect access permissions.
+- Groups work according to their access settings.
+- User profiles respect privacy settings.
+- Notifications work.
+- Search returns only authorized content.
+- Attachments upload securely.
+- Prayer requests support private and public visibility.
+- Moderation tools work.
+- Admins can manage the entire community.
+- Backend authorization is enforced.
+- Database migrations are successful.
+- Automated tests pass.
+- No critical security vulnerabilities remain.
+- No existing application functionality is broken.
+- The platform works on desktop, tablet, and mobile.
+
+## FINAL EXECUTION INSTRUCTION
+
+Start by auditing the existing Grace Gospel Church codebase and identifying the correct integration points.
+
+Then implement the entire community platform systematically, using the existing architecture and coding conventions.
+
+Do not stop after creating the UI. Complete the database, backend APIs, authentication, authorization, real-time communication, admin management, moderation, notifications, security, and testing.
+
+For every feature, verify the complete user journey from the frontend through the backend to persistent database storage.
+
+Maintain a final implementation report showing:
+
+1. Features implemented.
+2. Files created or modified.
+3. Database migrations completed.
+4. API endpoints implemented.
+5. Permissions implemented.
+6. Real-time functionality verified.
+7. Security checks completed.
+8. Tests executed and their actual results.
+9. Outstanding issues, if any.
+10. Production deployment requirements.
+
+**The final result must be a fully operational, secure, scalable, moderated, real-time Christian community platform integrated into Grace Gospel Church — not a frontend demonstration or a collection of placeholder screens.**

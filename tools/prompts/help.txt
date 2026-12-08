@@ -1,0 +1,786 @@
+# GRACE GOSPEL CHURCH APP — PROFESSIONAL HELP & SUPPORT CENTRE, USER ASSISTANCE, DOCUMENTATION & REPORTING SYSTEM
+
+## YOUR ROLE
+
+Act as a Senior Full-Stack Software Engineer, System Architect, UI/UX Designer, Technical Support Systems Specialist, and Cybersecurity Engineer.
+
+Your task is to inspect, design, implement, and integrate a complete, professional Help & Support Centre into the existing Grace Gospel Church Application dashboard.
+
+The objective is to make it easy for church administrators, pastors, ministry leaders, members, moderators, and other authorized users to understand how to use the application, find assistance, resolve problems, submit support requests, and access relevant documentation.
+
+The Help & Support Centre must be a genuinely functional application feature, not a decorative dashboard page with non-functional buttons.
+
+Preserve the existing architecture, branding, authentication system, database, navigation, and Role-Based Access Control (RBAC).
+
+---
+
+# 1. PROFESSIONAL HELP & SUPPORT DASHBOARD
+
+Create a dedicated Help & Support section in the dashboard.
+
+Design a modern, clean, professional, responsive interface that follows the Grace Gospel Church application's existing design system.
+
+### Dashboard overview
+
+Provide useful summary cards showing:
+
+- Total support requests.
+- Open support tickets.
+- Pending support tickets.
+- In-progress tickets.
+- Resolved tickets.
+- Closed tickets.
+- Unread support responses.
+- Frequently viewed help articles.
+- Average response time, where reliably measurable.
+
+Ensure figures are retrieved from actual database records.
+
+### Main dashboard sections
+
+Organize the interface into:
+
+1. Help Centre.
+2. Frequently Asked Questions.
+3. Knowledge Base.
+4. User Guides and Tutorials.
+5. Submit a Support Request.
+6. My Support Tickets.
+7. Contact Support.
+8. System Announcements.
+9. Support Administration, for authorized personnel.
+10. Support Reports and Analytics.
+
+Use a clear navigation structure and avoid overcrowding.
+
+---
+
+# 2. HELP CENTRE & KNOWLEDGE BASE
+
+Create a searchable help centre that allows users to find answers without necessarily contacting an administrator.
+
+### 2.1 Help categories
+
+Support dynamically managed categories such as:
+
+- Getting Started.
+- Account Registration.
+- Login and Authentication.
+- Membership Registration.
+- Member Accounts.
+- Dashboard Navigation.
+- Church Members Management.
+- Sermons and Teachings.
+- Media and Galleries.
+- Events and Programs.
+- Ministries and Departments.
+- Prayer Requests.
+- Community Discussions.
+- Live Chat.
+- Notifications.
+- User Management.
+- Roles and Permissions.
+- Printing and Exporting.
+- Account Security.
+- Technical Issues.
+- General Support.
+
+Administrators should be able to create, edit, activate, deactivate, reorder, and delete categories through the dashboard.
+
+Protect categories that are associated with existing help articles from accidental deletion.
+
+### 2.2 Knowledge base articles
+
+Authorized administrators should be able to:
+
+- Create articles.
+- Edit articles.
+- Delete articles where safe.
+- Publish and unpublish articles.
+- Assign categories.
+- Add descriptions and keywords.
+- Add screenshots and instructional images.
+- Add step-by-step instructions.
+- Add videos or external tutorial links.
+- Mark articles as featured.
+- Set publication dates.
+- Review article views.
+- Track helpful and unhelpful feedback.
+
+Use a professional rich-text editor where appropriate.
+
+Ensure articles are properly formatted and responsive.
+
+### 2.3 Search functionality
+
+Implement intelligent help centre search.
+
+Allow users to search using:
+
+- Article titles.
+- Keywords.
+- Categories.
+- Questions.
+- Article content.
+
+Provide relevant search results, category filters, empty states, and suggested articles.
+
+---
+
+# 3. FREQUENTLY ASKED QUESTIONS (FAQ)
+
+Implement a complete FAQ management system.
+
+Administrators should be able to:
+
+- Add frequently asked questions.
+- Edit questions and answers.
+- Categorize questions.
+- Reorder questions.
+- Publish or unpublish FAQs.
+- Delete unused FAQs.
+- Search FAQs.
+- Mark important FAQs as featured.
+
+Users should see a clean accordion-style interface with clearly organized questions and answers.
+
+Include helpful feedback controls such as:
+
+- Was this answer helpful?
+- Yes.
+- No.
+
+Track feedback to help administrators identify articles and answers that need improvement.
+
+Avoid displaying duplicate or outdated answers.
+
+---
+
+# 4. SUPPORT TICKET MANAGEMENT
+
+Implement a fully functional support ticket system.
+
+### 4.1 Submit support requests
+
+Authenticated users should be able to create tickets containing:
+
+- Subject.
+- Support category.
+- Detailed description.
+- Issue type.
+- Priority where permitted.
+- Relevant page or module.
+- Optional attachments.
+- Contact information sourced from their account where appropriate.
+
+Provide clear validation and helpful submission instructions.
+
+Support attachments such as screenshots and relevant documents.
+
+Apply secure file validation, file size limits, access restrictions, and safe storage.
+
+After submission:
+
+- Generate a unique ticket reference number.
+- Save the ticket in the database.
+- Display a confirmation.
+- Show the ticket in the user's support history.
+- Notify authorized support personnel where notifications are configured.
+
+Do not report successful submission until the database operation succeeds.
+
+### 4.2 Ticket statuses
+
+Implement clear support ticket statuses:
+
+- Open.
+- Pending.
+- In Progress.
+- Awaiting User Response.
+- Resolved.
+- Closed.
+- Reopened.
+
+Ensure status transitions follow appropriate rules.
+
+### 4.3 Priority levels
+
+Support:
+
+- Low.
+- Normal.
+- High.
+- Urgent.
+
+Allow priority assignment according to role and support policy.
+
+### 4.4 Ticket conversations
+
+Provide a proper communication interface for each support ticket.
+
+Allow:
+
+- Users to submit additional information.
+- Support personnel to respond.
+- Replies and follow-up messages.
+- Authorized file attachments.
+- Timestamps.
+- Read and unread indicators.
+- Ticket status updates.
+- Resolution notes.
+
+Users should be able to view their own tickets and relevant responses.
+
+They must never be able to access other users' private support tickets.
+
+### 4.5 Ticket tracking
+
+Provide a dedicated My Support Tickets page.
+
+Users should be able to:
+
+- View all their tickets.
+- Search tickets.
+- Filter by status.
+- Filter by category.
+- View ticket reference numbers.
+- View responses.
+- Add follow-up information where allowed.
+- Reopen eligible resolved tickets.
+- View resolution information.
+- Close tickets when appropriate.
+
+---
+
+# 5. SUPPORT ADMINISTRATION DASHBOARD
+
+Create a dedicated support management interface for authorized support administrators.
+
+### Management capabilities
+
+Support personnel should be able to:
+
+- View all authorized support tickets.
+- Search tickets.
+- Filter by status.
+- Filter by priority.
+- Filter by category.
+- Filter by date.
+- Assign tickets to support staff.
+- Reassign tickets.
+- Respond to users.
+- Update ticket status.
+- Change priority where authorized.
+- Add internal notes.
+- Record resolution details.
+- Close tickets.
+- Reopen tickets where permitted.
+- View ticket history.
+- Review attachments securely.
+
+### Support assignment
+
+Allow support administrators to assign tickets to appropriate staff members.
+
+Display:
+
+- Assigned personnel.
+- Assignment date.
+- Ticket status.
+- Priority.
+- Latest response.
+- Time since last update.
+
+Track assignment changes and support activity.
+
+### Internal notes
+
+Allow authorized personnel to add internal notes that are not visible to the ticket owner.
+
+Clearly distinguish internal notes from public support replies.
+
+Never expose private internal notes through user-facing APIs, exports, or ordinary ticket views.
+
+---
+
+# 6. CONTACT & SUPPORT CHANNELS
+
+Provide a central location showing the official support channels configured by the church.
+
+Support configurable information such as:
+
+- Official email address.
+- Telephone contacts.
+- WhatsApp support link, if configured.
+- Church office address.
+- Website.
+- Office working hours.
+- Support availability.
+- Emergency contact instructions where applicable.
+
+Allow authorized administrators to update this information through the dashboard.
+
+Never hardcode invented contact details.
+
+Display clear guidance explaining which channel users should use for different types of issues.
+
+---
+
+# 7. CONTEXTUAL HELP THROUGHOUT THE APPLICATION
+
+Make assistance available where users need it.
+
+Where appropriate, integrate:
+
+- Help icons.
+- Tooltips.
+- Short explanations.
+- Inline guidance.
+- Empty-state instructions.
+- Form field descriptions.
+- Links to relevant help articles.
+- Quick access to support.
+
+For example:
+
+- Membership registration should link to membership registration guidance.
+- Sermon management should link to sermon upload instructions.
+- Gallery management should link to image upload guidance.
+- User management should link to role and permission documentation.
+- Printing and export pages should link to printing instructions.
+
+Avoid unnecessary popups and disruptive help messages.
+
+Allow users to access help without losing their current work.
+
+---
+
+# 8. USER GUIDES & TUTORIALS
+
+Create an organized documentation area with practical user guides.
+
+Support:
+
+- Step-by-step guides.
+- Screenshots.
+- Video tutorials.
+- Downloadable PDF guides.
+- Document attachments.
+- Module-specific instructions.
+- Frequently encountered problems.
+- Troubleshooting instructions.
+
+Provide separate documentation where appropriate for:
+
+- General users.
+- Church members.
+- Pastors and church leadership.
+- Ministry leaders.
+- Department leaders.
+- Moderators.
+- Church administrators.
+- Super Administrators.
+
+Show only documentation that is appropriate for each audience.
+
+---
+
+# 9. SYSTEM ANNOUNCEMENTS & SUPPORT NOTIFICATIONS
+
+Allow authorized administrators to publish support-related announcements.
+
+Examples:
+
+- New application features.
+- Scheduled maintenance.
+- Known technical issues.
+- Changes to application workflows.
+- Important usage instructions.
+- Security notices.
+
+Support:
+
+- Announcement title.
+- Description.
+- Publication date.
+- Expiration date.
+- Target audience.
+- Publication status.
+
+Notifications should respect user roles and audience targeting.
+
+Ensure that announcements can be dismissed where appropriate and that important notices remain accessible.
+
+---
+
+# 10. CENTRALIZED PRINTING & EXPORT CAPABILITIES
+
+This section is mandatory.
+
+Integrate the Help & Support Centre with the application's centralized professional printing and export system.
+
+Users with the appropriate permissions should be able to print or export support information easily.
+
+### 10.1 Print capabilities
+
+Provide suitable print options for:
+
+- Individual help articles.
+- FAQ collections.
+- User guides.
+- Support ticket details.
+- Ticket conversations where authorized.
+- Support ticket lists.
+- Support activity reports.
+- Support staff assignments.
+- Support performance reports.
+- Support category summaries.
+
+The print output must be a professionally prepared document, not an ordinary screenshot of the dashboard.
+
+### 10.2 Church-branded print layout
+
+Use the centralized Grace Gospel Church document template.
+
+Include where appropriate:
+
+- Official church logo.
+- Grace Gospel Church name.
+- Configured church contact details.
+- Document title.
+- Reference number.
+- Reporting period.
+- Generated date.
+- Prepared by.
+- Document body.
+- Professional footer.
+- Page number and total pages.
+
+Use professional A4 formatting by default.
+
+Support portrait and landscape orientations where appropriate.
+
+Repeat table headings across pages when supported.
+
+Prevent clipped tables, overlapping text, broken images, and misplaced footers.
+
+### 10.3 Export formats
+
+Support appropriate export formats, including:
+
+**PDF**
+- Individual support ticket documents.
+- Help articles.
+- FAQ documents.
+- User guides.
+- Support reports.
+- Ticket summaries.
+
+**Excel (XLSX)**
+- Support ticket records.
+- Ticket status reports.
+- Support categories.
+- Staff assignments.
+- Support performance summaries.
+- Ticket activity statistics.
+
+**CSV**
+- Authorized tabular support records.
+- Filtered ticket lists.
+- Support statistics where meaningful.
+
+**Word (DOCX)**
+- Editable support reports.
+- User manuals.
+- Help documentation.
+- Official support summaries.
+
+**Additional formats**
+- PNG for suitable charts or visual reports.
+- ZIP for authorized collections of downloadable documentation and attachments where useful.
+
+Do not force irrelevant export formats onto every item.
+
+### 10.4 Export options
+
+Where appropriate, provide:
+
+- Export all authorized records.
+- Export selected records.
+- Export filtered records.
+- Export by status.
+- Export by priority.
+- Export by category.
+- Export by date range.
+- Export by assigned support staff.
+- Select available columns.
+- Include or exclude summary statistics.
+- Choose document orientation.
+- Choose paper size.
+- Include or exclude images.
+
+Ensure export results respect the current search, filters, and selected records.
+
+### 10.5 Export security
+
+All printing and exporting operations must enforce the existing RBAC permissions.
+
+Never expose:
+
+- Private support conversations to unauthorized users.
+- Internal administrative notes to ticket owners.
+- Other users' personal information unnecessarily.
+- Private attachments without authorization.
+- Authentication secrets.
+- Passwords or session tokens.
+
+Log sensitive administrative export operations appropriately.
+
+---
+
+# 11. HELP & SUPPORT REPORTS AND ANALYTICS
+
+Create a professional reporting section for authorized administrators.
+
+Provide reports such as:
+
+- Total support tickets.
+- Tickets by status.
+- Tickets by priority.
+- Tickets by category.
+- Tickets by month.
+- Tickets by assigned staff.
+- Resolved versus unresolved tickets.
+- Average response time.
+- Average resolution time.
+- Frequently reported problems.
+- Most viewed knowledge base articles.
+- FAQ feedback statistics.
+- User support activity trends.
+
+Use actual data from the database.
+
+Provide suitable charts, summary tables, filters, date ranges, and print/export functionality.
+
+Do not calculate misleading response or resolution statistics from incomplete records.
+
+Clearly define how each metric is calculated.
+
+---
+
+# 12. RBAC, SECURITY & PRIVACY
+
+Integrate the Help & Support Centre with the existing centralized RBAC architecture.
+
+Create appropriate granular permissions, including:
+
+- help.view.
+- help.manage_categories.
+- help.create_articles.
+- help.edit_articles.
+- help.publish_articles.
+- help.delete_articles.
+- help.manage_faqs.
+- support.create_ticket.
+- support.view_own_tickets.
+- support.view_all_tickets.
+- support.respond.
+- support.assign.
+- support.change_status.
+- support.add_internal_notes.
+- support.manage_staff.
+- support.view_reports.
+- support.print.
+- support.export.
+
+Adjust permission naming to match the existing application convention.
+
+### Security requirements
+
+- Users can access only their own private tickets unless explicitly authorized otherwise.
+- Support personnel can access only tickets permitted by their assigned responsibilities.
+- Internal notes remain private.
+- Attachments require authorization.
+- Support APIs validate permissions server-side.
+- All inputs are validated.
+- File uploads are secured.
+- Sensitive operations are audited.
+- Rate limiting prevents ticket and message abuse.
+- User data is handled according to applicable privacy requirements.
+
+Do not depend on frontend menu visibility as a security mechanism.
+
+---
+
+# 13. ACCESSIBILITY & USER EXPERIENCE
+
+Ensure the entire Help & Support Centre is easy to use.
+
+Implement:
+
+- Responsive desktop, tablet, and mobile layouts.
+- Clear labels.
+- Accessible forms.
+- Keyboard navigation.
+- Appropriate contrast.
+- Readable typography.
+- Helpful validation messages.
+- Loading states.
+- Empty states.
+- Error handling.
+- Confirmation dialogs.
+- Search suggestions.
+- Clear ticket statuses.
+- Consistent action buttons.
+
+Avoid unnecessary complexity and excessive popups.
+
+Make frequently needed support actions easy to find.
+
+---
+
+# 14. DATABASE & TECHNICAL IMPLEMENTATION
+
+Inspect the existing database and application architecture before implementation.
+
+Create or update the appropriate database structures for:
+
+- Help categories.
+- Help articles.
+- Article attachments.
+- FAQs.
+- FAQ feedback.
+- Support tickets.
+- Ticket messages.
+- Ticket attachments.
+- Ticket assignments.
+- Internal notes.
+- Ticket status history.
+- Support staff.
+- Support announcements.
+- Announcement audiences.
+- Article analytics.
+- Support audit logs.
+
+Use:
+
+- Proper foreign keys.
+- Appropriate indexes.
+- Unique reference numbers.
+- Transaction-safe operations.
+- Data validation.
+- Consistent timestamps.
+- Appropriate retention and deletion policies.
+
+Reuse existing user, role, permission, notification, file upload, and export services wherever possible.
+
+Avoid duplicated implementations and unnecessary database tables.
+
+---
+
+# 15. COMPREHENSIVE TESTING
+
+Verify actual end-to-end functionality.
+
+### User tests
+
+- Search for a help article.
+- Open an FAQ.
+- Read a user guide.
+- Submit a support request.
+- Attach a screenshot.
+- View a submitted ticket.
+- Reply to a ticket.
+- Track ticket status.
+- Receive a support response.
+- View authorized notifications.
+
+### Support staff tests
+
+- View assigned tickets.
+- Assign and reassign tickets.
+- Respond to tickets.
+- Add internal notes.
+- Change statuses.
+- Resolve tickets.
+- Review ticket history.
+
+### Administration tests
+
+- Create and edit help categories.
+- Create and publish knowledge base articles.
+- Manage FAQs.
+- Publish announcements.
+- Manage support personnel.
+- Generate reports.
+
+### Printing and export tests
+
+- Print an individual ticket.
+- Print an article.
+- Export ticket records to PDF.
+- Export ticket records to Excel.
+- Export authorized data to CSV.
+- Export user guides to Word.
+- Print large support reports.
+- Print filtered results.
+- Verify page numbers, church branding, headers, and footers.
+- Test portrait and landscape layouts.
+
+### Security tests
+
+- Attempt to access another user's ticket.
+- Attempt to read private internal notes.
+- Attempt unauthorized attachment downloads.
+- Attempt unauthorized exports.
+- Attempt to access restricted support administration pages.
+- Verify every protected API checks permissions.
+- Verify export audit records.
+
+Fix all discovered issues and perform regression testing.
+
+---
+
+# 16. FINAL ACCEPTANCE CRITERIA
+
+The Help & Support Centre is complete only when:
+
+1. The dashboard Help & Support interface is fully functional.
+2. Users can search and read help articles.
+3. FAQs are dynamically manageable.
+4. Users can submit support tickets.
+5. Ticket conversations work correctly.
+6. Support administrators can manage tickets.
+7. Tickets can be assigned and tracked.
+8. Internal notes remain private.
+9. Support announcements work.
+10. Contextual help is integrated into relevant modules.
+11. Reports use actual application data.
+12. Printing produces professional church-branded documents.
+13. PDF, Excel, CSV, and Word exports work where applicable.
+14. Page numbering and document pagination work correctly.
+15. Export actions respect RBAC permissions.
+16. Sensitive support data is protected.
+17. The interface works on desktop, tablet, and mobile.
+18. All major workflows pass actual testing.
+
+## FINAL TECHNICAL COMPLETION REPORT
+
+After implementation, report:
+
+- Existing issues discovered.
+- Help Centre features implemented.
+- Knowledge base and FAQ functionality.
+- Support ticket workflows.
+- Administration functionality.
+- RBAC implementation.
+- Printing and export capabilities.
+- Security improvements.
+- Database changes.
+- Automated test results.
+- Remaining configuration requirements.
+- Outstanding defects, if any.
+
+Clearly distinguish between implemented functionality and functionality that was actually tested and verified.
+
+**FINAL DIRECTIVE:** Deliver a complete, professional, secure, centralized Help & Support Centre that makes Grace Gospel Church App easier to operate, understand, troubleshoot, and administer. Every user should be able to find the assistance they need, while authorized administrators should have complete visibility and control over the support operations assigned to them.

@@ -1,0 +1,758 @@
+# GRACE GOSPEL CHURCH APP
+# UNIVERSAL IMAGE UPLOAD, MEDIA LIBRARY & IMAGE SELECTION SYSTEM
+## Complete Application-Wide Audit, Implementation, Integration, Optimization & Production Readiness
+
+### ROLE
+
+Act as a principal full-stack software architect, senior React developer, backend engineer, database architect, UI/UX designer, media management specialist and application security engineer.
+
+Your task is to systematically inspect and enhance the entire existing Grace Gospel Church application to implement a centralized, professional image management system.
+
+## 1. PRIMARY OBJECTIVE
+
+Audit EVERY form, module, page, modal, content editor and administrative workflow where an administrator or authorized user can add, edit or manage content that includes an image, thumbnail, featured image, cover image, profile image, banner or other visual media.
+
+Wherever you find fields such as:
+
+- Image.
+- Thumbnail Image.
+- Thumbnail Image Path.
+- Thumbnail Image URL.
+- Featured Image.
+- Featured Image URL.
+- Cover Image.
+- Banner Image.
+- Profile Image.
+- Logo.
+- Gallery Image.
+- Event Image.
+- Ministry Image.
+- Sermon Thumbnail.
+- Resource Cover.
+- Article Featured Image.
+- Background Image.
+- Any other image-related field.
+
+Ensure users have three convenient image selection methods:
+
+**METHOD 1: Upload directly from PC**
+
+Allow users to browse their computer and upload images.
+
+**METHOD 2: Select from the existing system Media Library**
+
+Allow users to select images already uploaded and stored in the application.
+
+**METHOD 3: Use an external image URL**
+
+Allow users to paste a direct image URL where appropriate.
+
+All three methods must work consistently throughout the application.
+
+Do not simply update the homepage or one content form. Audit and update every relevant form systematically.
+
+---
+
+# 2. COMPLETE APPLICATION-WIDE FORM AUDIT
+
+Inspect the entire codebase and identify all image-related fields.
+
+Audit the following modules and any additional modules discovered in the existing application.
+
+### Public website content management
+- Homepage.
+- Hero sections.
+- Homepage banners.
+- Promotional sections.
+- About page.
+- Vision and mission.
+- Leadership.
+- Ministries.
+- Departments.
+- Events.
+- Announcements.
+- Articles.
+- Blog posts.
+- News.
+- Testimonials.
+- Contact sections.
+- Footer settings.
+- Other dynamic content sections.
+
+### Sermons and resources
+- Sermon thumbnails.
+- Sermon featured images.
+- Resource cover images.
+- PDF document cover images.
+- Bible study images.
+- Audio resource thumbnails.
+- Video thumbnails.
+- Speaker profile images.
+- Category images.
+
+### Media and gallery
+- Gallery images.
+- Gallery albums.
+- Gallery cover images.
+- Video thumbnails.
+- Homepage video carousel thumbnails.
+- Featured gallery images.
+
+### Members and administration
+- Member profile pictures.
+- Pastor profile images.
+- Staff profile images.
+- Ministry leader images.
+- User avatars.
+- Administrator profile images.
+- Church logo.
+- Organization branding.
+
+### Other modules
+Inspect every additional module in the actual application and include any image-related form discovered.
+
+For each form, identify:
+
+1. Module.
+2. Form name.
+3. Image field.
+4. Existing implementation.
+5. Required or optional status.
+6. Current image storage method.
+7. Missing upload functionality.
+8. Missing media library functionality.
+9. Required implementation.
+10. Test result.
+
+Create a complete implementation inventory.
+
+Do not leave any image-related form using an outdated path-only input where the universal image selector should be available.
+
+---
+
+# 3. BUILD A CENTRALIZED MEDIA LIBRARY
+
+Create one professional Media Library accessible from all authorized image fields.
+
+It must be integrated into the existing admin dashboard.
+
+### Media Library functionality
+
+- Upload images.
+- Browse uploaded images.
+- Search images.
+- Filter by file type.
+- Filter by upload date.
+- Filter by category.
+- Sort by newest and oldest.
+- View image thumbnails.
+- Preview full-size images.
+- View image dimensions.
+- View file size.
+- View image format.
+- View upload date.
+- View uploader.
+- Edit image title.
+- Edit image description.
+- Edit alternative text.
+- Organize images into folders or categories.
+- Select existing images.
+- Delete unused images safely.
+- Detect duplicate uploads where practical.
+- Track image usage across content records.
+
+### Media Library interface
+
+Implement a professional responsive interface with:
+
+- Grid view.
+- List view.
+- Search bar.
+- Category filters.
+- Upload button.
+- Image preview modal.
+- Multi-selection where supported.
+- Pagination or efficient infinite loading.
+- Clear empty states.
+- Loading skeletons.
+- Upload progress indicators.
+- Error messages.
+- Confirmation dialogs.
+
+Images must not be displayed in a way that causes excessive browser memory consumption.
+
+Use optimized thumbnails for the library grid.
+
+---
+
+# 4. UNIVERSAL IMAGE PICKER COMPONENT
+
+Build a reusable image management component.
+
+Use a consistent component throughout every relevant application form.
+
+Suggested component:
+
+`UniversalImagePicker`
+
+The component must support:
+
+### A. Upload from computer
+
+- Browse files.
+- Drag and drop.
+- Multiple image upload where supported.
+- Upload progress.
+- File validation.
+- Image preview.
+- Remove selected image.
+- Replace existing image.
+- Upload confirmation.
+
+### B. Select from Media Library
+
+Open the existing Media Library in a modal or dedicated selector.
+
+Allow the user to:
+
+- Search.
+- Filter.
+- Browse.
+- Preview.
+- Select an existing image.
+- Confirm selection.
+- Return to the original form.
+
+The selected image must populate the correct image field automatically.
+
+Do not require users to manually copy image paths.
+
+### C. External image URL
+
+Provide a dedicated URL input.
+
+Allow a user to paste a direct image URL.
+
+Implement:
+
+- URL syntax validation.
+- HTTPS preference.
+- Image resource validation.
+- Image preview.
+- URL error handling.
+- Broken-image detection.
+- External host restrictions where configured.
+
+Do not treat every valid website URL as a valid image URL.
+
+Do not allow javascript:, data:, file: or other dangerous URL schemes.
+
+Where practical, offer an option to import an external image into the local Media Library.
+
+When importing, download and validate the image securely on the server rather than exposing unrestricted server-side URL fetching.
+
+---
+
+# 5. PROFESSIONAL IMAGE FIELD EXPERIENCE
+
+Replace outdated plain text inputs such as:
+
+`Thumbnail Image Path / URL (optional)`
+
+with a modern image selection interface.
+
+Example interface:
+
+**Featured Image**
+
+[ Upload from Computer ] [ Choose from Media Library ]
+
+Or
+
+[ Paste image URL ................................ ]
+
+Below the controls, display:
+
+- Selected image preview.
+- Image name.
+- Image dimensions.
+- File size.
+- Image format.
+- Replace image.
+- Remove image.
+- Change image.
+
+For required image fields, clearly display a required indicator and prevent submission until a valid image has been selected.
+
+For optional image fields, allow the form to be submitted without an image.
+
+Preserve the original distinction between required and optional fields.
+
+Do not make optional image fields mandatory unnecessarily.
+
+---
+
+# 6. IMAGE EDITING AND CROPPING
+
+Where appropriate, provide image adjustment tools before saving.
+
+Support:
+
+- Crop.
+- Rotate.
+- Zoom.
+- Aspect ratio selection.
+- Square crop.
+- Landscape crop.
+- Portrait crop.
+- Thumbnail preview.
+- Featured image preview.
+
+Recommended crop presets:
+
+- 1:1 — Profile and square thumbnails.
+- 4:3 — General content.
+- 16:9 — Videos and featured content.
+- 3:2 — Gallery and editorial images.
+- Original — Preserve original proportions.
+
+Do not force all images into one aspect ratio.
+
+Maintain original image files where required.
+
+Generate optimized derivatives for display.
+
+Ensure image cropping does not unintentionally remove important subjects.
+
+---
+
+# 7. BACKEND AND STORAGE IMPLEMENTATION
+
+Implement actual image upload and persistence.
+
+Use the application's existing backend and storage architecture.
+
+Do not introduce an unnecessary separate database.
+
+### Requirements
+
+- Secure upload endpoints.
+- Authenticated upload operations.
+- Role-based upload permissions.
+- Server-side validation.
+- File signature verification.
+- File size limits.
+- File count limits.
+- Secure filename generation.
+- Unique storage identifiers.
+- Safe directory handling.
+- Protected file operations.
+- Database-backed media records.
+- Proper error handling.
+- Upload cleanup.
+- Duplicate handling.
+- Image metadata extraction.
+
+Store image files using the application's configured storage provider.
+
+Use local persistent storage or an approved object-storage provider according to the existing deployment architecture.
+
+Do not store large binary image data directly in database records unless the existing architecture specifically requires it.
+
+Store references and metadata in the database.
+
+### Suggested media record
+
+- id
+- original_filename
+- storage_key
+- public_url_or_reference
+- mime_type
+- file_size
+- width
+- height
+- alt_text
+- title
+- description
+- category
+- uploaded_by
+- created_at
+- updated_at
+- status
+
+Adapt this structure to the existing schema.
+
+---
+
+# 8. IMAGE SECURITY
+
+Image uploads must be secure.
+
+Implement:
+
+- Explicit image format allowlist.
+- MIME type validation.
+- File signature validation.
+- Maximum upload size.
+- Maximum image dimensions.
+- Secure filename generation.
+- Path traversal prevention.
+- Malicious file detection.
+- Image decoding validation.
+- Safe storage permissions.
+- Access control.
+- Upload rate limiting.
+- Temporary file cleanup.
+
+Accept approved formats such as:
+
+- JPEG.
+- PNG.
+- WebP.
+- GIF where animation is supported.
+- AVIF where supported by the existing processing stack.
+
+Do not trust the file extension alone.
+
+Do not allow executable files to masquerade as images.
+
+Where feasible, re-encode uploaded images through a maintained image-processing library to remove unwanted metadata and reduce security risks.
+
+Never expose private files through unrestricted public URLs.
+
+---
+
+# 9. IMAGE OPTIMIZATION AND PERFORMANCE
+
+Every uploaded image must be optimized for its actual display purpose.
+
+Implement:
+
+- Automatic image resizing.
+- WebP conversion where supported.
+- AVIF conversion where supported.
+- Thumbnail generation.
+- Responsive image variants.
+- Compression.
+- Lazy loading.
+- Correct image dimensions.
+- Appropriate cache headers.
+- Efficient image delivery.
+
+Avoid loading original high-resolution images in small cards or carousels.
+
+Generate appropriate sizes for:
+
+- Homepage hero.
+- Homepage gallery.
+- Video thumbnails.
+- Sermon cards.
+- Resource cards.
+- Article featured images.
+- Event cards.
+- Leadership profiles.
+- Member avatars.
+- Admin Media Library.
+
+Use responsive image techniques such as `srcset` and `sizes` where appropriate.
+
+Prevent layout shifts by providing image dimensions or aspect ratios.
+
+Do not regenerate image variants unnecessarily on every page request.
+
+Use caching and efficient processing.
+
+---
+
+# 10. INTEGRATION INTO ALL EXISTING FORMS
+
+This is the most important implementation requirement.
+
+Do not build the Media Library as a standalone feature and leave other forms unchanged.
+
+Go through every identified image-related form and replace its old image input with the reusable UniversalImagePicker.
+
+For each form:
+
+1. Identify the existing image field.
+2. Preserve its existing database relationship.
+3. Add direct upload.
+4. Add Media Library selection.
+5. Add external URL support.
+6. Display the selected image preview.
+7. Implement replace functionality.
+8. Implement remove functionality.
+9. Preserve required/optional validation.
+10. Save the selected image reference correctly.
+11. Verify edit mode loads the existing image.
+12. Verify updates do not accidentally remove the existing image.
+13. Verify public pages display the correct image.
+14. Test the complete workflow.
+
+Do not create duplicate image fields.
+
+Do not break existing records.
+
+Where older records contain image paths or URLs, implement a backward-compatible migration or normalization strategy.
+
+Existing images must continue displaying correctly after the enhancement.
+
+---
+
+# 11. IMAGE MANAGEMENT DURING CREATE AND EDIT OPERATIONS
+
+Ensure consistent behavior.
+
+### Create form
+
+When creating content:
+
+- Select an image.
+- Preview it.
+- Replace it.
+- Remove it.
+- Submit.
+- Persist the image reference.
+- Display the image on the public page.
+
+### Edit form
+
+When editing existing content:
+
+- Load the current image.
+- Display the current preview.
+- Keep the existing image if no replacement is selected.
+- Allow replacement.
+- Allow removal where permitted.
+- Save changes correctly.
+
+Never accidentally clear an existing image because an edit form was submitted without changing the image.
+
+### Delete operations
+
+When content is deleted:
+
+- Check whether its image is shared with another record.
+- Do not automatically delete shared media.
+- Prevent deletion of images still referenced by active content.
+- Support safe cleanup of genuinely unused media.
+- Maintain an audit trail where appropriate.
+
+---
+
+# 12. EXTERNAL IMAGE URL IMPORT
+
+Provide an optional import feature.
+
+An administrator can paste a direct image URL and choose:
+
+**Use External URL** or **Import into Media Library**.
+
+For importing:
+
+- Require HTTPS where possible.
+- Validate hostname.
+- Block localhost.
+- Block private and reserved IP ranges.
+- Prevent DNS rebinding.
+- Restrict redirects.
+- Set strict timeouts.
+- Set download size limits.
+- Verify actual file content.
+- Validate image dimensions.
+- Re-encode where appropriate.
+- Store the validated result locally.
+
+Implement protections against server-side request forgery (SSRF).
+
+Do not allow arbitrary server-side URL fetching.
+
+External image URLs must have an explicit failure state if the provider removes or blocks the image.
+
+---
+
+# 13. MEDIA LIBRARY ORGANIZATION AND REUSE
+
+Allow the same image to be used across multiple application sections.
+
+Examples:
+
+- Church logo used in the header and footer.
+- Pastor image used on leadership and ministry pages.
+- Event image reused in the homepage carousel.
+- Sermon thumbnail reused in featured sermons.
+- Gallery image selected for an article.
+
+Maintain media references and usage tracking.
+
+Provide an image details panel showing where an image is used.
+
+Warn administrators before deleting media that is currently in use.
+
+---
+
+# 14. API AND DATABASE INTEGRATION
+
+Create or improve the required API endpoints.
+
+Examples:
+
+- Upload media.
+- List media.
+- Search media.
+- Get media details.
+- Update metadata.
+- Select media.
+- Delete media.
+- Replace media.
+- Import external image.
+- Generate image variants.
+- Retrieve usage information.
+
+Enforce:
+
+- Authentication.
+- Role permissions.
+- Input validation.
+- Pagination.
+- Secure file handling.
+- Consistent error responses.
+- Database transactions where required.
+
+Use the existing API architecture and conventions.
+
+---
+
+# 15. TESTING AND END-TO-END VERIFICATION
+
+Test every integrated form.
+
+### Upload testing
+
+- Upload JPEG.
+- Upload PNG.
+- Upload WebP.
+- Upload an oversized image.
+- Upload a fake image file.
+- Upload an unsupported file.
+- Upload multiple images where permitted.
+- Interrupt an upload.
+- Replace an image.
+- Remove an image.
+
+### Media Library testing
+
+- Search.
+- Filter.
+- Preview.
+- Select.
+- Cancel.
+- Reuse an existing image.
+- Check image usage.
+- Delete unused media.
+- Attempt to delete media in use.
+
+### URL testing
+
+- Valid direct image URL.
+- Broken image URL.
+- Non-image URL.
+- Invalid URL.
+- HTTP URL.
+- HTTPS URL.
+- Restricted hostname.
+- Redirecting URL.
+- Unavailable external image.
+
+### Form testing
+
+Test image handling in:
+
+- Homepage content.
+- Hero sections.
+- Articles.
+- Blog posts.
+- Sermons.
+- Resources.
+- Events.
+- Ministries.
+- Leadership.
+- Gallery.
+- Video carousel.
+- Member profiles.
+- Organization settings.
+- Every additional image-related form discovered.
+
+For each form, test:
+
+1. Create without an image where optional.
+2. Create with uploaded image.
+3. Create using Media Library.
+4. Create using external URL.
+5. Edit without replacing the image.
+6. Replace the image.
+7. Remove the image.
+8. Verify database persistence.
+9. Verify public image display.
+10. Verify responsive image delivery.
+
+---
+
+# 16. FINAL ACCEPTANCE REQUIREMENTS
+
+The implementation is complete only when:
+
+- Every image-related form has been audited.
+- Every applicable form supports PC uploads.
+- Every applicable form supports Media Library selection.
+- Every applicable form supports external image URLs.
+- Existing image paths remain backward-compatible.
+- Image previews work.
+- Required image validation works.
+- Optional image fields remain optional.
+- Edit forms preserve existing images.
+- Image replacement works.
+- Image deletion is safe.
+- Media records persist in the database.
+- Images are optimized.
+- Upload security is implemented.
+- External URL imports are protected against SSRF.
+- Media usage tracking works.
+- All public pages display the correct images.
+- Mobile and desktop interfaces work.
+- No existing module is broken.
+- Automated and end-to-end tests pass.
+
+---
+
+# 17. FINAL EXECUTION COMMAND
+
+Inspect the entire Grace Gospel Church repository now.
+
+Search every component, form, modal, admin module, database model, API endpoint and content management workflow for image-related fields.
+
+Build the centralized Media Library.
+
+Build the reusable UniversalImagePicker.
+
+Integrate it systematically into every relevant form.
+
+Support direct computer uploads, existing gallery selection and external image URLs.
+
+Implement secure storage, image validation, image previews, image editing, image optimization, database persistence, usage tracking and safe deletion.
+
+Preserve all existing records and image references.
+
+Do not stop after building the media management interface.
+
+Do not stop after integrating one or two forms.
+
+Do not leave old path-only image inputs in other relevant modules.
+
+Actually connect every implementation to the existing database and backend.
+
+Run comprehensive end-to-end tests and provide an evidence-based report showing every audited form and whether the three image selection methods work.
+
+**FINAL DELIVERABLE: ONE CENTRALIZED, REUSABLE, SECURE, FAST AND FULLY INTEGRATED IMAGE MANAGEMENT SYSTEM THAT WORKS CONSISTENTLY THROUGHOUT THE ENTIRE GRACE GOSPEL CHURCH APPLICATION.**
+
+EXECUTE NOW.

@@ -1,0 +1,694 @@
+# GRACE GOSPEL CHURCH APP — FINAL PROFESSIONAL PRODUCTION READINESS AUDIT & IMPLEMENTATION CHECKLIST
+## COMPLETE HELP & SUPPORT CENTRE, KNOWLEDGE BASE, FAQ, SUPPORT TICKETS, PRINTING, EXPORTS, SECURITY & RBAC
+
+### YOUR ROLE
+
+Act as a Principal Software Architect, Senior Full-Stack Engineer, QA Automation Engineer, Cybersecurity Auditor, Database Engineer, Performance Engineer, and Professional UI/UX Reviewer.
+
+Conduct a comprehensive, systematic, end-to-end production-readiness audit of the existing Grace Gospel Church App, with particular focus on the newly implemented Help & Support Centre and its integration with the entire application.
+
+Your responsibility is to inspect, test, identify problems, fix errors, optimize implementations, and verify that every feature works correctly.
+
+**THIS IS AN IMPLEMENTATION AND VERIFICATION TASK, NOT A DOCUMENTATION-ONLY TASK.**
+
+Do not simply produce a checklist showing what should work. Inspect the actual source code, execute the relevant workflows, correct defects, and verify the final implementation.
+
+Preserve the existing architecture, functionality, database relationships, application design system, authentication, centralized RBAC, and branding.
+
+Do not rebuild working features unnecessarily or introduce duplicate implementations.
+
+---
+
+# PHASE 1: APPLICATION ARCHITECTURE & IMPLEMENTATION AUDIT
+
+- [ ] Inspect the complete project structure.
+- [ ] Understand the existing frontend architecture.
+- [ ] Understand the backend architecture and API organization.
+- [ ] Inspect the database schema and relationships.
+- [ ] Inspect authentication and authorization middleware.
+- [ ] Inspect centralized RBAC implementation.
+- [ ] Inspect notification infrastructure.
+- [ ] Inspect existing file-upload infrastructure.
+- [ ] Inspect centralized printing and export services.
+- [ ] Inspect existing reusable UI components.
+- [ ] Inspect routing and protected routes.
+- [ ] Inspect existing error-handling mechanisms.
+- [ ] Identify duplicated implementations.
+- [ ] Identify incomplete features.
+- [ ] Identify placeholder functionality.
+- [ ] Identify buttons and actions that do not perform real operations.
+- [ ] Identify hardcoded data that should come from the database.
+- [ ] Identify security vulnerabilities.
+- [ ] Identify performance bottlenecks.
+- [ ] Identify database inconsistencies.
+
+**Acceptance:** The complete architecture is understood before making modifications.
+
+# PHASE 2: HELP & SUPPORT DASHBOARD
+
+- [ ] Help & Support appears in the correct dashboard navigation location.
+- [ ] Dashboard visibility respects RBAC.
+- [ ] Dashboard overview cards display actual database figures.
+- [ ] Total support requests are accurate.
+- [ ] Open, pending, in-progress, resolved, and closed ticket counts are accurate.
+- [ ] Unread response counts are accurate.
+- [ ] Search functionality works.
+- [ ] Dashboard filters work.
+- [ ] Navigation between support modules works.
+- [ ] Loading indicators work.
+- [ ] Empty states are professionally implemented.
+- [ ] Error states provide meaningful feedback.
+- [ ] All buttons perform their intended actions.
+- [ ] No duplicate dashboard components exist.
+- [ ] Dashboard layout works on desktop, tablet, and mobile.
+
+# PHASE 3: KNOWLEDGE BASE
+
+- [ ] Administrators can create knowledge base articles.
+- [ ] Articles can be edited.
+- [ ] Articles can be published and unpublished.
+- [ ] Articles can be deleted according to safe deletion rules.
+- [ ] Articles can be assigned to categories.
+- [ ] Article descriptions and keywords work.
+- [ ] Rich-text content is saved and displayed correctly.
+- [ ] Images and instructional attachments work.
+- [ ] Article search works.
+- [ ] Category filtering works.
+- [ ] Featured articles work.
+- [ ] Article publication dates are correct.
+- [ ] Article view tracking works.
+- [ ] Helpful and unhelpful feedback works.
+- [ ] Article permissions are enforced.
+- [ ] Unauthorized users cannot modify articles.
+- [ ] Long articles display correctly.
+- [ ] Article content is responsive.
+- [ ] No fake article data is used in production.
+
+# PHASE 4: FAQ MANAGEMENT
+
+- [ ] Administrators can create FAQs.
+- [ ] FAQs can be edited.
+- [ ] FAQs can be deleted safely.
+- [ ] FAQs can be categorized.
+- [ ] FAQs can be reordered.
+- [ ] FAQs can be published and unpublished.
+- [ ] FAQ search works.
+- [ ] Accordion interactions work.
+- [ ] FAQ feedback works.
+- [ ] Duplicate questions are appropriately prevented or managed.
+- [ ] Empty categories are handled correctly.
+- [ ] Existing FAQs remain consistent after category modifications.
+- [ ] Permissions are enforced.
+
+# PHASE 5: SUPPORT TICKETS
+
+### Ticket creation
+
+- [ ] Authenticated users can submit support tickets.
+- [ ] Required fields are validated.
+- [ ] Ticket reference numbers are unique.
+- [ ] Tickets are saved to the database.
+- [ ] Ticket categories are retrieved dynamically.
+- [ ] Priority selection works according to permissions.
+- [ ] Optional attachments work.
+- [ ] Upload validation is enforced.
+- [ ] Duplicate submissions are handled safely.
+- [ ] Success messages appear only after successful database operations.
+- [ ] Appropriate support notifications are generated.
+
+### Ticket tracking
+
+- [ ] Users can view their own tickets.
+- [ ] Users cannot access other users' private tickets.
+- [ ] Ticket searches work.
+- [ ] Ticket filters work.
+- [ ] Ticket status indicators are correct.
+- [ ] Ticket references are displayed correctly.
+- [ ] Ticket history is accurate.
+- [ ] Ticket pagination works.
+- [ ] Users can add follow-up responses where permitted.
+- [ ] Users can reopen eligible tickets.
+- [ ] Users can close tickets where appropriate.
+
+### Ticket status management
+
+- [ ] Open status works.
+- [ ] Pending status works.
+- [ ] In-progress status works.
+- [ ] Awaiting-user-response status works.
+- [ ] Resolved status works.
+- [ ] Closed status works.
+- [ ] Reopened status works.
+- [ ] Invalid status transitions are prevented.
+- [ ] Every status change is recorded.
+- [ ] Status history is auditable.
+
+# PHASE 6: SUPPORT ADMINISTRATION
+
+- [ ] Authorized staff can view permitted tickets.
+- [ ] Staff can search and filter tickets.
+- [ ] Tickets can be assigned.
+- [ ] Tickets can be reassigned.
+- [ ] Assigned staff information is accurate.
+- [ ] Staff can respond to tickets.
+- [ ] Staff can add internal notes.
+- [ ] Internal notes are never exposed to ordinary users.
+- [ ] Staff can update ticket status.
+- [ ] Staff can change priority where authorized.
+- [ ] Resolution notes are saved.
+- [ ] Resolution history is preserved.
+- [ ] Authorized staff can review attachments.
+- [ ] Unauthorized users cannot access support administration.
+- [ ] Administrative activities are logged.
+
+# PHASE 7: SUPPORT COMMUNICATION & NOTIFICATIONS
+
+- [ ] Ticket response notifications work.
+- [ ] New ticket notifications work.
+- [ ] Ticket assignment notifications work.
+- [ ] Status change notifications work.
+- [ ] Relevant unread counts are accurate.
+- [ ] Read and unread states work.
+- [ ] Notifications link to the correct ticket.
+- [ ] Users cannot access another user's private notifications.
+- [ ] Email integration works where configured.
+- [ ] Failed notification delivery is handled accurately.
+- [ ] No false delivery-success messages appear.
+- [ ] Duplicate notifications are appropriately prevented.
+
+# PHASE 8: USER GUIDES & CONTEXTUAL HELP
+
+- [ ] User guides are accessible.
+- [ ] Documentation categories work.
+- [ ] Step-by-step instructions display correctly.
+- [ ] Screenshots display correctly.
+- [ ] Tutorial videos work where configured.
+- [ ] Downloadable guides work.
+- [ ] Role-specific documentation respects permissions.
+- [ ] Contextual help is integrated into relevant application modules.
+- [ ] Help links navigate to the correct resources.
+- [ ] Users do not lose their current work when accessing help.
+- [ ] Documentation is responsive and accessible.
+- [ ] Broken external links are identified.
+
+# PHASE 9: CONTACT & SUPPORT CHANNELS
+
+- [ ] Church contact details come from authoritative application settings.
+- [ ] Telephone links work.
+- [ ] Email links work.
+- [ ] Configured WhatsApp links work.
+- [ ] Office address displays correctly.
+- [ ] Working hours display correctly.
+- [ ] Contact details can be updated by authorized administrators.
+- [ ] Invalid or missing contact information is handled gracefully.
+- [ ] No invented contact details exist.
+
+# PHASE 10: SUPPORT ANNOUNCEMENTS
+
+- [ ] Administrators can create announcements.
+- [ ] Announcements can be edited.
+- [ ] Announcements can be published and unpublished.
+- [ ] Publication dates work.
+- [ ] Expiration dates work.
+- [ ] Audience targeting works.
+- [ ] Role-based targeting works.
+- [ ] Announcement visibility is correct.
+- [ ] Dismissal works where appropriate.
+- [ ] Expired announcements are handled correctly.
+- [ ] Unauthorized users cannot manage announcements.
+
+# PHASE 11: CENTRALIZED PRINTING & DOCUMENT GENERATION
+
+Verify that the Help & Support Centre correctly integrates with the existing Grace Gospel Church document-generation and printing system.
+
+### Print functionality
+
+- [ ] Print individual help articles.
+- [ ] Print individual FAQs.
+- [ ] Print FAQ collections.
+- [ ] Print support ticket details.
+- [ ] Print ticket conversations where authorized.
+- [ ] Print support ticket lists.
+- [ ] Print support activity reports.
+- [ ] Print staff assignment reports.
+- [ ] Print support statistics.
+- [ ] Print filtered records.
+- [ ] Print selected records.
+- [ ] Print large datasets.
+
+### Church document branding
+
+- [ ] Actual Grace Gospel Church logo appears correctly.
+- [ ] Church name is correctly displayed.
+- [ ] Configured contact information is correct.
+- [ ] Document title is displayed.
+- [ ] Report reference is included where applicable.
+- [ ] Report date and reporting period are correct.
+- [ ] Prepared-by information is accurate.
+- [ ] Professional document header is present.
+- [ ] Professional document footer is present.
+- [ ] Confidentiality information appears where appropriate.
+- [ ] Page numbering works.
+- [ ] Total page counts are accurate.
+
+### Document layout
+
+- [ ] A4 portrait works.
+- [ ] A4 landscape works.
+- [ ] Letter format works where required.
+- [ ] Margins are correct.
+- [ ] Tables fit within page boundaries.
+- [ ] Table headers repeat across pages where supported.
+- [ ] Content does not overlap the footer.
+- [ ] Images scale correctly.
+- [ ] Headings remain with relevant content.
+- [ ] Long paragraphs wrap correctly.
+- [ ] Page breaks are professional.
+- [ ] No application navigation or irrelevant dashboard elements appear in printed documents.
+
+**Acceptance:** Actual printed documents must resemble professionally prepared Grace Gospel Church administrative documents, not browser screenshots.
+
+# PHASE 12: EXPORT FUNCTIONALITY
+
+### PDF
+
+- [ ] Export individual articles to PDF.
+- [ ] Export FAQs to PDF.
+- [ ] Export tickets to PDF.
+- [ ] Export ticket reports to PDF.
+- [ ] Export support analytics to PDF.
+- [ ] PDF branding is correct.
+- [ ] PDF page numbers work.
+- [ ] PDF pagination works.
+- [ ] PDF images render correctly.
+- [ ] Generated PDF files open successfully.
+
+### Excel
+
+- [ ] Export support records to XLSX.
+- [ ] Export ticket statuses.
+- [ ] Export ticket categories.
+- [ ] Export staff assignments.
+- [ ] Export support statistics.
+- [ ] Worksheet names are meaningful.
+- [ ] Column headings are correct.
+- [ ] Column widths are readable.
+- [ ] Date and number formats are correct.
+- [ ] Filters are available where appropriate.
+- [ ] No sensitive information is included unnecessarily.
+
+### CSV
+
+- [ ] CSV export works.
+- [ ] UTF-8 encoding is correct.
+- [ ] Commas and quotation marks are escaped correctly.
+- [ ] Line breaks are handled correctly.
+- [ ] Headers are present.
+- [ ] Exported records match the selected scope.
+
+### Word
+
+- [ ] Export help articles to DOCX.
+- [ ] Export user guides to DOCX.
+- [ ] Export support reports to DOCX.
+- [ ] Word headings are correct.
+- [ ] Tables are formatted properly.
+- [ ] Branding is consistent.
+- [ ] Generated DOCX files open correctly.
+
+### Additional exports
+
+- [ ] PNG chart exports work where implemented.
+- [ ] ZIP downloads work where appropriate.
+- [ ] Original authorized attachments can be downloaded.
+- [ ] Temporary export files are protected.
+- [ ] Export links expire or have appropriate access restrictions.
+
+# PHASE 13: EXPORT FILTERS & CONFIGURATION
+
+- [ ] Export all authorized records.
+- [ ] Export selected records.
+- [ ] Export filtered records.
+- [ ] Filter by category.
+- [ ] Filter by ticket status.
+- [ ] Filter by priority.
+- [ ] Filter by date range.
+- [ ] Filter by assigned staff.
+- [ ] Select export columns where supported.
+- [ ] Choose orientation.
+- [ ] Choose paper size.
+- [ ] Include or exclude document logo.
+- [ ] Include or exclude headers and footers where appropriate.
+- [ ] Include or exclude images.
+- [ ] Include relevant summary statistics.
+- [ ] Correctly reflect search results.
+- [ ] Correctly reflect selected records.
+- [ ] Invalid filters are rejected with useful feedback.
+
+# PHASE 14: ANALYTICS & REPORTS
+
+- [ ] Total ticket counts are accurate.
+- [ ] Ticket counts by status are accurate.
+- [ ] Ticket counts by priority are accurate.
+- [ ] Ticket counts by category are accurate.
+- [ ] Ticket counts by staff are accurate.
+- [ ] Monthly ticket trends are accurate.
+- [ ] Resolution statistics use valid data.
+- [ ] Response-time calculations are consistent.
+- [ ] Frequently reported issues are identified correctly.
+- [ ] Knowledge base view statistics are accurate.
+- [ ] FAQ feedback statistics are accurate.
+- [ ] Charts use actual database information.
+- [ ] Date filters work.
+- [ ] Reports can be printed.
+- [ ] Reports can be exported.
+- [ ] Large reports are efficiently generated.
+
+# PHASE 15: COMPLETE RBAC & ACCESS-CONTROL AUDIT
+
+Inspect the application's existing role and permission architecture.
+
+- [ ] Help Centre access is permission-controlled.
+- [ ] Article management is permission-controlled.
+- [ ] FAQ management is permission-controlled.
+- [ ] Ticket creation is permission-controlled.
+- [ ] Users can access their own tickets.
+- [ ] Support staff can access permitted tickets.
+- [ ] Ticket assignment is permission-controlled.
+- [ ] Internal notes require the correct permission.
+- [ ] Support reports require the correct permission.
+- [ ] Printing requires the correct permission where applicable.
+- [ ] Exporting requires the correct permission.
+- [ ] Attachment downloads require authorization.
+- [ ] Announcement management is permission-controlled.
+- [ ] Unauthorized dashboard controls are hidden.
+- [ ] Protected API endpoints enforce permissions.
+- [ ] Direct URL access does not bypass security.
+- [ ] Additional permissions work correctly.
+- [ ] Revoked permissions are enforced promptly.
+- [ ] Role changes update effective access.
+- [ ] No privilege escalation is possible through client-side manipulation.
+
+Test with each applicable role, including General User, Registered Member, Moderator, Ministry Leader, Church Administrator, and Super Administrator.
+
+Do not grant unrestricted access simply because a user is authenticated.
+
+# PHASE 16: CYBERSECURITY & DATA PRIVACY AUDIT
+
+Inspect and fix applicable vulnerabilities.
+
+- [ ] Authentication is enforced.
+- [ ] Authorization is enforced.
+- [ ] Passwords are securely hashed.
+- [ ] Sessions are securely managed.
+- [ ] Sensitive data is protected.
+- [ ] SQL injection risks are addressed.
+- [ ] XSS protection is implemented.
+- [ ] CSRF protection is implemented where applicable.
+- [ ] Input validation is comprehensive.
+- [ ] Output encoding is correct.
+- [ ] File uploads are validated.
+- [ ] Upload size restrictions are enforced.
+- [ ] Malicious file uploads are rejected.
+- [ ] Private attachments require authorization.
+- [ ] Ticket ownership is verified server-side.
+- [ ] IDOR vulnerabilities are addressed.
+- [ ] Rate limiting is enabled where appropriate.
+- [ ] Spam submissions are controlled.
+- [ ] Private notes are isolated.
+- [ ] Audit logs do not expose secrets.
+- [ ] Sensitive exports are protected.
+- [ ] Environment secrets are not exposed.
+- [ ] Production errors do not reveal internal implementation details.
+
+Test both frontend restrictions and direct backend API requests.
+
+# PHASE 17: DATABASE INTEGRITY
+
+Inspect all related database models and migrations.
+
+- [ ] Help categories have valid relationships.
+- [ ] Articles have valid category relationships.
+- [ ] FAQs have valid category relationships.
+- [ ] Support tickets have valid user relationships.
+- [ ] Ticket messages have valid relationships.
+- [ ] Ticket assignments reference valid staff accounts.
+- [ ] Attachments have valid ownership and relationships.
+- [ ] Internal notes have appropriate visibility.
+- [ ] Ticket status history is preserved.
+- [ ] Audit logs are recorded correctly.
+- [ ] Appropriate unique constraints exist.
+- [ ] Appropriate foreign keys exist.
+- [ ] Appropriate indexes exist.
+- [ ] Duplicate records are prevented where required.
+- [ ] Database transactions protect related operations.
+- [ ] Deletion rules preserve required historical records.
+- [ ] No orphaned records are created.
+- [ ] Migrations execute safely.
+- [ ] Existing records remain intact.
+
+# PHASE 18: PERFORMANCE & RELIABILITY
+
+- [ ] No unnecessary duplicate API calls.
+- [ ] No inefficient database queries.
+- [ ] Pagination works correctly.
+- [ ] Search is efficient.
+- [ ] Large ticket lists load efficiently.
+- [ ] Attachments are loaded appropriately.
+- [ ] Large document exports do not overload browser memory.
+- [ ] PDF generation is efficient.
+- [ ] Temporary files are cleaned up.
+- [ ] Database connections are managed correctly.
+- [ ] Error recovery is implemented.
+- [ ] Duplicate submissions are prevented.
+- [ ] Loading states are accurate.
+- [ ] No memory leaks exist.
+- [ ] No unnecessary background polling occurs.
+- [ ] Long-running operations provide useful progress feedback.
+- [ ] The application remains responsive during normal support operations.
+
+# PHASE 19: UI/UX, RESPONSIVENESS & ACCESSIBILITY
+
+### Desktop
+
+- [ ] Dashboard layout is professional.
+- [ ] Navigation is clear.
+- [ ] Tables are readable.
+- [ ] Forms are correctly aligned.
+- [ ] Modal dialogs are not clipped.
+- [ ] Export menus work.
+- [ ] Print preview works.
+
+### Tablet
+
+- [ ] Layout adapts correctly.
+- [ ] Navigation remains usable.
+- [ ] Tables remain accessible.
+- [ ] Actions are easy to access.
+- [ ] Forms remain readable.
+
+### Mobile
+
+- [ ] Dashboard is responsive.
+- [ ] Ticket creation is easy.
+- [ ] Ticket conversations are readable.
+- [ ] Buttons have appropriate touch targets.
+- [ ] Tables adapt appropriately.
+- [ ] Search and filtering work.
+- [ ] Dialogs fit within the screen.
+- [ ] Attachments can be selected where supported.
+
+### Accessibility
+
+- [ ] Inputs have appropriate labels.
+- [ ] Forms provide useful validation messages.
+- [ ] Keyboard navigation works.
+- [ ] Buttons have accessible names.
+- [ ] Contrast is sufficient.
+- [ ] Focus states are visible.
+- [ ] Status is not communicated by color alone.
+- [ ] Screen-reader semantics are appropriate.
+
+# PHASE 20: AUTOMATED & MANUAL END-TO-END TESTING
+
+Actually execute the relevant tests.
+
+### Scenario A: New user
+
+- [ ] Create a valid account.
+- [ ] Log in.
+- [ ] Open Help & Support.
+- [ ] Search for an article.
+- [ ] Read an FAQ.
+- [ ] Submit a ticket.
+- [ ] Attach a screenshot.
+- [ ] View the submitted ticket.
+- [ ] Add a follow-up response.
+- [ ] Receive and view a support response.
+- [ ] Verify ticket status updates.
+
+### Scenario B: Support personnel
+
+- [ ] Sign in with authorized support access.
+- [ ] Open the support dashboard.
+- [ ] Find a newly submitted ticket.
+- [ ] Assign the ticket.
+- [ ] Respond to the user.
+- [ ] Add an internal note.
+- [ ] Change the ticket status.
+- [ ] Resolve the ticket.
+- [ ] Verify history and audit records.
+
+### Scenario C: Super Administrator
+
+- [ ] Sign in as Super Administrator.
+- [ ] Manage help categories.
+- [ ] Create a help article.
+- [ ] Manage FAQs.
+- [ ] Publish an announcement.
+- [ ] Configure support permissions.
+- [ ] Review support activity.
+- [ ] Generate an analytics report.
+- [ ] Print a support report.
+- [ ] Export authorized data.
+
+### Scenario D: Unauthorized user
+
+- [ ] Attempt to access another user's ticket.
+- [ ] Attempt to access internal notes.
+- [ ] Attempt to download private attachments.
+- [ ] Attempt unauthorized report exports.
+- [ ] Attempt to access support administration.
+- [ ] Attempt direct API calls without permission.
+- [ ] Verify every unauthorized operation is rejected.
+
+### Scenario E: Printing and exporting
+
+- [ ] Generate an individual ticket PDF.
+- [ ] Print a long ticket conversation.
+- [ ] Print a filtered ticket report.
+- [ ] Export to Excel.
+- [ ] Export to CSV.
+- [ ] Export a guide to Word.
+- [ ] Verify church branding.
+- [ ] Verify page numbers.
+- [ ] Verify total page counts.
+- [ ] Verify repeated table headers.
+- [ ] Verify document formatting.
+- [ ] Open the generated files successfully.
+
+# PHASE 21: AUTOMATED QUALITY GATES
+
+Run the appropriate project commands and tests based on the actual package scripts and architecture.
+
+- [ ] Run the production build.
+- [ ] Run lint checks.
+- [ ] Run TypeScript checks where applicable.
+- [ ] Run unit tests.
+- [ ] Run integration tests.
+- [ ] Run API tests.
+- [ ] Run database migration checks.
+- [ ] Run authentication tests.
+- [ ] Run RBAC tests.
+- [ ] Run export-generation tests.
+- [ ] Run end-to-end tests.
+- [ ] Inspect application console errors.
+- [ ] Inspect backend runtime errors.
+- [ ] Inspect failed network requests.
+- [ ] Inspect database errors.
+- [ ] Inspect security-related logs.
+- [ ] Fix underlying causes instead of suppressing errors.
+
+Do not invent passing test results or modify tests merely to hide actual defects.
+
+---
+
+# PHASE 22: FINAL REGRESSION AUDIT OF THE ENTIRE CHURCH APP
+
+The Help & Support implementation must not break other application modules.
+
+Verify that the following continue working:
+
+- [ ] User registration.
+- [ ] User login.
+- [ ] Member registration.
+- [ ] Member login.
+- [ ] Membership approval.
+- [ ] User management.
+- [ ] Roles and permissions.
+- [ ] Sermon management.
+- [ ] Dynamic categories.
+- [ ] Gallery management.
+- [ ] Image uploads.
+- [ ] Events and programs.
+- [ ] Prayer requests.
+- [ ] Announcements.
+- [ ] Community discussions.
+- [ ] Live chat.
+- [ ] Notifications.
+- [ ] Dashboard navigation.
+- [ ] Centralized printing.
+- [ ] PDF exports.
+- [ ] Excel exports.
+- [ ] CSV exports.
+- [ ] Word exports.
+
+Verify that shared services remain consistent and no duplicate or conflicting implementations have been introduced.
+
+---
+
+# PHASE 23: FINAL COMPLETION REPORT
+
+When all implementation and verification work is complete, generate a professional technical audit report containing:
+
+1. Overall application audit summary.
+2. Existing issues discovered.
+3. Issues corrected.
+4. Knowledge base implementation results.
+5. FAQ implementation results.
+6. Support ticket implementation results.
+7. Support administration results.
+8. Notification verification results.
+9. Printing and PDF verification results.
+10. Excel, CSV, and Word export results.
+11. RBAC and authorization verification results.
+12. Cybersecurity improvements.
+13. Database and data integrity results.
+14. Performance optimization results.
+15. Responsive design and accessibility results.
+16. Automated test results.
+17. Manual end-to-end test results.
+18. Regression test results.
+19. Remaining defects.
+20. External configuration still required.
+21. Final production deployment recommendations.
+
+For every major feature, use one of these clear statuses:
+
+- PASS — Implemented and successfully verified.
+- PARTIAL — Implemented but not completely verified.
+- FAIL — Not working or failed verification.
+- BLOCKED — Requires an external service, credential, or configuration.
+- NOT APPLICABLE — Not relevant to the existing application.
+
+Include evidence where possible, such as test results, endpoints verified, files modified, and actual workflow outcomes.
+
+---
+
+# FINAL PRODUCTION READINESS DIRECTIVE
+
+Do not declare the Help & Support Centre production-ready merely because the interface looks good or the build succeeds.
+
+Production readiness requires actual working functionality, correct database persistence, secure authorization, reliable printing and exports, responsive interfaces, successful workflow tests, and no unresolved critical or high-severity security defects.
+
+Prioritize fixing the most serious problems first.
+
+Preserve all existing application features and data.
+
+Do not leave broken buttons, placeholder functionality, simulated operations, unprotected APIs, or incomplete export actions.
+
+Where a feature depends on an external service, identify the exact requirement and verify all functionality that can be tested locally.
+
+**FINAL OBJECTIVE: Deliver a genuinely production-ready Grace Gospel Church Help & Support Centre, fully integrated into the existing church application, with professional user assistance, reliable support operations, secure RBAC, accurate reporting, church-branded documents, and dependable printing and export capabilities.**
+
+Do not provide an inflated 100% completion claim. Report the actual implementation and verification results honestly.
