@@ -1,0 +1,566 @@
+# GRACE GOSPEL CHURCH APP — CENTRALIZED MULTIPLE CONTACT INFORMATION MANAGEMENT & GLOBAL SYNCHRONIZATION
+
+## YOUR ROLE
+
+Act as a Senior Full-Stack Software Architect, Database Engineer, UI/UX Designer, and Cybersecurity Engineer.
+
+Your task is to enhance the existing Grace Gospel Church Application to support professional, centralized, dynamic management of all church contact information across the entire application.
+
+The objective is to allow authorized administrators and appropriately authorized authenticated users to add, edit, update, activate, deactivate, reorder, and manage multiple contact details at any time.
+
+**IMPORTANT:** The application must no longer assume that the church has only one telephone number, one email address, or one WhatsApp contact.
+
+Build a scalable, database-driven contact management system that automatically synchronizes changes throughout the frontend, backend, dashboard, public website, notifications, document templates, and all relevant application modules.
+
+Do not hardcode contact details in individual components or pages.
+
+Preserve the existing application architecture, branding, functionality, and database structure wherever possible.
+
+---
+
+# 1. CENTRALIZED CONTACT MANAGEMENT DASHBOARD
+
+Create a dedicated Contact Information Management section in the administration dashboard.
+
+Allow authorized administrators to manage all official church contact information from one location.
+
+### Supported contact information
+
+**Telephone numbers**
+- Add multiple telephone numbers.
+- Add office telephone numbers.
+- Add mobile numbers.
+- Add alternative telephone numbers.
+- Add ministry or department contact numbers.
+- Assign labels to numbers.
+- Set preferred or primary numbers.
+- Reorder contact numbers.
+- Activate or deactivate numbers.
+
+**Email addresses**
+- Add multiple email addresses.
+- Add general church email addresses.
+- Add administration email addresses.
+- Add ministry-specific email addresses.
+- Add support email addresses.
+- Add alternative email addresses.
+- Assign descriptive labels.
+- Set a primary email.
+- Activate or deactivate email addresses.
+
+**WhatsApp contacts**
+- Add multiple WhatsApp numbers.
+- Configure individual WhatsApp links.
+- Set default WhatsApp contact.
+- Assign department-specific WhatsApp contacts.
+- Configure optional prefilled WhatsApp messages.
+
+**Physical addresses**
+- Church physical address.
+- Postal address.
+- Branch locations.
+- Office addresses.
+- Ministry or department locations.
+- Google Maps links or coordinates where supported.
+
+**Website and digital contacts**
+- Official church website.
+- Facebook.
+- YouTube.
+- Instagram.
+- TikTok.
+- X.
+- Other supported social platforms.
+
+**Additional communication channels**
+- Office working hours.
+- Support availability.
+- Emergency contact details.
+- Contact instructions.
+- Other relevant communication information.
+
+---
+
+# 2. DYNAMIC ADD, EDIT, DELETE & UPDATE FUNCTIONALITY
+
+Administrators must be able to manage contact information without modifying application source code.
+
+Implement the following operations:
+
+- Add new contact details.
+- Edit existing details.
+- Delete unused contact details safely.
+- Activate and deactivate contact details.
+- Change primary contact information.
+- Reorder contact information.
+- Assign descriptive labels.
+- Assign contacts to specific departments or ministries.
+- Add notes or descriptions where useful.
+- Preview changes before saving.
+
+Every operation must save to the actual database.
+
+Implement validation to prevent duplicate contact records, malformed email addresses, invalid telephone numbers, and invalid URLs.
+
+Provide confirmation dialogs for destructive operations.
+
+Prevent deletion of the last required primary contact when the application requires one.
+
+Maintain a history of important contact information changes.
+
+---
+
+# 3. PRIMARY CONTACT & DISPLAY PRIORITY
+
+Allow administrators to define which contact information should be displayed as the primary contact.
+
+For example:
+
+- Primary telephone number.
+- Primary email address.
+- Primary WhatsApp number.
+- Primary physical address.
+- Primary website.
+
+Only one active primary contact should exist per applicable contact type and scope, unless the application explicitly supports a different configuration.
+
+When a primary contact changes:
+
+- Automatically update the primary designation.
+- Remove the previous primary designation.
+- Synchronize all relevant application components.
+- Maintain other active contact details.
+- Avoid duplicate displays.
+
+Provide sensible fallback behavior when no primary contact is configured.
+
+---
+
+# 4. GLOBAL FRONTEND SYNCHRONIZATION
+
+This is a critical requirement.
+
+Every contact information update must reflect throughout the entire application wherever the relevant contact details are displayed.
+
+Audit every page and component, including:
+
+- Public homepage.
+- Website header.
+- Website footer.
+- Contact page.
+- About page.
+- Church information pages.
+- Dashboard.
+- Help & Support Centre.
+- Support ticket pages.
+- Registration pages.
+- Membership pages.
+- User profile pages where applicable.
+- Notification templates.
+- Email templates.
+- WhatsApp buttons.
+- Contact cards.
+- Event information.
+- Ministry pages.
+- Department pages.
+- Administrative reports.
+- Printable documents.
+- PDF exports.
+- Word exports.
+- Other relevant modules.
+
+### Synchronization rules
+
+When an administrator changes a telephone number, every applicable telephone display and call link must use the updated number.
+
+When an administrator changes an email address, all relevant email displays and mailto links must use the updated address.
+
+When a WhatsApp number changes, the relevant WhatsApp links must automatically use the updated number.
+
+When the physical address changes, all applicable address displays and maps links must reflect the updated information.
+
+When contact details are deactivated, they must no longer appear in public-facing contact sections.
+
+Do not leave stale contact information in hardcoded components, templates, cached responses, or duplicate configuration files.
+
+---
+
+# 5. DEPARTMENT & MINISTRY-SPECIFIC CONTACTS
+
+Support contact information at different organizational levels.
+
+Allow authorized administrators to assign contacts to:
+
+- Main church.
+- Church administration.
+- Pastoral office.
+- Ministries.
+- Departments.
+- Branches.
+- Help and support.
+- Other applicable organizational units.
+
+For example, the church may have a general email address and separate contacts for administration, youth ministry, prayer ministry, and technical support.
+
+Ensure each contact is displayed in the correct context.
+
+Department leaders should only manage contacts within their authorized scope.
+
+Super Administrators should retain overall control.
+
+---
+
+# 6. AUTHORIZED USER CONTACT MANAGEMENT
+
+Allow authenticated users to update their own personal contact information through their profiles, subject to the application's account policies.
+
+Support:
+
+- Personal telephone number.
+- Alternative telephone number.
+- Personal email address, where permitted.
+- WhatsApp contact.
+- Address, where required.
+
+Clearly distinguish between:
+
+**Official church contact information:** Managed by authorized church administrators.
+
+**Personal user contact information:** Managed by the individual user, with appropriate verification and restrictions.
+
+A normal authenticated user must never be able to modify official church contact information unless explicitly granted the relevant permission.
+
+For changes to account email addresses or sensitive personal contact details, require appropriate verification.
+
+Ensure personal contact changes do not accidentally overwrite church-wide contact records.
+
+---
+
+# 7. BACKEND & DATABASE IMPLEMENTATION
+
+Inspect the existing database and implement a centralized contact information structure.
+
+Support appropriate entities such as:
+
+- Church contact records.
+- Contact types.
+- Contact labels.
+- Primary contact designations.
+- Contact scopes.
+- Department and ministry associations.
+- Branch associations.
+- Contact status.
+- Contact ordering.
+- Contact update history.
+- Contact verification status where applicable.
+
+Use proper database relationships, constraints, indexes, and migrations.
+
+Enforce:
+
+- Unique primary contact rules.
+- Appropriate validation.
+- Safe deletion.
+- Data integrity.
+- Transaction-safe updates.
+- Correct ownership and scope.
+- Reliable database persistence.
+
+Do not duplicate contact information across unrelated database tables when a reusable centralized contact service can handle it.
+
+Use the existing database technology and ORM or query layer.
+
+---
+
+# 8. CENTRALIZED CONTACT API & SERVICE
+
+Implement reusable backend services and API endpoints for managing contact information.
+
+Support the necessary operations:
+
+- Retrieve all public active contacts.
+- Retrieve primary contacts.
+- Retrieve contacts by type.
+- Retrieve contacts by department or ministry.
+- Retrieve contacts by branch.
+- Create contacts.
+- Update contacts.
+- Activate and deactivate contacts.
+- Delete eligible contacts.
+- Reorder contacts.
+- Set primary contacts.
+- Retrieve authorized contact history.
+
+Separate public contact retrieval from administrative contact management.
+
+Public APIs must return only approved, active, public-facing information.
+
+Never expose private administrative contact records or sensitive internal configuration.
+
+Validate every operation server-side.
+
+---
+
+# 9. RBAC & SECURITY
+
+Integrate contact management into the existing centralized RBAC system.
+
+Create appropriate permissions, following the application's naming convention:
+
+- contacts.view.
+- contacts.view_all.
+- contacts.create.
+- contacts.edit.
+- contacts.delete.
+- contacts.activate.
+- contacts.deactivate.
+- contacts.set_primary.
+- contacts.manage_departments.
+- contacts.manage_branches.
+- contacts.view_history.
+- contacts.manage_all.
+
+Allow the Super Administrator to assign additional contact-management permissions through the existing permission management interface.
+
+Enforce permissions on the backend.
+
+Do not rely on hiding frontend buttons as the only security mechanism.
+
+Ensure users cannot modify official church contact information through direct API requests without authorization.
+
+Record important administrative changes in audit logs.
+
+---
+
+# 10. GLOBAL CACHING & REAL-TIME SYNCHRONIZATION
+
+Ensure updates are reflected consistently throughout the application.
+
+Implement an appropriate synchronization strategy using the existing state-management, query-caching, and API infrastructure.
+
+Requirements:
+
+- Invalidate stale contact queries after updates.
+- Refresh affected frontend components.
+- Synchronize relevant dashboard views.
+- Update cached contact information.
+- Avoid unnecessary full-page reloads.
+- Prevent outdated contact information from remaining visible indefinitely.
+- Handle simultaneous administrative updates safely.
+
+If the application supports multiple active sessions, ensure other sessions receive updated information through appropriate cache revalidation or real-time notifications.
+
+Use WebSockets only where genuinely useful; do not introduce unnecessary infrastructure.
+
+---
+
+# 11. CONTACT INFORMATION IN PRINTING & EXPORTS
+
+Integrate the centralized contact service with the existing church document-generation system.
+
+All relevant printed and exported documents should retrieve contact information from the authoritative database.
+
+Update:
+
+- PDF headers.
+- PDF footers.
+- Word documents.
+- Excel report cover pages where applicable.
+- Printable membership documents.
+- Church administrative reports.
+- Support reports.
+- Official letters.
+- Other branded documents.
+
+When the church changes its contact information, future generated documents must automatically use the updated details.
+
+Do not hardcode old telephone numbers, emails, or addresses in document templates.
+
+Preserve historical document snapshots where legal or administrative recordkeeping requires the original details to remain unchanged.
+
+---
+
+# 12. EMAIL, NOTIFICATION & WHATSAPP INTEGRATION
+
+Audit all communication features that use church contact details.
+
+Ensure that:
+
+- Email templates retrieve configured church email information.
+- Support contact information uses the correct configured address.
+- WhatsApp buttons use the correct active number.
+- Telephone buttons use valid call links.
+- Contact links are generated consistently.
+- Public announcements use correct official contact details where relevant.
+- System notifications do not display outdated contact information.
+
+Distinguish between the visible church contact address and the actual authenticated SMTP sending identity.
+
+Changing a displayed email address must not automatically change SMTP credentials or sender configuration.
+
+External communication services must only be changed when their configuration is explicitly authorized and validated.
+
+---
+
+# 13. CONTACT MANAGEMENT USER EXPERIENCE
+
+Create a clean and professional contact management interface.
+
+Include:
+
+- Contact information overview.
+- Contact type filters.
+- Department filters.
+- Search.
+- Primary contact indicators.
+- Active and inactive status indicators.
+- Add contact action.
+- Edit contact action.
+- Delete action.
+- Reordering controls.
+- Clear save and cancel actions.
+- Success and error notifications.
+
+Use suitable icons and clear labels.
+
+Support desktop, tablet, and mobile screens.
+
+Make the management process easy enough that an authorized administrator can update church contact details without technical knowledge.
+
+Avoid unnecessary complexity.
+
+---
+
+# 14. AUDIT HISTORY & CHANGE TRACKING
+
+Record important changes to official church contact information.
+
+Capture:
+
+- Previous value.
+- New value.
+- Contact type.
+- Date and time.
+- User who made the change.
+- Associated department or scope.
+- Change action.
+- Relevant audit reference.
+
+Allow authorized administrators to review contact change history.
+
+Do not expose private user contact information or sensitive audit records to unauthorized users.
+
+Where possible, provide a safe way to restore a previous contact value.
+
+Restoration must create a new audited change rather than silently erasing history.
+
+---
+
+# 15. COMPREHENSIVE TESTING
+
+Actually execute the following tests.
+
+### Contact management tests
+
+- Add multiple telephone numbers.
+- Add multiple email addresses.
+- Add multiple WhatsApp numbers.
+- Add multiple physical addresses.
+- Add social media links.
+- Edit existing contact information.
+- Delete an unused contact.
+- Deactivate a contact.
+- Reactivate a contact.
+- Set a new primary contact.
+- Reorder contact details.
+- Assign department-specific contacts.
+- Test duplicate prevention.
+- Test invalid email and telephone validation.
+- Test required primary contact safeguards.
+
+### Global synchronization tests
+
+- Change the primary telephone number.
+- Verify the homepage updates.
+- Verify the header and footer update.
+- Verify the contact page updates.
+- Verify WhatsApp links update.
+- Change the church email address.
+- Verify relevant email displays and links update.
+- Change the physical address.
+- Verify address displays update.
+- Verify future PDFs use the updated contact details.
+- Verify future Word documents use the updated contact details.
+- Verify cached information refreshes correctly.
+- Verify inactive contacts no longer appear publicly.
+
+### Personal user contact tests
+
+- Update personal telephone number.
+- Update personal email through the verification workflow.
+- Confirm personal changes do not affect official church contacts.
+- Attempt unauthorized church contact modification.
+- Verify the backend rejects unauthorized operations.
+
+### Security tests
+
+- Test every contact-management permission.
+- Attempt direct API modification without authorization.
+- Attempt to change primary contacts without permission.
+- Attempt cross-department contact modification.
+- Verify audit history.
+- Verify public APIs expose only approved contact details.
+
+### Regression tests
+
+Verify that authentication, membership, notifications, support, printing, exports, dashboard operations, and all existing modules continue working correctly.
+
+---
+
+# 16. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+1. Multiple telephone numbers can be added and managed.
+2. Multiple email addresses can be added and managed.
+3. Multiple WhatsApp contacts can be configured.
+4. Multiple addresses and digital contacts can be managed.
+5. Contacts can be assigned to relevant departments and ministries.
+6. Authorized administrators can update information without changing source code.
+7. Personal users can manage their own permitted contact information.
+8. Contact changes synchronize across the entire application.
+9. No outdated hardcoded contact information remains in relevant components.
+10. Primary contact management works correctly.
+11. Active and inactive contacts are handled correctly.
+12. Backend validation and database integrity are enforced.
+13. RBAC prevents unauthorized modifications.
+14. Contact changes are recorded in audit history.
+15. Printing and future exports use current official contact information.
+16. Communication links work correctly.
+17. Caching does not leave stale information indefinitely.
+18. Existing functionality remains intact.
+19. All major tests pass.
+
+---
+
+# FINAL DELIVERABLE
+
+After implementation, provide a professional technical report containing:
+
+- Existing contact-management limitations discovered.
+- Database changes.
+- Backend API and service improvements.
+- Dashboard implementation.
+- Multiple contact functionality.
+- Department-specific contact functionality.
+- Personal profile contact functionality.
+- Global frontend synchronization.
+- Printing and export integration.
+- RBAC and security improvements.
+- Audit history implementation.
+- Testing results.
+- Remaining external configuration requirements.
+
+Clearly distinguish between implemented functionality, successfully verified functionality, and outstanding work.
+
+**FINAL DIRECTIVE:** Make Grace Gospel Church's contact information completely dynamic, centrally managed, secure, and synchronized throughout the entire application. The church must be able to add, modify, reorganize, activate, deactivate, and manage multiple contact details at any time without requiring a developer to edit the application source code.

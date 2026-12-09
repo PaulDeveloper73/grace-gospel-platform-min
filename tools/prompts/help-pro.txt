@@ -1,0 +1,1204 @@
+# GRACE GOSPEL CHURCH APP — COMPLETE PROFESSIONAL HELP & SUPPORT CENTRE, SELF-HELP KNOWLEDGE BASE, USER GUIDES, TRAINING & ROLE-BASED USER MANAGEMENT
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior Software Architect, Full-Stack Developer, UX/UI Designer, Technical Documentation Specialist, Customer Support Systems Engineer, Cybersecurity Specialist, and Church Management Systems Analyst.
+
+Your assignment is to design, implement, integrate, and fully test a comprehensive **Help & Support Centre** within the existing Grace Gospel Church App.
+
+The objective is to make the entire application easy to understand, navigate, operate, manage, and support for every user, regardless of their technical experience or assigned role.
+
+The Help & Support Centre must provide:
+
+1. A comprehensive self-help and knowledge base system.
+2. Step-by-step user guides covering the entire application.
+3. Role-specific instructions and training resources.
+4. Interactive tutorials and onboarding assistance.
+5. Frequently Asked Questions (FAQs).
+6. Searchable help articles.
+7. Video and visual learning resources.
+8. Contextual help throughout the application.
+9. Professional support ticket management.
+10. Centralized user and role management assistance.
+11. Administrative support tools.
+12. User feedback and issue reporting.
+13. Professional reporting, analytics, printing, and exports.
+
+**Important implementation instructions:**
+
+- Work with the existing Grace Gospel Church App.
+- Preserve the existing architecture, database, branding, modules, and functionality.
+- Do not create a disconnected help website or a separate application.
+- Integrate the Help & Support Centre directly into the existing application.
+- Inspect the actual implemented features before writing documentation.
+- All guides must accurately explain how the current application works.
+- Do not document nonexistent features as though they are already available.
+- Implement functional workflows rather than static demonstration screens.
+
+---
+
+# 2. COMPLETE HELP & SUPPORT CENTRE DASHBOARD
+
+Create a professional, modern, responsive Help & Support Centre accessible through the main application navigation and relevant dashboards.
+
+The dashboard should contain:
+
+### Main dashboard components
+
+- Welcome message.
+- Prominent global help search.
+- Browse help categories.
+- Popular help articles.
+- Recently updated guides.
+- Getting Started section.
+- Interactive tutorials.
+- Frequently Asked Questions.
+- Video tutorials.
+- Role-specific learning resources.
+- Contact Support.
+- My Support Tickets.
+- Announcements and important notices.
+- System usage tips.
+- Recommended articles based on the user's role and current module.
+
+### Suggested dashboard layout
+
+**Welcome to Grace Gospel Church Help & Support**
+
+"Find answers, learn how to use the platform, and get assistance whenever you need it."
+
+Provide clear navigation to:
+
+- Getting Started.
+- User Account & Profile.
+- Church Membership.
+- Sermons & Teachings.
+- Events & Announcements.
+- Ministries & Departments.
+- Community & Discussions.
+- Chat & Messaging.
+- Media & Galleries.
+- Help & Support.
+- Administrative Management.
+- User Management & Permissions.
+- Reports & Documents.
+- Technical Support.
+
+Only display categories relevant to the actual application and the user's permissions.
+
+---
+
+# 3. COMPLETE SELF-HELP KNOWLEDGE BASE
+
+Build a centralized, searchable knowledge base with professionally structured help articles.
+
+Administrators must be able to create, edit, publish, unpublish, archive, categorize, and manage help articles without modifying application source code.
+
+### Knowledge base article structure
+
+Each article should support:
+
+- Article title.
+- Short description.
+- Detailed instructions.
+- Help category.
+- Subcategory.
+- Applicable user roles.
+- Related application module.
+- Featured image or thumbnail.
+- Screenshots.
+- Video tutorials.
+- Step-by-step instructions.
+- Important notes.
+- Warnings and security considerations.
+- Related articles.
+- Frequently asked questions.
+- Estimated reading time.
+- Article author.
+- Publication date.
+- Last updated date.
+- Draft, published, archived status.
+- Search tags and keywords.
+- User feedback.
+
+### Article editor
+
+Provide a professional content editor supporting:
+
+- Headings and formatted text.
+- Ordered and unordered lists.
+- Images and screenshots.
+- Embedded or linked videos.
+- Links.
+- Tables.
+- Callout instructions.
+- Warning messages.
+- Step-by-step procedures.
+- Code snippets where necessary.
+
+Support direct image uploads from a computer, supported system media gallery selection, and external image URLs where appropriate.
+
+Validate uploaded files and protect the system against malicious uploads.
+
+### Knowledge base categories
+
+Create relevant categories such as:
+
+1. Getting Started.
+2. Account Registration & Login.
+3. User Profiles.
+4. Church Membership.
+5. Sermons & Teachings.
+6. Audio & Video.
+7. Events & Announcements.
+8. Ministries & Departments.
+9. Community Discussions.
+10. Chat & Messaging.
+11. Galleries & Media.
+12. Notifications.
+13. Help & Support.
+14. User Management.
+15. Roles & Permissions.
+16. Administrative Operations.
+17. Printing & Document Exports.
+18. Security & Account Protection.
+19. Troubleshooting.
+20. Technical Support.
+
+Allow administrators to dynamically create, edit, reorder, activate, deactivate, and manage categories.
+
+Prevent deletion of categories that still contain articles unless their content is safely reassigned or archived.
+
+---
+
+# 4. COMPLETE ROLE-BASED SELF-HELP GUIDES
+
+This is a critical requirement.
+
+Develop a complete documentation and training structure for every actual role and permission group in the application.
+
+Do not assume that every installation has identical roles. Inspect the current role and permission configuration and generate the appropriate guides accordingly.
+
+At minimum, consider the following role groups where they exist.
+
+## A. Public Visitors
+
+Create guides explaining:
+
+- Navigating the public church website.
+- Finding church information.
+- Viewing sermons and teachings.
+- Listening to audio messages.
+- Watching videos.
+- Browsing events and announcements.
+- Viewing galleries.
+- Finding ministries and departments.
+- Accessing public community discussions.
+- Contacting the church.
+- Registering for an account.
+- Understanding the difference between account registration and church membership.
+
+## B. Registered Users
+
+Provide complete guides for:
+
+- Signing in and signing out.
+- Managing account profiles.
+- Updating personal information.
+- Managing personal contact information.
+- Changing passwords.
+- Account security.
+- Notifications.
+- Participating in public discussions.
+- Creating posts where permitted.
+- Commenting and replying.
+- Reacting to content.
+- Reporting inappropriate content.
+- Participating in available chat features.
+- Managing personal privacy settings.
+- Accessing help and support.
+- Creating and tracking support tickets.
+
+Clearly explain what registered users can and cannot do.
+
+## C. Church Members
+
+Provide guides covering:
+
+- Submitting membership applications.
+- Understanding application statuses.
+- Updating membership information where permitted.
+- Viewing membership-related notifications.
+- Understanding membership approval workflows.
+- Accessing member-specific resources.
+- Communicating with authorized church administrators.
+- Maintaining accurate personal information.
+- Understanding account security and privacy.
+
+Do not expose another member's private information.
+
+## D. Ministry and Department Leaders
+
+Where these roles exist, provide guides covering:
+
+- Accessing ministry dashboards.
+- Managing authorized ministry information.
+- Managing ministry-specific contacts.
+- Managing assigned content.
+- Publishing announcements where permitted.
+- Managing ministry events.
+- Viewing relevant reports.
+- Communicating with members.
+- Managing ministry resources.
+- Understanding delegated permissions.
+- Requesting additional access.
+- Escalating issues to administrators.
+
+Clearly distinguish ministry-level permissions from church-wide administration.
+
+## E. Content Managers and Editors
+
+Provide guides for:
+
+- Creating sermons.
+- Editing sermon information.
+- Managing sermon series.
+- Managing categories.
+- Uploading audio and video.
+- Managing galleries.
+- Uploading images.
+- Managing events.
+- Publishing announcements.
+- Scheduling content where supported.
+- Updating existing content.
+- Archiving or deleting content.
+- Managing featured content.
+- Understanding publication workflows.
+
+## F. Moderators
+
+Provide guides for:
+
+- Reviewing public discussions.
+- Managing inappropriate posts.
+- Reviewing reported content.
+- Moderating comments.
+- Managing inappropriate messages where authorized.
+- Applying moderation actions.
+- Issuing warnings where supported.
+- Suspending or restricting users where authorized.
+- Escalating serious cases.
+- Reviewing moderation history.
+- Understanding privacy and accountability requirements.
+
+## G. Support Staff
+
+Provide guides covering:
+
+- Accessing the support dashboard.
+- Viewing assigned support tickets.
+- Responding to users.
+- Assigning priorities.
+- Updating ticket statuses.
+- Requesting additional information.
+- Adding internal notes.
+- Escalating issues.
+- Resolving tickets.
+- Communicating professionally.
+- Protecting sensitive information.
+
+Internal notes must never appear in public user-facing ticket conversations.
+
+## H. Administrators
+
+Create comprehensive guides covering:
+
+- Accessing the administrative dashboard.
+- Managing registered users.
+- Reviewing membership applications.
+- Approving and rejecting membership applications.
+- Managing user roles.
+- Assigning permissions.
+- Managing individual user permissions.
+- Managing ministries and departments.
+- Managing categories.
+- Managing sermons and teachings.
+- Managing events and announcements.
+- Managing galleries and media.
+- Managing community discussions.
+- Managing chat moderation.
+- Managing church contact information.
+- Managing Help & Support content.
+- Managing support tickets.
+- Managing notifications.
+- Generating reports.
+- Printing and exporting documents.
+- Reviewing audit logs.
+- Managing application settings.
+- Understanding security responsibilities.
+
+## I. Super Administrators
+
+Provide advanced guides covering:
+
+- Complete application administration.
+- Managing administrators.
+- Managing roles and permission definitions.
+- Configuring system-wide permissions.
+- Managing official church contacts.
+- Managing application-wide settings.
+- Managing integrations.
+- Managing support configuration.
+- Reviewing audit logs.
+- Managing security policies.
+- Database and backup administration where applicable.
+- Production configuration.
+- Troubleshooting system-wide failures.
+- Recovery and incident management.
+
+Super Admin documentation must explain the consequences of sensitive operations and require appropriate confirmation for destructive actions.
+
+---
+
+# 5. INTERACTIVE STEP-BY-STEP USER GUIDES
+
+Do not limit self-help resources to written articles.
+
+Implement interactive tutorials that guide users through actual application workflows.
+
+Examples:
+
+### Account registration tutorial
+
+1. Open the registration page.
+2. Enter the required details.
+3. Validate the information.
+4. Submit the registration.
+5. Verify the account where required.
+6. Sign in.
+7. Complete the profile.
+
+### Membership application tutorial
+
+1. Sign in.
+2. Open the membership section.
+3. Complete the application.
+4. Submit the application.
+5. View the application status.
+6. Understand the approval process.
+
+### Sermon browsing tutorial
+
+1. Open sermons.
+2. Search for a sermon.
+3. Filter by category or series.
+4. Open sermon details.
+5. Play available audio or video.
+6. Access related resources.
+
+### Support ticket tutorial
+
+1. Open Help & Support.
+2. Select Contact Support.
+3. Choose the appropriate category.
+4. Describe the problem.
+5. Attach supporting information if necessary.
+6. Submit the ticket.
+7. Track its status.
+8. Respond to support staff.
+
+### Administrator user-management tutorial
+
+1. Open the administrative dashboard.
+2. Navigate to User Management.
+3. Find a user.
+4. Open the user profile.
+5. Review current role and permissions.
+6. Assign an authorized role.
+7. Adjust individual permissions where supported.
+8. Save changes.
+9. Verify the resulting access.
+
+### Interactive tutorial requirements
+
+- Display one instruction at a time.
+- Highlight the actual interface element.
+- Provide Next, Previous, Skip, and Finish controls.
+- Show progress.
+- Explain the purpose of each action.
+- Provide screenshots or visual illustrations where useful.
+- Allow users to restart tutorials.
+- Save completion status.
+- Support mobile devices.
+- Never execute sensitive actions automatically.
+- Respect actual user permissions.
+- Stop or adapt when an expected interface element is unavailable.
+
+Use actual application routes and components rather than fabricated screenshots or non-functional demonstration interfaces.
+
+---
+
+# 6. CONTEXTUAL HELP THROUGHOUT THE APPLICATION
+
+Make help accessible wherever users need it.
+
+Implement:
+
+- Help icons beside complex form fields.
+- Contextual tooltips.
+- Short explanations beneath important fields.
+- Help links inside relevant modules.
+- "How does this work?" links.
+- Empty-state guidance.
+- Form validation explanations.
+- Troubleshooting suggestions.
+- Links to relevant knowledge base articles.
+- Module-specific help panels.
+
+Examples:
+
+On the membership application page, show membership application instructions.
+
+On the sermon management page, show sermon creation and media upload instructions.
+
+On the user management page, show role assignment and permission management guidance.
+
+On the contact management page, explain primary contacts, additional contacts, activation, and global synchronization.
+
+On the support ticket page, explain how to submit and track a support request.
+
+Contextual help must be relevant to the actual screen and the user's permissions.
+
+---
+
+# 7. FREQUENTLY ASKED QUESTIONS
+
+Implement a dedicated FAQ system.
+
+Features:
+
+- Searchable questions.
+- Dynamic categories.
+- Expandable answers.
+- Related help articles.
+- Popular questions.
+- Recently added questions.
+- Helpful / Not Helpful feedback.
+- Role-specific FAQs.
+- Administrator-managed FAQ content.
+- Draft and publication status.
+- FAQ ordering.
+
+Example questions:
+
+- How do I create an account?
+- How do I apply for church membership?
+- How can I update my profile?
+- How can I change my password?
+- How do I listen to sermons?
+- How can I participate in community discussions?
+- How do I submit a support request?
+- How can I update church contact information?
+- How are user roles assigned?
+- Why can I not access a particular feature?
+- How do I report inappropriate content?
+
+Administrators must be able to manage questions and answers without modifying source code.
+
+---
+
+# 8. VIDEO TUTORIALS AND VISUAL LEARNING
+
+Provide a professional video and visual training section.
+
+Support:
+
+- Video titles.
+- Descriptions.
+- Categories.
+- Thumbnails.
+- Video URLs or supported media uploads.
+- Applicable user roles.
+- Related guides.
+- Publication status.
+- Video ordering.
+- Duration where available.
+
+Create a structured learning library for:
+
+- New users.
+- Church members.
+- Ministry leaders.
+- Content managers.
+- Moderators.
+- Support staff.
+- Administrators.
+- Super Administrators.
+
+Use actual videos or configured resources. Do not display fake video content or broken media players.
+
+---
+
+# 9. PROFESSIONAL SUPPORT TICKET MANAGEMENT
+
+Create a complete support ticket system integrated with the application.
+
+## User support interface
+
+Allow authorized users to:
+
+- Create support tickets.
+- Select issue categories.
+- Provide a subject.
+- Describe their problem.
+- Attach relevant screenshots or files.
+- View ticket reference numbers.
+- Track ticket progress.
+- Reply to support staff.
+- View conversation history.
+- Reopen tickets where policy permits.
+- Rate support after resolution.
+
+Suggested ticket statuses:
+
+- Open.
+- Assigned.
+- In Progress.
+- Awaiting User Response.
+- Awaiting Internal Review.
+- Escalated.
+- Resolved.
+- Closed.
+
+Suggested priorities:
+
+- Low.
+- Normal.
+- High.
+- Urgent.
+
+Provide clear explanations for each status.
+
+## Support staff dashboard
+
+Support staff should be able to:
+
+- View assigned tickets.
+- View unassigned tickets if authorized.
+- Search and filter tickets.
+- Assign tickets.
+- Change priorities.
+- Respond to users.
+- Add private internal notes.
+- Request additional information.
+- Escalate issues.
+- Resolve tickets.
+- Review ticket history.
+- Monitor response and resolution times.
+
+## Support administration
+
+Administrators should be able to:
+
+- Manage ticket categories.
+- Assign support staff.
+- Configure ticket workflows.
+- Manage escalation rules.
+- Configure support notifications.
+- Review support performance.
+- Generate reports.
+- Manage support-related permissions.
+
+Enforce privacy between user conversations and internal staff notes.
+
+---
+
+# 10. ADVANCED ROLE-BASED USER MANAGEMENT
+
+Integrate the Help & Support Centre with the existing centralized User Management and RBAC systems.
+
+The goal is to make user administration efficient, secure, transparent, and manageable.
+
+## User management features
+
+Where not already implemented, ensure administrators can:
+
+- View all registered users.
+- Search by name, email, phone, or other supported identifiers.
+- Filter users by role.
+- Filter by account status.
+- View user profiles.
+- Review assigned roles.
+- Review individual permissions.
+- Assign roles.
+- Change roles.
+- Activate and deactivate accounts.
+- Suspend or restore accounts where permitted.
+- Review relevant account history.
+- Review last login where available.
+- View membership application status separately from account status.
+- Manage support-related access.
+- Review user activity according to privacy and access policies.
+
+## Role management
+
+Provide centralized role management with:
+
+- Role name.
+- Role description.
+- Default permission set.
+- Associated users.
+- Role status.
+- Creation and modification history.
+
+Allow authorized administrators to manage roles according to the existing security model.
+
+## Permission management
+
+Implement a clear permission management interface supporting:
+
+- Module-level permissions.
+- Action-level permissions.
+- View.
+- Create.
+- Edit.
+- Delete.
+- Approve.
+- Publish.
+- Export.
+- Print.
+- Moderate.
+- Manage.
+- Assign permissions.
+
+Where supported, allow additional user-specific permission overrides.
+
+Clearly distinguish:
+
+1. Permissions inherited from a role.
+2. Additional permissions assigned to a user.
+3. Explicitly restricted permissions.
+4. System-protected permissions.
+
+Ensure that permission overrides cannot accidentally bypass critical system safeguards.
+
+## Role-based access control
+
+Every permission must be enforced by the backend.
+
+Do not rely only on hidden buttons, frontend conditions, or route visibility.
+
+Verify authorization on:
+
+- API endpoints.
+- Administrative operations.
+- Sensitive database actions.
+- File access.
+- Exports.
+- WebSocket operations.
+- User management.
+- Support ticket administration.
+- Content publication.
+- Moderation operations.
+
+Implement appropriate audit logging for sensitive permission changes.
+
+## Safe role assignment
+
+- Prevent unauthorized role escalation.
+- Protect critical Super Admin access.
+- Prevent accidental removal of the final authorized Super Admin.
+- Require appropriate confirmation for high-risk operations.
+- Record who changed a user's role or permissions.
+- Record the previous and new values.
+- Provide a clear explanation when a user cannot access a feature.
+
+---
+
+# 11. USER ONBOARDING AND TRAINING
+
+Implement a professional onboarding experience.
+
+For new users:
+
+- Welcome screen.
+- Introduction to the application.
+- Account setup guidance.
+- Profile completion guidance.
+- Navigation introduction.
+- Relevant role-specific help.
+- Recommended tutorials.
+- Important privacy and security guidance.
+
+For administrators:
+
+- Administrative dashboard orientation.
+- User management introduction.
+- Roles and permissions tutorial.
+- Content management tutorial.
+- Membership workflow tutorial.
+- Support management tutorial.
+- Reporting and export tutorial.
+- Security responsibilities.
+
+Track onboarding progress where appropriate.
+
+Allow users to skip onboarding and access it again later.
+
+Do not repeatedly interrupt experienced users with onboarding screens.
+
+---
+
+# 12. ANNOUNCEMENTS, NOTICES AND SYSTEM GUIDANCE
+
+Add an administrator-managed communication area within Help & Support.
+
+Support:
+
+- Important notices.
+- Feature updates.
+- Maintenance announcements.
+- User guidance.
+- Security notices.
+- Training announcements.
+- System availability notices.
+
+Allow appropriate targeting by:
+
+- All users.
+- Registered users.
+- Church members.
+- Specific roles.
+- Specific ministries or departments.
+- Administrators.
+
+Support publication scheduling if the existing architecture permits it.
+
+Provide read status and notifications where appropriate.
+
+---
+
+# 13. SUPPORT FEEDBACK AND IMPROVEMENT
+
+Collect useful feedback to improve the application.
+
+Support:
+
+- Article helpfulness ratings.
+- FAQ feedback.
+- Tutorial completion feedback.
+- Support ticket satisfaction ratings.
+- Issue reporting.
+- Suggestions.
+- Feature requests.
+
+Provide administrators with insights into:
+
+- Most searched help topics.
+- Searches with no useful results.
+- Most viewed articles.
+- Articles receiving negative feedback.
+- Most common support requests.
+- Frequently reported problems.
+- Average support response times.
+- Ticket resolution times.
+- Unresolved tickets.
+- User onboarding completion.
+
+Use privacy-conscious analytics and avoid exposing personal information unnecessarily.
+
+---
+
+# 14. CENTRALIZED ADMINISTRATION OF HELP CONTENT
+
+Create a dedicated Help & Support administration area.
+
+Authorized administrators should be able to manage:
+
+- Knowledge base articles.
+- Categories and subcategories.
+- FAQs.
+- Interactive tutorials.
+- Video tutorials.
+- Screenshots and media.
+- Support tickets.
+- Ticket categories.
+- Support staff assignments.
+- Announcements.
+- User feedback.
+- Training resources.
+- Role-specific documentation.
+
+Provide:
+
+- Search.
+- Filters.
+- Pagination.
+- Bulk actions where safe.
+- Draft management.
+- Publication workflows.
+- Content previews.
+- Article revision history.
+- Audit logs.
+
+All help content must be dynamically managed through the database and backend.
+
+Do not require code changes every time an administrator updates a guide, FAQ, or support article.
+
+---
+
+# 15. CENTRALIZED CONTACT AND SUPPORT INFORMATION
+
+Integrate with the application's centralized multiple-contact information management system.
+
+Ensure that:
+
+- Support contact information uses the approved active church contacts.
+- Multiple authorized support contact channels can be displayed.
+- Telephone, email, and WhatsApp links use correct active information.
+- Changes to church contacts are reflected throughout the Help & Support Centre.
+- Ministry-specific contacts are displayed only in their authorized contexts.
+- Public support information does not expose private user information.
+
+Keep public contact information separate from SMTP delivery configuration and other technical communication credentials.
+
+---
+
+# 16. PRINTING, DOCUMENTS AND EXPORTS
+
+Integrate the Help & Support Centre with the application's centralized professional printing and export system.
+
+Where appropriate, support:
+
+- Help article PDF downloads.
+- Printable user guides.
+- Role-specific manuals.
+- Training materials.
+- FAQ exports.
+- Support ticket reports.
+- Support performance reports.
+- User management reports.
+- Role and permission reports.
+- Knowledge base analytics.
+- CSV exports.
+- Excel exports.
+- Word documents.
+
+Use consistent Grace Gospel Church branding, actual church logo, active official contact information, professional headers and footers, and appropriate page numbering.
+
+Enforce permissions before generating or downloading reports.
+
+Do not include private support notes, personal user details, or sensitive administrative data in public-facing documents.
+
+---
+
+# 17. DATABASE AND BACKEND IMPLEMENTATION
+
+Inspect the existing database before designing additional tables.
+
+Reuse existing models where appropriate and avoid creating duplicate entities.
+
+Implement suitable data structures for:
+
+- Help categories.
+- Help articles.
+- Article attachments.
+- FAQs.
+- Interactive tutorials.
+- Tutorial steps.
+- Video resources.
+- User onboarding progress.
+- Support tickets.
+- Ticket messages.
+- Internal ticket notes.
+- Ticket assignments.
+- Ticket attachments.
+- Ticket categories.
+- Support feedback.
+- Article feedback.
+- Announcements.
+- Help content revisions.
+- Relevant audit records.
+
+Ensure:
+
+- Correct relationships.
+- Foreign key integrity.
+- Appropriate indexes.
+- Validation.
+- Transaction safety.
+- Secure file handling.
+- Pagination.
+- Search performance.
+- Data retention rules.
+- Consistent timestamps.
+- Safe migrations.
+
+Preserve existing records and workflows.
+
+---
+
+# 18. NOTIFICATIONS AND COMMUNICATION
+
+Integrate support and help workflows with the existing notification system.
+
+Notify users appropriately when:
+
+- A support ticket is submitted.
+- A ticket is assigned or updated.
+- Support staff respond.
+- Additional information is requested.
+- A ticket is resolved or closed.
+- A ticket is reopened.
+- Important announcements are published.
+- Relevant account or permission changes occur.
+
+Notify support staff when:
+
+- A new ticket requires attention.
+- A ticket is escalated.
+- A high-priority issue is submitted.
+- A ticket remains unresolved beyond configured thresholds.
+
+Prevent excessive or duplicate notifications.
+
+Respect user notification preferences and permissions.
+
+---
+
+# 19. SECURITY, PRIVACY AND ACCOUNTABILITY
+
+Implement and verify:
+
+- Secure authentication.
+- Backend-enforced RBAC.
+- Protection against privilege escalation.
+- Input validation and sanitization.
+- Secure attachment uploads.
+- File type and size validation.
+- Protection against malicious files.
+- Rate limiting where appropriate.
+- Private internal support notes.
+- Secure ticket access.
+- Audit logs for sensitive administrative actions.
+- Data access restrictions.
+- Safe handling of personal information.
+- Appropriate data retention and deletion policies.
+
+Never allow ordinary users to access:
+
+- Other users' private support tickets.
+- Internal staff notes.
+- Restricted user-management reports.
+- Unauthorized role configuration.
+- Sensitive administrative documentation.
+
+Users must only see help resources and application actions appropriate to their access rights.
+
+---
+
+# 20. PROFESSIONAL UI/UX REQUIREMENTS
+
+Design the entire Help & Support experience to match the established Grace Gospel Church App branding.
+
+Requirements:
+
+- Modern professional interface.
+- Clear information hierarchy.
+- Intuitive navigation.
+- Responsive desktop, tablet, and mobile layouts.
+- Consistent typography.
+- Readable help articles.
+- Professional content cards.
+- Search and filtering.
+- Accessible forms.
+- Clear action buttons.
+- Helpful empty states.
+- Loading skeletons.
+- Meaningful error messages.
+- Confirmation dialogs.
+- Success notifications.
+- Light and dark mode compatibility where supported.
+
+Avoid overcrowded dashboards and unnecessary decorative components.
+
+Make the Help & Support Centre approachable for users with limited technical knowledge while retaining advanced resources for administrators.
+
+---
+
+# 21. COMPLETE END-TO-END TESTING
+
+Test the entire Help & Support experience using actual application accounts and their respective permissions.
+
+At minimum, verify:
+
+### Public visitor tests
+- Can access public help resources.
+- Can browse FAQs.
+- Can search public articles.
+- Cannot access restricted administration documentation.
+
+### Registered user tests
+- Can access appropriate self-help resources.
+- Can complete relevant tutorials.
+- Can submit support tickets.
+- Can track their own tickets.
+- Cannot view another user's private tickets.
+- Can submit feedback.
+
+### Church member tests
+- Can access member-specific guides where applicable.
+- Can follow membership instructions.
+- Cannot access unauthorized member records.
+
+### Ministry leader tests
+- Can access relevant ministry guides.
+- Can manage authorized resources.
+- Cannot manage unrelated ministry information.
+
+### Content manager tests
+- Can access content management guides.
+- Can perform authorized content operations.
+- Cannot access unauthorized administrative operations.
+
+### Moderator tests
+- Can access moderation guides.
+- Can perform authorized moderation operations.
+- Cannot access unrelated private administrative information.
+
+### Support staff tests
+- Can access assigned tickets.
+- Can respond to users.
+- Can add internal notes.
+- Can update ticket statuses.
+- Cannot access unauthorized administrative settings.
+
+### Administrator tests
+- Can manage help articles.
+- Can manage FAQs.
+- Can manage tutorials.
+- Can manage support tickets according to permissions.
+- Can manage authorized users and permissions.
+- Can generate authorized reports.
+
+### Super Admin tests
+- Can access authorized system-wide administration.
+- Can manage role and permission definitions.
+- Can review audit logs.
+- Cannot accidentally disable essential safeguards.
+
+### Technical tests
+- Verify API authorization.
+- Verify database persistence.
+- Verify attachment security.
+- Verify notifications.
+- Verify search.
+- Verify pagination.
+- Verify responsive layouts.
+- Verify exports and generated documents.
+- Verify caching.
+- Verify migrations.
+- Verify application build.
+- Verify regression against all existing modules.
+
+---
+
+# 22. FINAL PRODUCTION-READINESS AUDIT
+
+After implementation, perform a comprehensive audit of the Help & Support Centre and all related user-management workflows.
+
+Use the following statuses:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+Audit these areas:
+
+| Audit Area | Status | Evidence |
+|---|---|---|
+| Help dashboard | | |
+| Knowledge base | | |
+| Article management | | |
+| Help categories | | |
+| Role-specific guides | | |
+| Interactive tutorials | | |
+| Contextual help | | |
+| FAQs | | |
+| Video tutorials | | |
+| User onboarding | | |
+| Support ticket creation | | |
+| Ticket conversations | | |
+| Support staff dashboard | | |
+| Support administration | | |
+| User management integration | | |
+| Role management | | |
+| Permission management | | |
+| Notifications | | |
+| Announcements | | |
+| Feedback and analytics | | |
+| Printing and exports | | |
+| Database integrity | | |
+| Security and privacy | | |
+| Responsive design | | |
+| Automated tests | | |
+| End-to-end tests | | |
+| Regression testing | | |
+| Production build | | |
+
+---
+
+# 23. REQUIRED FINAL DELIVERY REPORT
+
+Provide a professional implementation report containing:
+
+1. Executive summary.
+2. Features implemented.
+3. Existing features reused.
+4. New database models and migrations.
+5. Backend APIs implemented or updated.
+6. Frontend components and routes implemented.
+7. Roles and permissions integrated.
+8. Help categories and guides created.
+9. Interactive tutorials implemented.
+10. Support ticket workflows implemented.
+11. Notification integrations.
+12. Security improvements.
+13. Files created and modified.
+14. Test commands executed.
+15. Actual test results.
+16. Defects discovered and fixed.
+17. Remaining issues and external dependencies.
+18. Production readiness assessment.
+
+Clearly distinguish between:
+
+- Fully implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Not implemented.
+- Blocked by external requirements.
+
+Do not claim that video tutorials, automated workflows, integrations, or any other feature is complete if only its interface exists.
+
+# FINAL EXECUTION DIRECTIVE
+
+Begin by auditing the existing Grace Gospel Church App.
+
+Understand its current architecture, database, modules, roles, permissions, and actual user workflows.
+
+Then implement the complete Help & Support Centre, self-help documentation, interactive learning resources, support ticket system, and role-based user guidance.
+
+Ensure that every guide reflects the actual functionality available to the relevant user.
+
+Ensure that all administrative operations are permission-controlled and backend-enforced.
+
+Ensure that the entire Help & Support system is integrated into the existing application rather than operating as an isolated feature.
+
+Test all important workflows using real application data and appropriate test accounts.
+
+Preserve all existing functionality, resolve regressions, and provide a transparent final production-readiness report.
+
+**ULTIMATE OBJECTIVE: Deliver a complete, professional, self-service Help & Support and User Training Centre that enables every Grace Gospel Church App user to understand and use the application efficiently, while enabling church administrators to manage users, roles, permissions, support requests, documentation, and training resources securely and effectively.

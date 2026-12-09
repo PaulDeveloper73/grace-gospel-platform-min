@@ -1,0 +1,730 @@
+# GRACE GOSPEL CHURCH APP — PROFESSIONAL CHURCH BANNERS, ANNOUNCEMENTS & IMPORTANT NOTICES MANAGEMENT SYSTEM
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior Full-Stack Software Architect, Database Engineer, UI/UX Designer, Application Automation Specialist, and Cybersecurity Engineer.
+
+Enhance the existing Grace Gospel Church App by implementing a comprehensive, centralized **Church Banners, Announcements & Important Notices Management System** under the existing Advertising module.
+
+The purpose is to enable authorized church administrators to communicate upcoming activities, ongoing programmes, important information, urgent notices, and general church announcements to visitors, registered users, members, ministry leaders, and other authorized audiences.
+
+The system must provide automated scheduling, targeted delivery, responsive display, user awareness, notifications, and historical tracking.
+
+**Preserve the existing application architecture, database, branding, and working functionality. Do not rebuild the application or replace existing features unnecessarily.**
+
+## 2. ADVERTISING NAVIGATION STRUCTURE
+
+Under the existing Advertising navigation, maintain two separate sections:
+
+### A. Advertising & Partner Placements
+Preserve all existing external advertising, sponsorship, and partner placement functionality.
+
+### B. Church Banners, Announcements & Important Notices
+Implement a new dedicated management section for official church communications.
+
+This section must independently manage:
+
+- Church promotional banners.
+- General church announcements.
+- Upcoming event announcements.
+- Current programme announcements.
+- Important church notices.
+- Urgent and critical notices.
+- Ministry and department announcements.
+- Special service announcements.
+- Administrative and operational notices.
+- Public information and updates.
+
+Do not mix official church communications with external partner advertisements.
+
+## 3. CENTRALIZED COMMUNICATION MANAGEMENT DASHBOARD
+
+Create a professional administrative dashboard with summary cards for:
+
+- Total communications.
+- Active banners.
+- Published announcements.
+- Important notices.
+- Urgent notices.
+- Scheduled communications.
+- Draft communications.
+- Expired communications.
+- Paused communications.
+- Upcoming announcements.
+
+Provide a searchable and filterable management table showing:
+
+- Title.
+- Communication type.
+- Category.
+- Thumbnail.
+- Target audience.
+- Display locations.
+- Priority.
+- Publication start.
+- Expiry date.
+- Publication status.
+- Views.
+- Clicks where applicable.
+- Created by.
+- Last updated.
+- Available actions.
+
+Support:
+
+- Create.
+- Edit.
+- Preview.
+- Duplicate.
+- Publish.
+- Schedule.
+- Pause.
+- Resume.
+- Archive.
+- Delete with confirmation.
+- View analytics.
+- Review publication history.
+
+## 4. COMMUNICATION TYPES
+
+Allow administrators to select the appropriate communication type when creating content.
+
+### A. Promotional Church Banners
+
+For visually engaging promotions such as:
+
+- Conferences.
+- Crusades.
+- Revival meetings.
+- Worship nights.
+- Special services.
+- Church celebrations.
+- Youth programmes.
+- Women's and men's ministry programmes.
+- Seminars and workshops.
+- Upcoming events.
+
+Support image-based promotional layouts, headlines, descriptions, and call-to-action buttons.
+
+### B. General Announcements
+
+For communicating regular church information, including:
+
+- Weekly church programmes.
+- Service schedules.
+- Upcoming activities.
+- Ministry updates.
+- Church news.
+- Programme changes.
+- Event reminders.
+- Community activities.
+- New church initiatives.
+- General information.
+
+Support text-based announcements, optional images, relevant links, and detailed announcement pages.
+
+### C. Important Notices
+
+Create a dedicated notice type for information that requires greater visibility and attention.
+
+Examples:
+
+- Changes to church service times.
+- Important programme updates.
+- Emergency schedule changes.
+- Special instructions for church members.
+- Important church-wide information.
+- Registration deadlines.
+- Meeting cancellations.
+- Critical operational updates.
+- Important ministry or department notices.
+
+Important notices must be visually distinguishable from ordinary announcements.
+
+Support clear notice labels, publication dates, priority levels, optional acknowledgment requirements, and expiry settings.
+
+### D. Urgent and Critical Notices
+
+Provide an elevated communication type for time-sensitive information.
+
+Examples:
+
+- Unexpected service cancellations.
+- Urgent venue changes.
+- Critical safety instructions.
+- Emergency church communications.
+
+Allow authorized administrators to publish these notices with prominent display styling.
+
+Require appropriate permissions and confirmation for critical notices.
+
+Do not use urgent or critical styling for ordinary promotional content.
+
+## 5. CATEGORIES AND CLASSIFICATION
+
+Provide configurable categories, including:
+
+- Church News.
+- Upcoming Events.
+- Church Services.
+- Special Services.
+- Conferences.
+- Crusades.
+- Revival Meetings.
+- Prayer Programmes.
+- Worship Nights.
+- Youth Programmes.
+- Women's Ministry.
+- Men's Ministry.
+- Children's Ministry.
+- Bible Study.
+- Seminars and Workshops.
+- Ministry Announcements.
+- Department Announcements.
+- Important Notices.
+- Urgent Notices.
+- Programme Changes.
+- General Announcements.
+
+Allow authorized administrators to create, edit, reorder, activate, deactivate, and manage categories.
+
+Do not delete categories containing active records unless content is safely reassigned or archived.
+
+## 6. PROFESSIONAL COMMUNICATION CREATION FORM
+
+Implement a dynamic creation form that adapts according to the selected communication type.
+
+Support:
+
+**General information**
+- Title.
+- Short headline.
+- Summary.
+- Detailed content.
+- Communication type.
+- Category.
+- Featured image or banner artwork.
+- Optional supporting images.
+- Author or publishing department.
+- Optional related event, ministry, or department.
+
+**Visual presentation**
+- Wide promotional banner.
+- Homepage hero banner.
+- Dashboard announcement card.
+- Compact notice.
+- Text-only announcement.
+- Important notice panel.
+- Urgent notice panel.
+- Featured announcement card.
+
+**Optional actions**
+- Read More.
+- Register Now.
+- View Event.
+- View Programme.
+- Join Us.
+- Watch Live.
+- Contact the Church.
+- Learn More.
+- Open an internal application page.
+- Visit an approved external website.
+
+Allow communications without images and without CTA buttons.
+
+## 7. AUTOMATIC PUBLICATION AND EXPIRY SCHEDULING
+
+This is a core requirement.
+
+Every communication must support:
+
+- Publication start date.
+- Publication start time.
+- Expiry date.
+- Expiry time.
+- Timezone.
+- Immediate publication where authorized.
+- Scheduled publication.
+- Manual pause.
+- Manual resume.
+- Draft status.
+- Archiving.
+
+Example:
+
+An announcement is scheduled for 15 December 2026 at 08:00 and expires on 22 December 2026 at 23:59.
+
+Expected behaviour:
+
+1. Before the start time, it remains scheduled and invisible to its intended audience.
+2. At the scheduled time, it automatically becomes eligible for display.
+3. It appears in all configured placements.
+4. At the expiry time, it automatically stops appearing.
+5. Its status changes to Expired.
+6. Its record remains available in administrative history and reporting.
+
+Implement reliable backend scheduling that survives server restarts.
+
+Do not rely only on frontend timers or manual administrator intervention.
+
+For Grace Gospel Church, use the appropriate church timezone, normally Africa/Kampala, while storing timestamps consistently in UTC.
+
+Even if a scheduled job is delayed, API queries must check publication eligibility against the current time and prevent expired communications from appearing.
+
+## 8. DISPLAY LOCATIONS
+
+Allow administrators to choose one or multiple display locations.
+
+### A. Public Homepage
+
+Support:
+
+- Featured promotional banners.
+- Homepage hero announcements.
+- Upcoming event banners.
+- Church news sections.
+- Important notices.
+- Featured church announcements.
+- Announcement lists.
+
+### B. Authenticated User Dashboard
+
+Support:
+
+- Dashboard announcement banners.
+- Important notices.
+- Urgent notices.
+- Upcoming programmes.
+- Featured church activities.
+- Member-specific announcements.
+- Role-specific notices.
+
+### C. Other Relevant Application Sections
+
+Where appropriate, support:
+
+- Church member dashboard.
+- Ministry dashboards.
+- Department dashboards.
+- Events pages.
+- Community sections.
+- Other authorized application modules.
+
+Allow display placement to be configured independently for each communication.
+
+Ensure public communications never expose private or restricted notices.
+
+## 9. AUDIENCE AND ROLE-BASED TARGETING
+
+Allow administrators to select the intended audience:
+
+- Everyone, including public visitors.
+- Registered users.
+- Church members.
+- Ministry leaders.
+- Department leaders.
+- Specific ministries.
+- Specific departments.
+- Moderators.
+- Support staff.
+- Administrators.
+- Specific application roles.
+
+Requirements:
+
+- Public announcements must be accessible to the public when configured.
+- Authenticated-only announcements must require login.
+- Role-specific notices must only reach authorized roles.
+- Ministry-specific notices must respect ministry boundaries.
+- Administrative notices must not be exposed to ordinary users.
+- Critical notices must respect their configured audience and permissions.
+
+Enforce targeting through backend authorization and filtering, not just frontend visibility conditions.
+
+## 10. PRIORITY AND VISUAL IMPORTANCE
+
+Support the following priority levels:
+
+- Normal.
+- Important.
+- High Priority.
+- Urgent.
+- Critical.
+
+Display each level with appropriate visual treatment.
+
+Examples:
+
+- Normal: standard announcement card.
+- Important: highlighted announcement panel.
+- High Priority: prominent notice.
+- Urgent: highly visible notice with clear urgency label.
+- Critical: prominent alert with appropriate acknowledgment requirements where configured.
+
+Allow administrators to control ordering and priority.
+
+Prevent normal promotional banners from unnecessarily overpowering important notices.
+
+## 11. AUTOMATIC DISPLAY, ROTATION AND ANNOUNCEMENT VISIBILITY
+
+Support:
+
+- Homepage banner carousel.
+- Dashboard promotional banners.
+- Announcement lists.
+- Important notice panels.
+- Urgent notice displays.
+- Featured announcement sections.
+
+For carousels, provide:
+
+- Automatic rotation.
+- Previous and next controls.
+- Pagination indicators.
+- Touch and swipe support.
+- Configurable rotation interval.
+- Pause on hover.
+- Accessibility support.
+- Reduced-motion support.
+
+Important, urgent, and critical notices should not disappear too quickly or be hidden behind ordinary carousel rotation.
+
+Provide dedicated notice sections where necessary.
+
+## 12. USER READ STATUS AND ACKNOWLEDGMENT
+
+Implement individual user awareness tracking.
+
+Allow administrators to configure whether an announcement requires:
+
+- No acknowledgment.
+- Mark as Read.
+- Explicit Acknowledgment.
+
+For important notices, support:
+
+- Read/unread status.
+- Acknowledgment timestamp.
+- User acknowledgment history.
+- Acknowledgment completion statistics.
+
+For notices requiring acknowledgment, clearly explain the notice and provide an appropriate confirmation action.
+
+Allow users to dismiss ordinary banners where configured.
+
+Do not allow users to dismiss mandatory critical notices if the administrator has configured them as non-dismissible.
+
+One user's dismissal must never hide the communication for another user.
+
+## 13. NOTIFICATIONS AND REMINDERS
+
+Allow administrators to choose whether a communication should also trigger:
+
+- In-app notification.
+- Dashboard notification.
+- Push notification where supported.
+- Email notification where configured.
+
+Support:
+
+- Notification on immediate publication.
+- Notification on scheduled publication.
+- Targeted audience notification.
+- Optional reminders before an event or expiry date.
+- Duplicate notification prevention.
+- User notification preferences.
+
+Do not automatically send notifications every time an administrator edits an existing announcement.
+
+Provide explicit controls for notification delivery.
+
+## 14. IMAGE AND MEDIA MANAGEMENT
+
+Allow administrators to:
+
+- Upload images directly from their computers.
+- Select images from the existing system media gallery.
+- Enter direct image URLs.
+- Preview images.
+- Replace images.
+- Remove images.
+
+Support common formats such as JPEG, PNG, and WebP.
+
+Validate file types, sizes, dimensions, and upload permissions.
+
+Use optimized image variants where appropriate.
+
+Provide recommended dimensions for promotional banners and dashboard cards.
+
+Do not break the existing media gallery.
+
+## 15. ANNOUNCEMENT DETAILS AND FULL CONTENT VIEW
+
+When a user clicks an announcement, open a professionally designed detail page, modal, or drawer as appropriate.
+
+Display:
+
+- Full announcement title.
+- Communication type.
+- Category.
+- Main image where available.
+- Complete description.
+- Publication date.
+- Event date where relevant.
+- Venue where applicable.
+- Related ministry or department.
+- Call-to-action.
+- Related announcements.
+- Contact information where appropriate.
+
+Ensure users can easily return to the homepage or dashboard.
+
+Support sharing where appropriate without exposing restricted communications.
+
+## 16. ANNOUNCEMENT ARCHIVE AND HISTORY
+
+Provide dedicated management views for:
+
+- Active communications.
+- Scheduled communications.
+- Expired communications.
+- Paused communications.
+- Archived announcements.
+- Historical notices.
+
+Allow administrators to search, filter, duplicate, review, and reuse previous announcements.
+
+Preserve historical records and audit trails.
+
+Do not automatically delete expired communications.
+
+## 17. ANALYTICS AND REPORTING
+
+Track relevant metrics:
+
+- Total impressions.
+- Unique views where privacy-compliant.
+- CTA clicks.
+- Read status.
+- Acknowledgment completion.
+- Engagement by placement.
+- Engagement by audience.
+- Most viewed announcements.
+- Most clicked banners.
+- Announcement publication history.
+
+Provide authorized reports and date filtering.
+
+Integrate with the centralized printing and export system for PDF, Excel, and CSV outputs.
+
+Respect privacy and reporting permissions.
+
+## 18. CENTRALIZED BACKEND AND DATABASE
+
+Inspect the existing architecture and database before creating or modifying tables.
+
+Implement suitable models and relationships for:
+
+- Church banners.
+- Announcements.
+- Important notices.
+- Communication categories.
+- Display placements.
+- Target audiences.
+- Scheduling and expiry.
+- Communication media.
+- CTA destinations.
+- User read status.
+- User acknowledgments.
+- User dismissals.
+- Impressions and clicks.
+- Notification configuration.
+- Publication history.
+- Administrative audit logs.
+
+Use appropriate database constraints, indexes, transactions, validation, and secure CRUD operations.
+
+Do not create duplicate data models if equivalent functionality already exists.
+
+## 19. API AND FRONTEND INTEGRATION
+
+Implement the required backend APIs and frontend services for:
+
+- Creating communications.
+- Editing communications.
+- Publishing communications.
+- Scheduling communications.
+- Pausing and resuming communications.
+- Expiring communications.
+- Archiving communications.
+- Retrieving public homepage announcements.
+- Retrieving authenticated dashboard announcements.
+- Retrieving role-targeted notices.
+- Retrieving important and urgent notices.
+- Recording views and clicks.
+- Recording read status.
+- Recording acknowledgments.
+- Recording dismissals.
+- Retrieving announcement history.
+- Retrieving analytics.
+
+All frontend components must retrieve data from the centralized backend.
+
+Do not hardcode announcements in homepage or dashboard components.
+
+## 20. ROLE-BASED ADMINISTRATION AND SECURITY
+
+Integrate with the existing RBAC system.
+
+Provide appropriate permissions:
+
+- View announcements.
+- Create announcements.
+- Edit announcements.
+- Delete announcements.
+- Publish announcements.
+- Schedule announcements.
+- Manage important notices.
+- Publish urgent notices.
+- Publish critical notices.
+- Manage categories.
+- Manage targeting.
+- Manage placements.
+- View analytics.
+- Export reports.
+
+Require appropriate elevated authorization for important, urgent, and critical communications.
+
+Enforce all permissions on the backend.
+
+Record sensitive actions in audit logs, including who created, edited, published, paused, or deleted a notice.
+
+Validate external links and secure uploaded media.
+
+## 21. RESPONSIVE DESIGN AND USER EXPERIENCE
+
+Ensure the entire system matches Grace Gospel Church branding.
+
+Provide:
+
+- Attractive homepage announcements.
+- Professional dashboard notice panels.
+- Clear visual distinction between banners and notices.
+- Readable typography.
+- Responsive images.
+- Mobile-friendly layouts.
+- Accessible colors and contrast.
+- Clear priority labels.
+- Loading states.
+- Empty states.
+- Error handling.
+- Confirmation dialogs.
+- Professional success notifications.
+
+Do not overcrowd the homepage or dashboard.
+
+Important notices must remain visible and understandable without disrupting normal application use.
+
+## 22. END-TO-END TESTING
+
+Test all of the following:
+
+1. Create a promotional banner.
+2. Create a general announcement.
+3. Create an important notice.
+4. Create an urgent notice.
+5. Create a critical notice with the appropriate permissions.
+6. Save communications as drafts.
+7. Schedule future publication.
+8. Verify communications do not appear before their start time.
+9. Verify automatic publication.
+10. Verify automatic expiry.
+11. Verify scheduled jobs survive application restarts.
+12. Verify public homepage placements.
+13. Verify authenticated dashboard placements.
+14. Verify role-specific targeting.
+15. Verify ministry-specific targeting.
+16. Verify restricted announcements are not publicly accessible.
+17. Verify priority ordering.
+18. Verify carousel functionality.
+19. Verify user read status.
+20. Verify acknowledgment workflows.
+21. Verify individual dismissal behaviour.
+22. Verify optional notifications.
+23. Verify notification deduplication.
+24. Verify image uploads and media gallery selection.
+25. Verify announcement detail pages.
+26. Verify archive and history.
+27. Verify analytics and exports.
+28. Verify backend authorization.
+29. Verify responsive desktop, tablet, and mobile layouts.
+30. Confirm existing Advertising & Partner Placements functionality remains intact.
+
+## 23. FINAL ACCEPTANCE CHECKLIST
+
+- [ ] Existing Advertising & Partner Placements preserved.
+- [ ] Separate Church Banners, Announcements & Important Notices section implemented.
+- [ ] Promotional banners functional.
+- [ ] General announcements functional.
+- [ ] Important notices functional.
+- [ ] Urgent and critical notices functional.
+- [ ] Dynamic categories functional.
+- [ ] Image upload and gallery selection functional.
+- [ ] Scheduled publication functional.
+- [ ] Automatic expiry functional.
+- [ ] Public homepage integration functional.
+- [ ] Authenticated dashboard integration functional.
+- [ ] Role-based targeting functional.
+- [ ] Ministry and department targeting functional where supported.
+- [ ] Priority and display ordering functional.
+- [ ] Carousel and responsive display functional.
+- [ ] Announcement detail views functional.
+- [ ] User read and acknowledgment tracking functional.
+- [ ] Optional notifications functional.
+- [ ] Archive and historical records functional.
+- [ ] Analytics and reporting functional.
+- [ ] Backend permissions enforced.
+- [ ] Database persistence verified.
+- [ ] Security checks completed.
+- [ ] Automated and end-to-end tests passed.
+- [ ] Existing application functionality preserved.
+
+## 24. REQUIRED FINAL IMPLEMENTATION REPORT
+
+Provide a professional report containing:
+
+1. Executive summary.
+2. New Advertising navigation structure.
+3. Banner functionality implemented.
+4. General announcement functionality implemented.
+5. Important and urgent notice functionality implemented.
+6. Database changes.
+7. Backend API changes.
+8. Frontend components and pages.
+9. Scheduling and automatic expiry implementation.
+10. Homepage integration.
+11. Dashboard integration.
+12. Role-based targeting.
+13. Read and acknowledgment functionality.
+14. Notification integration.
+15. Analytics and reporting.
+16. Security and permission implementation.
+17. Files modified.
+18. Test commands and actual results.
+19. Outstanding issues and external dependencies.
+20. Final production-readiness assessment.
+
+Use PASS, PARTIAL, FAIL, BLOCKED, and NOT APPLICABLE statuses. Never claim a feature is complete unless it has actually been implemented and verified.
+
+# FINAL EXECUTION DIRECTIVE
+
+Inspect the existing Grace Gospel Church App and extend its Advertising module without disrupting existing functionality.
+
+Implement a centralized system that enables authorized church administrators to create and manage promotional banners, general announcements, important notices, urgent alerts, and critical communications from one place.
+
+Ensure communications automatically appear at their configured publication time, reach the correct audience, display in the correct application locations, and automatically disappear when their expiry period ends.
+
+Integrate the entire system with the existing homepage, authenticated dashboards, role-based permissions, notifications, media management, database, reporting, and Help & Support architecture.
+
+**ULTIMATE OBJECTIVE:** Make the Grace Gospel Church App an effective centralized church communication platform where every visitor and authorized user receives the right church information, announcements, and important notices at the right time, in the right place, without administrators having to manually publish or remove each communication.

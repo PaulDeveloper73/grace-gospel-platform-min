@@ -1,0 +1,506 @@
+# GRACE GOSPEL CHURCH APP — FINAL PROFESSIONAL PRODUCTION-READINESS AUDIT, TESTING & VERIFICATION
+
+## ROLE
+
+Act as a Senior Software Architect, Full-Stack Engineer, Database Administrator, Cybersecurity Specialist, QA Automation Engineer, and Production Deployment Auditor.
+
+Your assignment is to perform a comprehensive, systematic, end-to-end production-readiness audit of the existing **Grace Gospel Church App**, with particular attention to the newly implemented centralized multiple-contact information management system and its integration throughout the entire application.
+
+Your objective is to ensure that every relevant feature is genuinely functional, secure, consistent, reliable, and ready for real-world church operations.
+
+**IMPORTANT:** Do not simply generate a checklist, write documentation, or claim that features work. Inspect the actual source code, database, APIs, frontend components, permissions, integrations, and user workflows. Test the implementation, identify defects, fix them, and verify the fixes.
+
+Preserve the existing application architecture, technology stack, branding, working features, and established business logic. Do not unnecessarily rebuild or replace existing functionality.
+
+---
+
+# PHASE 1: COMPLETE APPLICATION INSPECTION
+
+Perform a complete audit of the existing application.
+
+- Inspect the entire project structure.
+- Understand the frontend and backend architecture.
+- Inspect all database models, migrations, relationships, and constraints.
+- Inspect all API endpoints and authentication mechanisms.
+- Inspect all admin dashboards and user-facing interfaces.
+- Inspect role-based access control and individual permissions.
+- Inspect existing contact information storage and usage.
+- Identify duplicated contact information and hardcoded contact details.
+- Identify outdated references, inconsistent configurations, and disconnected components.
+- Inspect all existing integrations and notification workflows.
+- Review application logs, error handling, and environment configuration.
+
+Create an internal implementation map identifying every location where church contact information is stored, retrieved, displayed, printed, exported, or used to initiate communication.
+
+Do not assume that a feature is implemented simply because its interface exists.
+
+# PHASE 2: MULTIPLE CONTACT INFORMATION MANAGEMENT
+
+Verify that authorized administrators can:
+
+- Add multiple telephone numbers.
+- Add multiple email addresses.
+- Add multiple WhatsApp numbers.
+- Add multiple physical addresses.
+- Add website and social media links.
+- Add office hours and other supported contact information.
+- Edit any existing contact at any time.
+- Delete contacts where deletion is permitted.
+- Activate and deactivate contacts.
+- Reorder contacts.
+- Assign meaningful labels, such as Main Office, Church Office, Pastoral Support, General Enquiries, and Ministry Office.
+- Select and change primary contacts.
+- Assign contacts to the appropriate church, ministry, department, or branch.
+- View the complete contact management history.
+
+Verify that:
+
+1. Multiple contacts of the same type can coexist.
+2. Duplicate entries are prevented or handled appropriately.
+3. Invalid telephone numbers, email addresses, URLs, and other entries are rejected.
+4. Primary contact selection is consistent and reliable.
+5. Changing a primary contact updates all relevant references.
+6. Inactive contacts are not presented as active public contacts.
+7. Deleting a contact does not corrupt historical records or related data.
+8. Contact changes persist after refreshing, signing out, and signing back in.
+9. Concurrent updates do not create inconsistent primary contact records.
+10. All contact changes are handled transactionally where necessary.
+
+# PHASE 3: GLOBAL FRONTEND SYNCHRONIZATION
+
+Inspect the entire frontend and verify that all relevant contact information comes from the centralized data source.
+
+Check, where applicable:
+
+- Homepage.
+- Header and navigation.
+- Footer.
+- Contact page.
+- About page.
+- Church information sections.
+- Ministry and department pages.
+- Branch information.
+- Membership pages and forms.
+- Help and support centre.
+- Public community pages.
+- Events and announcements.
+- User dashboards.
+- Admin dashboards.
+- Login, registration, and relevant communication screens.
+- Email and WhatsApp action buttons.
+- Mobile navigation and responsive layouts.
+
+Requirements:
+
+- No outdated hardcoded church contact details.
+- No duplicated contact configuration that can become inconsistent.
+- Correct primary contact displayed where applicable.
+- All active contacts displayed in their appropriate locations.
+- Inactive contacts hidden from public-facing displays.
+- Telephone links use appropriate `tel:` URLs.
+- Email links use appropriate `mailto:` URLs.
+- WhatsApp links use correctly formatted international numbers.
+- Website and social media links open the correct destinations.
+- Contact details display consistently across desktop, tablet, and mobile.
+- Empty or unavailable contact information is handled gracefully.
+
+Test the actual user experience after adding, editing, deactivating, reactivating, reordering, and deleting contacts.
+
+# PHASE 4: BACKEND AND DATABASE VERIFICATION
+
+Audit the complete backend implementation.
+
+Verify:
+
+- Correct database schema and relationships.
+- Appropriate primary and foreign keys.
+- Database constraints and indexes.
+- Data validation and normalization.
+- Duplicate prevention.
+- Transaction handling.
+- Secure CRUD operations.
+- Correct API responses and HTTP status codes.
+- Consistent error handling.
+- Pagination where necessary.
+- Proper handling of missing or deleted records.
+- Protection against unauthorized data manipulation.
+- Reliable persistence and retrieval.
+
+Ensure that database migrations are complete, repeatable where appropriate, and safe for existing production data.
+
+Do not introduce destructive migrations or delete existing records without an explicitly justified and safe migration plan.
+
+Verify that all relevant frontend requests communicate with the actual backend and database rather than relying on mock data, temporary local state, or hardcoded sample information.
+
+# PHASE 5: AUTHENTICATION, ROLES AND PERMISSIONS
+
+Test every relevant permission boundary.
+
+Verify that:
+
+- Super Admin can manage all official church contact information.
+- Authorized administrators can manage contacts according to their assigned permissions.
+- Ministry and department leaders can manage only the contacts within their authorized scope.
+- Ordinary authenticated users cannot modify official church-wide contact information.
+- Authenticated users can update only their own personal contact details where self-service functionality exists.
+- Users cannot access another person's private contact information without authorization.
+- Unauthorized API requests are rejected on the backend.
+- Hiding a frontend button does not replace backend permission enforcement.
+- Sensitive contact changes are recorded in audit logs.
+- Critical administrator accounts cannot accidentally lose their access through unsafe permission changes.
+
+Test both authorized and unauthorized operations, including direct API requests.
+
+# PHASE 6: SYSTEM COMMUNICATION AND NOTIFICATION INTEGRITY
+
+Inspect every feature that uses contact information.
+
+Verify that:
+
+- Church contact email addresses are used appropriately in public-facing communication.
+- Telephone and WhatsApp buttons point to the correct active numbers.
+- Support and enquiry workflows use the correct contact destinations.
+- Relevant email templates display current church information.
+- Notification workflows remain functional.
+- Contact updates do not break existing communication features.
+
+**Critical separation requirement:**
+
+Do not automatically change SMTP credentials, SMTP authentication, sender identity, email provider settings, or system delivery configuration when an administrator edits a public-facing church email address.
+
+Public contact information and technical email-delivery configuration must remain separate unless an authorized technical administrator explicitly configures and validates the latter.
+
+# PHASE 7: PRINTING, PDF AND EXPORT INTEGRATION
+
+Audit the centralized document generation system.
+
+Verify that updated church contact information appears correctly in all applicable:
+
+- PDF documents.
+- Word documents.
+- Excel exports.
+- CSV exports.
+- Printable reports.
+- Membership documents.
+- Administrative reports.
+- Church information documents.
+- Help and support documents.
+- Other official church-generated documents.
+
+Verify:
+
+- Correct church logo and branding.
+- Correct church name.
+- Current active primary contact information.
+- Appropriate additional contacts where required.
+- Correct page headers and footers.
+- Consistent document formatting.
+- Correct page numbering.
+- No clipped text or overflowing contact information.
+- Correct PDF and Word document generation.
+- Accurate exported data.
+
+Generate actual sample documents and inspect the resulting files. Do not rely only on a browser print preview.
+
+# PHASE 8: SECURITY AND DATA PROTECTION
+
+Perform a security audit covering:
+
+- Authentication and session management.
+- Authorization and privilege escalation.
+- Input validation and sanitization.
+- SQL injection prevention.
+- Cross-site scripting prevention.
+- CSRF protection where applicable.
+- Secure API access.
+- Rate limiting on sensitive endpoints.
+- Sensitive information exposure.
+- Secure error responses.
+- Audit log integrity.
+- Environment variable protection.
+- Database access security.
+- File and attachment security where applicable.
+- Protection against unauthorized modification of church information.
+
+Ensure that public contact information is intentionally public, while personal user contact information remains protected according to its permissions and visibility settings.
+
+Do not expose private user information through public APIs, exports, logs, or frontend components.
+
+# PHASE 9: PERFORMANCE, RELIABILITY AND CACHING
+
+Verify that contact updates propagate correctly throughout the application.
+
+Test:
+
+- Cache invalidation after contact changes.
+- API response consistency.
+- Frontend query refresh and state synchronization.
+- Multiple simultaneous users.
+- Repeated contact updates.
+- Large contact lists where applicable.
+- Database query efficiency.
+- Proper loading and error states.
+- Network failures and recovery.
+- Application restart and data persistence.
+
+Ensure that users do not continue seeing outdated contact details after an authorized administrator has updated them.
+
+Avoid unnecessary repeated API calls and ensure that the centralized contact service is reusable across modules.
+
+# PHASE 10: USER EXPERIENCE AND RESPONSIVE DESIGN
+
+Inspect all relevant interfaces.
+
+Verify:
+
+- Professional and consistent Grace Gospel Church branding.
+- Clear contact management forms.
+- Correct form validation messages.
+- Confirmation before destructive actions.
+- Clear success and failure notifications.
+- Loading indicators.
+- Empty states.
+- Search and filtering where appropriate.
+- Accessible labels and keyboard navigation.
+- Readable typography.
+- Consistent spacing and alignment.
+- Responsive layouts.
+- Mobile-friendly telephone, email, and WhatsApp actions.
+- No broken links, overlapping components, or clipped modals.
+
+Do not compromise the existing visual identity while fixing usability issues.
+
+# PHASE 11: AUTOMATED AND MANUAL TESTING
+
+Implement and execute meaningful tests against the real application architecture.
+
+At minimum, test these scenarios:
+
+1. Add multiple church telephone numbers.
+2. Add multiple church email addresses.
+3. Add multiple WhatsApp numbers.
+4. Add additional addresses and other supported contact types.
+5. Edit an existing contact.
+6. Change the primary contact.
+7. Deactivate a contact.
+8. Reactivate a contact.
+9. Reorder contact information.
+10. Delete a contact safely.
+11. Attempt to add duplicate contacts.
+12. Submit invalid email addresses.
+13. Submit invalid telephone numbers.
+14. Attempt unauthorized contact modification.
+15. Attempt direct API access without the required permission.
+16. Verify ministry-specific contact permissions.
+17. Verify personal user contact updates.
+18. Confirm global frontend synchronization.
+19. Confirm updated contact information in generated PDF documents.
+20. Confirm updated contact information in Word documents.
+21. Confirm correct export data.
+22. Verify cache invalidation.
+23. Verify persistence after application restart.
+24. Verify that SMTP delivery configuration remains unaffected by public email changes.
+25. Verify that all previously working application features remain functional.
+
+Run the existing project test suite and add missing tests for any critical untested functionality.
+
+Execute relevant:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Database tests.
+- Authentication and authorization tests.
+- End-to-end tests.
+- Build verification.
+- Type checking.
+- Linting.
+- Dependency and security checks.
+
+Fix actual failures rather than suppressing warnings or weakening tests.
+
+# PHASE 12: COMPLETE APPLICATION REGRESSION AUDIT
+
+Do not limit the audit to contact management.
+
+Verify that the contact management enhancement has not broken existing Grace Gospel Church App functionality.
+
+Inspect and test all implemented modules, including applicable:
+
+- Public website.
+- Authentication and registration.
+- User profiles.
+- Church membership management.
+- Member approval workflows.
+- Sermons and teachings.
+- Sermon categories and series.
+- Audio and video content.
+- Galleries and media management.
+- Events and announcements.
+- Ministries and departments.
+- Public community discussions.
+- Real-time chat.
+- Help and support centre.
+- Support tickets.
+- Notifications.
+- User management.
+- Roles and permissions.
+- Administrative dashboards.
+- Reports and analytics.
+- Printing and document exports.
+- Other existing modules and integrations.
+
+Preserve existing records, user accounts, roles, permissions, and workflows.
+
+Every existing module must continue to work according to its implemented requirements.
+
+# PHASE 13: PRODUCTION CONFIGURATION AND DEPLOYMENT READINESS
+
+Verify:
+
+- Production build completes successfully.
+- No unresolved critical build errors.
+- Environment variables are correctly configured.
+- No exposed secrets or credentials.
+- Database connection works reliably.
+- Database migrations are ready.
+- Production API configuration is correct.
+- CORS and security headers are appropriately configured.
+- HTTPS requirements are respected.
+- Logging and error monitoring are available.
+- Backup and recovery procedures are documented.
+- Database integrity is maintained.
+- Deployment instructions are accurate.
+- Development-only tools and sample data are not exposed in production.
+- Application startup and shutdown work correctly.
+
+Do not replace production configuration with development defaults.
+
+Do not introduce fake integrations, fabricated API responses, or placeholder success messages.
+
+# PHASE 14: FINAL DEFECT RESOLUTION
+
+Create a prioritized list of all discovered issues.
+
+Classify each issue as:
+
+- CRITICAL — Security vulnerabilities, data loss, unauthorized access, or major application failure.
+- HIGH — Important functionality broken or unreliable.
+- MEDIUM — Significant usability, consistency, or performance problems.
+- LOW — Minor visual, documentation, or non-critical improvements.
+
+Fix all Critical and High issues.
+
+Fix Medium and Low issues where reasonably achievable without introducing unnecessary architectural changes.
+
+For every fix:
+
+1. Identify the original problem.
+2. Identify the affected files and modules.
+3. Implement the appropriate correction.
+4. Run relevant tests.
+5. Verify the fix.
+6. Check for regressions.
+
+Do not leave known critical defects unresolved and then declare the application production-ready.
+
+# PHASE 15: FINAL ACCEPTANCE CRITERIA
+
+The application can only be considered production-ready when the following conditions are met:
+
+- [ ] Existing architecture and working functionality are preserved.
+- [ ] Multiple church contacts can be added and managed.
+- [ ] Authorized users can edit and maintain contact information.
+- [ ] Contact information is centrally stored and managed.
+- [ ] Correct primary contacts are maintained.
+- [ ] Global frontend synchronization works.
+- [ ] Backend APIs and database operations work correctly.
+- [ ] Role-based permissions are enforced on the backend.
+- [ ] Personal user information is appropriately protected.
+- [ ] SMTP and technical email configuration remain separate.
+- [ ] Printing and exports use current contact information.
+- [ ] Security checks are completed.
+- [ ] Cache invalidation and data persistence are verified.
+- [ ] Responsive interfaces work correctly.
+- [ ] Automated and manual tests pass.
+- [ ] Existing modules pass regression testing.
+- [ ] Production build succeeds.
+- [ ] No unresolved Critical or High defects remain.
+- [ ] Deployment and recovery requirements are documented.
+
+# PHASE 16: REQUIRED FINAL AUDIT REPORT
+
+After completing the implementation and testing, produce a professional final report containing:
+
+## A. Executive Summary
+Explain the overall condition of the Grace Gospel Church App and whether it is genuinely ready for production.
+
+## B. Audit Results
+Provide a table containing:
+
+| Area | Status | Evidence / Findings |
+|---|---|---|
+| Application architecture | | |
+| Contact management | | |
+| Frontend synchronization | | |
+| Backend and APIs | | |
+| Database integrity | | |
+| Authentication | | |
+| Roles and permissions | | |
+| Notifications | | |
+| Printing and exports | | |
+| Security | | |
+| Performance | | |
+| Responsive design | | |
+| Automated testing | | |
+| Regression testing | | |
+| Production build | | |
+| Deployment readiness | | |
+
+Use only these statuses:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+## C. Issues Discovered and Fixed
+List the defects identified, their severity, affected files, implemented corrections, and verification results.
+
+## D. Files Modified
+List all relevant source files, database migrations, tests, configuration files, and documentation changed.
+
+## E. Test Execution Results
+Provide actual test commands, results, failures, and final verification.
+
+## F. Remaining Issues
+Clearly identify anything unresolved, including external dependencies, unavailable credentials, infrastructure limitations, or tests that could not be executed.
+
+## G. Production Readiness Decision
+Give one honest final decision:
+
+- **PRODUCTION READY:** All critical acceptance criteria are satisfied and verified.
+- **CONDITIONALLY READY:** No unresolved critical defects remain, but clearly documented non-critical requirements are outstanding.
+- **NOT PRODUCTION READY:** Critical defects, security issues, broken workflows, or essential verification gaps remain.
+
+Do not claim 100% production readiness without actual evidence.
+
+---
+
+# FINAL EXECUTION INSTRUCTIONS
+
+1. Start by inspecting the actual existing project.
+2. Build a complete understanding of the current implementation before making changes.
+3. Do not unnecessarily rewrite working code.
+4. Implement missing functionality instead of merely documenting it.
+5. Fix defects systematically and professionally.
+6. Use the existing database and established application architecture.
+7. Never replace real backend functionality with mock data.
+8. Never silently remove existing features.
+9. Never weaken security or permissions to make tests pass.
+10. Run the actual application build and relevant test suites.
+11. Verify all important user workflows end to end.
+12. Report honestly what passed, what failed, what was fixed, and what remains.
+
+**FINAL OBJECTIVE:** Deliver a secure, stable, maintainable, fully integrated, professionally tested, and genuinely production-ready Grace Gospel Church App in which centralized contact information management works reliably across the frontend, backend, database, administrative workflows, user experiences, notifications, documents, and exports.
