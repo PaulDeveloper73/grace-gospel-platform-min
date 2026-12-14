@@ -1,0 +1,1251 @@
+# GRACE GOSPEL CHURCH APP — COMPLETE ACCOUNTING, FINANCIAL MANAGEMENT, EXPENSES, REPORTING & ANALYTICS SYSTEM IMPLEMENTATION PROMPT
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior Financial Systems Architect, Full-Stack Software Engineer, Database Architect, Accounting Systems Specialist, Cybersecurity Engineer and UI/UX Designer.
+
+Your task is to professionally enhance the existing Grace Gospel Church App by implementing a complete, secure, reliable and production-ready **Church Accounting & Financial Management System**.
+
+Introduce a dedicated **Accounting** section in the authenticated dashboard sidebar, with all essential accounting modules, financial workflows, reporting capabilities, analytics and role-based financial dashboards.
+
+The system must enable authorized church leadership and finance personnel to manage church finances efficiently, transparently and accurately.
+
+This must be a real, fully integrated accounting system—not just dashboard cards, static charts or frontend forms.
+
+### Important implementation rules
+
+1. Inspect the existing application architecture before making changes.
+2. Integrate with the existing authentication, database, dashboard, navigation and RBAC systems.
+3. Preserve all existing church app functionality.
+4. Do not create duplicate authentication, user or permission systems.
+5. Do not use mock financial data in production.
+6. All financial transactions must persist in the real database.
+7. All financial access must be enforced on the backend.
+8. Every financial action must be traceable.
+9. Ensure financial records are accurate, consistent and protected from unauthorized changes.
+10. Implement the entire workflow, including frontend, backend, database, validations, reports and tests.
+
+---
+
+# 2. ADD A DEDICATED ACCOUNTING SECTION TO THE DASHBOARD SIDEBAR
+
+Add a clearly identifiable **Accounting** parent menu to the authenticated dashboard sidebar.
+
+Use a professional financial/accounting icon consistent with the existing Lucide icon library and design system.
+
+Organize its navigation logically:
+
+### Accounting
+
+1. Financial Overview
+2. Income & Receipts
+3. Expenses
+4. Donations & Offerings
+5. Funds & Accounts
+6. Budgets
+7. Financial Approvals
+8. Transfers
+9. Bank Reconciliation
+10. Suppliers & Payees
+11. Financial Reports
+12. Financial Analytics
+13. Chart of Accounts
+14. Accounting Settings
+
+Only show navigation items that the authenticated user is authorized to access.
+
+Support expandable and collapsible sidebar navigation without affecting existing sidebar functionality.
+
+The Accounting section must also have its own role-aware landing page.
+
+---
+
+# 3. FINANCIAL OVERVIEW — PROFESSIONAL ACCOUNTING DASHBOARD
+
+Create a modern, attractive and professional Financial Overview dashboard.
+
+The dashboard must display actual financial information retrieved from the database.
+
+### A. Modern financial statistic cards
+
+Display relevant financial performance cards, such as:
+
+- Total Income.
+- Total Expenses.
+- Net Surplus / Deficit.
+- Available Cash Balance.
+- Bank Balances.
+- Total Donations.
+- Total Offerings.
+- Outstanding Approved Expenses.
+- Pending Financial Approvals.
+- Budget Utilization.
+- Restricted Fund Balances.
+- Receivables, where applicable.
+
+Each card should include:
+
+- Clear title.
+- Actual financial amount.
+- Relevant comparison with the previous period.
+- Percentage change where meaningful.
+- Small trend indicator or sparkline where appropriate.
+- Suitable Lucide icon.
+- Professional visual styling.
+- Currency formatting.
+- Permission-aware visibility.
+
+Do not display financial information that the current user is not authorized to view.
+
+### B. Financial performance charts
+
+Include professional charts in appropriate dashboard positions:
+
+1. Income versus expenses over time.
+2. Monthly financial performance.
+3. Income breakdown by category.
+4. Expense breakdown by category.
+5. Donations and offerings trends.
+6. Budget versus actual expenditure.
+7. Fund balances and allocations.
+8. Cash flow trends.
+
+Use suitable chart types such as line charts, bar charts, stacked charts and doughnut charts.
+
+Ensure charts are:
+
+- Database-driven.
+- Interactive where appropriate.
+- Filterable by date range.
+- Accurate.
+- Responsive.
+- Easy to understand.
+- Permission-controlled.
+
+Do not display charts with invented or hardcoded financial data.
+
+### C. Financial period filters
+
+Provide:
+
+- Today.
+- This week.
+- This month.
+- Last month.
+- This quarter.
+- This year.
+- Previous year.
+- Custom date range.
+
+Use the church timezone, Africa/Kampala, for financial date interpretation and reporting.
+
+Make it clear which date period is currently being displayed.
+
+### D. Financial activity
+
+Include:
+
+- Recent income transactions.
+- Recent expenses.
+- Pending approvals.
+- Recently approved payments.
+- Upcoming budget commitments.
+- Recent financial adjustments.
+- Alerts requiring attention.
+
+Ensure every item links to the appropriate record only when the user has permission to access it.
+
+---
+
+# 4. EXPENSE MANAGEMENT
+
+Implement a complete expense management module.
+
+Authorized users should be able to record, review, approve and track church expenditure.
+
+### A. Expense creation
+
+Create a professional expense form with fields including:
+
+- Expense title.
+- Expense reference number.
+- Expense category.
+- Description.
+- Amount.
+- Currency.
+- Transaction date.
+- Payment date, where applicable.
+- Payment method.
+- Paid-from account or fund.
+- Supplier or payee.
+- Department or ministry.
+- Project or activity.
+- Budget allocation.
+- Recorded by.
+- Notes.
+- Supporting attachment (optional).
+
+### B. Expense attachments
+
+Allow users with appropriate permissions to attach supporting documents.
+
+Support applicable formats:
+
+- PDF.
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+- DOC/DOCX.
+- XLS/XLSX.
+
+Allow uploading directly from a computer or selecting from the existing system media/file library where supported.
+
+Validate:
+
+- File type.
+- File size.
+- File signature where appropriate.
+- File name.
+- Upload permissions.
+
+Provide:
+
+- Attachment preview where supported.
+- Download functionality.
+- Attachment replacement where authorized.
+- Attachment removal where authorized.
+- Secure file storage.
+- Access-controlled downloads.
+
+Attachments must be optional unless a specific expense policy requires them.
+
+### C. Expense categories
+
+Allow authorized administrators to manage expense categories, including examples such as:
+
+- Salaries and Staff Welfare.
+- Church Administration.
+- Utilities.
+- Electricity and Water.
+- Rent and Facilities.
+- Church Maintenance.
+- Transport and Fuel.
+- Missions and Evangelism.
+- Outreach Programs.
+- Worship and Music.
+- Media and Communications.
+- Conferences and Events.
+- Ministry Activities.
+- Equipment and Supplies.
+- Construction and Development.
+- Charity and Community Support.
+- Bank and Transaction Charges.
+- Other Expenses.
+
+Allow custom categories.
+
+Prevent deletion of categories already used by financial records. Use safe archival or reassignment.
+
+### D. Expense workflow
+
+Implement a configurable workflow:
+
+Draft → Submitted → Under Review → Approved → Payment Pending → Paid.
+
+Also support:
+
+- Rejected.
+- Returned for Correction.
+- Cancelled.
+- Archived, where appropriate.
+
+Track:
+
+- Who created the expense.
+- Who submitted it.
+- Who reviewed it.
+- Who approved it.
+- Who processed payment.
+- Relevant timestamps.
+- Reasons for rejection or return.
+- Approval history.
+
+Never automatically mark an expense as paid merely because it was approved.
+
+Only authorized users should be able to confirm payment.
+
+---
+
+# 5. INCOME, DONATIONS AND OFFERINGS MANAGEMENT
+
+Create a comprehensive income management module.
+
+Support the different ways the church receives funds.
+
+### Income categories
+
+Include configurable categories such as:
+
+- Tithes.
+- Sunday Offerings.
+- Thanksgiving Offerings.
+- Special Offerings.
+- Building Fund Contributions.
+- Missions Contributions.
+- Welfare Contributions.
+- Fundraising.
+- Donations.
+- Pledges.
+- Event Contributions.
+- Other Church Income.
+
+### Income recording
+
+Support:
+
+- Transaction reference.
+- Income category.
+- Amount.
+- Currency.
+- Date received.
+- Payment method.
+- Receiving account.
+- Fund allocation.
+- Department or ministry.
+- Description.
+- Notes.
+- Optional supporting attachment.
+- Recorded by.
+
+Support anonymous donations where permitted by church policy.
+
+Protect donor information and restrict access to confidential contribution records.
+
+### Payment methods
+
+Allow configurable methods such as:
+
+- Cash.
+- Bank Transfer.
+- Mobile Money.
+- Cheque.
+- Card.
+- Other.
+
+Do not claim that a payment has been received based solely on an unverified external payment notification.
+
+### Receipts
+
+Provide professional receipt generation with:
+
+- Church name and logo.
+- Receipt number.
+- Transaction reference.
+- Date.
+- Income category.
+- Amount.
+- Payment method.
+- Relevant description.
+- Authorized issuer.
+- Appropriate receipt footer.
+
+Support printing and PDF export.
+
+Prevent duplicate receipt numbers and duplicate transaction processing.
+
+---
+
+# 6. FUNDS, CASH AND FINANCIAL ACCOUNTS
+
+Implement centralized financial account and fund management.
+
+### Financial accounts
+
+Support configurable accounts such as:
+
+- Main Church Cash Account.
+- Church Bank Accounts.
+- Mobile Money Accounts.
+- Petty Cash.
+- Other approved financial accounts.
+
+Allow administrators to configure account names, types, descriptions and opening balances.
+
+Protect account details and sensitive banking information.
+
+Do not expose full bank account details to users without authorization.
+
+### Church funds
+
+Allow management of:
+
+- General Church Fund.
+- Building Fund.
+- Missions Fund.
+- Welfare Fund.
+- Youth Ministry Fund.
+- Children's Ministry Fund.
+- Outreach Fund.
+- Special Project Funds.
+- Other restricted or designated funds.
+
+Support fund descriptions, responsible departments, balances and applicable spending restrictions.
+
+### Restricted funds
+
+Implement appropriate controls for restricted and designated contributions.
+
+Ensure funds assigned to a specific purpose cannot be casually treated as unrestricted general funds.
+
+Provide reporting showing:
+
+- Opening balance.
+- Contributions received.
+- Authorized transfers.
+- Expenditure.
+- Closing balance.
+
+Prevent unauthorized use or reclassification of restricted funds.
+
+---
+
+# 7. CHURCH BUDGET MANAGEMENT
+
+Implement a professional budgeting module.
+
+Allow authorized users to:
+
+- Create annual budgets.
+- Create monthly budgets.
+- Create ministry budgets.
+- Create department budgets.
+- Create project budgets.
+- Allocate funds to expense categories.
+- Set budget periods.
+- Submit budgets for approval.
+- Approve or reject budgets.
+- Revise approved budgets through controlled processes.
+
+### Budget monitoring
+
+Display:
+
+- Approved budget.
+- Actual expenditure.
+- Remaining budget.
+- Percentage utilized.
+- Outstanding commitments where tracked.
+- Variance.
+- Over-budget alerts.
+
+Provide charts comparing:
+
+- Budget versus actual expenditure.
+- Ministry spending.
+- Department spending.
+- Category spending.
+- Monthly budget performance.
+
+Implement configurable warning thresholds.
+
+Do not automatically allow overspending merely because a user can submit an expense.
+
+---
+
+# 8. FINANCIAL APPROVALS AND WORKFLOW MANAGEMENT
+
+Implement a secure financial approval system.
+
+Allow administrators to configure approval levels and limits.
+
+Example workflow:
+
+1. Finance officer records an expense.
+2. Authorized user submits it.
+3. Finance manager reviews it.
+4. Authorized approver approves or rejects it.
+5. Authorized payment officer processes payment.
+6. Transaction is recorded in the accounting ledger.
+
+Support:
+
+- Single-level approval.
+- Multi-level approval.
+- Amount-based approval.
+- Department-specific approval.
+- Ministry-specific approval.
+- Fund-specific approval.
+- Configurable approval limits.
+
+### Separation of duties
+
+Implement controls to prevent conflicts of interest.
+
+Where church policy requires it:
+
+- Users should not approve their own expenses.
+- Users should not approve payments outside their authority.
+- Users should not modify finalized transactions without a controlled correction process.
+- Users should not bypass required approval stages.
+
+Record all approval decisions in the audit trail.
+
+---
+
+# 9. FINANCIAL TRANSFERS
+
+Implement controlled transfers between authorized church financial accounts and funds.
+
+Record:
+
+- Source account.
+- Destination account.
+- Amount.
+- Currency.
+- Transaction date.
+- Reference.
+- Reason.
+- Initiating user.
+- Approving user.
+- Status.
+
+Ensure transfers do not accidentally increase or decrease total church assets.
+
+For transfers between restricted and unrestricted funds, enforce the applicable authorization and fund restrictions.
+
+Prevent duplicate transfers and unauthorized balance modifications.
+
+---
+
+# 10. BANK RECONCILIATION
+
+Implement a bank reconciliation module where applicable.
+
+Support:
+
+- Financial account selection.
+- Statement period.
+- Statement opening balance.
+- Statement closing balance.
+- Imported statement records where supported.
+- Manual reconciliation.
+- Matching system transactions.
+- Identifying unmatched transactions.
+- Bank charges.
+- Deposits in transit.
+- Outstanding payments.
+- Reconciliation adjustments with authorization.
+
+Display:
+
+- Statement balance.
+- System balance.
+- Reconciled balance.
+- Difference.
+- Unmatched transactions.
+
+Require authorized review before finalizing a reconciliation.
+
+Preserve reconciliation history.
+
+---
+
+# 11. SUPPLIERS AND PAYEES
+
+Create a supplier and payee directory where required.
+
+Support:
+
+- Supplier name.
+- Contact information.
+- Address.
+- Supplier category.
+- Notes.
+- Associated expenses.
+- Outstanding payments.
+- Transaction history.
+- Active or inactive status.
+
+Restrict sensitive supplier and payment details to authorized finance personnel.
+
+Allow users to select existing suppliers when recording expenses.
+
+Prevent accidental duplication of supplier records.
+
+---
+
+# 12. FINANCIAL REPORT MANAGEMENT
+
+Create a dedicated Financial Reports module.
+
+Reports must be accurate, professional, database-driven and permission-controlled.
+
+### Essential reports
+
+Implement:
+
+1. Income Report.
+2. Expense Report.
+3. Donations Report.
+4. Tithes and Offerings Report.
+5. Cash Flow Report.
+6. Fund Balance Report.
+7. Budget Performance Report.
+8. Ministry Financial Report.
+9. Department Financial Report.
+10. Project Financial Report.
+11. Payment Report.
+12. Outstanding Expenses Report.
+13. Pending Approvals Report.
+14. Supplier Expenditure Report.
+15. Account Balance Report.
+16. Bank Reconciliation Report.
+17. Monthly Financial Summary.
+18. Quarterly Financial Summary.
+19. Annual Financial Statement.
+20. Restricted Funds Report.
+21. Financial Audit Trail Report.
+
+### Standard report filters
+
+Provide:
+
+- Custom date range.
+- Financial year.
+- Month.
+- Quarter.
+- Transaction category.
+- Department.
+- Ministry.
+- Project.
+- Financial account.
+- Fund.
+- Payment method.
+- Transaction status.
+- Recorded by.
+- Approved by.
+
+### Report functionality
+
+Each applicable report should support:
+
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Detailed transaction views.
+- Summary totals.
+- Print preview.
+- PDF export.
+- Excel export.
+- CSV export.
+
+Only authorized users may generate or export sensitive financial reports.
+
+Ensure exported information follows the same permission restrictions as the on-screen report.
+
+### Professional financial statements
+
+Provide appropriately structured statements, including:
+
+- Income and Expenditure Statement.
+- Statement of Financial Position, where supported by the accounting model.
+- Cash Flow Statement.
+- Budget versus Actual Statement.
+- Fund Movement Statement.
+
+Clearly label the reporting period, reporting basis and any limitations.
+
+Do not present a simple income-minus-expenses summary as a complete balance sheet.
+
+---
+
+# 13. FINANCIAL ANALYTICS AND PERFORMANCE INSIGHTS
+
+Create a dedicated Financial Analytics page.
+
+It must present meaningful information to authorized financial users and leadership.
+
+### Analytics to include
+
+- Income growth trends.
+- Expense growth trends.
+- Monthly surplus or deficit.
+- Income category contribution.
+- Expense category contribution.
+- Donation trends.
+- Giving trends over time.
+- Budget utilization.
+- Ministry expenditure comparison.
+- Fund performance.
+- Account balance trends.
+- Cash flow patterns.
+- Outstanding expense commitments.
+- Financial period comparisons.
+
+### Analytics presentation
+
+Use:
+
+- Professional charts.
+- Comparison cards.
+- Trend lines.
+- Summary tables.
+- Progress indicators.
+- Period-over-period comparisons.
+- Drill-down reports.
+
+Include filters for reporting periods, funds, ministries, departments and categories.
+
+### Financial insights
+
+Where appropriate, provide useful system-generated observations, such as:
+
+- Expenses increased compared with the previous period.
+- A ministry is approaching its approved budget limit.
+- A fund has a declining balance.
+- Income has increased or decreased.
+- An expense category represents a significant share of expenditure.
+- An account has unreconciled transactions.
+
+Clearly distinguish factual calculations from automated observations.
+
+Do not present unsupported AI-generated financial conclusions as verified accounting facts.
+
+---
+
+# 14. ACCOUNTING FOUNDATION AND FINANCIAL ACCURACY
+
+Build the accounting foundation carefully.
+
+Use an appropriate chart of accounts and ledger structure.
+
+Where suitable for the existing architecture, implement double-entry bookkeeping with:
+
+- Assets.
+- Liabilities.
+- Net assets or fund balances.
+- Income.
+- Expenses.
+
+Every posted journal entry must balance:
+
+**Total Debits = Total Credits.**
+
+Support:
+
+- Journal entries.
+- General ledger.
+- Account balances.
+- Transaction references.
+- Posting dates.
+- Accounting periods.
+- Adjusting entries.
+- Reversals.
+- Audit history.
+
+Financial transactions should follow a controlled lifecycle:
+
+Draft → Reviewed → Approved where required → Posted → Reconciled where applicable.
+
+Never silently modify finalized posted transactions.
+
+Use controlled reversing entries or authorized adjustment entries for corrections.
+
+Ensure financial summaries are derived from consistent ledger records rather than independently editable dashboard totals.
+
+If full double-entry implementation requires changes to the existing data model, implement a safe, documented migration and test it thoroughly.
+
+Do not falsely label incomplete bookkeeping functionality as a fully implemented accounting ledger.
+
+---
+
+# 15. CURRENCY, FINANCIAL PERIODS AND LOCALIZATION
+
+Configure the accounting system to support the church's financial operations.
+
+- Default display currency: UGX.
+- Allow authorized configuration of supported currencies.
+- Use consistent currency formatting.
+- Support decimal precision appropriate to the currency.
+- Prevent invalid negative or malformed amounts.
+- Store currency with transactions.
+- Define appropriate exchange-rate handling before allowing cross-currency consolidation.
+- Do not combine different currencies without a documented conversion process.
+
+Allow administrators to configure:
+
+- Financial year start.
+- Financial year end.
+- Reporting periods.
+- Church timezone.
+- Accounting settings.
+
+Use Africa/Kampala as the default church timezone while keeping dates and timestamps consistent across the backend.
+
+---
+
+# 16. FINANCIAL RBAC AND SECURE USER ACCESS
+
+This is one of the most important requirements.
+
+Implement strict financial permissions integrated with the existing system-wide RBAC.
+
+**Every authenticated user must only access the financial information and operations explicitly assigned to that user by an authorized administrator.**
+
+Authentication alone must never grant financial access.
+
+### Suggested financial roles
+
+These are suggested roles, not automatic permissions:
+
+1. Super Admin.
+2. Finance Administrator.
+3. Finance Manager.
+4. Accountant.
+5. Treasurer.
+6. Financial Auditor.
+7. Department Finance Officer.
+8. Ministry Finance Officer.
+9. Expense Requester.
+10. Read-Only Financial Viewer.
+
+Allow the system to use existing roles and assign granular financial permissions without creating unnecessary duplicate roles.
+
+### Suggested permission groups
+
+**Financial Overview**
+- View financial dashboard.
+- View financial statistics.
+- View charts and analytics.
+
+**Income**
+- View income.
+- Record income.
+- Edit eligible income records.
+- Approve income records.
+- Export income reports.
+
+**Expenses**
+- View expenses.
+- Create expenses.
+- Edit draft expenses.
+- Submit expenses.
+- Review expenses.
+- Approve expenses.
+- Reject expenses.
+- Confirm payments.
+- Export expense reports.
+
+**Budgets**
+- View budgets.
+- Create budgets.
+- Edit budgets.
+- Approve budgets.
+- Monitor budget performance.
+
+**Accounts and Funds**
+- View accounts.
+- Manage accounts.
+- View funds.
+- Manage funds.
+- Authorize transfers.
+
+**Reports and Analytics**
+- View selected reports.
+- View full financial reports.
+- Export reports.
+- View analytics.
+- Access audit reports.
+
+**Accounting Administration**
+- Manage chart of accounts.
+- Manage categories.
+- Configure accounting settings.
+- Manage approval workflows.
+- Manage financial periods.
+
+### Scope-based access
+
+Where appropriate, support permissions restricted to:
+
+- Assigned ministry.
+- Assigned department.
+- Assigned project.
+- Assigned financial account.
+- Assigned fund.
+- Assigned transactions.
+- Assigned reporting scope.
+
+A Ministry Finance Officer must not automatically see the financial records of every other ministry.
+
+An Expense Requester should only see their permitted expense records and the workflow information necessary for their role.
+
+A Financial Auditor should have authorized read-only access without unnecessary transaction-editing privileges.
+
+### Mandatory security controls
+
+1. Enforce permissions on every financial API endpoint.
+2. Validate record ownership and assigned organizational scope.
+3. Protect financial exports and downloads.
+4. Prevent users from changing permissions through request manipulation.
+5. Prevent unauthorized access by guessing record IDs.
+6. Apply permissions to dashboard cards and analytics.
+7. Apply permissions to search results and filters.
+8. Protect attachments and supporting documents.
+9. Revalidate permissions when roles or assignments change.
+10. Record sensitive financial access and actions in audit logs.
+
+### Important dashboard behavior
+
+If a user has no financial permissions, do not expose the Accounting section or its financial data.
+
+If a user has limited permissions, show only the authorized modules, cards, reports and actions.
+
+Never return unauthorized financial records to the frontend and simply hide them visually.
+
+---
+
+# 17. ACCOUNTING ADMINISTRATION AND SETTINGS
+
+Create a professional Accounting Settings area accessible only to authorized administrators.
+
+Allow management of:
+
+- Income categories.
+- Expense categories.
+- Financial accounts.
+- Church funds.
+- Chart of accounts.
+- Payment methods.
+- Financial year.
+- Currency settings.
+- Approval workflows.
+- Expense policies.
+- Receipt numbering.
+- Reference numbering.
+- Budget settings.
+- Notification settings.
+- Financial access assignments.
+
+Prevent unsafe modifications to settings already referenced by financial transactions.
+
+Maintain configuration change history.
+
+---
+
+# 18. FINANCIAL NOTIFICATIONS AND ALERTS
+
+Implement role-aware notifications for:
+
+- New expense submissions.
+- Pending approvals.
+- Approved expenses.
+- Rejected expenses.
+- Payment confirmations.
+- Budget threshold warnings.
+- Over-budget situations.
+- Unreconciled transactions.
+- Financial report availability.
+- Restricted fund alerts.
+- Important financial adjustments.
+
+Notify only the appropriate assigned users.
+
+Do not send confidential financial details to unauthorized users.
+
+Support the existing app notification system and email integration where configured.
+
+Avoid duplicate notifications.
+
+---
+
+# 19. PROFESSIONAL UI/UX DESIGN REQUIREMENTS
+
+The Accounting module must match the existing Grace Gospel Church App branding and design system.
+
+Use a modern, polished financial management interface.
+
+### Dashboard design
+
+- Modern financial statistic cards.
+- Clear chart hierarchy.
+- Balanced whitespace.
+- Professional typography.
+- Consistent icons.
+- Readable financial tables.
+- Clear status indicators.
+- Appropriate neutral and semantic colors.
+- Responsive layouts.
+- Useful tooltips.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+
+### Financial tables
+
+Include:
+
+- Transaction reference.
+- Date.
+- Description.
+- Category.
+- Department or ministry.
+- Amount.
+- Payment method.
+- Status.
+- Responsible user.
+- Actions.
+
+Apply permission-aware actions and columns.
+
+### Forms and dialogs
+
+Ensure:
+
+- Clear labels.
+- Proper validation.
+- Currency formatting.
+- Attachment uploads.
+- Accessible controls.
+- Save draft.
+- Submit.
+- Confirmation before important operations.
+- Helpful success and error feedback.
+
+### Mobile experience
+
+Ensure the Accounting section works professionally on phones and tablets.
+
+No clipped financial cards, inaccessible actions, overflowing tables or unusable forms.
+
+---
+
+# 20. DATABASE DESIGN AND BACKEND IMPLEMENTATION
+
+Inspect the current database before introducing changes.
+
+Create or extend appropriate database entities following existing naming conventions and architecture.
+
+Consider the following entities where applicable:
+
+- ChartOfAccounts.
+- FinancialAccounts.
+- Funds.
+- IncomeCategories.
+- ExpenseCategories.
+- IncomeTransactions.
+- ExpenseTransactions.
+- Donations.
+- Receipts.
+- Budgets.
+- BudgetAllocations.
+- FinancialApprovals.
+- FinancialTransfers.
+- Suppliers.
+- JournalEntries.
+- JournalEntryLines.
+- GeneralLedger.
+- BankStatements.
+- BankReconciliations.
+- FinancialPeriods.
+- FinancialAttachments.
+- FinancialAuditLogs.
+- FinancialPermissions.
+- ExchangeRates where required.
+
+Ensure:
+
+- Correct relationships.
+- Foreign keys.
+- Unique references.
+- Indexes.
+- Transactions.
+- Validation.
+- Referential integrity.
+- Safe migrations.
+- Appropriate data retention.
+
+Implement the required backend APIs and connect every Accounting interface to real database operations.
+
+Do not introduce duplicate financial records or independently editable balances that can become inconsistent with the ledger.
+
+---
+
+# 21. FINANCIAL AUDIT TRAIL AND TRANSPARENCY
+
+Record important financial operations.
+
+For each significant action capture:
+
+- User.
+- Action.
+- Transaction reference.
+- Previous state where appropriate.
+- New state where appropriate.
+- Timestamp.
+- Relevant approval details.
+- Reason for adjustments.
+- Outcome.
+
+Log:
+
+- Income creation.
+- Expense creation.
+- Expense approval.
+- Expense rejection.
+- Payment confirmation.
+- Budget changes.
+- Account changes.
+- Fund transfers.
+- Journal posting.
+- Reversals.
+- Reconciliation.
+- Permission changes.
+- Financial report exports.
+- Sensitive record access where appropriate.
+
+Audit logs must not be editable by ordinary users.
+
+Do not expose sensitive data unnecessarily within logs.
+
+---
+
+# 22. FINANCIAL TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete financial lifecycle.
+
+### Essential workflow tests
+
+1. Authorized administrator opens Accounting Settings.
+2. Administrator configures expense categories.
+3. Administrator creates financial accounts and funds.
+4. Authorized finance officer records income.
+5. Authorized user records an expense.
+6. User uploads an optional supporting document.
+7. Expense is submitted for approval.
+8. Assigned approver receives the notification.
+9. Unauthorized user attempts to approve the expense and is denied.
+10. Authorized approver approves or rejects it.
+11. Authorized payment officer confirms payment.
+12. Transaction is correctly reflected in the ledger and reports.
+13. Administrator creates a budget.
+14. Finance officer records expenditure against the budget.
+15. Budget utilization updates correctly.
+16. Authorized user creates a financial report.
+17. User exports an authorized report.
+18. Unauthorized user attempts to access the same report and is denied.
+19. Ministry finance officer views only their assigned ministry records.
+20. Auditor views permitted records without editing them.
+21. Authorized user performs a fund transfer.
+22. System records the correct account movements.
+23. Bank reconciliation is performed and reviewed.
+24. Authorized user reviews financial analytics.
+25. Administrator inspects the audit trail.
+26. A finalized transaction is corrected through a controlled reversal or adjustment.
+27. The system prevents duplicate financial submissions.
+28. Financial totals remain accurate after refreshing and logging in again.
+29. Unauthorized users cannot access private attachments through direct URLs.
+30. Revoked permissions immediately prevent further access.
+
+### Financial accuracy tests
+
+Verify:
+
+- Income totals.
+- Expense totals.
+- Surplus and deficit.
+- Account balances.
+- Fund balances.
+- Budget variances.
+- Ledger balances.
+- Journal entry balancing.
+- Transfer accuracy.
+- Reconciliation differences.
+- Report totals.
+- Currency formatting.
+- Date-range filtering.
+
+Test edge cases such as duplicate requests, failed transactions, invalid amounts, rejected expenses, cancelled records and concurrent updates.
+
+---
+
+# 23. FINAL IMPLEMENTATION REPORT
+
+After implementation, provide a detailed report covering:
+
+1. Accounting modules created.
+2. Existing modules enhanced.
+3. Database changes.
+4. Backend APIs created or updated.
+5. Dashboard improvements.
+6. Expense workflow.
+7. Income and donation management.
+8. Financial reports.
+9. Financial analytics.
+10. Accounting permissions and role assignments.
+11. Security improvements.
+12. Attachment and document handling.
+13. Automated tests executed.
+14. Manual tests executed.
+15. Build and lint results.
+16. Remaining issues.
+17. Deployment requirements.
+
+For every requirement, use one of these statuses:
+
+- PASS — Implemented and verified.
+- PARTIAL — Implemented but incomplete.
+- FAIL — Not functioning correctly.
+- BLOCKED — Cannot be verified due to a documented dependency.
+- NOT APPLICABLE — Not relevant to the existing application.
+
+Do not report a feature as complete just because its frontend interface exists.
+
+---
+
+# 24. FINAL EXECUTION INSTRUCTION
+
+Begin by inspecting the complete Grace Gospel Church App and its existing architecture.
+
+Then implement the Accounting section in a systematic sequence:
+
+**PHASE 1:** Architecture discovery and current RBAC audit.
+
+**PHASE 2:** Accounting sidebar, navigation and permissions.
+
+**PHASE 3:** Database design and financial accounting foundation.
+
+**PHASE 4:** Income, donations and receipt management.
+
+**PHASE 5:** Expense management and attachment uploads.
+
+**PHASE 6:** Financial accounts, funds and transfers.
+
+**PHASE 7:** Budgets and approval workflows.
+
+**PHASE 8:** Bank reconciliation and suppliers.
+
+**PHASE 9:** Financial reports and exports.
+
+**PHASE 10:** Financial dashboard, statistic cards and analytics.
+
+**PHASE 11:** Security, audit trails and notifications.
+
+**PHASE 12:** Complete functional, financial accuracy, RBAC and regression testing.
+
+**PHASE 13:** Documentation and production readiness report.
+
+Do not stop at creating the Accounting sidebar or dashboard.
+
+Complete the database, backend, frontend, permissions, accounting workflows and testing.
+
+Do not expose all financial information to every authenticated user. Access must always depend on the specific permissions, organizational scope and financial responsibilities assigned to that user.
+
+**ULTIMATE GOAL:** Transform Grace Gospel Church App into a professionally managed church platform with a secure, transparent, accurate and fully integrated accounting and financial management system that provides authorized church leaders with reliable financial visibility while protecting confidential financial records.
+
+NO MOCK FINANCIAL DATA. NO UNAUTHORIZED FINANCIAL ACCESS. NO UNBALANCED POSTED JOURNAL ENTRIES. NO UNCONTROLLED FINANCIAL MODIFICATIONS. NO FALSE PAYMENT CONFIRMATIONS. NO UNVERIFIED REPORTS.
+
+INSPECT. DESIGN. IMPLEMENT. INTEGRATE. SECURE. TEST. VERIFY. DOCUMENT.

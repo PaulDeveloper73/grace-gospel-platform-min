@@ -1,0 +1,926 @@
+# GRACE GOSPEL CHURCH APP — COMPLETE PRINTING, REPORTING, TABLE MANAGEMENT, NAVIGATION & PRODUCTION READINESS ENHANCEMENT
+
+## YOUR ROLE
+
+Act as a Senior Full-Stack Software Engineer, System Architect, UI/UX Designer, Database Engineer, Quality Assurance Engineer and Production Readiness Auditor.
+
+Your task is to thoroughly inspect, enhance, fix and professionally optimize the existing **Grace Gospel Church App**.
+
+This is an enhancement of an existing application. Do not unnecessarily rebuild the application, replace its architecture, remove existing features or introduce breaking changes.
+
+Your objective is to make the entire application reliable, efficient, professional, responsive and production-ready.
+
+**IMPORTANT: Implement actual working functionality. Do not simply create UI mockups, placeholders, demonstrations or documentation claiming that features have been completed.**
+
+---
+
+# 1. ADVANCED PRINTING, REPORTING & CUSTOM DATE MANAGEMENT
+
+Thoroughly audit and enhance the existing printing and reporting functionality across the entire application.
+
+Users must be able to generate professional reports using flexible date filters rather than being restricted to predefined dates.
+
+### 1.1 Custom Date Selection
+
+Implement a reusable, centralized date-filtering system for all applicable reports.
+
+Support:
+
+- Today.
+- Yesterday.
+- This week.
+- Last week.
+- This month.
+- Last month.
+- This quarter.
+- Last quarter.
+- This year.
+- Last year.
+- All time.
+- Custom date range.
+
+For custom date ranges, provide:
+
+- Start date.
+- End date.
+- Clear date selection.
+- Apply filters.
+- Reset filters.
+- Validation to prevent invalid date ranges.
+- Clear indication of the selected reporting period.
+
+Allow users to select any valid historical date range supported by the underlying records.
+
+The date filters must work consistently across applicable modules, including:
+
+- Membership reports.
+- Attendance reports.
+- Financial and donation reports.
+- Offering reports.
+- Events and programmes.
+- Sermons and resources.
+- Community discussions.
+- Advertising and partner placements.
+- Church banners and announcements.
+- Help and support tickets.
+- User management.
+- Administrative activity and audit logs.
+- Other modules containing date-based records.
+
+Do not force date filters on reports where they are not relevant.
+
+### 1.2 Accurate Report Generation
+
+Ensure that selecting a date range actually filters the underlying records.
+
+Requirements:
+
+- Apply filters to the real database data.
+- Use correct date boundaries and timezone handling.
+- Include records occurring on both the selected start and end dates.
+- Handle timestamps and date-only records correctly.
+- Ensure frontend filters and backend queries return consistent results.
+- Preserve other selected filters when changing dates.
+- Clearly display the selected reporting period on generated documents.
+- Prevent inaccurate totals caused by duplicate records or incorrect joins.
+
+Where necessary, implement efficient database queries and appropriate indexes.
+
+### 1.3 Professional Report Controls
+
+Provide a consistent report-generation interface with:
+
+- Report title.
+- Report description.
+- Custom date range.
+- Relevant search and filtering options.
+- Record count.
+- Summary statistics.
+- Preview before printing.
+- Print.
+- Export PDF.
+- Export Excel.
+- Export CSV.
+- Other existing supported export formats.
+
+Only show export formats that are genuinely implemented and functional.
+
+---
+
+# 2. FIX PRINTED DOCUMENT HEADERS, TABLE HEADERS AND CONTENT OVERLAPPING
+
+There are existing printing layout problems that must be investigated and corrected systematically.
+
+In particular, some printed content is mixed together, especially URLs, document headers and table column headings.
+
+Audit every print template and export layout throughout the application.
+
+### 2.1 Fix Document Headers
+
+Ensure every printed document has a professional, consistent church-branded header.
+
+Include where appropriate:
+
+- Church logo.
+- Grace Gospel Church name.
+- Official contact information.
+- Church address.
+- Website and relevant contact links.
+- Document title.
+- Report subtitle.
+- Selected reporting period.
+- Date and time generated.
+- Generated-by information, where appropriate.
+
+Ensure:
+
+- The logo does not stretch or distort.
+- The church name and contact information have sufficient spacing.
+- URLs do not overlap other text.
+- Long email addresses and website links wrap correctly.
+- Header elements do not collide with the report title.
+- All content remains inside the printable page boundaries.
+- The header is visually balanced and professionally aligned.
+
+Do not place long URLs in narrow columns that cause text to overlap.
+
+Use sensible wrapping, line breaks, spacing and responsive print layouts.
+
+### 2.2 Fix Table Headers and Column Alignment
+
+This is a critical requirement.
+
+Inspect every printed table and fix:
+
+- Column headings overlapping each other.
+- Table headings mixing with the first data row.
+- URLs extending into adjacent columns.
+- Long text breaking the table layout.
+- Insufficient cell padding.
+- Inconsistent column widths.
+- Misaligned headings and data.
+- Text being cut off at page boundaries.
+- Columns extending outside printable margins.
+- Incorrect font sizes.
+- Unreadable content caused by compressed tables.
+
+Apply professional table styling:
+
+- Adequate horizontal and vertical cell padding.
+- Consistent column widths.
+- Clear column separation.
+- Appropriate font sizes.
+- Proper header background and typography.
+- Professional borders and dividers.
+- Readable line heights.
+- Correct vertical alignment.
+- Sensible text wrapping.
+- Proper alignment for dates, numbers and monetary values.
+
+Long URLs, email addresses, descriptions and other lengthy values must wrap appropriately without interfering with neighboring columns.
+
+For particularly wide tables, implement suitable landscape printing or intelligent column layout where necessary.
+
+### 2.3 Multi-Page Printing
+
+Ensure printed documents remain professional across multiple pages.
+
+Implement:
+
+- Repeated table headers on subsequent pages.
+- Appropriate page breaks.
+- Avoid splitting important table rows between pages where possible.
+- Keep report titles and introductory information together.
+- Prevent blank pages.
+- Prevent content from being cut off.
+- Maintain consistent margins.
+- Add page numbers in a professional format, such as Page 1 of 5.
+- Repeat appropriate church branding on subsequent pages.
+- Include report-generation details where appropriate.
+
+Ensure that long reports remain readable and correctly structured.
+
+### 2.4 Professional Print CSS
+
+Audit all print stylesheets and shared printing components.
+
+Implement or improve:
+
+- `@media print`.
+- Appropriate `@page` settings.
+- A4 portrait and landscape support.
+- Print-safe typography.
+- Print-specific margins.
+- Consistent spacing.
+- Print color handling.
+- Background and logo preservation where supported.
+- Proper page-break behavior.
+- Removal of unnecessary navigation, buttons and screen-only controls.
+
+Do not allow dashboard sidebars, menus, modals, floating controls or other screen-only elements to appear in printed reports.
+
+---
+
+# 3. CENTRALIZED CHURCH-BRANDED PRINTING AND EXPORT ENGINE
+
+Create or improve a reusable centralized printing and exporting system.
+
+All applicable modules should use the same professional document-generation standards instead of implementing inconsistent printing layouts independently.
+
+### 3.1 Church Branding
+
+Every printed or exported report must use the official Grace Gospel Church branding where appropriate.
+
+Support:
+
+- Church logo.
+- Church name.
+- Official brand colors.
+- Professional typography.
+- Contact information.
+- Website and social links where relevant.
+- Document titles.
+- Reporting period.
+- Generation timestamps.
+- Page numbers.
+- Appropriate footer information.
+
+Use the existing church branding and design system. Do not invent a different identity or introduce inconsistent colors.
+
+### 3.2 Consistent Document Templates
+
+Create reusable templates for:
+
+- General reports.
+- Financial reports.
+- Membership lists.
+- Attendance records.
+- Event reports.
+- Administrative reports.
+- Transaction statements.
+- Sermon and resource records.
+- Support reports.
+- Other applicable module exports.
+
+Each report must use an appropriate layout for its content.
+
+Do not force financial reports, membership records and ordinary administrative reports into an identical table structure.
+
+### 3.3 Data Accuracy and Export Integrity
+
+Verify that:
+
+- Exported data matches the currently selected filters.
+- Exported totals match displayed totals.
+- Dates are correctly formatted.
+- Currency values are accurately represented.
+- Missing values are handled professionally.
+- Special characters display correctly.
+- Large datasets do not silently lose records.
+- CSV exports handle commas, quotes and line breaks correctly.
+- Excel exports contain appropriate headings, data types and formatting.
+- PDF exports maintain the intended church branding and layout.
+
+Protect confidential information. Ensure exported reports contain only data the requesting user is authorized to access.
+
+---
+
+# 4. PROFESSIONAL SORTING AND TABLE MANAGEMENT ACROSS THE ENTIRE APPLICATION
+
+Audit every data table throughout the application and implement a consistent, efficient sorting experience.
+
+Users must be able to sort table data quickly without unnecessary page navigation or manual work.
+
+### 4.1 Universal Table Sorting
+
+For every applicable table, support sorting by relevant columns, including:
+
+- Names.
+- Dates.
+- Created dates.
+- Updated dates.
+- Status.
+- Categories.
+- Reference numbers.
+- Amounts.
+- Attendance counts.
+- Transaction values.
+- Priority.
+- Other meaningful fields.
+
+Implement:
+
+- Ascending sorting.
+- Descending sorting.
+- Clear visual sorting indicators.
+- Default sorting where appropriate.
+- Consistent sorting behavior.
+- Immediate feedback when sorting changes.
+- Keyboard accessibility.
+- Mobile-friendly sorting controls.
+
+Clicking a sortable column heading should toggle between ascending and descending order.
+
+Clearly indicate the currently active sorting column and direction.
+
+### 4.2 Correct Sorting Logic
+
+Sorting must respect the underlying data types.
+
+Examples:
+
+- Sort dates chronologically, not alphabetically.
+- Sort monetary values numerically.
+- Sort names alphabetically.
+- Sort numbers numerically.
+- Sort statuses according to a meaningful order where appropriate.
+
+Avoid incorrect string-based sorting of numeric or date fields.
+
+### 4.3 Server-Side Sorting and Performance
+
+For large datasets, implement efficient server-side sorting, filtering and pagination where appropriate.
+
+Requirements:
+
+- Validate sortable column names on the backend.
+- Use safe database query construction.
+- Prevent SQL injection.
+- Avoid fetching unnecessarily large datasets just to sort them in the browser.
+- Preserve active filters during sorting.
+- Preserve pagination behavior.
+- Add indexes where justified by actual query patterns.
+- Ensure sorting remains efficient with growing records.
+
+For small datasets, client-side sorting is acceptable where it provides a better experience.
+
+### 4.4 Table Search and Filtering
+
+While auditing table functionality, ensure existing search and filtering work correctly together with sorting.
+
+Where appropriate, support:
+
+- Search.
+- Column-specific filters.
+- Status filters.
+- Category filters.
+- Date filters.
+- Pagination.
+- Page-size selection.
+- Clear filters.
+- Reset sorting.
+- Empty states.
+- Loading states.
+
+Do not introduce unnecessary complexity into simple tables.
+
+---
+
+# 5. WEBSITE HEADER AND NAVIGATION ENHANCEMENT
+
+Professionally redesign and optimize the existing public website's top navigation without removing important functionality.
+
+The current header contains too many options, and some navigation items become truncated or disappear at the extreme right.
+
+Improve the information architecture so the navigation is clean, balanced, accessible and easy to use.
+
+### 5.1 About Menu
+
+Under the **About** navigation menu, add:
+
+**Who We Are**
+
+This must link directly to the existing **About Us** page or its correct route.
+
+Do not create a duplicate About Us page.
+
+Ensure the link works correctly on desktop and mobile.
+
+### 5.2 Add Sermons and Devotions
+
+Make the following content easy to discover:
+
+- Sermons.
+- Devotions.
+
+Integrate these into the existing navigation using a clean and logical arrangement.
+
+Consider grouping related content under a suitable navigation dropdown, such as **Media & Resources**, where appropriate.
+
+The objective is to make important church content accessible without overcrowding the main navigation.
+
+Ensure all navigation links point to the correct existing pages and routes.
+
+### 5.3 Navigation Structure and Responsive Layout
+
+Review the complete header and reorganize it professionally.
+
+Requirements:
+
+- Avoid excessive top-level navigation items.
+- Use logical dropdown groupings.
+- Keep navigation labels concise.
+- Maintain consistent spacing.
+- Prevent text truncation.
+- Prevent horizontal overflow.
+- Ensure the rightmost navigation item is fully visible.
+- Ensure buttons do not overlap navigation links.
+- Maintain proper alignment of the church logo, navigation and action buttons.
+- Add clear hover and active states.
+- Support keyboard navigation.
+- Ensure dropdown menus remain within the viewport.
+- Make navigation accessible on different screen sizes.
+
+Do not simply reduce font sizes until everything fits. Fix the underlying layout and navigation structure.
+
+### 5.4 Suggested Navigation Organization
+
+Use this as a guide, adapting it to the existing application:
+
+- Home
+- About
+  - Who We Are
+  - About Us
+  - Leadership, if available
+  - Ministries, if available
+- Media & Resources
+  - Sermons
+  - Devotions
+  - Gallery
+  - Live Services, if available
+- Events & Programmes
+- Contact
+- Donate
+
+Only include links for pages or features that actually exist or are implemented as part of this enhancement.
+
+---
+
+# 6. FIX THE MOBILE DONATE BUTTON
+
+The Donate button at the top-right of the website header currently appears truncated on mobile devices.
+
+Investigate and fix the actual responsive layout issue.
+
+Requirements:
+
+- Make the complete Donate button visible.
+- Prevent text truncation.
+- Prevent clipping at the right edge.
+- Ensure sufficient horizontal padding.
+- Maintain professional button proportions.
+- Keep the button aligned with the mobile header.
+- Prevent overlap with the logo, menu icon or other controls.
+- Ensure the button remains accessible and easy to tap.
+- Support narrow mobile screens as well as larger phones and tablets.
+
+Review the mobile header structure rather than applying an isolated CSS workaround.
+
+If space is limited, implement a professional responsive arrangement that preserves Donate as an easily accessible action.
+
+For example:
+
+- Keep Donate visible in the mobile header where space permits.
+- Use a compact but readable button layout on smaller screens.
+- Ensure the mobile navigation menu also provides an accessible Donate link.
+
+Do not hide the Donate action simply to resolve the truncation.
+
+Test at multiple viewport widths, including narrow mobile screens, standard phones, tablets, laptops and desktop monitors.
+
+---
+
+# 7. COMPLETE PRODUCTION READINESS AUDIT — EVERY MODULE
+
+This is a mandatory requirement.
+
+Do not limit the work to printing and navigation. Conduct a comprehensive audit of the entire Grace Gospel Church App.
+
+Inspect every module, feature, workflow, page, component, API endpoint, database operation and permission boundary.
+
+The goal is to identify and resolve existing defects and weaknesses systematically.
+
+### 7.1 Application Architecture
+
+Inspect:
+
+- Project structure.
+- Frontend architecture.
+- Backend architecture.
+- Routing.
+- API organization.
+- Database structure.
+- Shared components.
+- Reusable services.
+- Configuration.
+- Environment variables.
+- Error handling.
+- Logging.
+- Build configuration.
+
+Identify unnecessary duplication, fragile implementations, dead code and architectural weaknesses.
+
+Preserve the existing architecture unless a change is necessary and justified.
+
+### 7.2 Authentication and Authorization
+
+Audit:
+
+- Registration.
+- Login.
+- Logout.
+- Password management.
+- Password recovery.
+- Session management.
+- Role-based access control.
+- Permission management.
+- User account status.
+- Administrative access.
+- Protected routes.
+- API authorization.
+
+Ensure permissions are enforced on the backend, not merely hidden in the frontend.
+
+Verify that unauthorized users cannot access restricted information or perform restricted operations through direct API requests.
+
+### 7.3 Database and Data Integrity
+
+Inspect:
+
+- Database schema.
+- Relationships.
+- Foreign keys.
+- Constraints.
+- Indexes.
+- Migrations.
+- Transactions.
+- Data validation.
+- Duplicate prevention.
+- Deletion behavior.
+- Referential integrity.
+- Query performance.
+
+Ensure data persists correctly and is not lost during refreshes, server restarts or ordinary application updates.
+
+Protect important church records against accidental deletion.
+
+### 7.4 Functional Module Audits
+
+Inspect every existing module, including where present:
+
+- Homepage and public website.
+- About Us.
+- Membership.
+- User management.
+- Authentication.
+- Church administration.
+- Ministries and departments.
+- Events and programmes.
+- Attendance.
+- Donations and financial records.
+- Sermons.
+- Devotions.
+- Media and resources.
+- Gallery.
+- Live streaming.
+- Community discussions.
+- Posts, comments and reactions.
+- Advertising and partner placements.
+- Church banners and announcements.
+- Important notices.
+- Help and support.
+- Church contact management.
+- Printing and exporting.
+- Notifications.
+- Settings and branding.
+- Reports and analytics.
+- Audit logs.
+
+For each module, verify:
+
+1. Pages load correctly.
+2. Forms work correctly.
+3. Data is validated.
+4. Create operations work.
+5. Read operations work.
+6. Update operations work.
+7. Delete operations work where permitted.
+8. Search works.
+9. Filters work.
+10. Sorting works.
+11. Pagination works.
+12. Permissions are enforced.
+13. Loading states are implemented.
+14. Error states are handled.
+15. Empty states are professional.
+16. Data is persistent.
+17. Print and export functionality works where applicable.
+18. Mobile layouts are usable.
+
+Do not assume a module is functional just because its page loads.
+
+Test its complete user workflows.
+
+### 7.5 Security Audit
+
+Check for:
+
+- SQL injection.
+- Cross-site scripting (XSS).
+- Cross-site request forgery (CSRF), where applicable.
+- Broken access control.
+- Insecure file uploads.
+- Unauthorized file access.
+- Sensitive information exposure.
+- Weak authentication.
+- Session vulnerabilities.
+- Unsafe API endpoints.
+- Missing validation.
+- Insecure configuration.
+- Rate-limiting weaknesses.
+- Improper error disclosure.
+
+Apply security improvements without breaking existing functionality.
+
+### 7.6 Performance and Reliability
+
+Audit:
+
+- Initial page loading.
+- Database query efficiency.
+- Large table rendering.
+- Pagination.
+- Image optimization.
+- Lazy loading.
+- API response times.
+- Unnecessary network requests.
+- Memory usage.
+- Error handling.
+- Caching.
+- Background processes.
+- Server reliability.
+
+Resolve performance problems based on actual evidence rather than adding unnecessary dependencies or complexity.
+
+### 7.7 Responsive Design and Accessibility
+
+Test all important pages on:
+
+- Small mobile phones.
+- Standard mobile phones.
+- Large mobile phones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Check:
+
+- Navigation.
+- Tables.
+- Forms.
+- Dialogs.
+- Dropdowns.
+- Buttons.
+- Charts.
+- Dashboards.
+- Cards.
+- Modals.
+- Print previews.
+
+Ensure controls are accessible, readable and usable with keyboard navigation and appropriate assistive technologies.
+
+### 7.8 SEO and Public Website Quality
+
+Audit the public-facing website for:
+
+- Page titles.
+- Meta descriptions.
+- Heading hierarchy.
+- Semantic HTML.
+- Canonical URLs where appropriate.
+- Social sharing metadata.
+- Image alternative text.
+- Internal navigation.
+- Broken links.
+- Mobile usability.
+- Performance.
+- Indexing configuration.
+
+Ensure public pages expose appropriate information while private church administration pages remain protected.
+
+---
+
+# 8. TESTING AND QUALITY ASSURANCE
+
+Do not finish implementation after making code changes.
+
+Run actual tests across the affected application.
+
+### 8.1 Automated Tests
+
+Where the existing project supports them, run and improve:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Database tests.
+- Component tests.
+- End-to-end tests.
+- Authorization tests.
+- Export tests.
+- Printing layout tests.
+- Responsive layout tests.
+
+Add missing tests for critical workflows.
+
+### 8.2 Mandatory Printing Tests
+
+Generate real sample reports using actual application data.
+
+Test:
+
+- A short report.
+- A long report.
+- A report with many columns.
+- A report containing long URLs.
+- A report containing long names.
+- A report containing email addresses.
+- A report with special characters.
+- A report with monetary values.
+- A multi-page report.
+- A report with a custom date range.
+- An empty report.
+- Reports containing large datasets.
+
+Inspect the resulting PDF and printed preview.
+
+Verify that no text overlaps, table headers are readable, columns are correctly aligned, branding is consistent and page numbers are correct.
+
+### 8.3 Mandatory Table Tests
+
+Test sorting across all applicable table types.
+
+Verify:
+
+- Ascending order.
+- Descending order.
+- Numeric sorting.
+- Date sorting.
+- Alphabetical sorting.
+- Sorting with filters.
+- Sorting with pagination.
+- Sorting with search.
+- Empty results.
+- Large datasets.
+- Mobile usability.
+
+### 8.4 Navigation Tests
+
+Verify:
+
+- Who We Are links correctly to About Us.
+- Sermons opens the correct page.
+- Devotions opens the correct page.
+- Dropdown menus work.
+- No navigation item is truncated.
+- No horizontal overflow occurs.
+- Donate remains fully visible on mobile.
+- All navigation links work on desktop and mobile.
+
+### 8.5 Build and Regression Tests
+
+Run the project's actual validation commands, including applicable:
+
+- Dependency checks.
+- TypeScript checks.
+- Linting.
+- Formatting checks.
+- Unit tests.
+- Integration tests.
+- Production build.
+
+Fix all newly introduced errors and resolve existing errors where within scope.
+
+Do not disable tests, suppress important errors or weaken TypeScript checks merely to obtain a successful build.
+
+---
+
+# 9. IMPLEMENTATION RULES
+
+Follow these rules throughout the task:
+
+1. Inspect the existing project before changing code.
+2. Understand the current architecture and database.
+3. Identify the actual source of each issue.
+4. Reuse existing components and services where appropriate.
+5. Centralize shared printing, exporting, date filtering and table sorting logic.
+6. Maintain compatibility with existing records and workflows.
+7. Avoid unnecessary packages and dependencies.
+8. Do not use mock data in place of real application data.
+9. Do not create buttons that do nothing.
+10. Do not leave TODO placeholders for required functionality.
+11. Do not claim a feature works without testing it.
+12. Never compromise security to make a feature easier to implement.
+13. Preserve existing church branding and functionality.
+14. Apply database migrations safely and preserve existing records.
+15. Ensure all relevant frontend and backend changes work together.
+16. Fix the root cause of defects rather than applying temporary visual workarounds.
+17. Do not introduce duplicate pages, duplicate routes or conflicting implementations.
+18. Keep the interface professional, consistent and responsive.
+
+---
+
+# 10. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when the following have been verified:
+
+- [ ] Custom date ranges work correctly across applicable reports.
+- [ ] Preset date filters return accurate records.
+- [ ] Report generation uses actual database data.
+- [ ] Printed document headers are correctly aligned.
+- [ ] Church logos and contact information display correctly.
+- [ ] Table headings do not overlap data or other headings.
+- [ ] Long URLs and email addresses wrap properly.
+- [ ] Tables have sufficient padding and readable typography.
+- [ ] Multi-page documents repeat table headings correctly.
+- [ ] Page numbering works correctly.
+- [ ] PDF exports are professional and print-ready.
+- [ ] Excel exports preserve data accuracy and useful formatting.
+- [ ] CSV exports preserve data correctly.
+- [ ] Church branding is consistently applied.
+- [ ] All applicable tables support correct sorting.
+- [ ] Search, filtering, sorting and pagination work together.
+- [ ] Who We Are appears under About and links to About Us.
+- [ ] Sermons are accessible through the navigation.
+- [ ] Devotions are accessible through the navigation.
+- [ ] Navigation no longer has truncated or overflowing options.
+- [ ] The mobile Donate button is completely visible and usable.
+- [ ] All modules have been audited.
+- [ ] Critical security issues have been resolved.
+- [ ] Backend permissions have been verified.
+- [ ] Database integrity has been verified.
+- [ ] Responsive layouts have been tested.
+- [ ] Production build succeeds.
+- [ ] Regression tests pass.
+- [ ] No existing working functionality has been unnecessarily broken.
+
+---
+
+# 11. FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide a detailed implementation report.
+
+For each major area, indicate:
+
+| Area | Required report |
+|---|---|
+| Printing and reporting | Changes implemented and tests performed |
+| Custom date filters | Supported filters and verified modules |
+| Document layouts | Header, table, pagination and spacing fixes |
+| Church branding | PDF and export verification |
+| Table sorting | Tables audited and sorting behavior |
+| Website navigation | Navigation changes and verified routes |
+| Mobile Donate button | Viewports tested and results |
+| Security | Findings and fixes |
+| Database | Changes, migrations and integrity checks |
+| Application modules | Audited modules and outstanding issues |
+| Testing | Commands executed and actual results |
+| Production build | Build outcome |
+
+Use honest statuses:
+
+- **PASS** — Implemented and successfully tested.
+- **PARTIAL** — Implemented but some requirements remain incomplete.
+- **FAIL** — Tested and not functioning correctly.
+- **BLOCKED** — Cannot be completed because of an identified dependency or limitation.
+- **NOT APPLICABLE** — Does not apply to the current application.
+
+List:
+
+1. Files created.
+2. Files modified.
+3. Database migrations created.
+4. New reusable components or services.
+5. Existing bugs fixed.
+6. Security improvements.
+7. Tests executed and their results.
+8. Remaining issues.
+9. Any manual production deployment steps required.
+
+Do not report 100% completion unless every applicable acceptance criterion has been implemented and verified.
+
+## FINAL OBJECTIVE
+
+Deliver a professionally engineered Grace Gospel Church App with:
+
+- Reliable custom-date reporting.
+- Beautiful, correctly formatted, church-branded printed documents.
+- Accurate and professional PDF, Excel and CSV exports.
+- Consistent and efficient table sorting throughout the application.
+- Clean and accessible website navigation.
+- Fully responsive mobile Donate functionality.
+- Secure and reliable application modules.
+- Verified database integrity.
+- Production-quality user experience across desktop, tablet and mobile.
+
+**Prioritize correctness, data integrity, security, usability, professional presentation and real-world reliability. The final result must be suitable for actual church operations, administration, reporting and daily use.**

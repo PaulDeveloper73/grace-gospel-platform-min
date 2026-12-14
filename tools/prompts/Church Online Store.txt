@@ -1,0 +1,1031 @@
+# MASTER IMPLEMENTATION PROMPT: GRACE GOSPEL CHURCH ONLINE STORE, E-COMMERCE & DIGITAL RESOURCE MARKETPLACE
+
+## 1. OBJECTIVE
+
+Professionally implement a complete, secure, modern and production-ready **Online Store & Digital Resource Marketplace** within the existing Grace Gospel Church App.
+
+The store should allow the church to sell and distribute:
+
+- Physical books, Bibles, devotionals and Christian literature.
+- E-books, PDFs, study guides and digital publications.
+- Audio CDs, DVDs and other physical media.
+- Downloadable audio sermons, teachings and worship resources.
+- Video teachings, courses and other digital content.
+- Church-branded T-shirts, hoodies, caps and clothing.
+- Mugs, stationery, calendars and other merchandise.
+- Conference materials, event resources and ministry products.
+- Other church-related physical and digital products.
+
+Additionally, administrators must be able to publish free resources that registered and signed-in users can access or download without making a purchase.
+
+This must be a fully functional e-commerce system, not just a visual storefront or frontend demonstration.
+
+**IMPORTANT:** First inspect the existing application's architecture, authentication, database, file storage, RBAC, notifications, design system and routing. Integrate the store into the existing application without unnecessarily rebuilding the system, duplicating functionality, removing existing features or introducing breaking changes.
+
+Use the existing technology stack, coding conventions and database architecture.
+
+---
+
+## 2. STORE STRUCTURE AND NAVIGATION
+
+Create a dedicated, professionally designed **Church Store** section.
+
+### Public store navigation
+
+- Store Home
+- All Products
+- Books & Publications
+- E-books & Digital Books
+- Audio & CDs
+- Video & DVDs
+- Clothing & Apparel
+- Church Merchandise
+- Courses & Learning Resources
+- Free Resources
+- Special Offers
+- My Cart
+- My Account
+- Order Tracking
+- Help & Support
+
+Adapt the navigation to the existing website and mobile menu.
+
+### Store homepage
+
+Create a modern storefront with:
+
+- Attractive promotional hero banner.
+- Featured products.
+- New arrivals.
+- Best-selling products.
+- Recommended resources.
+- Physical products.
+- Digital products.
+- Free resources for registered users.
+- Special offers and discounts.
+- Product categories.
+- Recently added resources.
+- Search and category filters.
+- Clear calls to action.
+- Featured church publications and ministry resources.
+
+Use attractive product photography, consistent branding, professional typography and responsive layouts.
+
+Do not overcrowd the homepage.
+
+---
+
+## 3. PROFESSIONAL PRODUCT MANAGEMENT
+
+Administrators must have a comprehensive product management dashboard.
+
+### Product creation and editing
+
+Allow administrators to create, edit, duplicate, publish, unpublish and archive products.
+
+Each product should support:
+
+- Product name.
+- Unique SKU or product code.
+- Product slug.
+- Short description.
+- Full product description.
+- Product category and subcategory.
+- Product images and gallery.
+- Product type.
+- Regular price.
+- Sale price.
+- Currency.
+- Stock quantity where applicable.
+- Stock availability.
+- Product status.
+- Featured product setting.
+- Bestseller setting.
+- New arrival setting.
+- Related products.
+- Product tags.
+- SEO title and description.
+- Product creation and update timestamps.
+
+### Product types
+
+Support the following product types:
+
+**A. Physical products**
+
+Examples: Books, CDs, DVDs, T-shirts, Bibles, mugs and merchandise.
+
+Include:
+- Inventory tracking.
+- Stock quantity.
+- Low-stock alerts.
+- Out-of-stock handling.
+- Product dimensions and weight where relevant.
+- Shipping requirements.
+- Delivery eligibility.
+- Size, colour and other product variations.
+
+**B. Digital products**
+
+Examples: E-books, PDFs, audio recordings, video resources and downloadable publications.
+
+Include:
+- Secure file uploads.
+- Multiple files per product where applicable.
+- Supported file formats.
+- Digital access permissions.
+- Download limits where appropriate.
+- Download expiry settings where appropriate.
+- Purchase verification.
+- Secure streaming or file access.
+- Download history.
+- Revoke access when justified by a legitimate administrative or security reason.
+
+Digital products must never expose private file storage paths or unrestricted permanent download URLs.
+
+**C. Variable products**
+
+Support product variations such as:
+
+- T-shirt sizes: XS, S, M, L, XL, XXL.
+- Clothing colours.
+- Different book editions.
+- Different package options.
+- Physical and digital bundles where appropriate.
+
+Each variation should have its own SKU, price, availability and stock quantity where necessary.
+
+---
+
+## 4. FREE RESOURCES FOR REGISTERED USERS
+
+Create a dedicated **Free Resources** section.
+
+Administrators should be able to upload and publish free resources such as:
+
+- Free e-books.
+- PDF study guides.
+- Bible study materials.
+- Sermon notes.
+- Audio teachings.
+- Worship resources.
+- Devotional materials.
+- Video teachings.
+- Ministry training materials.
+- Other approved church resources.
+
+### Access requirements
+
+- Users must create an account and sign in before accessing free resources.
+- Free resources must not require checkout or payment.
+- Users should see a clear FREE label.
+- Users should have an accessible Download or Access Resource button.
+- Digital files must be delivered through secure authenticated endpoints.
+- Support PDF preview, audio playback and video playback where appropriate.
+- Record resource access and download history.
+- Allow administrators to update, replace, disable or archive resources.
+- Support resource categories, descriptions, images and search.
+- Allow optional download limits and access restrictions.
+- Support access by all registered users, selected roles, ministries or specific audiences.
+
+Provide a professional free-resource library inside the user's account.
+
+Never make private free-resource files publicly accessible simply because their products have a zero price.
+
+---
+
+## 5. SECURE SHOPPING CART
+
+Implement a reliable, modern shopping cart.
+
+### Cart functionality
+
+- Add products to cart.
+- Remove products.
+- Update quantities.
+- Select product variations.
+- Display product images.
+- Display product prices.
+- Display item subtotals.
+- Display discounts.
+- Display shipping costs where applicable.
+- Display taxes where applicable.
+- Display the final order total.
+- Apply valid coupon codes.
+- Save cart contents.
+- Restore cart after signing in.
+- Preserve cart contents across sessions for authenticated users.
+- Support guest browsing and configurable guest checkout.
+- Prevent purchasing unavailable stock.
+- Revalidate product prices, discounts and stock on the server before checkout.
+
+### Cart security
+
+- Never trust prices, discounts, quantities, totals or product ownership submitted by the browser.
+- Calculate all financial totals on the backend.
+- Validate product availability and stock.
+- Prevent duplicate or manipulated cart items.
+- Protect against CSRF, XSS, injection and session abuse using controls appropriate to the existing architecture.
+- Use secure session or token handling.
+- Prevent users from viewing or modifying another customer's cart.
+- Use database transactions for inventory-sensitive operations.
+
+Display a clear cart indicator showing the number of items.
+
+---
+
+## 6. PROFESSIONAL CHECKOUT EXPERIENCE
+
+Build a clean, modern, intuitive and mobile-friendly checkout.
+
+The checkout must guide customers through the process without confusion.
+
+### Checkout stages
+
+1. Review cart.
+2. Enter customer details.
+3. Enter delivery details where applicable.
+4. Select delivery method.
+5. Select payment method.
+6. Review order.
+7. Confirm order.
+8. Display order confirmation and next steps.
+
+### Customer information
+
+Capture only the information necessary for order fulfilment:
+
+- Customer's full name.
+- Registered email address.
+- Contact number.
+- Delivery address where applicable.
+- City or district.
+- Additional delivery instructions.
+- Billing details where applicable.
+
+For signed-in customers, prefill available information from their account and allow them to update it.
+
+### Clear checkout information
+
+Always display:
+
+- Products being purchased.
+- Product quantities.
+- Physical or digital product indicators.
+- Subtotal.
+- Discounts.
+- Delivery charges.
+- Applicable taxes.
+- Total payable.
+- Selected payment method.
+- Delivery information.
+- Order terms and relevant policies.
+
+Provide clear validation messages and confirmation prompts.
+
+Do not allow customers to accidentally lose their cart or order details during checkout.
+
+---
+
+## 7. PAYMENT METHODS AND PAYMENT GATEWAY INTEGRATION
+
+Implement a flexible payment architecture that supports multiple payment methods.
+
+### A. Cash payment
+
+Support cash payments where enabled by the church.
+
+- Allow an order to be placed with cash payment selected.
+- Clearly indicate where and when payment should be made.
+- Keep the payment status as Pending until an authorized person records and verifies receipt.
+- Generate an order reference.
+- Allow authorized finance personnel to record payment.
+- Generate a receipt after payment confirmation.
+
+### B. Pay on Delivery
+
+Support Cash on Delivery (COD) for eligible physical products.
+
+- Allow administrators to enable or disable COD.
+- Configure eligible delivery areas.
+- Configure minimum or maximum order values if required.
+- Prevent COD for digital-only products.
+- Allow COD for mixed carts only when the configured fulfilment rules support it.
+- Clearly display COD terms before order confirmation.
+- Track delivery and collection status.
+- Record the actual payment confirmation separately from order placement.
+
+### C. Instant / Direct Payments
+
+Create an extensible payment gateway integration layer.
+
+Support integration with suitable providers serving Uganda and other intended markets, such as:
+
+- MTN Mobile Money.
+- Airtel Money.
+- Card payments.
+- Bank payments.
+- Other supported payment providers.
+
+Evaluate available providers and select the appropriate integration based on actual merchant eligibility, API documentation, fees, supported currencies and settlement capabilities.
+
+Do not invent API endpoints, credentials or successful payment responses.
+
+### Payment gateway architecture
+
+Implement a secure backend payment service that supports:
+
+- Payment initiation.
+- Payment references.
+- Provider transaction identifiers.
+- Payment status verification.
+- Provider callback/webhook handling.
+- Payment reconciliation.
+- Failed payments.
+- Cancelled payments.
+- Expired payment requests.
+- Refund handling where supported.
+- Duplicate callback protection.
+- Idempotent payment processing.
+- Transaction logging.
+- Secure error handling.
+
+**Critical security requirements:**
+
+1. Payment secret keys must only exist on the server.
+2. Never expose API secrets, private keys, merchant passwords or webhook secrets in frontend code.
+3. Use environment variables or the application's established secret-management mechanism.
+4. Implement signature verification for provider callbacks where supported.
+5. Verify payment status directly with the provider's server-side API where appropriate.
+6. Never mark an order as paid based solely on a browser redirect or customer-submitted screenshot.
+7. Validate transaction reference, currency, amount, merchant account and order association.
+8. Reject duplicate or invalid payment notifications.
+9. Store only the payment information necessary for reconciliation and customer support.
+10. Never store raw card numbers, CVV or other prohibited sensitive card credentials.
+11. Use HTTPS in production.
+12. Maintain audit logs for payment status changes.
+
+### Payment status management
+
+Support:
+
+- Unpaid.
+- Pending.
+- Processing.
+- Paid.
+- Failed.
+- Cancelled.
+- Expired.
+- Partially refunded.
+- Refunded.
+- Payment under review.
+
+Do not confuse an order being placed with payment being completed.
+
+### Payment configuration dashboard
+
+Create a secure admin settings area where authorized administrators can:
+
+- Enable or disable payment methods.
+- Configure provider details.
+- Configure merchant identifiers.
+- Set supported currencies.
+- Configure callback/webhook URLs.
+- Manage test and live environments.
+- View integration status.
+- Run safe connection tests where supported.
+- Review payment logs.
+- View failed payment notifications.
+- Manage payment instructions for cash and COD.
+
+Mask credentials in the interface. Never return secret values in ordinary API responses.
+
+Use provider sandbox/test environments before enabling live transactions.
+
+---
+
+## 8. CUSTOMER ACCOUNTS AND PERSONAL DASHBOARD
+
+Integrate the store with the existing church authentication system.
+
+Do not create a separate incompatible user-account system.
+
+Each customer should have a secure personal account with the following sections:
+
+### My Account
+
+- Personal profile.
+- Contact information.
+- Saved addresses.
+- Account security.
+- Password management.
+- Login/session management where supported.
+- Communication preferences.
+
+### My Orders
+
+Display all orders associated with the signed-in customer.
+
+Each order should show:
+
+- Order number.
+- Order date.
+- Products.
+- Quantities.
+- Order total.
+- Payment method.
+- Payment status.
+- Fulfilment status.
+- Delivery details.
+- Order history.
+- Invoice or receipt where applicable.
+- Support action.
+
+Allow customers to open an order and see its complete history.
+
+Customers must only be able to access their own account, orders, payments and purchased resources.
+
+### My Digital Library
+
+Create a dedicated personal resource library.
+
+Automatically grant access when a paid digital product is successfully paid for, or when an administrator explicitly grants access.
+
+Display:
+
+- Purchased e-books.
+- Purchased PDFs.
+- Audio resources.
+- Video resources.
+- Downloadable products.
+- Free resources accessed by the user.
+- Purchased courses where implemented.
+- Access status.
+- Purchase date.
+- Available downloads.
+- Download history.
+- Access expiry where applicable.
+
+Customers should be able to access eligible resources any time by signing into their accounts, subject to the product's access policy.
+
+A successful purchase should create a persistent entitlement record. Do not rely only on the current cart or an email link.
+
+Provide secure access to:
+- Preview.
+- Read.
+- Listen.
+- Watch.
+- Download.
+
+Use protected delivery endpoints, expiring signed URLs or secure streaming mechanisms where appropriate.
+
+If an administrator replaces a digital file, preserve the customer's legitimate entitlement according to the product's version and access policy.
+
+---
+
+## 9. ORDER MANAGEMENT DASHBOARD
+
+Create a dedicated store administration dashboard.
+
+### Dashboard statistics
+
+Display database-driven statistics:
+
+- Total orders.
+- Today's orders.
+- Orders this week.
+- Orders this month.
+- Pending orders.
+- Processing orders.
+- Completed orders.
+- Cancelled orders.
+- Paid orders.
+- Unpaid orders.
+- Total sales.
+- Pending payments.
+- Digital product sales.
+- Physical product sales.
+- Low-stock products.
+- Out-of-stock products.
+- Refund totals where applicable.
+
+### Order management
+
+Allow authorized administrators to:
+
+- View orders.
+- Search orders.
+- Filter by date.
+- Filter by customer.
+- Filter by order status.
+- Filter by payment status.
+- Filter by product type.
+- View order details.
+- Update fulfilment status.
+- Record cash payments.
+- Verify COD collections.
+- Add internal notes.
+- Add customer-visible order notes.
+- Print invoices.
+- Generate receipts.
+- Process eligible cancellations.
+- Initiate supported refunds.
+- View complete order history.
+
+Never allow an ordinary administrator to silently change payment status without appropriate authorization and audit history.
+
+---
+
+## 10. INVENTORY AND DELIVERY MANAGEMENT
+
+### Inventory
+
+Implement:
+
+- Stock management.
+- Stock adjustments.
+- Stock reservation during checkout where appropriate.
+- Stock deduction at the correct order/payment stage.
+- Stock restoration after eligible cancellations or refunds.
+- Low-stock notifications.
+- Out-of-stock alerts.
+- Inventory history.
+- Stock movement reports.
+- Product variation stock.
+
+Prevent overselling using database-level transaction controls and appropriate concurrency protection.
+
+### Delivery management
+
+For physical products, support:
+
+- Pickup from church.
+- Local delivery.
+- Configurable delivery zones.
+- District or region-based delivery charges.
+- Delivery instructions.
+- Dispatch status.
+- Delivery tracking reference where available.
+- Delivered confirmation.
+- Failed delivery.
+- Returned orders.
+
+Keep digital products excluded from physical delivery charges unless an explicitly configured bundle requires delivery.
+
+---
+
+## 11. DISCOUNTS, COUPONS AND PROMOTIONS
+
+Support:
+
+- Percentage discounts.
+- Fixed amount discounts.
+- Product-specific discounts.
+- Category-specific discounts.
+- Coupon codes.
+- Start and expiry dates.
+- Usage limits.
+- Per-customer usage limits.
+- Minimum order values.
+- Promotion banners.
+- Automatic sale pricing.
+
+Calculate and validate all discounts on the backend.
+
+Prevent expired, reused or unauthorized coupons from being applied.
+
+---
+
+## 12. CUSTOMER NOTIFICATIONS AND ALERTS
+
+Implement professional, useful notifications throughout the shopping journey.
+
+### Customer notifications
+
+Where supported by existing integrations, provide:
+
+- Account registration confirmation.
+- Order placed confirmation.
+- Payment pending notification.
+- Payment successful confirmation.
+- Payment failure notification.
+- Order processing notification.
+- Order dispatched notification.
+- Ready-for-pickup notification.
+- Order delivered notification.
+- Refund notification.
+- Digital product access granted.
+- New free resource available.
+- Download or access-related notifications.
+
+Use the existing notification system and configured email/SMS integrations.
+
+Do not send false payment-success notifications before server-side verification.
+
+### In-app alerts
+
+Show clear alerts for:
+
+- Product added to cart.
+- Cart updated.
+- Invalid coupon.
+- Product unavailable.
+- Stock changed.
+- Payment pending.
+- Payment successful.
+- Payment failed.
+- Order successfully placed.
+- Digital resource access granted.
+- Session expiration.
+- Checkout validation errors.
+
+Alerts must be clear, dismissible where appropriate and accessible.
+
+Use appropriate success, warning, error and information states.
+
+---
+
+## 13. STORE REPORTS AND ANALYTICS
+
+Provide professional store reports:
+
+- Sales summary.
+- Daily sales.
+- Weekly sales.
+- Monthly sales.
+- Annual sales.
+- Sales by product.
+- Sales by category.
+- Physical versus digital sales.
+- Payment-method performance.
+- Pending payments.
+- Failed transactions.
+- Refunds.
+- Best-selling products.
+- Low-stock products.
+- Customer order history.
+- Free resource usage.
+- Download statistics.
+- Coupon usage.
+- Delivery performance.
+
+Include date filters and export options consistent with the existing reporting system.
+
+Use accurate calculations based on verified database records.
+
+Clearly distinguish gross sales, discounts, refunds, collected payments and outstanding amounts.
+
+---
+
+## 14. ADMINISTRATIVE PERMISSIONS AND SECURITY
+
+Integrate with the existing RBAC system.
+
+Suggested permissions, adapted to existing roles:
+
+- Store Administrator.
+- Product Manager.
+- Inventory Manager.
+- Order Manager.
+- Finance / Payment Officer.
+- Digital Resource Manager.
+- Customer Support Officer.
+- Store Reports Viewer.
+- Store Read-Only Viewer.
+
+Support granular permissions:
+
+- View products.
+- Create products.
+- Edit products.
+- Publish products.
+- Archive products.
+- Manage inventory.
+- View orders.
+- Update orders.
+- Manage payments.
+- Record cash payments.
+- Verify COD payments.
+- Process refunds.
+- Manage digital files.
+- Grant or revoke resource access.
+- Manage coupons.
+- Configure payment gateways.
+- View financial reports.
+- Export store data.
+- Manage store settings.
+
+All permissions must be enforced on the backend.
+
+Do not rely on hiding sidebar links or buttons as the security mechanism.
+
+Protect all customer information, payment records, orders and digital resources from unauthorized access.
+
+Implement appropriate:
+- Authentication and authorization.
+- Input validation.
+- Secure password and session management using the existing authentication architecture.
+- CSRF protection where applicable.
+- XSS protection.
+- SQL injection prevention.
+- Rate limiting.
+- Secure file uploads.
+- MIME and file-signature validation.
+- File-size limits.
+- Private file storage.
+- Audit logging.
+- Secure error handling.
+- HTTPS enforcement.
+- Data retention and privacy controls.
+
+Never expose private customer information in public product APIs or reports.
+
+---
+
+## 15. DATABASE AND BACKEND IMPLEMENTATION
+
+Inspect the existing database and create the necessary migrations and relationships without destroying existing records.
+
+Design or extend entities equivalent to:
+
+- StoreCategories
+- StoreProducts
+- ProductImages
+- ProductVariants
+- ProductFiles
+- ProductInventory
+- InventoryMovements
+- ShoppingCarts
+- CartItems
+- CustomerAddresses
+- StoreOrders
+- StoreOrderItems
+- OrderStatusHistory
+- PaymentMethods
+- PaymentTransactions
+- PaymentWebhookEvents
+- Refunds
+- StoreCoupons
+- CouponUsage
+- DigitalEntitlements
+- DigitalResourceAccessLogs
+- DigitalDownloadLogs
+- FreeResourceAccess
+- DeliveryZones
+- ShippingMethods
+- StoreSettings
+- StoreNotifications
+- StoreAuditLogs
+
+Adapt the names and schema to the existing application's database conventions.
+
+### Backend requirements
+
+Implement real backend functionality for:
+
+- Product creation and management.
+- Product browsing and searching.
+- Cart operations.
+- Checkout validation.
+- Order creation.
+- Stock reservation and updates.
+- Payment initiation.
+- Payment verification.
+- Webhook handling.
+- Order status updates.
+- Customer order retrieval.
+- Digital entitlement creation.
+- Secure resource delivery.
+- Free resource access.
+- Admin permissions.
+- Store reports.
+
+Use proper database transactions for critical workflows.
+
+Create appropriate foreign keys, unique constraints, indexes and validation rules.
+
+Ensure order items preserve a historical snapshot of product names, prices, quantities and variations so future product changes do not corrupt past invoices.
+
+Never trust frontend-calculated totals.
+
+---
+
+## 16. PROFESSIONAL USER INTERFACE AND EXPERIENCE
+
+Design the store to feel like a modern, trustworthy online shopping platform while maintaining Grace Gospel Church branding.
+
+### Design requirements
+
+- Clean, modern and elegant.
+- Responsive across desktop, tablet and mobile.
+- Clear typography and visual hierarchy.
+- Professional product cards.
+- High-quality product imagery.
+- Attractive category layouts.
+- Clear product pricing.
+- Prominent Add to Cart buttons.
+- Clear digital/physical product indicators.
+- Attractive checkout progress indicators.
+- Readable order summaries.
+- Professional empty states.
+- Loading skeletons.
+- Helpful error messages.
+- Confirmation dialogs for important actions.
+- Accessible forms and controls.
+- Consistent light and dark mode if supported by the existing app.
+
+Avoid excessive rounded cards, unnecessary animations and cluttered layouts.
+
+### Important customer experience requirement
+
+At every stage, customers must understand:
+
+- What they are buying.
+- How much they are paying.
+- Which payment method they selected.
+- Whether payment is complete.
+- Whether the order is confirmed.
+- Whether an item will be delivered or downloaded.
+- Where to access their purchased resources.
+- What action they need to take next.
+
+Do not leave customers uncertain about their order or payment status.
+
+---
+
+## 17. EMAILS, INVOICES AND RECEIPTS
+
+Implement professional transactional communication.
+
+Support:
+
+- Order confirmation email.
+- Payment confirmation email.
+- Payment instructions.
+- Invoice generation.
+- Official receipt after confirmed payment.
+- Order fulfilment updates.
+- Refund notifications.
+- Digital access notifications.
+
+Invoices and receipts should include:
+
+- Grace Gospel Church branding.
+- Church contact details.
+- Unique document number.
+- Order number.
+- Customer details.
+- Item descriptions.
+- Quantities.
+- Prices.
+- Discounts.
+- Taxes where applicable.
+- Total.
+- Payment method.
+- Payment status.
+- Transaction reference where appropriate.
+- Issue date.
+
+Maintain a distinction between an invoice, payment instruction and actual payment receipt.
+
+---
+
+## 18. INTEGRATION WITH THE CHURCH ACCOUNTING SYSTEM
+
+Where the existing Church Accounting & Financial Management System is implemented, integrate the store carefully.
+
+- Record verified store income.
+- Record payment-method details.
+- Support reconciliation with bank and mobile money records.
+- Link relevant transactions to financial accounts.
+- Report gross sales, discounts, refunds and collected amounts correctly.
+- Avoid duplicate financial postings.
+- Preserve transaction references.
+- Maintain a clear audit trail.
+
+Only verified payments should be posted as collected income.
+
+Do not automatically treat unpaid COD or cash orders as received income.
+
+Use appropriate accounting treatment and configurable account mappings.
+
+---
+
+## 19. PERFORMANCE AND RELIABILITY
+
+Ensure:
+
+- Optimized product images.
+- Pagination for large product lists.
+- Efficient product queries.
+- Indexed search and filters.
+- Efficient inventory operations.
+- Reliable background notifications.
+- Safe webhook processing.
+- Idempotent order and payment operations.
+- Database connection management.
+- Graceful error handling.
+- No duplicate orders from repeated checkout submissions.
+- No duplicate payment records from repeated callbacks.
+- No unauthorized resource downloads.
+
+Ensure the store remains usable when payment providers temporarily become unavailable.
+
+Preserve pending orders and allow safe payment retries where supported.
+
+---
+
+## 20. TESTING AND ACCEPTANCE CRITERIA
+
+Do not mark this feature complete until the actual application has been tested.
+
+Test at minimum:
+
+1. Administrator creates a physical product.
+2. Administrator creates a digital product.
+3. Administrator publishes a free resource.
+4. Administrator creates a variable product.
+5. Customer browses products.
+6. Customer registers and signs in.
+7. Customer adds products to cart.
+8. Customer updates cart quantities.
+9. Customer applies a valid coupon.
+10. Customer attempts an invalid or expired coupon.
+11. Customer completes checkout with cash.
+12. Customer places an eligible COD order.
+13. Customer initiates a mobile money payment.
+14. Provider confirms a successful payment.
+15. Provider reports a failed payment.
+16. Duplicate webhook is safely rejected.
+17. Customer receives correct order status.
+18. Customer accesses their purchased digital resource.
+19. Customer accesses a free resource after signing in.
+20. Anonymous visitor cannot access restricted free resources.
+21. Customer cannot access another customer's order.
+22. Customer cannot access another customer's digital files.
+23. Customer cannot manipulate product prices.
+24. Out-of-stock products cannot be purchased.
+25. Concurrent checkouts cannot oversell stock.
+26. Eligible cancellation restores inventory correctly.
+27. Cash payment is not falsely marked paid.
+28. COD order is not falsely marked collected.
+29. Unauthorized staff cannot manage payment gateways.
+30. Authorized finance personnel can reconcile eligible transactions.
+31. Refund processing is recorded correctly.
+32. Product search, filtering and pagination work.
+33. Customer can review previous orders.
+34. Mobile checkout works correctly.
+35. Notifications accurately reflect real order and payment states.
+36. Invoices and receipts contain correct information.
+37. Store reports reconcile with the underlying records.
+38. Existing church authentication and other modules still work.
+
+Run automated unit, integration and end-to-end tests using the project's existing testing framework.
+
+Test security boundaries, API authorization, file delivery, payment callbacks and database integrity.
+
+Do not claim a live payment integration works until it has been tested with the actual provider's sandbox and, before launch, a controlled production verification.
+
+---
+
+## 21. FINAL IMPLEMENTATION REPORT
+
+After implementation, provide a detailed report covering:
+
+- Existing architecture inspected.
+- Features implemented.
+- Database migrations created.
+- Backend APIs implemented.
+- Frontend pages and components implemented.
+- Payment providers integrated.
+- Payment methods configured.
+- Environment variables required.
+- File storage configuration.
+- Security controls implemented.
+- RBAC permissions added.
+- Accounting integration status.
+- Automated tests executed.
+- Manual test results.
+- Known limitations.
+- Outstanding configuration requirements.
+- Deployment instructions.
+
+Classify every requirement as:
+
+- PASS – implemented and verified.
+- PARTIAL – implemented but incomplete.
+- FAIL – tested and not working.
+- BLOCKED – requires external credentials, provider approval or infrastructure.
+- NOT APPLICABLE – genuinely irrelevant.
+
+Clearly distinguish implemented functionality from functionality awaiting merchant credentials, payment provider approval, production configuration or real-world verification.
+
+## FINAL DELIVERY STANDARD
+
+Deliver a fully integrated, professionally designed, secure and maintainable Church Online Store & Digital Resource Marketplace.
+
+The customer experience must be smooth from browsing products through cart, checkout, payment, order tracking and long-term access to purchased or free digital resources.
+
+The administrative experience must provide complete control over products, inventory, orders, payments, digital resources, free resources, delivery, customers, promotions and reporting.
+
+**Do not deliver a mockup, static UI, simulated checkout or fake payment integration. Implement real database-backed workflows, secure APIs, proper access controls and verifiable functionality. Preserve all existing Grace Gospel Church App features and data.**

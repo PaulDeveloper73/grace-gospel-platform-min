@@ -1,0 +1,956 @@
+# GRACE GOSPEL CHURCH APP — COMPLETE LEGAL DOCUMENTS, POLICIES, TERMS OF USE, CERTIFICATIONS & PUBLIC DOCUMENT MANAGEMENT SYSTEM
+
+## 1. YOUR ROLE AND IMPLEMENTATION OBJECTIVE
+
+Act as a Senior Full-Stack Software Engineer, System Architect, UI/UX Designer, Database Engineer, Document Management Specialist and Application Security Engineer.
+
+Your task is to enhance the existing Grace Gospel Church App by implementing a comprehensive, centralized, professionally managed **Church Legal Documents, Policies, Terms of Use, Certifications and General Document Management System**.
+
+The system must allow authorized church administrators to manage all church documents directly from the authenticated dashboard.
+
+The church must be able to decide which documents:
+
+1. Are published and accessible to the general public.
+2. Are accessible only to authenticated users.
+3. Are restricted to specific roles, departments or authorized personnel.
+4. Remain private within the administrative system.
+5. Are available for public preview and download.
+6. Are available for internal viewing and download only.
+
+Additionally, create a dedicated **Certifications** section under the public website's **About Us** area to professionally display approved church certificates, accreditations and other official certifications with preview and download functionality.
+
+**IMPORTANT:** This must be a fully functional, database-driven document management system, not a static page or frontend-only implementation.
+
+Inspect the existing application architecture, dashboard, authentication, RBAC, database, website navigation, media storage and existing content management functionality before implementation.
+
+Preserve existing functionality and integrate this enhancement without unnecessarily rebuilding the application.
+
+---
+
+# 2. CENTRALIZED CHURCH DOCUMENT MANAGEMENT DASHBOARD
+
+Add a dedicated management section to the existing authenticated administrative dashboard.
+
+Recommended navigation:
+
+**Church Administration**
+- Document Management
+  - All Documents
+  - Legal Documents
+  - Privacy Policy
+  - Terms of Use
+  - Church Policies
+  - Certifications
+  - Public Documents
+  - Internal Documents
+  - Restricted Documents
+  - Document Categories
+  - Document History
+  - Access & Download Records
+  - Document Settings
+
+Adapt this organization to the existing dashboard structure and avoid unnecessary duplication.
+
+### 2.1 Document Management Dashboard
+
+Create a professional overview showing:
+
+- Total documents.
+- Published documents.
+- Public documents.
+- Internal documents.
+- Restricted documents.
+- Draft documents.
+- Pending review.
+- Archived documents.
+- Active certifications.
+- Expired certifications.
+- Upcoming certification expirations.
+- Recently updated documents.
+
+Provide quick actions:
+
+- Upload new document.
+- Create legal document.
+- Create policy.
+- Add certification.
+- Add general church document.
+- Create document category.
+- Preview document.
+- Edit document.
+- Publish document.
+- Change visibility.
+- Archive document.
+- Download document.
+- View document history.
+
+Ensure dashboard statistics come from actual database records.
+
+---
+
+# 3. UNIVERSAL CHURCH DOCUMENT MANAGEMENT
+
+The system must support different document types instead of being restricted to Privacy Policy and Terms of Use.
+
+Administrators should be able to create and manage any document the church wants to maintain, display publicly or keep privately within the system.
+
+### 3.1 Supported Document Types
+
+Implement flexible document categories, including:
+
+**A. Legal Documents**
+- Privacy Policy.
+- Terms of Use.
+- Terms and Conditions.
+- Legal notices.
+- Copyright notices.
+- Data protection policies.
+- Disclaimers.
+- Other applicable legal documents.
+
+**B. Church Policies**
+- Church constitution.
+- Governance policies.
+- Membership policies.
+- Leadership policies.
+- Financial policies.
+- Child protection and safeguarding policies.
+- Community guidelines.
+- Code of conduct.
+- Disciplinary policies.
+- Data protection and privacy policies.
+- Other church-approved policies.
+
+**C. Certifications and Official Credentials**
+- Church registration certificates.
+- Government registration documents.
+- Certificates of incorporation, where applicable.
+- Official accreditation certificates.
+- Religious organization recognition certificates.
+- Ministry authorization certificates.
+- Compliance certificates.
+- Other legitimate church certifications and credentials.
+
+**D. General Church Documents**
+- Official church letters.
+- Church profiles.
+- Annual reports.
+- Ministry reports.
+- Church statements.
+- Official publications.
+- Event documents.
+- Approved notices.
+- Reference documents.
+- Other documents selected by church leadership.
+
+Allow administrators to create additional document types and categories dynamically.
+
+Do not hardcode the system to only the examples above.
+
+### 3.2 Flexible Document Creation
+
+Support two main document creation methods:
+
+**Method 1: Upload an existing document**
+
+Allow administrators to upload files directly from their computers or select supported existing files from the system media library.
+
+Supported formats should include, where appropriate:
+
+- PDF.
+- DOC.
+- DOCX.
+- XLS.
+- XLSX.
+- PPT.
+- PPTX.
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+
+Validate file extensions, actual MIME types, file sizes and upload permissions.
+
+**Method 2: Create document content inside the system**
+
+Provide a professional document editor for creating documents directly within the application.
+
+Support:
+
+- Document title.
+- Subtitle.
+- Introduction.
+- Sections.
+- Headings.
+- Paragraphs.
+- Numbered lists.
+- Bullet lists.
+- Tables.
+- Hyperlinks.
+- Images where appropriate.
+- Document references.
+- Effective dates.
+- Expiry dates.
+- Author information.
+- Approval information.
+- Version numbers.
+
+Allow saving, editing, previewing, publishing and exporting.
+
+---
+
+# 4. DOCUMENT VISIBILITY, PRIVACY AND ACCESS CONTROL
+
+This is one of the most important requirements.
+
+Every document must have a configurable visibility and access policy.
+
+### 4.1 Visibility Options
+
+Provide the following options:
+
+**1. Public**
+
+- Accessible to anyone visiting the website.
+- Can appear in public document listings or designated website sections.
+- Can be previewed and downloaded if enabled.
+
+**2. Authenticated Users Only**
+
+- Accessible only to users who are logged in.
+- Not exposed through public document listings.
+- Requires backend authentication.
+
+**3. Specific Roles**
+
+- Accessible only to selected roles.
+- Examples: members, ministry leaders, department leaders, moderators and administrators.
+- Use actual roles configured in the existing RBAC system.
+
+**4. Restricted / Private**
+
+- Visible only to specifically authorized personnel.
+- Not displayed on public pages.
+- Not accessible through public file URLs.
+- Protected by backend permissions.
+
+**5. Internal Administrative Documents**
+
+- Available only to approved church administrators or designated staff.
+- Can be managed and reviewed through the dashboard.
+- Must never appear in public document listings.
+
+### 4.2 Separate Visibility and Download Permissions
+
+Allow administrators to control:
+
+- Who can view a document.
+- Who can preview a document.
+- Who can download a document.
+- Who can edit a document.
+- Who can publish a document.
+- Who can archive a document.
+
+A document may be viewable without being downloadable, where appropriate.
+
+Never assume that hiding a download button secures the underlying file.
+
+All access restrictions must be enforced on the backend and at the file-storage delivery layer.
+
+### 4.3 Public and Private Document Separation
+
+Ensure that:
+
+- Public documents can be safely accessed by visitors.
+- Private documents cannot be accessed through guessed URLs.
+- Restricted files are delivered only after permission checks.
+- Unpublished documents remain inaccessible to the public.
+- Archived documents are handled according to their visibility policy.
+- Unauthorized API requests return appropriate errors.
+- Search results never reveal private document titles or metadata to unauthorized users.
+
+Use secure file storage and protected download mechanisms.
+
+---
+
+# 5. PROFESSIONAL DOCUMENT LIFECYCLE AND PUBLISHING WORKFLOW
+
+Implement a complete document management lifecycle.
+
+Supported statuses:
+
+- Draft.
+- Pending Review.
+- Under Review.
+- Approved.
+- Published.
+- Unpublished.
+- Expired.
+- Archived.
+
+### Document management actions
+
+Authorized users must be able to:
+
+- Create.
+- Edit.
+- Duplicate.
+- Preview.
+- Submit for review.
+- Approve.
+- Reject.
+- Publish.
+- Unpublish.
+- Archive.
+- Restore.
+- Download.
+- Delete where permitted.
+
+### Publishing controls
+
+Before publication:
+
+1. Validate required fields.
+2. Validate the uploaded file or document content.
+3. Verify the user's publishing permission.
+4. Confirm the selected visibility.
+5. Verify the appropriate approval requirements.
+6. Record the publication version.
+7. Record the publisher and timestamp.
+8. Update the appropriate public or authenticated display.
+
+Draft changes must not silently replace currently published documents.
+
+For sensitive legal documents and official certifications, provide configurable review and approval requirements.
+
+---
+
+# 6. DEDICATED CERTIFICATIONS SECTION UNDER ABOUT US
+
+This is a mandatory public website enhancement.
+
+Under the existing public website's **About Us** section, add a dedicated navigation item or subsection titled:
+
+**Certifications**
+
+Recommended navigation:
+
+- About Us
+  - Who We Are.
+  - Our Mission and Vision, if available.
+  - Leadership, if available.
+  - Certifications.
+
+Link this section to the correct public route using the existing routing conventions.
+
+Suggested route:
+
+`/about-us/certifications`
+
+Adapt it to the existing URL structure if necessary.
+
+### 6.1 Public Certifications Page
+
+Create a professional, attractive and trustworthy page displaying approved public church certifications.
+
+The page must dynamically retrieve published certificates from the document management database.
+
+Do not hardcode certificates into the frontend.
+
+Display certificates in an organized, responsive gallery or card layout.
+
+Each certificate card should include, where applicable:
+
+- Certificate thumbnail or preview image.
+- Certificate title.
+- Issuing authority.
+- Certificate reference number, if approved for public display.
+- Issue date.
+- Expiry date, where applicable.
+- Certification category.
+- Short description.
+- Verification status, where available.
+- View Certificate action.
+- Download Certificate action.
+
+Only show metadata explicitly marked as public.
+
+### 6.2 Certificate Preview
+
+When a visitor clicks **View Certificate**, open a professional preview experience.
+
+Support:
+
+- PDF preview within a secure document viewer.
+- Image certificate preview.
+- Zoom controls where supported.
+- Full-screen viewing where supported.
+- Clear close button.
+- Download action when permitted.
+- Mobile-friendly preview.
+- Loading and error states.
+
+Do not expose private certificates through this public preview system.
+
+If a document format cannot be safely previewed in the browser, provide an appropriate download option or a clear unsupported-preview message.
+
+### 6.3 Certificate Download
+
+Provide a clear **Download Certificate** action for certificates whose download permission is enabled.
+
+Requirements:
+
+- Download the original approved file.
+- Preserve the original document quality.
+- Use a meaningful filename.
+- Prevent unauthorized access.
+- Verify the user's access permissions.
+- Handle missing or unavailable files gracefully.
+
+Do not convert official certificates into low-quality images for downloads.
+
+Preserve the original PDF or image wherever possible.
+
+### 6.4 Certificate Categories
+
+Allow administrators to organize certificates by category, such as:
+
+- Church Registration.
+- Legal Recognition.
+- Accreditation.
+- Compliance.
+- Official Credentials.
+- Other Certifications.
+
+Categories must be dynamically manageable from the dashboard.
+
+### 6.5 Certificate Validity and Expiry
+
+Where certificates have expiry dates, support:
+
+- Issue date.
+- Expiry date.
+- Current status.
+- Expired status.
+- Upcoming expiry alerts.
+- Administrative notifications.
+
+Never automatically present an expired certificate as currently valid.
+
+Clearly distinguish between:
+
+- Valid.
+- Expiring Soon.
+- Expired.
+- Pending Verification.
+- Archived.
+
+Do not claim that a certificate is officially verified unless a genuine verification process or authoritative evidence supports that claim.
+
+### 6.6 Public Display Controls
+
+Administrators must control whether each certificate:
+
+- Appears on the public Certifications page.
+- Appears in another approved public document section.
+- Is visible to authenticated members only.
+- Remains private.
+- Can be previewed.
+- Can be downloaded.
+- Appears in a particular display order.
+
+Changing a certificate's visibility must immediately affect public access after successful persistence.
+
+---
+
+# 7. PRIVACY POLICY MANAGEMENT
+
+Retain and improve the complete Privacy Policy management functionality.
+
+Provide editable sections for:
+
+- Introduction.
+- Church identity and contact information.
+- Information collected.
+- Membership and account information.
+- User-generated content.
+- Uploaded files and media.
+- Purposes of data processing.
+- Data storage.
+- Data retention.
+- Security measures.
+- Information sharing.
+- Third-party services.
+- Cookies and tracking technologies, where applicable.
+- User privacy rights.
+- Account deletion and data correction.
+- Children's privacy.
+- Policy updates.
+- Effective date.
+- Contact information.
+
+The document must accurately reflect the application's actual data handling practices.
+
+Do not create unsupported privacy claims.
+
+---
+
+# 8. TERMS OF USE MANAGEMENT
+
+Provide a separate, independently managed Terms of Use document.
+
+Support:
+
+- Introduction and acceptance.
+- User eligibility.
+- Account registration.
+- Account responsibilities.
+- Acceptable use.
+- Community standards.
+- Prohibited behavior.
+- Moderation.
+- User-generated content.
+- Copyright and intellectual property.
+- Church media and resources.
+- Donations and payments, where applicable.
+- Third-party services.
+- Service availability.
+- Account suspension.
+- Termination.
+- Disclaimers.
+- Liability provisions.
+- Governing law.
+- Dispute resolution.
+- Updates and contact information.
+
+All content must be editable through the dashboard.
+
+---
+
+# 9. USER ACCEPTANCE AND ACKNOWLEDGMENT MANAGEMENT
+
+Implement accurate user acceptance tracking.
+
+### Terms of Use
+
+Where required, users must explicitly accept the applicable version.
+
+Record:
+
+- User ID.
+- Document ID.
+- Version number.
+- Acceptance timestamp.
+- Relevant acceptance wording.
+- Acceptance source.
+
+### Privacy Policy
+
+Distinguish acknowledgment of having been informed from consent to optional data processing.
+
+Do not treat acceptance of Terms of Use as universal privacy consent.
+
+### Updated documents
+
+When a new version is published:
+
+- Preserve previous versions.
+- Identify affected users.
+- Request renewed acceptance where necessary.
+- Record new acceptance.
+- Maintain historical records.
+
+Provide administrators with reports of outstanding and completed acceptance records.
+
+---
+
+# 10. DOCUMENT EDITOR, VERSION HISTORY AND AUDIT TRAILS
+
+Provide a professional editor and complete document version management.
+
+### Editor functionality
+
+- Rich-text editing.
+- Section creation.
+- Section deletion.
+- Section reordering.
+- Headings.
+- Lists.
+- Tables.
+- Links.
+- Images.
+- Draft saving.
+- Preview.
+- Autosave where reliable.
+
+Sanitize rich-text content to prevent XSS.
+
+### Version history
+
+Maintain:
+
+- Document version.
+- Previous content.
+- File reference.
+- Author.
+- Reviewer.
+- Publisher.
+- Publication date.
+- Effective date.
+- Change summary.
+
+Allow authorized administrators to view and compare versions and restore older versions as new drafts.
+
+Never silently overwrite published historical versions.
+
+### Audit trail
+
+Record:
+
+- Document creation.
+- Upload.
+- Content editing.
+- Visibility changes.
+- Approval.
+- Publication.
+- Unpublishing.
+- Downloads where appropriate.
+- Archiving.
+- Restoration.
+- Permission changes.
+
+Protect audit logs against unauthorized changes.
+
+---
+
+# 11. PUBLIC DOCUMENTS DIRECTORY
+
+In addition to the Certifications section, provide a configurable public document directory where appropriate.
+
+The church may choose to display selected official documents to visitors.
+
+Examples:
+
+- Church profile.
+- Church constitution, if approved for publication.
+- Annual reports.
+- Official policies.
+- Public statements.
+- Registration documents.
+- Approved publications.
+- Other official documents.
+
+Do not automatically publish every uploaded document.
+
+Only display documents explicitly approved for public access.
+
+Allow administrators to configure whether the public document directory appears in the main navigation, footer or another designated page.
+
+Use suitable categories, search, filters and pagination if the collection becomes large.
+
+---
+
+# 12. DOCUMENT SEARCH, FILTERING AND MANAGEMENT EFFICIENCY
+
+Provide efficient administrative document management.
+
+Support:
+
+- Search by document title.
+- Search by reference number.
+- Filter by document type.
+- Filter by category.
+- Filter by visibility.
+- Filter by status.
+- Filter by issue date.
+- Filter by expiry date.
+- Filter by publisher.
+- Filter by update date.
+- Sort by title.
+- Sort by created date.
+- Sort by updated date.
+- Sort by expiry date.
+- Sort by publication status.
+
+Use server-side search, filtering and sorting for large datasets.
+
+Ensure pagination and filtering work together.
+
+---
+
+# 13. CENTRALIZED CHURCH BRANDING AND DOCUMENT PRINTING
+
+Integrate the document management system with the existing centralized printing and export engine.
+
+Where appropriate, support professional printing and exporting of:
+
+- Legal policies.
+- Terms of Use.
+- Privacy Policy.
+- Church reports.
+- Document registers.
+- Certification registers.
+- Internal document listings.
+- Document access reports.
+
+Use official church branding, logo, typography, headers, footers and page numbering.
+
+Ensure long documents print correctly across multiple pages.
+
+Official certificates must retain their original file format and quality when downloaded.
+
+---
+
+# 14. ROLE-BASED PERMISSIONS AND SECURITY
+
+Use the application's existing RBAC system.
+
+Create specific permissions for:
+
+- View documents.
+- Create documents.
+- Edit documents.
+- Upload documents.
+- Manage categories.
+- Change document visibility.
+- Review documents.
+- Approve documents.
+- Publish documents.
+- Unpublish documents.
+- Archive documents.
+- Restore documents.
+- Manage certifications.
+- View document access records.
+- Manage legal documents.
+- Manage document permissions.
+
+Ensure all permissions are enforced server-side.
+
+Only authorized authenticated users can manage private documents.
+
+Public visitors must never be able to access private files by guessing a URL.
+
+Protect document storage through authenticated delivery, signed URLs with suitable expiry, or another secure approach appropriate to the existing infrastructure.
+
+Validate:
+
+- File types.
+- MIME types.
+- File sizes.
+- Upload paths.
+- File names.
+- Access permissions.
+
+Prevent malicious uploads, path traversal, stored XSS and unauthorized downloads.
+
+---
+
+# 15. DATABASE AND BACKEND IMPLEMENTATION
+
+Implement proper database persistence and APIs.
+
+Suggested logical entities:
+
+1. ChurchDocuments.
+2. ChurchDocumentCategories.
+3. ChurchDocumentVersions.
+4. ChurchDocumentPermissions.
+5. ChurchDocumentReviews.
+6. ChurchCertifications.
+7. TermsAcceptanceRecords.
+8. PrivacyAcknowledgmentRecords.
+9. ChurchDocumentAuditLogs.
+10. DocumentAccessRecords, where required.
+
+Adapt the entities to the existing database design.
+
+Do not introduce unnecessary duplicate tables or conflicting content-management systems.
+
+Implement:
+
+- Database constraints.
+- Appropriate indexes.
+- Safe migrations.
+- Referential integrity.
+- Secure upload handling.
+- Backend validation.
+- Permission checks.
+- Transactional publishing.
+- Secure file retrieval.
+- Pagination.
+- Search and filtering.
+
+Ensure existing records are preserved.
+
+---
+
+# 16. LEGAL AND DOCUMENT GOVERNANCE
+
+Because the church operates in Uganda, consider applicable legal requirements, including the Uganda Data Protection and Privacy Act, 2019 and applicable regulations.
+
+Ensure policies and documents are reviewed against the church's actual activities and obligations.
+
+Provide document approval and review controls for official church records.
+
+For certificates:
+
+- Preserve the original file.
+- Record issuing authority.
+- Record reference number where appropriate.
+- Record issue and expiry dates.
+- Record verification information where available.
+- Avoid falsely representing a document as authentic or current.
+
+Do not invent legal status, registration numbers, accreditation or certification claims.
+
+Provide clear administrative fields for information requiring verification by church leadership.
+
+The application provides document-management capabilities; it does not itself certify the legal validity of the uploaded documents.
+
+---
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Test the complete implementation using real application workflows.
+
+### Administrative tests
+
+- [ ] Authorized administrators can access document management.
+- [ ] Unauthorized users cannot manage documents.
+- [ ] Documents can be created.
+- [ ] Files can be uploaded.
+- [ ] Documents can be edited.
+- [ ] Documents can be previewed.
+- [ ] Documents can be published.
+- [ ] Visibility can be changed.
+- [ ] Documents can be archived and restored.
+- [ ] Version history works.
+- [ ] Search and filtering work.
+- [ ] Expiry alerts work.
+- [ ] Audit logging works.
+
+### Privacy and Terms tests
+
+- [ ] Privacy Policy is manageable.
+- [ ] Terms of Use is manageable.
+- [ ] Published versions display correctly.
+- [ ] Drafts remain private.
+- [ ] User acceptance is recorded correctly.
+- [ ] Updated terms trigger the appropriate workflow.
+- [ ] Historical acceptance records are preserved.
+
+### Certification tests
+
+- [ ] Administrators can add certificates.
+- [ ] Administrators can upload original certificate files.
+- [ ] Administrators can edit certificate metadata.
+- [ ] Administrators can set visibility.
+- [ ] Public certificates appear under About Us → Certifications.
+- [ ] Private certificates remain inaccessible publicly.
+- [ ] Certificate previews work.
+- [ ] Download links work.
+- [ ] Original file quality is preserved.
+- [ ] Expired certificates are correctly identified.
+- [ ] Expiry notifications work where configured.
+- [ ] Categories and ordering work.
+
+### Public website tests
+
+- [ ] Certifications navigation link works.
+- [ ] Public certificate gallery loads dynamically.
+- [ ] Public document listings show approved records only.
+- [ ] Search and filtering work where implemented.
+- [ ] Preview works on desktop and mobile.
+- [ ] Download permissions are respected.
+- [ ] No private metadata or files are exposed.
+
+### Security tests
+
+- [ ] Private files cannot be accessed using guessed URLs.
+- [ ] Unauthorized API requests are denied.
+- [ ] Upload validation works.
+- [ ] Rich-text content is sanitized.
+- [ ] Role permissions cannot be bypassed.
+- [ ] Audit logs are protected.
+- [ ] Sensitive document data is not leaked.
+
+---
+
+# 18. FINAL ACCEPTANCE CHECKLIST
+
+The enhancement is complete only when:
+
+- [ ] A centralized Church Document Management dashboard exists.
+- [ ] Administrators can manage legal documents.
+- [ ] Administrators can manage Privacy Policy and Terms of Use.
+- [ ] Administrators can create and upload general church documents.
+- [ ] Administrators can manage official church certifications.
+- [ ] Dynamic document categories work.
+- [ ] Public/private/restricted visibility works.
+- [ ] Role-specific access works.
+- [ ] View and download permissions are independently configurable.
+- [ ] Document approval and publishing work.
+- [ ] Document version history is preserved.
+- [ ] Public Certifications page exists under About Us.
+- [ ] Certificates display professionally.
+- [ ] Certificates can be previewed.
+- [ ] Approved certificates can be downloaded.
+- [ ] Expired certificates are clearly identified.
+- [ ] Public document directory works where enabled.
+- [ ] Private documents remain protected.
+- [ ] User acceptance tracking works.
+- [ ] Audit logging works.
+- [ ] Database persistence works.
+- [ ] Printing and exports work.
+- [ ] Responsive layouts work.
+- [ ] Backend permissions are verified.
+- [ ] Existing church application functionality remains intact.
+
+---
+
+# 19. FINAL IMPLEMENTATION REPORT
+
+Provide a detailed report containing:
+
+1. Existing architecture inspected.
+2. Dashboard modules created or enhanced.
+3. Document types supported.
+4. Public/private visibility implementation.
+5. RBAC permissions implemented.
+6. Database schema and migrations.
+7. Backend APIs.
+8. Upload and storage implementation.
+9. Document editor.
+10. Publishing and approval workflow.
+11. Version history.
+12. Privacy Policy and Terms of Use management.
+13. User acceptance tracking.
+14. Public Certifications page.
+15. Certificate preview and download functionality.
+16. Public document directory.
+17. Security improvements.
+18. Automated and manual test results.
+19. Outstanding issues and limitations.
+20. Any manual church leadership or legal review required.
+
+Use honest implementation statuses:
+
+- PASS — Implemented and successfully tested.
+- PARTIAL — Some functionality remains incomplete.
+- FAIL — Not functioning correctly.
+- BLOCKED — Requires an external dependency or decision.
+- NOT APPLICABLE — Does not apply.
+
+Do not claim production readiness without actual verification.
+
+# FINAL OBJECTIVE
+
+Deliver a complete, professional, secure and database-driven Church Document Management System for Grace Gospel Church.
+
+The church administration must have full control over its official documents from the authenticated dashboard.
+
+The system must support private internal records, role-restricted documents, public legal documents, policies, official certifications and general publications.
+
+The public website must include a professionally designed **About Us → Certifications** section where approved certificates can be viewed, previewed and downloaded according to their configured permissions.
+
+**The final result must be suitable for real-world church administration, document governance, public transparency and secure information management without compromising the privacy of internal church records.**

@@ -1,0 +1,758 @@
+# MASTER IMPLEMENTATION PROMPT: WEEKLY CHURCH PROGRAMME MANAGEMENT, PUBLIC DISPLAY & PROFESSIONAL PRINTING
+
+## Grace Gospel Church App
+
+### 1. PROJECT OBJECTIVE
+
+Enhance the existing Grace Gospel Church App by introducing a fully dynamic, professionally designed **Weekly Church Programme** feature under:
+
+**About Us → Weekly Church Programme**
+
+The feature must provide a central place where church members, visitors and the general public can view the church's weekly services, special programmes, prayer meetings, overnight prayers, conferences, emergency gatherings and other church activities.
+
+Authorized administrators must be able to create, edit, publish, schedule, extend, cancel, archive and delete programmes directly from the existing admin dashboard.
+
+**An essential requirement is that the Weekly Church Programme must be professionally print-ready from BOTH the admin dashboard and the public-facing website.** Users must be able to print a clean, readable church programme for convenient reference and follow-up.
+
+The system must be fully database-driven, responsive, secure and integrated into the existing application.
+
+### 2. MANDATORY APPLICATION-WIDE DUPLICATION AUDIT
+
+Before implementation, conduct a comprehensive inspection of the entire existing application.
+
+Identify all existing features, modules, components, pages, APIs, database tables, dashboard sections, permissions, notifications and printing/export functionality that relate to:
+
+- About Us.
+- Church programmes and events.
+- Weekly schedules.
+- Special and emergency announcements.
+- Church banners and advertisements.
+- Church announcements and important notices.
+- Church contacts.
+- Printing and PDF exports.
+- Document management.
+- Notifications and reminders.
+- Admin dashboard management.
+- RBAC and permissions.
+
+**Do not create duplicate functionality anywhere in the application.**
+
+Specific requirements:
+
+1. If an existing module already performs a required function, extend and reuse it.
+2. Do not create another announcement management module.
+3. Do not create another advertising or banner management module.
+4. Do not create duplicate church contact settings.
+5. Do not create another independent printing/export engine if the application already has one.
+6. Do not introduce duplicate dashboard navigation entries.
+7. Do not create unnecessary duplicate database tables, API endpoints, permission definitions or components.
+8. Do not create another authentication or user management system.
+9. Reuse existing scheduling, publication, expiry, file upload and notification services wherever possible.
+10. Maintain a single authoritative source of data for each feature.
+
+Before writing code, produce a short internal implementation plan identifying the existing modules that will be reused, extended or newly introduced.
+
+The objective is to add the Weekly Church Programme capability without fragmenting the existing application.
+
+---
+
+### 3. NAVIGATION AND PUBLIC PAGE
+
+Add a navigation entry under the existing About Us menu:
+
+**Weekly Church Programme**
+
+Suggested route:
+
+`/about-us/weekly-church-programme`
+
+Adapt the route to the existing routing structure.
+
+Create a modern, attractive and professionally structured public page.
+
+The page introduction should contain:
+
+- Heading: Our Weekly Church Programme.
+- A welcoming introductory message.
+- Church name and branch/location where configured.
+- A short invitation to attend church services.
+- Church contact information.
+- A prominent Print Programme button.
+- An optional Download PDF button if PDF export is supported.
+
+The page must immediately communicate what is happening, when it is happening and where visitors should attend.
+
+### 4. WEEKLY PROGRAMME DISPLAY
+
+Organize programmes clearly by day:
+
+- Monday.
+- Tuesday.
+- Wednesday.
+- Thursday.
+- Friday.
+- Saturday.
+- Sunday.
+
+Support multiple programmes on the same day and programmes spanning multiple days.
+
+Each programme should display:
+
+- Programme title.
+- Day or days.
+- Start time.
+- End time.
+- Programme category.
+- Short description.
+- Venue/location.
+- Minister or speaker, where configured.
+- Ministry or department, where applicable.
+- Relevant image or banner, where available.
+- Recurrence information.
+- Special instructions.
+- Contact details or registration link where applicable.
+
+Use a modern layout with attractive programme cards, day selectors, clear time indicators and readable typography.
+
+Provide convenient views for:
+
+- Today's programmes.
+- Complete weekly programme.
+- Upcoming special programmes.
+- Active emergency programmes.
+
+The most important details must be visible immediately without forcing users to open individual cards.
+
+### 5. DYNAMIC ADMIN DASHBOARD MANAGEMENT
+
+Add a dedicated management area within the existing dashboard.
+
+Suggested location:
+
+**Dashboard → About Us Management → Weekly Church Programme**
+
+Authorized administrators must be able to:
+
+- Create programmes.
+- Edit programmes.
+- Delete or archive programmes.
+- Duplicate programmes where useful.
+- Publish and unpublish programmes.
+- Save drafts.
+- Schedule future programmes.
+- Activate and deactivate programmes.
+- Configure recurring schedules.
+- Manage programme categories.
+- Set publication and expiry dates.
+- Reorder programme display.
+- Preview public appearance.
+- Print programmes.
+- Export programmes to PDF where supported.
+
+### Programme creation form
+
+**Basic information**
+- Programme title.
+- Category.
+- Short description.
+- Detailed description.
+- Optional image/banner.
+- Venue/location.
+- Ministry or department.
+- Minister or speaker.
+- Contact details.
+
+**Schedule**
+- Programme date or start date.
+- Day or selected days.
+- Start time.
+- End time.
+- Recurrence type.
+- Recurrence interval.
+- Recurrence end date.
+- Timezone.
+- Special scheduling instructions.
+
+**Publication**
+- Draft, scheduled or published.
+- Publication start date and time.
+- Expiry date and time.
+- Visibility and audience.
+- Display priority.
+- Featured programme setting.
+
+Allow administrators to save drafts and preview before publication.
+
+Use conditional form fields so that users only see fields relevant to the selected programme type.
+
+---
+
+### 6. RECURRING WEEKLY PROGRAMMES
+
+Support recurring church programmes, including:
+
+- Daily programmes.
+- Selected weekdays.
+- Weekly programmes.
+- Fortnightly programmes.
+- Monthly programmes.
+- Last Friday of every month.
+- Custom recurrence rules where required.
+
+Administrators must be able to configure:
+
+- Recurrence start date.
+- Recurrence end date.
+- Selected weekdays.
+- Start and end times.
+- Whether the schedule continues indefinitely until manually stopped.
+
+Support multiple sessions on the same day.
+
+For overnight programmes, correctly indicate that the activity continues into the following day.
+
+When editing a recurring series, allow administrators to choose:
+
+- Update the entire series.
+- Update only a particular occurrence.
+- Update this and future occurrences, where supported.
+
+Avoid creating unnecessary duplicate database records for future recurring occurrences. Use a reliable recurrence model and occurrence exceptions.
+
+---
+
+### 7. AUTOMATIC PUBLICATION AND EXPIRY
+
+Every programme must support configurable visibility duration.
+
+Administrators must define:
+
+- Publication start date and time.
+- Publication expiry date and time.
+- Whether the programme is recurring.
+- Whether the programme is permanent until manually deactivated.
+
+Expected behaviour:
+
+- Scheduled programmes appear automatically when their publication time arrives.
+- Expired temporary programmes disappear from the active public page.
+- Expired programmes remain in the admin archive.
+- Recurring programmes continue according to their recurrence rules.
+- Administrators can extend, shorten or change programme durations.
+- Cancelled programmes stop appearing as active programmes.
+
+Enforce publication and expiry on the backend.
+
+Use Africa/Kampala as the church timezone, with consistent UTC timestamp storage and timezone conversion.
+
+Do not allow the expiry of an individual occurrence to accidentally deactivate an entire recurring programme.
+
+---
+
+### 8. EMERGENCY AND URGENT PROGRAMMES
+
+Emergency programmes must be easy to create and publish immediately.
+
+Programme types should include:
+
+- Regular Weekly Programme.
+- Special Programme.
+- Emergency Programme.
+
+Examples:
+
+- Emergency prayer meetings.
+- Urgent church gatherings.
+- Special overnight prayers.
+- Funeral services.
+- Special intercession meetings.
+- Emergency fasting programmes.
+- Urgent pastoral meetings.
+
+Emergency programme fields:
+
+- Title.
+- Urgent message.
+- Date.
+- Start and end time.
+- Venue.
+- Contact details.
+- Priority.
+- Publication start.
+- Expiry.
+- Optional banner/image.
+
+Emergency programmes must:
+
+- Appear prominently at the top of the public page.
+- Have a distinct visual design.
+- Clearly show date, time and venue.
+- Support immediate editing, extension and cancellation.
+- Automatically expire when configured.
+- Remain in the administrative history after expiry.
+
+Do not let an emergency programme be hidden by ordinary weekly schedule ordering.
+
+---
+
+### 9. INTEGRATION WITH EXISTING ANNOUNCEMENTS
+
+Reuse the existing Church Announcements and Important Notices module.
+
+When an administrator creates or edits an announcement, the existing display-location configuration should support the Weekly Church Programme page.
+
+Where the placement is selected, display the announcement automatically.
+
+Support:
+
+- General announcements.
+- Important notices.
+- Special service announcements.
+- Prayer and fasting notices.
+- Ministry announcements.
+- Upcoming church activities.
+- Urgent notices.
+
+Respect existing:
+
+- Publication dates.
+- Expiry dates.
+- Audience targeting.
+- Visibility permissions.
+- Display priorities.
+- Announcement categories.
+- Notification settings.
+
+Do not build a separate announcement database or dashboard.
+
+---
+
+### 10. INTEGRATION WITH EXISTING ADVERTISING AND CHURCH BANNERS
+
+Reuse the existing Advertising, Partner Placements and Church Banner Management system.
+
+Allow authorized administrators to select the Weekly Church Programme page as an advertisement or banner placement.
+
+Eligible content should appear automatically according to existing configuration.
+
+Support:
+
+- Church banners.
+- Partner advertisements.
+- Ministry promotions.
+- Special event advertisements.
+- Promotional images.
+
+Respect existing scheduling, expiry, publication, audience and priority settings.
+
+Clearly distinguish advertisements from the official weekly church timetable.
+
+Ensure advertisements do not overwhelm the programme information.
+
+---
+
+### 11. PROFESSIONAL PRINTING FROM THE ADMIN DASHBOARD
+
+Implement a dedicated **Print Programme** action in the Weekly Church Programme administration area.
+
+Administrators must be able to print a professional church programme for noticeboards, church offices, ministry leaders, departmental distribution and physical circulation.
+
+### Admin printing controls
+
+Provide the ability to print:
+
+- Complete weekly programme.
+- Selected days.
+- A selected date range.
+- Upcoming special programmes.
+- Active emergency programmes.
+- A specific programme.
+- A recurring programme schedule.
+
+Provide date and day filters before printing.
+
+Include a print preview where supported.
+
+### Printed document design
+
+The printed document must have a professional church-branded layout.
+
+Include:
+
+**Header**
+- Church logo.
+- Church name.
+- Branch/location.
+- Country.
+- Document title: WEEKLY CHURCH PROGRAMME.
+- Relevant week or date range.
+- Church contact information where configured.
+
+**Main content**
+- Day.
+- Programme title.
+- Service description.
+- Starting time.
+- Ending time.
+- Venue.
+- Minister or department where configured.
+- Special instructions where applicable.
+
+**Footer**
+- Church telephone numbers.
+- Email address or website where configured.
+- Short church invitation or message where configured.
+- Page numbering.
+- Print generation date.
+
+### Printing requirements
+
+- Clean white print background.
+- Readable font sizes.
+- Professional spacing.
+- Proper margins.
+- Well-aligned columns.
+- Adequate table cell padding.
+- Consistent row spacing.
+- Proper text wrapping.
+- No clipped programme titles.
+- No overlapping headers or footers.
+- No broken page layouts.
+- No unnecessary blank pages.
+- Repeated table headers across pages.
+- Correct page numbering.
+- Support multi-page documents.
+
+Support standard A4 printing and sensible portrait/landscape orientation depending on the layout.
+
+Hide dashboard navigation, buttons, sidebars, modals and unrelated UI elements during printing.
+
+Do not print raw HTML controls, internal identifiers or administrative-only information.
+
+Provide print-friendly styles using the existing application's printing architecture.
+
+---
+
+### 12. PROFESSIONAL PRINTING FROM THE PUBLIC WEBSITE
+
+The public Weekly Church Programme page must also provide a clearly visible:
+
+**Print Church Programme** button.
+
+This is important because church members and visitors should be able to print the programme without requiring administrative access.
+
+### Public printing options
+
+Allow visitors to print:
+
+- The complete current weekly programme.
+- A selected day.
+- Upcoming special programmes.
+- The active emergency programme.
+- A selected date range where supported.
+
+Where useful, provide:
+
+- Print Programme.
+- Download PDF.
+
+Do not require users to sign in merely to print publicly available church programmes.
+
+### Public print document layout
+
+Generate a clean and professional print document with:
+
+- Church logo.
+- Church name.
+- Branch/location.
+- Document heading.
+- Week/date range.
+- Weekly programme grouped by day.
+- Service titles.
+- Start and end times.
+- Venue.
+- Relevant public descriptions.
+- Active special notices relevant to the selected period.
+- Public church contact information.
+- Footer and page numbers.
+
+### Important public printing rules
+
+1. Only print programmes that the public is authorized to see.
+2. Do not expose internal administrative notes.
+3. Do not print private staff information.
+4. Exclude drafts and unpublished programmes.
+5. Exclude expired programmes unless the user is explicitly printing an archive and has appropriate access.
+6. Include relevant active announcements when appropriate.
+7. Include advertisements only when they are intentionally configured for the print version.
+8. Keep the actual programme as the primary content.
+9. Never include dashboard controls or navigation in the printed output.
+
+### Print styling and technical behaviour
+
+Use the application's existing print/export system where available.
+
+Implement a dedicated print stylesheet or equivalent print-rendering mechanism.
+
+Ensure:
+
+- `@media print` styling is correctly applied where using browser printing.
+- Navigation and interactive controls are hidden.
+- Text and tables fit the page.
+- Page breaks are handled intelligently.
+- Table headers repeat on subsequent pages.
+- Images and logos render correctly.
+- Print backgrounds and text remain readable.
+- Programme details are not cut off between pages.
+- A4 output is well formatted.
+- Mobile users can print or save to PDF using their available device/browser functionality.
+
+If a PDF generation library already exists, reuse it rather than adding another competing PDF engine.
+
+Do not generate duplicate print templates for the admin and public pages. Reuse a centralized church-branded programme document template with appropriate public and administrative data permissions.
+
+---
+
+### 13. CHURCH CONTACT INFORMATION
+
+Reuse the existing centralized Church Contact Management system.
+
+Display configured public contact information, including:
+
+- Telephone numbers.
+- Email addresses.
+- Church location.
+- Website.
+- WhatsApp links where configured.
+- Directions/map link where configured.
+
+Provide convenient Call, WhatsApp and Get Directions actions.
+
+Never hardcode contact numbers into the programme page or print templates.
+
+Changes to centralized church contact information should automatically reflect on the public page and printed documents.
+
+---
+
+### 14. SEARCH AND USER EXPERIENCE
+
+Provide:
+
+- Search by programme name.
+- Day filtering.
+- Category filtering.
+- Programme type filtering.
+- Today's programme view.
+- Complete weekly schedule.
+- Upcoming special programmes.
+- Emergency programme view.
+
+Use clear empty states, for example:
+
+"No programme has been scheduled for this day. Please check other days or contact the church for more information."
+
+Provide helpful loading skeletons, validation messages and graceful error handling.
+
+Make all essential programme details immediately accessible.
+
+---
+
+### 15. NOTIFICATIONS AND REMINDERS
+
+Reuse the existing notification infrastructure.
+
+Where supported, notify intended audiences about:
+
+- Newly published special programmes.
+- Emergency programmes.
+- Programme time changes.
+- Venue changes.
+- Programme cancellations.
+- Upcoming programme reminders.
+
+Avoid duplicate notifications for recurring programme refreshes.
+
+Do not send notifications for drafts or unpublished programmes.
+
+---
+
+### 16. DATABASE AND BACKEND IMPLEMENTATION
+
+Inspect the existing database before creating new migrations.
+
+Extend existing entities or implement only the necessary new entities, equivalent to:
+
+- ChurchProgrammes.
+- ProgrammeRecurrenceRules.
+- ProgrammeOccurrences, if required.
+- ProgrammeExceptions.
+- ProgrammeCategories.
+- ProgrammePublicationSettings.
+- ProgrammeAuditLogs.
+
+Reuse existing entities for:
+
+- ChurchAnnouncements.
+- ChurchAdvertisements.
+- ChurchBanners.
+- ChurchContacts.
+- UserAccounts.
+- Permissions.
+- Notifications.
+- Print/export services.
+
+Implement secure backend operations for programme creation, editing, deletion, publication, scheduling, recurrence, expiry, emergency management, filtering and public retrieval.
+
+Use proper indexes, validation, foreign keys and database transactions.
+
+Public APIs must expose only approved public information.
+
+---
+
+### 17. ROLE-BASED ACCESS CONTROL
+
+Integrate with the existing RBAC system.
+
+Support permissions for:
+
+- View Weekly Church Programme.
+- Create Programme.
+- Edit Programme.
+- Delete Programme.
+- Publish Programme.
+- Schedule Programme.
+- Manage Recurrence.
+- Manage Emergency Programmes.
+- Manage Categories.
+- Print Administrative Programme.
+- Export Programme.
+- Manage Display Settings.
+
+The Super Admin must be able to assign and revoke permissions through the existing interface.
+
+Enforce all permissions on the backend.
+
+Record important administrative actions in the existing audit logging system.
+
+---
+
+### 18. DESIGN AND RESPONSIVENESS
+
+The page and dashboard must be modern, attractive and consistent with Grace Gospel Church branding.
+
+Requirements:
+
+- Responsive desktop, tablet and mobile layouts.
+- Clear typography and visual hierarchy.
+- Attractive programme cards.
+- Clearly visible day and time information.
+- Distinct emergency programme styling.
+- Professional print preview.
+- Consistent light and dark mode where supported.
+- Accessible colours and contrast.
+- No clipped text.
+- No horizontal overflow.
+- No unnecessary animations.
+- Fast page loading.
+
+Use the existing design system, Tailwind conventions, Lucide icons and reusable components.
+
+---
+
+### 19. TESTING AND ACCEPTANCE CRITERIA
+
+Test the following:
+
+1. Weekly Church Programme appears under About Us.
+2. Admin can create, edit, delete and archive programmes.
+3. Multiple programmes can be added to one day.
+4. Recurring schedules display correctly.
+5. Monthly last-Friday recurrence works correctly.
+6. Temporary programmes automatically expire.
+7. Recurring programmes remain active until the configured end or cancellation.
+8. Emergency programmes appear prominently.
+9. Emergency programmes can be updated or cancelled immediately.
+10. Active announcements appear when configured for this page.
+11. Active advertisements appear when configured for this page.
+12. Expired announcements and advertisements disappear.
+13. Existing homepage and dashboard placements continue functioning.
+14. Public programme search and filters work.
+15. Admin programme printing works.
+16. Public programme printing works without administrative login.
+17. Selected-day printing works.
+18. Date-range printing works where supported.
+19. Printed documents include correct church branding and contacts.
+20. Printed documents display accurate dates and times.
+21. Multi-page print documents have proper page breaks and page numbers.
+22. No headers overlap tables.
+23. Long programme titles and descriptions wrap correctly.
+24. No dashboard menus or controls appear in printed documents.
+25. Public print output excludes private and administrative information.
+26. PDF downloads work if implemented.
+27. Mobile printing works through supported browser/device functionality.
+28. RBAC prevents unauthorized programme management.
+29. Timezone conversion is correct.
+30. Data persists after application restart.
+31. No duplicate announcements, advertisements, contacts or print engines have been introduced.
+32. Existing church application modules remain functional.
+
+Run unit, integration and end-to-end tests.
+
+Do not claim tests passed unless they have actually been executed.
+
+---
+
+### 20. FINAL IMPLEMENTATION AND DUPLICATION AUDIT REPORT
+
+After implementation, provide a detailed report covering:
+
+**Feature implementation**
+- Public page.
+- Dashboard management.
+- Recurrence.
+- Automatic publication and expiry.
+- Emergency programmes.
+- Announcement integration.
+- Advertising integration.
+- Contact integration.
+- Admin printing.
+- Public printing.
+- PDF export, if implemented.
+- RBAC.
+- Backend APIs.
+- Database changes.
+
+**Application-wide duplication audit**
+- Existing features inspected.
+- Existing modules reused.
+- Existing modules extended.
+- New components or tables introduced.
+- Potential duplicate functionality discovered.
+- Duplicate functionality avoided or consolidated.
+- Any remaining duplication requiring attention.
+
+**Testing**
+- Tests executed.
+- Actual results.
+- Failed tests.
+- Outstanding issues.
+- Security verification.
+- Printing verification across supported browsers/devices.
+
+Use the following statuses:
+
+- PASS – implemented and verified.
+- PARTIAL – implemented but incomplete.
+- FAIL – tested and not working.
+- BLOCKED – dependent on external configuration or infrastructure.
+- NOT APPLICABLE – genuinely irrelevant.
+
+### FINAL DELIVERY STANDARD
+
+Deliver a fully functional, dynamic and professionally integrated Weekly Church Programme system.
+
+The administrator must have complete control through the existing dashboard, while church members and visitors must be able to view, follow and print the programme conveniently from the public website.
+
+Both admin and public printed documents must be professionally formatted, church-branded, readable and suitable for physical distribution.
+
+**MOST IMPORTANT: Do not introduce duplicate functionality anywhere in the existing application. Reuse and extend existing systems. Do not hardcode programme data. Do not deliver a static page or mockup. Implement real database persistence, secure backend permissions, reliable recurrence, automatic expiry, emergency programme management and fully working printing from both the dashboard and public website.**
