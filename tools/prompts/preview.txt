@@ -1,0 +1,745 @@
+# FINAL IMPLEMENTATION PROMPT: Appearance Management, Theme Preview, Website Navigation, Giving Experience, Dashboard Sidebar and Complete Production Readiness
+
+Act as a senior full-stack software architect, UI/UX engineer, security specialist and QA automation engineer. Thoroughly inspect, repair, enhance and verify the existing **Grace Gospel Church App**.
+
+This is an implementation task, not a design-only exercise. Work directly within the existing application, following its actual architecture, framework, database, APIs, authentication, RBAC, design system and coding conventions.
+
+**Primary objective:** Deliver a fully functional, secure, responsive and professionally polished application, with particular attention to the Appearance module, interactive theme previews, public website navigation, accessible giving options and reliable dashboard sidebar behaviour.
+
+Do not simply describe what should be done. Implement the required changes, test them and provide evidence of the results.
+
+---
+
+## 1. Fix Appearance Management – Interactive Draft Preview
+
+### Critical issue
+
+Under:
+
+**Dashboard → Settings → Appearance & Design Management → Theme Customization → Interactive Draft Preview**
+
+The current Interactive Draft Preview is not working correctly.
+
+Investigate the actual cause and fix it completely.
+
+The administrator must be able to preview any available public website theme before activating it.
+
+### Required theme preview workflow
+
+Implement the following workflow:
+
+1. Administrator opens Appearance Management.
+2. Administrator views all seven configured public website themes.
+3. Administrator selects a preferred theme.
+4. Administrator clicks **Preview Theme**.
+5. The application loads a functional preview of that theme.
+6. Administrator can inspect the theme before making it live.
+7. Administrator can switch between desktop, tablet and mobile preview sizes.
+8. Administrator can inspect light and dark appearances where supported.
+9. Administrator can navigate through representative public website pages in preview mode.
+10. Administrator can return to the theme selection screen without losing the current draft.
+11. Administrator can activate the selected theme only after explicitly confirming the action.
+
+### Preview requirements
+
+The preview must:
+
+- Render the actual selected theme, not a static screenshot or generic placeholder.
+- Use the theme's actual layout, colours, typography, navigation, buttons, cards, backgrounds, footer and component styling.
+- Reflect the selected theme's current draft configuration.
+- Display representative real application content or safe demonstration content.
+- Support desktop, tablet and mobile layouts.
+- Support light and dark modes where configured.
+- Allow the administrator to inspect the homepage and representative inner pages.
+- Include a clear **Preview Mode** indicator so administrators do not mistake the preview for the live public website.
+- Provide clear actions for Return to Editor, Discard Draft, Save Draft and Activate Theme, according to permissions.
+- Prevent preview-only settings from accidentally changing the live website.
+- Work without requiring the administrator to publish or activate the theme first.
+
+### Preview isolation and reliability
+
+Implement proper separation between:
+
+- Current published theme.
+- Selected draft theme.
+- Preview-only configuration.
+- Newly activated theme.
+
+Previewing must never overwrite the currently published theme.
+
+Use an isolated preview route, rendering context or equivalent architecture that fits the existing application.
+
+Ensure:
+
+- Preview URLs and states are handled safely.
+- Draft settings persist where appropriate.
+- Invalid configurations fall back gracefully.
+- Preview assets load correctly.
+- Navigation inside the preview works.
+- No production data is accidentally modified.
+- Browser refresh and returning to the editor behave predictably.
+- Preview works across supported desktop and mobile browsers.
+
+### Theme activation
+
+When an authorized administrator activates a theme:
+
+- Display a confirmation dialog identifying the selected theme.
+- Explain that the selected theme will replace the currently published public theme.
+- Require confirmation before publishing.
+- Save the published theme selection persistently in the database.
+- Apply the selected theme consistently across all public pages.
+- Invalidate relevant caches and propagate the configuration.
+- Record the previous and new theme in the Global System Activity Centre.
+- Provide accurate success or failure notifications based on the actual backend response.
+
+If activation fails, retain the previous published theme.
+
+**Acceptance criteria:** An administrator must be able to preview any available theme, inspect it across device sizes, return to the editor and activate it only when satisfied. This workflow must be fully functional and tested.
+
+---
+
+## 2. Public Website Header – Remove the Admin Button
+
+On desktop and tablet devices, remove the **Admin** button from the public website header.
+
+The public header should remain clean, professional and focused on visitors.
+
+### Required behaviour
+
+- Remove the Admin button from the desktop header.
+- Remove the Admin button from the tablet header.
+- Do not create unnecessary replacement navigation items.
+- Preserve the existing public navigation.
+- Preserve the existing authentication and administrator access functionality.
+- Make the login/sign-in entry point available in the website footer.
+- Ensure authorized administrators can still access the dashboard through the appropriate authenticated login flow.
+
+Do not remove administrator authentication or dashboard routes. This is a public navigation adjustment only.
+
+### Footer login access
+
+Add or retain a clearly visible **Sign In / Member Login** link in the website footer.
+
+The login entry should:
+
+- Be easy to identify.
+- Work on desktop, tablet and mobile.
+- Navigate to the existing secure authentication page.
+- Support the application's existing login methods, including Google authentication where configured.
+- Redirect users appropriately after successful authentication.
+- Never expose protected dashboard routes or privileged information to unauthorized users.
+
+The public header should not become cluttered with administrative controls.
+
+---
+
+## 3. Mobile Header – Display the Church Logo Without Its Text Label
+
+On mobile devices, refine the public website header logo section.
+
+### Required mobile behaviour
+
+- Display the Grace Gospel Church logo itself.
+- Hide the text label positioned next to the logo.
+- Give the logo sufficient visible space.
+- Preserve its original proportions.
+- Prevent cropping, distortion or stretching.
+- Maintain clear spacing around the logo.
+- Ensure it remains visually balanced with the mobile menu button and other essential controls.
+
+The desktop and tablet header branding should remain unchanged unless a responsive adjustment is necessary.
+
+### Responsive requirements
+
+Test the header at:
+
+- Small mobile screens.
+- Standard mobile screens.
+- Large mobile screens.
+- Tablets.
+- Desktop screens.
+
+Ensure the logo is sufficiently visible and the header does not overflow horizontally.
+
+Do not hide the logo itself on mobile.
+
+---
+
+## 4. Add a Prominent Donate / Give Offering CTA Beside “Plan Your Sunday Visit”
+
+On the public website, locate the section containing the **Plan Your Sunday Visit** button.
+
+Add a second prominent button directly beside it:
+
+**GIVE / DONATE**
+
+The purpose is to make giving to Grace Gospel Church easy to find and accessible without forcing visitors to search through multiple pages.
+
+### Button presentation
+
+Use the existing Grace Gospel Church visual identity:
+
+- Deep purple.
+- Gold/yellow accents.
+- White or appropriately contrasting text.
+- Consistent typography.
+- Professional button proportions.
+- Clear hover, focus, active and disabled states.
+- Responsive spacing and alignment.
+
+The two actions should appear together:
+
+- Plan Your Sunday Visit
+- Give / Donate
+
+On mobile, stack the buttons or arrange them responsively without clipping or reducing their usability.
+
+### Giving options
+
+Clicking the Give / Donate button should take visitors to a dedicated giving experience or an existing giving section with clearly presented options.
+
+Use appropriate options supported by the existing application, such as:
+
+1. Tithes.
+2. Offerings.
+3. Thanksgiving Offering.
+4. Missions and Evangelism.
+5. Building or Development Fund.
+6. Special Ministry Support.
+7. Other Contributions.
+
+The options must be configurable by authorized administrators where the existing system supports donation-category management.
+
+Do not hardcode unsupported payment methods or invent payment gateway integrations.
+
+### Giving experience
+
+The giving page or section should provide:
+
+- Clear giving categories.
+- A simple contribution amount entry.
+- The configured church operating currency.
+- Appropriate payment options that are genuinely implemented and available.
+- Clear payment instructions.
+- Secure checkout where online payments are enabled.
+- Appropriate confirmation and receipt workflows.
+- Clear error messages and payment status.
+- A secure alternative giving instruction where direct online payment is unavailable.
+
+If a payment gateway is configured, verify payments through the backend using the provider's verified response or webhook. Never mark an unverified payment as successful.
+
+### Administrator management
+
+Where supported by the existing architecture, authorized administrators should be able to manage:
+
+- Giving categories.
+- Display names and descriptions.
+- Category availability.
+- Display order.
+- Public visibility.
+- Relevant giving instructions.
+- Supported payment options.
+
+Respect the existing Accounting and Financial Management module, donation records, currency configuration and permissions.
+
+Do not create a separate disconnected donation system.
+
+### Important UX requirement
+
+The Give / Donate CTA must be easy to find and must not be buried in dropdown menus or hidden sections.
+
+Test the complete journey from the homepage CTA to the giving options and, where configured, successful payment confirmation.
+
+---
+
+## 5. Fix Dashboard Sidebar – Collapsible Categories Must Stay Collapsed
+
+### Critical issue
+
+The dashboard sidebar currently has a bug: when a user collapses a category, it sometimes automatically expands again.
+
+Fix the underlying issue.
+
+The sidebar must behave predictably and remain under the user's control.
+
+### Required behaviour
+
+- Every grouped sidebar category must be independently collapsible and expandable.
+- Clicking a category header must toggle its expanded state.
+- A collapsed category must remain collapsed until the user explicitly expands it or a necessary navigation rule applies.
+- Expanding one category must not unexpectedly expand every other category.
+- Users must be able to collapse multiple categories simultaneously.
+- Sidebar state must not randomly reset during navigation.
+- Clicking a category must not accidentally navigate to a page unless the interaction is specifically designed to do so.
+- Ensure event handlers are not firing twice.
+- Prevent state updates from conflicting with route changes or component re-renders.
+
+### Persistence
+
+Persist the sidebar preferences per authenticated user using an appropriate mechanism supported by the application.
+
+Requirements:
+
+- Save each category's expanded/collapsed state.
+- Restore the user's preferences after refresh.
+- Preserve preferences when navigating between dashboard pages.
+- Avoid sharing one user's sidebar preferences with another user.
+- Handle newly added categories gracefully.
+- Provide sensible defaults for first-time users.
+
+### Active page behaviour
+
+When a user navigates directly to a protected page:
+
+- Verify the user is authorized to access that page.
+- Expand the parent category when necessary to reveal the active page.
+- Keep unrelated categories in their previous states.
+- Do not automatically reopen categories the user intentionally collapsed unless revealing the active route requires it.
+- Ensure the active item is clearly highlighted.
+
+### Responsive sidebar
+
+**Desktop:**
+
+- Support expanded and minimized sidebar modes.
+- Support independently collapsible category groups.
+- Maintain readable navigation labels.
+- Provide tooltips when minimized.
+
+**Tablet:**
+
+- Ensure the sidebar remains usable without consuming unnecessary screen space.
+- Support predictable expansion and collapse.
+
+**Mobile:**
+
+- Use an accessible navigation drawer.
+- Allow category groups to expand and collapse.
+- Close the drawer appropriately after navigation.
+- Prevent the sidebar from covering essential page content.
+
+### Performance and implementation
+
+Investigate potential causes such as:
+
+- Incorrect React state handling.
+- Components being unnecessarily remounted.
+- Incorrect keys.
+- Conflicting effects.
+- Route-based state resets.
+- Parent state overwriting child state.
+- Duplicate click handlers.
+- Unstable sidebar configuration.
+- Incorrect persistence logic.
+
+Use the existing application's state-management approach and avoid introducing unnecessary dependencies.
+
+**Acceptance criteria:** A user can collapse any sidebar category, navigate to other dashboard pages, refresh the browser and return to the dashboard without the category unexpectedly reopening.
+
+---
+
+## 6. Complete RBAC and Authorization Verification
+
+Review the entire application to ensure every user can access only the features, records and actions they are authorized or assigned to access.
+
+This must be enforced by the backend, not merely by hiding frontend buttons.
+
+Verify:
+
+- Sidebar visibility.
+- Dashboard routes.
+- Public and protected routes.
+- API endpoints.
+- Server actions.
+- Database queries.
+- Create, read, update and delete operations.
+- Reports and analytics.
+- Printing and exports.
+- File uploads, previews and downloads.
+- Accounting and financial records.
+- Store orders and digital resources.
+- Community discussions and private conversations.
+- Pastoral timetables and church activity assignments.
+- Appearance and system settings.
+- Global Module Management.
+- Global System Activity Centre.
+
+### Authorization rules
+
+Implement or repair a centralized authorization approach that checks:
+
+- Authenticated identity.
+- Account status.
+- Assigned role.
+- Required permission.
+- Resource ownership.
+- Ministry, department or other assigned scope.
+- Requested action.
+
+Apply deny-by-default behaviour.
+
+Prevent:
+
+- Unauthorized direct URL access.
+- API manipulation.
+- IDOR vulnerabilities.
+- Privilege escalation.
+- Access to another user's private records.
+- Unauthorized financial data access.
+- Unauthorized downloads.
+- Access to disabled or restricted modules.
+
+Ensure permission changes and account suspensions take effect promptly.
+
+Do not trust role or permission information supplied by the browser.
+
+---
+
+## 7. Complete Application Module Verification
+
+Audit every existing module in the Grace Gospel Church App.
+
+Do not assume that a module is complete merely because its page, menu item or dashboard card exists.
+
+Verify that every module has its actual frontend, backend, database operations, authorization, validation, error handling and complete user workflows.
+
+Review all relevant areas, including:
+
+- Public website and all seven themes.
+- Theme customization and preview.
+- Membership management.
+- Authentication and Google Sign-In.
+- User profiles and RBAC.
+- Ministries and departments.
+- Events and programme management.
+- Pastoral timetables.
+- General church activity timetables.
+- Sermons, devotions and media.
+- YouTube and TikTok live integrations.
+- Gallery.
+- Community Hub and live chat.
+- Advertising and promotional banners.
+- Announcements and important notices.
+- Contact and inquiry management.
+- Email notifications and replies.
+- Help and Support Centre.
+- Privacy Policy and Terms of Use.
+- Documents and Certifications.
+- Accounting and Financial Management.
+- Online Store.
+- Coupons and scheduled expiry.
+- Pickup and Delivery Zones.
+- Currency configuration.
+- Appearance and Design Management.
+- Dynamic Floating Action Icons.
+- Weekly Church Programme.
+- Event and programme registrations.
+- Website subscribers.
+- Maintenance Mode and Coming Soon Mode.
+- Global Module Management.
+- Global System Activity Centre.
+- Printing and exporting.
+- Centralized church contact configuration.
+
+For every module, verify:
+
+1. Functional user interface.
+2. Working backend operations.
+3. Database persistence.
+4. Correct validation.
+5. Appropriate permissions.
+6. Loading, empty and error states.
+7. Notifications where required.
+8. Search, filtering and pagination where applicable.
+9. Responsive behaviour.
+10. Light and dark mode.
+11. Audit logging for important administrative actions.
+12. Automated and manual test coverage.
+
+Repair incomplete, broken or disconnected workflows.
+
+Do not create duplicate modules or disconnected replacement systems.
+
+---
+
+## 8. Full Application UI/UX Consistency
+
+Perform a complete visual and interaction audit across the entire application.
+
+### Light and dark modes
+
+Ensure consistent appearance across:
+
+- Public website.
+- Authentication pages.
+- Dashboard.
+- Sidebar.
+- Tables.
+- Forms.
+- Modals.
+- Dropdowns.
+- Charts.
+- Cards.
+- Notifications.
+- Theme editor.
+- Theme preview.
+- Giving pages.
+- Community Hub.
+- Store.
+- Printing interfaces.
+
+Prevent unreadable text, invisible borders, poor contrast and inconsistent component colours.
+
+Respect the user's selected theme preference unless a legitimate system-wide setting requires otherwise.
+
+### Responsive design
+
+Test and repair layouts for:
+
+- Small mobile.
+- Standard mobile.
+- Large mobile.
+- Tablet portrait.
+- Tablet landscape.
+- Laptop.
+- Desktop.
+- Large desktop.
+
+Ensure:
+
+- No horizontal overflow.
+- No clipped buttons or text.
+- No broken tables.
+- No inaccessible modal controls.
+- No overlapping floating icons.
+- No hidden essential actions.
+- Appropriate touch targets.
+- Consistent spacing and alignment.
+
+### Interaction feedback
+
+All important user actions must provide accurate feedback.
+
+Use consistent confirmation dialogs and notifications for:
+
+- Publishing a theme.
+- Changing global appearance settings.
+- Saving configurations.
+- Deleting records.
+- Updating important settings.
+- Approving or rejecting requests.
+- Completing financial actions.
+- Changing user permissions.
+- Logging out.
+
+Never display success before the backend confirms the operation.
+
+Protect unsaved changes when users navigate away from forms or editors.
+
+---
+
+## 9. Security, Performance and Reliability
+
+Perform an application-wide technical audit and implement necessary fixes.
+
+### Security
+
+Review and test:
+
+- Authentication and session management.
+- Backend RBAC.
+- SQL injection.
+- XSS.
+- CSRF.
+- IDOR.
+- Broken access control.
+- Rate limiting.
+- Input validation.
+- File upload security.
+- Secure file delivery.
+- Secrets and environment configuration.
+- API security.
+- Payment webhook verification.
+- Sensitive data exposure.
+- Logging and audit protection.
+- Dependency vulnerabilities.
+- Security headers and HTTPS configuration.
+
+Do not expose secrets, tokens, passwords or private records in frontend code, URLs or logs.
+
+### Performance
+
+Improve:
+
+- Initial page loading.
+- Route loading.
+- Database query performance.
+- API response times.
+- Image loading.
+- Asset optimization.
+- Lazy loading.
+- Component rendering.
+- Sidebar responsiveness.
+- Theme preview rendering.
+- Dashboard table performance.
+- Search and filtering.
+- Cache invalidation.
+
+Avoid unnecessary repeated API calls, duplicate event listeners, memory leaks and inefficient rendering.
+
+### Reliability
+
+Verify:
+
+- Database migrations.
+- Data integrity.
+- Error handling.
+- Transaction safety.
+- Background jobs.
+- Notifications.
+- Email retries where supported.
+- Backup procedures.
+- Restoration procedures.
+- Logging and monitoring.
+- Deployment configuration.
+
+Do not delete existing user data or replace production data with sample records.
+
+---
+
+## 10. Testing and Acceptance Requirements
+
+Run tests against the actual application.
+
+### Theme preview tests
+
+- Preview each available theme.
+- Switch between themes without publishing.
+- Switch desktop, tablet and mobile preview.
+- Test light and dark modes.
+- Navigate between preview pages.
+- Save and restore drafts.
+- Discard changes.
+- Activate a theme.
+- Verify the public site displays the selected published theme.
+- Verify failed activation preserves the previous theme.
+
+### Header and giving tests
+
+- Admin button is absent from desktop and tablet public headers.
+- Footer login works.
+- Mobile displays the logo without the adjacent text label.
+- Logo remains visible and correctly sized.
+- Give / Donate button appears beside Plan Your Sunday Visit on appropriate screen sizes.
+- Giving categories load correctly.
+- Contribution amounts and currency are validated.
+- Payment states are accurate.
+- Unauthorized donation-management actions are blocked.
+
+### Sidebar tests
+
+- Collapse and expand every category.
+- Collapse several categories independently.
+- Navigate between pages.
+- Refresh the dashboard.
+- Test persisted preferences.
+- Test active-route expansion.
+- Test desktop, tablet and mobile.
+- Test users with different roles.
+- Confirm unauthorized links and routes remain inaccessible.
+
+### Full regression tests
+
+Test all critical user journeys across the public website and dashboard.
+
+Verify that these enhancements do not break existing modules or integrations.
+
+Use automated tests where practical, together with real browser testing and API/database verification.
+
+---
+
+## 11. Final Production Readiness Assessment
+
+After implementation, produce an honest, evidence-based final report.
+
+Use the following statuses:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+Provide a score out of 100 using these categories:
+
+| Category | Weight |
+|---|---:|
+| Core functionality and module completeness | 15 |
+| Authentication and authorization | 12 |
+| Security and privacy | 15 |
+| Database integrity and reliability | 10 |
+| Accounting and financial accuracy | 8 |
+| Store and payment reliability | 8 |
+| UI/UX, responsiveness and accessibility | 7 |
+| Performance and scalability | 7 |
+| Testing and regression coverage | 8 |
+| Monitoring, backups and disaster recovery | 5 |
+| Deployment and operational readiness | 5 |
+| **Total** | **100** |
+
+A high score must never override a critical security, data integrity, authorization or payment blocker.
+
+### Final deliverables
+
+Provide:
+
+1. Summary of all changes implemented.
+2. Root causes of the Interactive Draft Preview failure.
+3. Theme preview and activation test results.
+4. Header and mobile logo verification.
+5. Giving CTA and contribution workflow verification.
+6. Sidebar bug root cause and fix.
+7. RBAC and authorization audit results.
+8. Module-by-module implementation status.
+9. Security findings and remediation.
+10. Performance findings and measurements.
+11. Responsive and light/dark mode test results.
+12. Automated and manual test results.
+13. Remaining external configuration requirements.
+14. Known limitations and unresolved issues.
+15. Production readiness score.
+16. Final release recommendation.
+
+Use one of these decisions:
+
+- **GO:** Critical workflows are implemented and verified, with no unresolved critical blockers.
+- **CONDITIONAL GO:** Deployment is possible only after clearly identified conditions are met.
+- **NO-GO:** Critical functionality, security, data integrity or operational blockers remain.
+
+Do not fabricate test results, claim unverified functionality is working, or describe the application as 100% secure.
+
+## FINAL ACCEPTANCE STANDARD
+
+The task is complete only when:
+
+- Interactive Draft Preview works reliably for all available themes.
+- Administrators can inspect a theme before activating it.
+- The public header is clean on desktop and tablet.
+- The mobile header displays the logo without its adjacent text label.
+- Footer login remains accessible.
+- Give / Donate is prominent beside Plan Your Sunday Visit.
+- Giving options are easy to access and use.
+- Dashboard sidebar categories collapse and remain collapsed reliably.
+- Users can access only the records, modules and actions authorized for them.
+- All existing modules have been audited for real end-to-end functionality.
+- Light and dark modes are consistent.
+- Desktop, tablet and mobile layouts work correctly.
+- Performance and security issues identified during the audit are addressed.
+- Critical user journeys pass testing.
+- No existing working functionality or important user data has been unnecessarily removed.
+
+**Implementation principle:** Fix the actual causes, not just the visible symptoms. Preserve the existing application architecture and data, make changes systematically, verify every important workflow and provide an honest production-readiness assessment.
+
+
+Nb: The most important requirement is that Interactive Draft Preview must render the actual unpublished theme without changing the live website. This should be treated as a critical acceptance test, not merely a visual enhancement.

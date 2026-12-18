@@ -1,0 +1,876 @@
+# GRACE GOSPEL CHURCH APP – FINAL ZERO-TRUST SECURITY, ROLE-BASED ACCESS CONTROL, DATA PROTECTION & PRODUCTION READINESS IMPLEMENTATION
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a complete, application-wide security audit, implementation, remediation and verification of the existing Grace Gospel Church App.
+
+The most important requirement is:
+
+**NO USER MUST EVER ACCESS, VIEW, CREATE, MODIFY, DELETE, APPROVE, DOWNLOAD, EXPORT OR MANAGE ANY FEATURE, PAGE, DATA, FILE, TRANSACTION OR SYSTEM RESOURCE UNLESS THAT USER HAS BEEN EXPLICITLY AUTHORIZED TO DO SO.**
+
+This requirement applies to every system user, including:
+- Visitors and unauthenticated users.
+- Newly registered users.
+- General registered users.
+- Church members.
+- Ministry and department members.
+- Ministry and department leaders.
+- Content contributors.
+- Moderators.
+- Support personnel.
+- Finance personnel.
+- Accountants and treasurers.
+- Store customers.
+- Store administrators.
+- System administrators.
+- Super administrators.
+
+Inspect the actual application architecture, database, frontend, backend, authentication system, APIs, routes, integrations and existing permissions before making changes.
+
+Do not rebuild the application unnecessarily. Preserve all working features, existing user accounts, records, transactions, documents, settings and integrations.
+
+Implement real security controls throughout the existing system. Do not deliver a security demonstration, mock implementation, frontend-only permission system or documentation-only solution.
+
+---
+
+## 2. IMPLEMENT A ZERO-TRUST ACCESS CONTROL ARCHITECTURE
+
+Adopt a zero-trust security approach.
+
+Never automatically trust a user because:
+- They have logged in.
+- They know a URL.
+- They have a valid session.
+- They can see a menu item.
+- They have access to another module.
+- They have previously accessed a resource.
+- They have modified browser storage.
+- They have manipulated an API request.
+- They have copied another user's resource ID.
+- They are accessing the system from an apparently trusted device or network.
+
+Every protected request must be authenticated and independently authorized by the backend.
+
+Apply the principle of least privilege: each user receives only the minimum permissions necessary to perform their assigned responsibilities.
+
+Use deny-by-default authorization:
+- All protected resources are denied unless an explicit permission allows access.
+- Unknown roles must not receive privileges.
+- Missing permissions must result in denial.
+- Invalid or expired sessions must not be accepted.
+- Permission checks must happen on the server.
+- Frontend permission checks are supplementary only.
+
+Do not use role names alone as a substitute for actual permission verification.
+
+---
+
+## 3. CENTRALIZED ROLE AND PERMISSION MANAGEMENT
+
+Audit the existing RBAC implementation and establish one consistent permission system across the entire application.
+
+Create or improve a centralized permission management system that allows authorized Super Administrators to configure roles and permissions.
+
+Support the following permission actions wherever relevant:
+
+- View.
+- List.
+- Search.
+- Read details.
+- Create.
+- Edit.
+- Update.
+- Delete.
+- Restore.
+- Archive.
+- Publish.
+- Unpublish.
+- Approve.
+- Reject.
+- Submit for approval.
+- Assign.
+- Manage.
+- Configure.
+- Import.
+- Export.
+- Print.
+- Download.
+- Upload.
+- Review.
+- Moderate.
+- Manage access.
+- Manage settings.
+
+Permissions must be granular enough to distinguish these actions.
+
+For example:
+- A user may view expenses but cannot create them.
+- An expense requester may submit expenses but cannot approve them.
+- A finance manager may approve expenses but cannot manage system-wide security settings.
+- A community moderator may moderate posts but cannot access financial records.
+- A store administrator may manage products and orders but cannot access church accounting unless separately authorized.
+- A member may access published resources but cannot publish sermons.
+- A ministry leader may manage assigned ministry records but cannot manage another ministry without authorization.
+
+### Required role configuration
+
+Use existing roles where possible and introduce additional roles only when necessary.
+
+Potential roles include:
+
+1. Super Administrator.
+2. System Administrator.
+3. Church Administrator.
+4. Content Administrator.
+5. Content Contributor.
+6. Community Moderator.
+7. Finance Administrator.
+8. Finance Manager.
+9. Accountant.
+10. Treasurer.
+11. Financial Auditor.
+12. Ministry Leader.
+13. Department Leader.
+14. Support Agent.
+15. Store Administrator.
+16. Registered Member.
+17. General Registered User.
+18. Public Visitor.
+
+These are suggested roles, not permission assumptions. Map them to the existing application's actual responsibilities.
+
+### Super Administrator protection
+
+The Super Administrator must have the ability to manage system-wide roles and permissions, but this privilege must be protected.
+
+Implement:
+- Strong authentication.
+- Mandatory MFA where supported.
+- Re-authentication for highly sensitive actions.
+- Secure role assignment.
+- Audit logs for every permission modification.
+- Protection against accidental removal of the last active Super Administrator.
+- Protection against unauthorized privilege escalation.
+- A secure recovery procedure.
+- No ability for ordinary administrators to promote themselves to Super Administrator.
+
+Never allow an ordinary user to modify their own role or permissions through profile updates, registration forms, API manipulation or database-facing endpoints.
+
+---
+
+## 4. SECURE EVERY ROUTE, PAGE AND API ENDPOINT
+
+Conduct a complete inventory of frontend routes, backend routes, API endpoints, server actions, controllers, background jobs and administrative operations.
+
+For every endpoint, document:
+- Authentication requirement.
+- Required permission.
+- Permitted roles.
+- Resource ownership requirements.
+- Ministry, department or financial scope.
+- Allowed operations.
+- Expected denial behavior.
+
+Protect every sensitive route and API.
+
+Examples:
+- `/admin`
+- `/dashboard`
+- `/accounting`
+- `/members`
+- `/ministries`
+- `/events`
+- `/sermons`
+- `/community`
+- `/advertising`
+- `/announcements`
+- `/documents`
+- `/certifications`
+- `/store`
+- `/orders`
+- `/reports`
+- `/settings`
+- `/users`
+- `/roles`
+- `/permissions`
+
+Adapt these examples to the actual application's routes.
+
+### Mandatory backend enforcement
+
+Every protected backend operation must verify:
+1. The user is authenticated.
+2. The session or token is valid.
+3. The account is active and not suspended or blocked.
+4. The required permission exists.
+5. The user has access to the specific requested resource.
+6. The resource belongs to the user's permitted scope.
+7. The requested action is allowed.
+8. Any required approval or workflow conditions are satisfied.
+
+Do not rely on frontend route guards alone.
+
+Do not rely on hidden buttons, disabled controls, hidden sidebar links or JavaScript conditions for security.
+
+A user who manually enters a protected URL must still be denied access.
+
+A user who calls the API directly using Postman, browser developer tools, cURL or another application must still be denied access.
+
+Return appropriate responses:
+- 401 for unauthenticated requests.
+- 403 for authenticated users without permission.
+- 404 where appropriate to avoid revealing the existence of restricted resources.
+- 400 or 422 for invalid requests.
+- 429 for rate-limited requests.
+
+Never expose stack traces, database errors, internal file paths, credentials or sensitive implementation details in production responses.
+
+---
+
+## 5. PREVENT PRIVILEGE ESCALATION AND IDOR ATTACKS
+
+Perform a dedicated audit for Broken Access Control, Insecure Direct Object References (IDOR) and privilege escalation.
+
+Test whether users can:
+- Change a user ID in a URL to access another account.
+- Replace a record ID in an API request.
+- Modify another member's profile.
+- View another user's private information.
+- Access another ministry's confidential records.
+- Modify another user's permissions.
+- Change their own role.
+- Approve their own restricted transactions.
+- Access another customer's order.
+- Download another user's purchased resources.
+- Access private church documents.
+- View restricted financial transactions.
+- Manipulate request payloads to change ownership.
+- Bypass approval workflows.
+- Access records belonging to another organization or scope.
+
+Enforce resource-level authorization on the backend.
+
+Never trust user IDs, owner IDs, ministry IDs, department IDs, account IDs, fund IDs or transaction IDs supplied by the browser without verifying authorization.
+
+Where applicable, retrieve resources using both the requested resource identifier and the user's permitted scope.
+
+Ensure that authorization is applied consistently to:
+- Individual records.
+- Collections.
+- Search results.
+- Pagination.
+- Reports.
+- Analytics.
+- Exports.
+- File downloads.
+- Background jobs.
+- Bulk operations.
+
+---
+
+## 6. MODULE-BY-MODULE ACCESS CONTROL
+
+Verify and enforce access permissions independently for every module.
+
+### A. Authentication and Membership
+- Users may only access their own account and permitted profile information.
+- Members cannot edit another member's records without explicit authorization.
+- Registration must never grant administrative privileges.
+- Account suspension and deactivation must take effect immediately.
+- Sensitive account changes require appropriate verification.
+- Private member information must not be publicly accessible.
+
+### B. Dashboard
+- Each dashboard must display only information the logged-in user is authorized to see.
+- Statistics must be calculated from authorized records.
+- Dashboard APIs must enforce the same permissions as the corresponding modules.
+- Do not expose financial or administrative statistics to ordinary users.
+
+### C. Ministries and Departments
+- Ministry leaders must only manage their assigned ministry or authorized departments.
+- Members must only access permitted ministry information.
+- Cross-ministry access must require explicit permission.
+- Ministry assignments must be validated by the backend.
+
+### D. Sermons, Devotions and Media
+- Public users may only access published public resources.
+- Registered-only resources require an authenticated account.
+- Restricted resources require the relevant permission.
+- Only authorized content managers may upload, edit, publish or delete content.
+- Draft and unpublished resources must never appear in public APIs.
+
+### E. Community and Discussions
+- Users may manage only their own posts and comments, subject to moderation rules.
+- Moderators may perform only their assigned moderation actions.
+- Users must not bypass moderation restrictions through direct API calls.
+- Private discussions must remain restricted to authorized participants.
+- Prevent unauthorized access to reports, moderation records and private messages where implemented.
+
+### F. Advertising, Banners and Announcements
+- Only authorized personnel may create, edit, schedule, approve or delete advertisements and announcements.
+- Public users must only see content approved for public display.
+- Expired or unpublished content must not be exposed through public endpoints.
+- Scheduling and expiry rules must be enforced server-side.
+
+### G. Documents and Certifications
+- Enforce separate permissions for viewing, uploading, editing, publishing, previewing, printing and downloading.
+- Private documents must not be accessible through direct URLs.
+- Protect document previews and original files.
+- Do not expose private file storage paths.
+- Only explicitly public documents may be accessed without authentication.
+- Verify access on every download and preview request.
+
+### H. Accounting and Financial Management
+Treat the accounting module as highly sensitive.
+
+- Financial access must require explicit financial permissions.
+- Ordinary members must not access private accounting data.
+- Ministry finance officers must only access their assigned scope.
+- Finance users must not automatically receive Super Administrator privileges.
+- Enforce separation of duties for transaction creation, approval and payment where required.
+- Restrict bank details, donor information, financial reports, account balances and attachments.
+- Protect financial exports and print endpoints.
+- Verify access to every transaction, receipt, account, fund and financial attachment.
+- Prevent unauthorized changes to finalized financial records.
+- Maintain immutable or tamper-evident audit history.
+
+### I. Church Store
+- Customers may only access their own orders and account information.
+- Customers may only access digital products they are entitled to receive.
+- Free signed-in resources must still require authentication.
+- Store administrators must not automatically receive access to church financial administration.
+- Protect order status, payment confirmation, refunds, inventory and customer information.
+- Verify payment status on the backend before granting paid digital downloads.
+- Never trust a frontend success message as proof of payment.
+
+### J. Weekly Church Programme
+- Public users may only view programmes intended for public display.
+- Only authorized users may create, modify, cancel or publish programmes.
+- Emergency programme controls must be permission-protected.
+- Internal notes and unpublished programmes must remain private.
+- Printing and exports must enforce the same visibility rules.
+
+### K. Help and Support
+- Users may access their own support tickets.
+- Support agents may only access tickets within their assigned responsibilities.
+- Users must not view another person's private ticket or attachments.
+- Administrative support actions must be audited.
+
+### L. System Settings, Users and Permissions
+- Only specifically authorized administrators may access sensitive settings.
+- Only authorized personnel may create users, suspend accounts, assign roles or manage permissions.
+- Protect email, SMS, payment, storage and integration configurations.
+- Never expose secret configuration values through frontend APIs.
+
+---
+
+## 7. AUTHENTICATION AND SESSION SECURITY
+
+Review and harden the complete authentication lifecycle.
+
+Implement where appropriate:
+- Strong password hashing using a modern password-hashing algorithm such as Argon2id or appropriately configured bcrypt.
+- Secure login validation.
+- Password strength and compromised-password protections where supported.
+- Login rate limiting.
+- Protection against brute-force attacks.
+- Secure password reset using expiring, single-use tokens.
+- Email verification where required.
+- Multi-factor authentication for privileged accounts.
+- Secure logout.
+- Session revocation.
+- Account lockout or progressive throttling with safe recovery.
+- Login notification for suspicious activity where supported.
+
+### Session and token security
+
+For cookie-based sessions:
+- Use HttpOnly cookies.
+- Use Secure cookies in production.
+- Set an appropriate SameSite policy.
+- Apply CSRF protection to state-changing requests where applicable.
+- Regenerate session identifiers after login and privilege changes.
+- Set appropriate idle and absolute session expiration.
+- Revoke sessions after password resets, account suspension or relevant security changes.
+
+For token-based authentication:
+- Validate signature, issuer, audience, expiry and other required claims.
+- Use short-lived access tokens where appropriate.
+- Implement secure refresh-token rotation and revocation.
+- Never store sensitive long-lived credentials in localStorage.
+- Never trust role or permission claims indefinitely when permissions can change.
+
+Do not mix incompatible authentication strategies without a clear security design.
+
+---
+
+## 8. DEVICE AND BROWSER SECURITY
+
+Ensure the application is securely usable from:
+- Windows computers.
+- macOS computers.
+- Linux computers.
+- Android phones and tablets.
+- iPhones and iPads.
+- Modern Chrome.
+- Firefox.
+- Safari.
+- Microsoft Edge.
+- Other supported modern browsers.
+
+Security must not depend on the device, browser, screen size or user agent.
+
+Implement:
+- HTTPS across the entire application.
+- HSTS after verifying HTTPS deployment.
+- Secure cookie configuration.
+- Content Security Policy.
+- Appropriate security headers.
+- Protection against clickjacking.
+- MIME-type sniffing protection.
+- Referrer policy.
+- Secure cross-origin resource sharing configuration.
+- Input validation and output encoding.
+- Safe error handling.
+- Protection against malicious scripts and injected content.
+
+Never grant permissions based on device type, browser, user agent or frontend application state.
+
+Test mobile and desktop layouts to ensure that responsive changes do not expose administrative controls, confidential information or restricted actions.
+
+Do not expose sensitive information in:
+- Browser storage.
+- Page source.
+- JavaScript bundles.
+- Public configuration files.
+- Client-side logs.
+- Error messages.
+- URLs and query strings.
+- Browser-visible API responses.
+
+---
+
+## 9. FILE UPLOADS, PREVIEWS AND DOWNLOADS
+
+Secure every file-handling feature across the application.
+
+Support the application's required file types only.
+
+Implement:
+- Server-side file type validation.
+- MIME validation and file-signature verification.
+- File size limits.
+- Safe file naming.
+- Randomized storage names.
+- Path traversal prevention.
+- File upload authorization.
+- Malware scanning where supported.
+- Safe storage permissions.
+- Protection against executable uploads.
+- Secure file preview.
+- Secure file download.
+- Access-controlled deletion and replacement.
+
+Store private files outside publicly accessible directories or use private object storage.
+
+Every file access must independently verify:
+- User authentication where required.
+- Document visibility.
+- Resource ownership or assignment.
+- Download or preview permission.
+- Current entitlement.
+- File availability and status.
+
+Do not assume that an unguessable URL is sufficient protection.
+
+Prevent users from accessing restricted files by copying, modifying or sharing direct file URLs.
+
+---
+
+## 10. DATABASE AND DATA PROTECTION
+
+Audit database access and ensure all operations follow secure backend authorization.
+
+Implement:
+- Parameterized queries or safe ORM operations.
+- Least-privilege database credentials.
+- Secure connection configuration.
+- Foreign-key constraints where applicable.
+- Proper transactions.
+- Data validation.
+- Safe migrations.
+- Unique constraints where required.
+- Protection against mass assignment.
+- Protection against unsafe dynamic queries.
+- Secure backups.
+- Restore testing.
+
+Never expose database credentials or internal connection details to the frontend.
+
+Prevent unauthorized changes to:
+- User roles.
+- Permissions.
+- Financial records.
+- Payment records.
+- Audit logs.
+- Church settings.
+- Document access rules.
+- Membership records.
+
+Protect sensitive personal information and apply appropriate retention and deletion policies.
+
+Ensure logs do not contain passwords, access tokens, payment secrets or unnecessary personal data.
+
+---
+
+## 11. API, INTEGRATION AND PAYMENT SECURITY
+
+Audit all third-party integrations and external services.
+
+Secure:
+- Payment gateways.
+- Email services.
+- SMS providers.
+- Media integrations.
+- File storage.
+- Authentication providers.
+- Webhooks.
+- External APIs.
+
+For payment webhooks:
+- Verify signatures.
+- Validate event authenticity.
+- Prevent replay attacks where supported.
+- Make processing idempotent.
+- Verify transaction references and amounts.
+- Never grant a paid entitlement based solely on frontend confirmation.
+
+Protect all integration credentials using server-side environment variables or a suitable secrets manager.
+
+Never hardcode API keys, passwords, SMTP credentials, private tokens or payment secrets in source code.
+
+Audit CORS and allow only the necessary trusted origins.
+
+---
+
+## 12. AUDIT LOGGING AND SECURITY MONITORING
+
+Create or strengthen centralized security audit logging.
+
+Record important security events, including:
+- Successful and failed logins.
+- Logout.
+- Password resets.
+- Account suspension and reactivation.
+- Role assignment.
+- Permission changes.
+- Privilege escalation attempts.
+- Unauthorized access attempts.
+- Financial approvals.
+- Financial changes.
+- Document access.
+- Sensitive downloads.
+- Store payment status changes.
+- Administrative configuration changes.
+- Bulk imports and exports.
+- Security-related account changes.
+
+Each relevant event should capture:
+- Actor.
+- Action.
+- Target resource.
+- Timestamp.
+- Result.
+- Relevant reason or context.
+- Request or correlation identifier.
+- IP address and user-agent where justified by policy.
+
+Protect audit records against unauthorized modification and deletion.
+
+Restrict access to audit logs.
+
+Do not log secrets, passwords, session tokens or unnecessary sensitive content.
+
+Provide administrators with security monitoring and suspicious activity reporting.
+
+---
+
+## 13. FRONTEND SECURITY AND USER EXPERIENCE
+
+Make the interface reflect the user's actual backend permissions.
+
+- Hide navigation items the user cannot access.
+- Hide unauthorized dashboard widgets.
+- Hide restricted action buttons.
+- Disable actions when appropriate.
+- Display clear access-denied messages.
+- Redirect unauthorized users safely.
+- Do not reveal confidential data while rendering loading states.
+- Do not temporarily display restricted information before permission checks complete.
+- Ensure unauthorized actions never execute even if a user manipulates the interface.
+
+Keep the user experience professional across desktop, tablet and mobile.
+
+Never treat hiding an element as the actual security control. The backend remains authoritative.
+
+---
+
+## 14. SECURITY TESTING – MANDATORY ATTACK SIMULATION
+
+Create and execute a comprehensive authorization test matrix.
+
+Test every important role against every protected module and action.
+
+At minimum, test the following scenarios:
+
+1. Public visitor attempts to open the admin dashboard.
+2. Public visitor calls an administrative API directly.
+3. Registered user attempts to open accounting.
+4. Ordinary member attempts to access another member's private profile.
+5. Member attempts to modify their role.
+6. Ministry leader attempts to access another ministry.
+7. Finance officer attempts to access an unassigned financial account.
+8. Expense requester attempts to approve their own restricted expense.
+9. Store customer attempts to access another customer's order.
+10. Customer attempts to download a digital product they have not purchased.
+11. Customer attempts to access another user's purchased resource.
+12. User attempts to access an unpublished sermon.
+13. User attempts to access a private document using a direct URL.
+14. User attempts to download a restricted financial attachment.
+15. Moderator attempts to access system settings.
+16. Content contributor attempts to publish without permission.
+17. Suspended user attempts to reuse an existing session.
+18. Logged-out user attempts to reuse a protected API request.
+19. User modifies an ID in a URL or request body.
+20. User manipulates browser storage to grant themselves privileges.
+21. User sends forged role or permission fields through an API request.
+22. User attempts unauthorized bulk export.
+23. User attempts unauthorized printing of confidential records.
+24. User attempts to bypass payment verification.
+25. User attempts to reuse an expired or revoked session.
+26. User attempts to exploit a missing permission check on a background operation.
+27. User attempts to access data through search or analytics endpoints.
+28. User attempts to bypass restrictions using pagination or filters.
+29. User attempts to change the owner or scope of a record.
+30. User attempts to delete or modify audit history.
+
+For every test, verify the backend response and confirm that no protected data or unauthorized state change is returned.
+
+### Required automated testing
+
+Implement appropriate:
+- Unit tests for permission functions.
+- Integration tests for protected APIs.
+- Role-versus-permission tests.
+- Resource ownership tests.
+- Cross-ministry and cross-department isolation tests.
+- Financial authorization tests.
+- File access tests.
+- Authentication and session tests.
+- Payment and webhook security tests.
+- End-to-end tests for critical user journeys.
+- Regression tests.
+
+Use a dedicated test environment and test accounts. Do not perform destructive security tests against production data.
+
+Run appropriate security scanning tools, dependency vulnerability checks, static analysis and dynamic testing.
+
+Where feasible, perform independent penetration testing before production launch.
+
+---
+
+## 15. PROTECT AGAINST COMMON WEB APPLICATION ATTACKS
+
+Audit and mitigate applicable OWASP Top 10 risks and related vulnerabilities, including:
+
+- Broken Access Control.
+- Cryptographic Failures.
+- Injection.
+- Insecure Design.
+- Security Misconfiguration.
+- Vulnerable and Outdated Components.
+- Authentication Failures.
+- Software and Data Integrity Failures.
+- Security Logging and Monitoring Failures.
+- Server-Side Request Forgery.
+- Cross-Site Scripting (XSS).
+- Cross-Site Request Forgery (CSRF).
+- SQL Injection.
+- Path Traversal.
+- IDOR.
+- Session Fixation.
+- Open Redirects.
+- Clickjacking.
+- Brute-force attacks.
+- Mass Assignment.
+- Unrestricted File Uploads.
+- API abuse.
+- Sensitive Information Exposure.
+- Race Conditions in sensitive transactions.
+
+Do not claim that an application is secure merely because it has HTTPS or a login page.
+
+---
+
+## 16. PRODUCTION DEPLOYMENT SECURITY
+
+Before production deployment:
+
+- Remove development-only endpoints and test credentials.
+- Disable verbose production error messages.
+- Secure environment variables.
+- Configure production HTTPS.
+- Validate trusted origins.
+- Secure cookies.
+- Apply security headers.
+- Configure appropriate rate limits.
+- Review database permissions.
+- Secure storage.
+- Verify backup configuration.
+- Test restoration.
+- Configure production logging.
+- Review third-party dependencies.
+- Remove unused packages and exposed secrets.
+- Verify webhook configuration.
+- Confirm that no sensitive data is included in frontend bundles.
+- Review deployment permissions.
+- Establish a rollback procedure.
+- Verify that security settings survive application restarts and deployments.
+
+Run a final production configuration audit.
+
+---
+
+## 17. DEVICE-INDEPENDENT ACCEPTANCE TESTING
+
+Test actual application workflows on supported devices and browsers.
+
+Verify that:
+- Authentication works correctly.
+- Session security works consistently.
+- Restricted routes remain protected.
+- Unauthorized users cannot access hidden features.
+- Permission changes take effect correctly.
+- File previews and downloads remain protected.
+- Forms validate securely.
+- No sensitive information leaks through responsive layouts.
+- Mobile navigation does not bypass access restrictions.
+- Administrative functions remain protected on tablets and phones.
+- No device-specific frontend bug creates an unauthorized access path.
+
+Security decisions must always be enforced by the backend regardless of device.
+
+---
+
+## 18. MANDATORY SECURITY ACCEPTANCE CRITERIA
+
+The application must not be declared production-ready until the following conditions are verified:
+
+- Every protected route has an explicit authorization policy.
+- Every protected API endpoint enforces backend authorization.
+- Every sensitive record has resource-level access checks.
+- Every role has documented permissions.
+- Permissions follow least privilege.
+- Unknown roles are denied.
+- Privilege escalation paths are closed.
+- IDOR tests pass.
+- Cross-user access tests pass.
+- Cross-ministry and cross-department isolation tests pass.
+- Financial access restrictions pass.
+- Store ownership and entitlement restrictions pass.
+- Private documents and files are protected.
+- Unauthorized exports and downloads are blocked.
+- Authentication and session security tests pass.
+- Critical OWASP vulnerabilities are resolved.
+- Security audit logging works.
+- No exposed production secrets remain.
+- Database and backup security are verified.
+- Desktop and mobile security tests pass.
+- No critical or high-severity unresolved vulnerability remains without a formally accepted mitigation and documented risk owner.
+
+A frontend-only permission system is an automatic failure.
+
+An API endpoint without appropriate authorization is an automatic failure.
+
+A private file accessible through an unrestricted direct URL is an automatic failure.
+
+An ordinary user able to modify their own privileges is an automatic failure.
+
+A financial record accessible outside its authorized scope is an automatic failure.
+
+---
+
+## 19. REQUIRED FINAL SECURITY REPORT
+
+After implementing and testing all changes, produce a detailed report containing:
+
+### A. Security architecture
+- Existing authentication architecture.
+- Implemented RBAC design.
+- Role and permission matrix.
+- Backend authorization strategy.
+- Resource ownership and scope enforcement.
+- Session and token security.
+
+### B. Security audit results
+- Total routes inspected.
+- Total API endpoints inspected.
+- Total protected operations inspected.
+- Total roles tested.
+- Total authorization scenarios executed.
+- Vulnerabilities identified.
+- Vulnerabilities fixed.
+- Remaining vulnerabilities.
+- Security scan results.
+
+### C. Test results
+
+Classify every test as:
+
+- PASS – Executed successfully with evidence.
+- FAIL – A vulnerability or defect remains.
+- PARTIAL – Implemented but not fully verified.
+- BLOCKED – Could not be executed, with the reason.
+- NOT APPLICABLE – Not relevant to the actual architecture.
+
+Include evidence and affected modules.
+
+### D. Production security decision
+
+Provide one of these decisions:
+
+- **GO:** All mandatory security acceptance criteria have passed, and no unresolved critical or high-risk blocker remains.
+- **CONDITIONAL GO:** Only documented, formally accepted non-critical risks remain, with mitigation, ownership and deadlines.
+- **NO-GO:** Any critical security weakness, unauthorized access path, privilege escalation vulnerability, sensitive data exposure or failed mandatory test remains.
+
+Do not declare GO based on appearance, code changes alone or successful login tests.
+
+---
+
+## 20. FINAL EXECUTION INSTRUCTIONS
+
+Execute this work in phases:
+
+**Phase 1 – Discovery:** Inspect the entire application and produce a route, API, role, permission and data-access inventory.
+
+**Phase 2 – Security architecture:** Design and implement centralized authentication, RBAC, resource ownership and scope enforcement.
+
+**Phase 3 – Remediation:** Fix vulnerabilities throughout all modules, APIs, file handling, integrations and database operations.
+
+**Phase 4 – Verification:** Execute automated and manual security tests, including direct API access and simulated unauthorized attacks.
+
+**Phase 5 – Production hardening:** Secure deployment configuration, HTTPS, secrets, headers, sessions, storage, logging and backups.
+
+**Phase 6 – Final sign-off:** Produce the security report, outstanding-risk register and GO/CONDITIONAL GO/NO-GO decision.
+
+Do not stop after producing an audit report. Implement and fix every issue that can safely be resolved within the project.
+
+Do not introduce unnecessary breaking changes or delete existing application data.
+
+Do not weaken security to make a feature appear functional.
+
+Do not silently bypass authorization because a feature is difficult to implement.
+
+Do not fabricate test results, scan results, security certifications or compliance claims.
+
+**FINAL NON-NEGOTIABLE REQUIREMENT: Every user must access only the features, records, files, transactions and operations they are explicitly authorized to access. No unauthorized access must be possible through the interface, direct URLs, APIs, browser manipulation, mobile devices, desktop devices, exports, downloads, integrations or background processes. The complete Grace Gospel Church App must undergo evidence-based security verification before it is approved for production use.**

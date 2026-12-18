@@ -1,0 +1,569 @@
+# GRACE GOSPEL CHURCH APP – ADVANCED COUPON MANAGEMENT, SCHEDULED ACTIVATION & AUTOMATIC EXPIRY SYSTEM
+
+## 1. PRIMARY OBJECTIVE
+
+Enhance the existing **Online Store → Coupons** functionality into a professional, fully automated coupon management system.
+
+The administrator must be able to create discount coupons, configure their validity period, schedule their activation for a future date and time, and define exactly when they should expire and become invalid.
+
+The system must automatically:
+
+- Activate coupons when their scheduled start date and time arrive.
+- Keep coupons valid throughout their configured validity period.
+- Automatically expire coupons when their expiry date and time are reached.
+- Reject expired coupons during checkout.
+- Reject coupons that have not yet reached their activation time.
+- Prevent disabled, exhausted or otherwise invalid coupons from being redeemed.
+- Update coupon statuses without requiring an administrator to log in or manually change their status.
+
+**IMPORTANT: Coupon validity must be enforced by the backend during every redemption and checkout operation. Do not rely exclusively on frontend timers, browser JavaScript or manually updated status fields.**
+
+Inspect the existing Online Store, coupon database, checkout, cart, order management, payment processing and notification architecture before implementation. Extend existing functionality without breaking existing orders, products, payments or coupon records.
+
+---
+
+## 2. COUPON CREATION AND CONFIGURATION
+
+Enhance the existing Dashboard → Online Store → Coupons → Create Coupon interface.
+
+Provide a professional coupon creation form with the following fields:
+
+### A. Basic Coupon Information
+
+- Coupon Name.
+- Coupon Code.
+- Description.
+- Discount Type.
+- Discount Value.
+- Minimum Order Amount.
+- Maximum Discount Amount, where applicable.
+- Applicable Products.
+- Applicable Product Categories.
+- Excluded Products.
+- Eligible Customer Groups.
+- Individual Usage Limit.
+- Global Usage Limit.
+- Usage Limit Per Customer.
+- Free Shipping, where supported.
+
+Support:
+- Percentage discounts.
+- Fixed-amount discounts.
+- Free shipping discounts, if applicable.
+
+Generate unique coupon codes automatically when requested, while allowing administrators to create custom codes.
+
+Coupon codes must be normalized consistently, such as trimming spaces and applying case-insensitive matching.
+
+### B. Coupon Start Date and Activation
+
+Add a clearly labelled section:
+
+**Coupon Activation Schedule**
+
+Provide:
+- Activation Mode:
+  - Activate Immediately.
+  - Schedule for Later.
+- Start Date.
+- Start Time.
+- Timezone.
+
+If Activate Immediately is selected, the coupon becomes eligible for use as soon as it is successfully saved and all other validity conditions are satisfied.
+
+If Schedule for Later is selected:
+- Allow the administrator to select a future activation date.
+- Allow the administrator to select an activation time.
+- Save the schedule in the database.
+- Automatically activate the coupon at the configured date and time.
+- Display its status as SCHEDULED until activation.
+
+A scheduled coupon must not be usable before its activation time, even if a customer knows the coupon code.
+
+### C. Coupon Expiry Configuration
+
+Add a dedicated section:
+
+**Coupon Expiry & Validity**
+
+Provide:
+- Expiry Mode:
+  - Never Expires, where permitted by policy.
+  - Set Expiry Date.
+- Expiry Date.
+- Expiry Time.
+- Timezone.
+
+When an expiry date is configured:
+- The coupon must become invalid automatically at the exact configured expiry time.
+- The expiry time must be enforced by the backend.
+- Customers must not be able to redeem the coupon after expiry.
+- The administrator must not need to manually disable or delete the coupon.
+
+Use a clearly defined validity interval:
+
+`Start Date/Time ≤ Current Time < Expiry Date/Time`
+
+At the exact expiry instant, the coupon is invalid.
+
+For example:
+
+Start: 20 December 2026, 8:00 AM.
+
+Expiry: 31 December 2026, 11:59 PM.
+
+The coupon is valid during that period, subject to all other coupon restrictions, and becomes invalid immediately after the configured expiry instant.
+
+If the coupon has no expiry date, apply the configured Never Expires policy.
+
+Validate that the expiry date and time occur after the activation date and time.
+
+---
+
+## 3. AUTOMATIC COUPON STATUS MANAGEMENT
+
+Implement a reliable coupon lifecycle.
+
+Use the following statuses:
+
+| Status | Meaning |
+|---|---|
+| DRAFT | Coupon created but not published or activated |
+| SCHEDULED | Waiting for its activation date and time |
+| ACTIVE | Currently within its validity period and enabled |
+| EXPIRED | Expiry date and time have passed |
+| DISABLED | Administrator manually disabled it |
+| EXHAUSTED | Usage limit has been reached |
+| CANCELLED | Coupon schedule or publication has been cancelled |
+
+Status determination must account for:
+- Administrator enabled/disabled state.
+- Publication state.
+- Activation schedule.
+- Expiry schedule.
+- Usage limits.
+- Applicable redemption restrictions.
+
+A coupon must not display ACTIVE if it has already expired or exhausted its usage limit.
+
+An administrator must be able to see the correct current status from the coupon management page.
+
+### Automatic lifecycle transitions
+
+Implement these transitions:
+
+- DRAFT → SCHEDULED.
+- DRAFT → ACTIVE, when immediate activation is selected.
+- SCHEDULED → ACTIVE, when its start time arrives.
+- ACTIVE → EXPIRED, when its expiry time arrives.
+- ACTIVE → EXHAUSTED, when its redemption limit is reached.
+- ACTIVE/SCHEDULED → DISABLED, when manually disabled.
+- SCHEDULED → CANCELLED, when its schedule is cancelled.
+
+Do not automatically reactivate a coupon that an administrator manually disabled.
+
+If a scheduled activation fails, record the failure and provide an administrative alert.
+
+---
+
+## 4. AUTOMATED SCHEDULER AND BACKEND ENFORCEMENT
+
+Implement a reliable server-side scheduling mechanism using the application's existing background job, scheduler or task-processing architecture.
+
+The scheduler must:
+- Check coupons awaiting activation.
+- Activate eligible scheduled coupons.
+- Identify coupons that have expired.
+- Update lifecycle statuses.
+- Record status transitions.
+- Generate relevant notifications.
+- Handle missed execution periods after application downtime.
+- Resume processing after server restarts.
+- Avoid processing the same transition repeatedly.
+
+Use database transactions and safe concurrency controls.
+
+If multiple application instances are running, prevent duplicate scheduler execution using an appropriate locking or idempotency mechanism.
+
+**Critical requirement:** Even if the scheduler is temporarily unavailable, coupon validation during checkout must independently determine whether a coupon is valid using the current authoritative server time.
+
+This ensures that an expired coupon cannot remain redeemable simply because a background task has not yet updated its displayed status.
+
+Store timestamps consistently in UTC and display them using the configured timezone, defaulting to Africa/Kampala.
+
+Do not depend on the customer's device clock.
+
+---
+
+## 5. CUSTOMER-SIDE COUPON APPLICATION
+
+Enhance the shopping cart and checkout experience.
+
+When a customer enters a coupon code, validate it against the backend.
+
+Handle the following situations with clear messages:
+
+**Valid coupon:**
+"Coupon applied successfully! Your discount has been added."
+
+**Scheduled but not active:**
+"This coupon is not active yet. It will become available on [activation date and time]."
+
+**Expired coupon:**
+"Sorry, this coupon has expired and can no longer be used."
+
+**Disabled coupon:**
+"This coupon is currently unavailable."
+
+**Usage limit reached:**
+"Sorry, this coupon has reached its maximum redemption limit."
+
+**Minimum order not reached:**
+"Add [remaining amount] more to your cart to qualify for this coupon."
+
+**Product not eligible:**
+"This coupon is not applicable to the products currently in your cart."
+
+**Invalid code:**
+"Invalid coupon code. Please check the code and try again."
+
+Ensure customers receive clear feedback without exposing internal system information.
+
+When a coupon is removed or becomes invalid:
+- Recalculate the cart total.
+- Remove the discount correctly.
+- Update taxes and shipping calculations where applicable.
+- Update the checkout summary.
+- Prevent stale discounts from being submitted.
+
+---
+
+## 6. CHECKOUT AND ORDER VALIDATION
+
+Coupon validity must be checked again on the backend when the customer submits checkout.
+
+Never trust a previously validated frontend coupon or a discount amount sent by the browser.
+
+Revalidate:
+- Coupon status.
+- Start date and time.
+- Expiry date and time.
+- Administrator enabled state.
+- Product eligibility.
+- Customer eligibility.
+- Minimum order amount.
+- Maximum discount.
+- Usage limits.
+- Existing redemption records.
+
+Calculate the final discount on the backend.
+
+Use a database transaction to coordinate coupon redemption and order creation so concurrent customers cannot exceed a global usage limit.
+
+Record successful coupon redemption against the correct customer and order.
+
+Do not consume a coupon redemption if order creation or the required checkout transaction fails.
+
+For payment-pending orders, define a consistent redemption policy that prevents overselling coupon usage while avoiding permanent reservation of coupons for abandoned orders.
+
+---
+
+## 7. COUPON USAGE LIMITS AND REDEMPTION HISTORY
+
+Provide accurate tracking of:
+
+- Total permitted redemptions.
+- Total successful redemptions.
+- Remaining available redemptions.
+- Redemptions per customer.
+- Coupon discount amount.
+- Associated order.
+- Customer account.
+- Redemption date and time.
+- Redemption status.
+
+Do not count failed or abandoned checkout attempts as completed redemptions.
+
+Use atomic database operations to enforce usage limits.
+
+Provide a detailed coupon usage history for authorized administrators.
+
+---
+
+## 8. ADMINISTRATOR COUPON MANAGEMENT DASHBOARD
+
+Enhance the Coupons page with useful statistics:
+
+- Total Coupons.
+- Active Coupons.
+- Scheduled Coupons.
+- Expired Coupons.
+- Disabled Coupons.
+- Exhausted Coupons.
+- Total Successful Redemptions.
+- Total Discount Given.
+
+Provide a searchable and filterable coupon table.
+
+Suggested columns:
+
+| Column | Description |
+|---|---|
+| Coupon Code | Unique coupon code |
+| Discount | Discount type and value |
+| Start Date | Scheduled activation |
+| Expiry Date | Expiration date and time |
+| Status | Current lifecycle status |
+| Usage | Used / Allowed |
+| Created By | Administrator |
+| Actions | View, Edit, Disable, Duplicate |
+
+Provide filters for:
+- Status.
+- Activation date.
+- Expiry date.
+- Discount type.
+- Coupon code.
+- Creation date.
+
+Allow administrators to:
+- Create coupons.
+- Edit permitted coupon details.
+- View coupon details.
+- Duplicate coupons.
+- Disable active coupons.
+- Cancel scheduled coupons.
+- View redemption history.
+- View upcoming activations.
+- View recently expired coupons.
+
+Prevent editing a coupon in a way that invalidates existing completed orders or corrupts its redemption history.
+
+---
+
+## 9. AUTOMATIC ADMINISTRATOR NOTIFICATIONS
+
+Generate appropriate in-app notifications for important coupon lifecycle events.
+
+Examples:
+
+- Coupon scheduled successfully.
+- Coupon automatically activated.
+- Coupon approaching expiry.
+- Coupon automatically expired.
+- Coupon usage limit reached.
+- Scheduled activation failed.
+- Coupon manually disabled.
+
+Allow administrators to configure advance expiry reminders, for example:
+- 7 days before expiry.
+- 3 days before expiry.
+- 24 hours before expiry.
+
+Make reminders configurable and avoid duplicate notifications.
+
+Where useful, allow customers to see the coupon's expiry date and time on the storefront or promotional banner.
+
+Do not promise that a coupon is valid beyond its actual configured expiry.
+
+---
+
+## 10. GLOBAL SYSTEM ACTIVITY CENTRE INTEGRATION
+
+Integrate coupon administrative actions with the existing Global System Activity Centre.
+
+Record:
+- Coupon created.
+- Coupon edited.
+- Coupon scheduled.
+- Coupon automatically activated.
+- Coupon manually activated.
+- Coupon automatically expired.
+- Coupon disabled.
+- Coupon cancelled.
+- Coupon usage limit reached.
+- Coupon configuration changed.
+- Scheduled activation failed.
+
+For each event, record:
+- Administrator or system process responsible.
+- Coupon ID and code, with appropriate access controls.
+- Previous status.
+- New status.
+- Previous schedule.
+- New schedule.
+- Reason, where provided.
+- Timestamp.
+- Execution result.
+- Relevant order or redemption reference, where appropriate.
+
+Clearly distinguish administrator actions from automated scheduler actions.
+
+Protect activity records against unauthorized modification or deletion.
+
+---
+
+## 11. DATABASE AND TECHNICAL IMPLEMENTATION
+
+Inspect the existing coupon schema and extend it safely.
+
+Ensure the database can represent:
+
+- Coupon ID.
+- Coupon code.
+- Description.
+- Discount type.
+- Discount value.
+- Minimum order value.
+- Maximum discount.
+- Start timestamp.
+- Expiry timestamp.
+- Timezone or timezone configuration reference.
+- Publication state.
+- Administrator enabled state.
+- Usage limits.
+- Usage counters or reliable redemption-derived totals.
+- Applicable products and categories.
+- Customer restrictions.
+- Created by.
+- Updated by.
+- Created timestamp.
+- Updated timestamp.
+
+Use the existing database conventions and migration system.
+
+Add appropriate indexes for coupon code, status, activation time and expiry time.
+
+Use UTC timestamps for reliable comparisons.
+
+Preserve all existing coupons and historical order records.
+
+Never delete coupon redemption history when a coupon is edited, disabled or expired.
+
+---
+
+## 12. SECURITY AND PERMISSIONS
+
+Enforce coupon management permissions on the backend.
+
+Suggested permissions:
+
+- `store.coupons.view`
+- `store.coupons.create`
+- `store.coupons.edit`
+- `store.coupons.schedule`
+- `store.coupons.activate`
+- `store.coupons.disable`
+- `store.coupons.cancel`
+- `store.coupons.view_redemptions`
+- `store.coupons.view_reports`
+
+Only authorized administrators may create or modify coupons.
+
+Customers may only apply coupons through the approved cart and checkout process.
+
+Protect against:
+- Coupon code manipulation.
+- Repeated redemption abuse.
+- Usage limit race conditions.
+- Discount amount tampering.
+- Expiry bypass.
+- Unauthorized coupon modification.
+- Direct API redemption bypass.
+- Duplicate redemption.
+- Concurrent checkout conflicts.
+
+---
+
+## 13. USER INTERFACE AND RESPONSIVENESS
+
+Maintain the existing Grace Gospel Church application design.
+
+The coupon creation and editing interfaces must be:
+- Modern and professional.
+- Responsive on desktop, tablet and mobile.
+- Easy to understand.
+- Clearly grouped into basic information, discount configuration, activation schedule, expiry and usage restrictions.
+
+Provide:
+- Date pickers.
+- Time pickers.
+- Timezone display.
+- Live coupon preview.
+- Clear status indicators.
+- Confirmation dialogs.
+- Loading states.
+- Success and error notifications.
+- Unsaved changes warnings.
+
+Ensure the coupon table does not overflow or clip on mobile.
+
+Display dates in a human-readable format and clearly identify the timezone.
+
+---
+
+## 14. MANDATORY TESTING
+
+Test the complete coupon lifecycle.
+
+At minimum, verify:
+
+1. An immediately activated coupon becomes usable after saving.
+2. A future scheduled coupon cannot be used early.
+3. A scheduled coupon activates automatically at the configured time.
+4. An active coupon remains valid before expiry.
+5. A coupon becomes invalid at the exact expiry instant.
+6. An expired coupon is rejected even if its displayed status has not yet updated.
+7. Disabled coupons cannot be redeemed.
+8. Exhausted coupons cannot be redeemed.
+9. Minimum order restrictions work.
+10. Product restrictions work.
+11. Customer-specific restrictions work.
+12. Per-customer usage limits work.
+13. Global usage limits work under concurrent checkout.
+14. Failed payments follow the defined redemption policy.
+15. Successful orders record coupon redemption correctly.
+16. Server restarts do not lose scheduled coupons.
+17. Missed scheduler executions are recovered safely.
+18. Duplicate activation and expiry events are prevented.
+19. Timezone and daylight-saving differences are handled correctly.
+20. Administrator notifications are generated appropriately.
+21. Activity Centre records automatic and manual actions.
+22. Unauthorized users cannot modify coupon schedules.
+23. Existing orders and historical coupon records remain intact.
+24. Cart totals and checkout amounts are recalculated correctly.
+25. Desktop and mobile interfaces work correctly.
+
+Include automated unit, integration and end-to-end tests for date boundaries, lifecycle transitions, checkout validation and concurrent redemption.
+
+---
+
+## 15. FINAL ACCEPTANCE CRITERIA
+
+The enhancement is complete only when:
+
+- Administrators can configure coupon start dates and times.
+- Administrators can configure coupon expiry dates and times.
+- Coupons can be activated immediately or scheduled.
+- Scheduled coupons activate automatically.
+- Expired coupons become invalid automatically.
+- Coupon validity is enforced independently of scheduler execution.
+- Customers cannot bypass expiry restrictions at checkout.
+- Coupon usage limits are enforced safely.
+- Redemption history is accurate.
+- Administrator notifications work.
+- The Global System Activity Centre records lifecycle events.
+- Existing coupon and order data are preserved.
+- All automated tests pass.
+
+## FINAL DIRECTIVE
+
+Transform the existing Online Store coupon feature into a reliable, automated coupon scheduling and expiry management system.
+
+Administrators must be able to create a coupon today, schedule it to become active on a future date and time, and configure exactly when it should expire.
+
+The system must handle activation and expiry automatically, without requiring manual administrator intervention.
+
+**A coupon must never be redeemable before its activation time, after its expiry time, after being disabled, or when its usage restrictions have been exhausted.**
+
+Implement this across the actual backend, database, scheduler, cart, checkout, order processing, notifications and administration dashboard. Preserve existing functionality and provide evidence-based testing results.

@@ -1,0 +1,897 @@
+# MASTER IMPLEMENTATION PROMPT: INTERNAL CHURCH TIMETABLES, PASTORAL MINISTRY SCHEDULING & GENERAL CHURCH ACTIVITIES MANAGEMENT
+
+Act as a senior full-stack software engineer, systems architect, UI/UX designer and quality assurance engineer. Implement two complete, production-grade, database-driven timetable management systems within the existing Grace Gospel Church App.
+
+The purpose is to professionally organize pastoral ministry, pulpit activities, preaching assignments and general church management responsibilities so that every assigned person knows **what they are expected to do, when they are expected to do it, where it will happen, and what preparation is required**.
+
+These are strictly **internal church management features**. They must never appear on the public website or be accessible to anonymous visitors.
+
+Before implementation, inspect the existing application architecture, authentication, database, user accounts, roles, permissions, notification system, printing/export functionality, UI components and dashboard navigation. Reuse existing infrastructure and conventions. Do not rebuild working systems unnecessarily or introduce duplicate modules.
+
+---
+
+# 1. CREATE TWO DISTINCT TIMETABLE MODULES
+
+Add a professionally organized section in the admin dashboard, preferably under:
+
+**Dashboard → Church Management → Timetables & Assignments**
+
+Create two independent modules:
+
+### A. Pastoral Ministry & Pulpit Timetable
+
+This module manages:
+- Preaching assignments.
+- Sunday service preaching schedules.
+- Midweek service preaching.
+- Prayer meetings and prayer sessions.
+- Worship and praise ministry assignments where applicable.
+- Bible study and teaching sessions.
+- Special church services.
+- Conferences, crusades, retreats and revival meetings.
+- Guest minister and visiting preacher assignments.
+- Pastoral duties and other pulpit-related responsibilities.
+- Urgent or emergency ministry assignments.
+
+The objective is to ensure ministers and other assigned participants receive their schedules early enough to prepare spiritually and practically.
+
+### B. General Church Activities & Responsibilities Timetable
+
+This module manages non-pulpit church administration and operational activities, including:
+- Church administration duties.
+- Departmental and ministry assignments.
+- Ushering and hospitality schedules.
+- Protocol and reception responsibilities.
+- Cleaning and compound maintenance.
+- Media, sound and technical support.
+- Transport and logistics.
+- Welfare and visitation activities.
+- Meetings and planning sessions.
+- Follow-up activities.
+- Equipment preparation and maintenance.
+- Event preparation and coordination.
+- Other daily, weekly, monthly or urgent church activities.
+
+Each timetable must have its own dashboard, records, filters, permissions, notification rules and reporting while sharing common scheduling infrastructure where appropriate.
+
+---
+
+# 2. FLEXIBLE SCHEDULING: DAILY, WEEKLY, MONTHLY AND URGENT
+
+Both modules must support four scheduling types:
+
+1. **Daily:** Activities scheduled for specific days or repeated daily.
+2. **Weekly:** Activities scheduled on selected weekdays, including recurring Sunday, Monday, Tuesday and other weekly assignments.
+3. **Monthly:** Activities scheduled on specific dates or recurring patterns, such as the first Saturday of every month.
+4. **Urgent / Emergency:** Immediate or short-notice assignments requiring prompt notification.
+
+Allow administrators to create:
+- One-time assignments.
+- Recurring assignments.
+- Multiple assignments on the same day.
+- Multiple people assigned to one activity.
+- Different activities for different departments.
+- Activities with different start and end times.
+- Assignments spanning multiple days where applicable.
+- Assignments with preparation deadlines.
+
+Recurring activities must generate future occurrences reliably without unnecessarily creating duplicate records.
+
+Each occurrence should be independently manageable. An administrator must be able to modify one occurrence without unintentionally changing the entire recurring series, or apply changes to the entire series when explicitly selected.
+
+Support:
+- Start date and time.
+- End date and time.
+- Activity duration.
+- Venue or location.
+- Department or ministry.
+- Assignment category.
+- Priority level.
+- Recurrence pattern.
+- Preparation deadline.
+- Internal instructions.
+- Required materials or equipment.
+- Responsible administrator.
+- Assigned participants.
+
+Use UTC for stored timestamps and display dates and times in the church's configured timezone, defaulting to Africa/Kampala.
+
+---
+
+# 3. PASTORAL MINISTRY & PULPIT TIMETABLE: DETAILED FEATURES
+
+Create a professional timetable interface designed specifically for managing preaching and ministry responsibilities.
+
+### Assignment information
+
+Each pastoral assignment should support:
+
+- Assignment title.
+- Service or ministry event.
+- Date.
+- Expected reporting time.
+- Actual ministry or preaching time.
+- Expected completion time.
+- Preacher or minister.
+- Other participating ministers.
+- Service leader or coordinator.
+- Venue.
+- Sermon or teaching topic.
+- Scripture reference.
+- Theme or service objective.
+- Preparation instructions.
+- Special requirements.
+- Supporting documents or attachments, if needed.
+- Assignment status.
+- Administrator's internal notes.
+
+Allow an administrator to assign a minister using an existing registered user account. Also support manually recorded guest ministers who do not have an account, where authorized.
+
+When selecting a registered minister, retrieve their existing account details securely. Do not create duplicate user accounts.
+
+### Ministry order and pulpit sequence
+
+Support a clear order of service or ministry sequence.
+
+For example:
+
+- Opening prayer.
+- Praise and worship.
+- Scripture reading.
+- Announcements.
+- Special presentation.
+- Main preaching.
+- Altar call and ministry.
+- Closing prayer.
+
+Allow authorized administrators to reorder activities using an appropriate drag-and-drop interface or accessible ordering controls.
+
+Each participant must clearly see:
+- Their assigned activity.
+- Their expected reporting time.
+- Their expected ministry time.
+- Their position in the programme.
+- Their preparation requirements.
+- Other relevant instructions.
+
+Do not confuse the overall service start time with the individual minister's expected time to minister.
+
+### Preparation support
+
+Include an optional preparation checklist for each assignment, such as:
+- Review the assigned scripture.
+- Prepare the message.
+- Confirm availability.
+- Review service instructions.
+- Prepare required materials.
+- Contact the service coordinator where necessary.
+
+Allow administrators to configure preparation reminders in advance.
+
+---
+
+# 4. GENERAL CHURCH ACTIVITIES & RESPONSIBILITIES TIMETABLE
+
+Create a separate scheduling interface for managing general church operations and assigned responsibilities.
+
+Every activity must have:
+
+- Activity title.
+- Detailed description.
+- Department or ministry.
+- Activity category.
+- Scheduled date.
+- Start and end time.
+- Venue or location.
+- Assigned responsible person.
+- Additional team members.
+- Task coordinator or supervisor.
+- Priority.
+- Required preparation.
+- Required equipment or resources.
+- Expected deliverable or outcome.
+- Completion deadline.
+- Internal instructions.
+- Supporting attachments where applicable.
+
+### Responsibility assignment
+
+Allow authorized administrators to assign:
+- One person.
+- Multiple people.
+- An entire department or ministry.
+- A responsible team leader with additional team members.
+
+For team assignments, clearly distinguish the main person responsible from supporting participants.
+
+Each person must understand exactly what they are responsible for. Avoid vague assignments such as "handle arrangements" without a description of the expected work.
+
+Where appropriate, support subtasks with separate responsible persons, deadlines and completion statuses.
+
+---
+
+# 5. AUTOMATIC IN-APP NOTIFICATIONS AND PREPARATION REMINDERS
+
+Integrate both timetable modules with the existing application notification system.
+
+Whenever a registered user is assigned an activity, notify them automatically through their authenticated account.
+
+Notifications must include:
+- Activity or assignment title.
+- Timetable category.
+- Date and time.
+- Expected reporting or completion time.
+- Venue.
+- Assignment description.
+- Preparation instructions.
+- Response deadline, where configured.
+- Link to view the complete assignment.
+
+### Configurable reminder schedule
+
+Allow administrators to configure advance reminders, including:
+
+- Immediately when assigned.
+- 7 days before.
+- 3 days before.
+- 2 days before.
+- 24 hours before.
+- 12 hours before.
+- 6 hours before.
+- 1 hour before.
+- Custom reminder intervals.
+
+Administrators should be able to select multiple reminder intervals for the same activity.
+
+For example, a preacher assigned for Sunday can receive:
+- An initial notification when assigned.
+- A preparation reminder several days before.
+- A reminder one day before.
+- A final reminder on the service day.
+
+Do not send reminders after the activity has been cancelled, completed or reassigned.
+
+Urgent assignments should trigger immediate notifications and use an appropriate urgent priority indicator.
+
+Prevent duplicate notifications when background jobs retry or when recurring events are generated.
+
+If a notification cannot be delivered, record the delivery failure and retry according to the existing notification infrastructure.
+
+Never allow a failed notification to silently disappear without an appropriate system record.
+
+---
+
+# 6. AVAILABILITY RESPONSE AND AUTOMATIC CONFIRMATION RULE
+
+This is a critical feature.
+
+Every registered user assigned to an activity must have a clear way to respond to their assignment.
+
+Provide the following response options:
+
+- **Available / Confirmed:** I will be available.
+- **Unavailable:** I cannot attend or perform this assignment.
+- **Request Change:** I need the administrator to review or change this assignment.
+- **Need Clarification:** I need more information before proceeding.
+
+Allow an optional comment explaining the response.
+
+### Default response behaviour
+
+Implement the following rule:
+
+**If the assigned user does not respond before the configured response deadline, their assignment is treated as accepted and ready by default.**
+
+This means:
+- The system initially displays the response as Awaiting Response.
+- Administrators can configure the response deadline.
+- If the user does not respond before the deadline, automatically record the response as Accepted by Default / No Objection.
+- Notify the relevant administrator that the response deadline passed without an objection.
+- Keep a clear record that the user did not actively confirm.
+- Do not misrepresent an automatic default as an explicit confirmation.
+
+Allow administrators to configure whether this default behaviour is enabled for a particular timetable or assignment.
+
+For urgent assignments, allow a shorter response deadline.
+
+If a user responds before the deadline, the actual response must take precedence over the automatic default.
+
+### Response visibility
+
+When a participant responds:
+- Immediately update their response in the timetable.
+- Notify the responsible timetable administrator.
+- Notify the relevant assigned participants on that same timetable where appropriate.
+- Make the response visible to authorized timetable participants.
+- Include the response comment only where it is intended to be shared.
+- Record the response date and time.
+
+For example, if one preacher reports that they are unavailable, the timetable administrator and other relevant participants should receive an update that the assignment needs review.
+
+Do not disclose unrelated personal information or private comments to all participants.
+
+### Response changes
+
+Allow users to update their response while the assignment remains open and within the configured response rules.
+
+If someone changes from Available to Unavailable, immediately notify the relevant administrator and trigger the reassignment workflow.
+
+If an administrator changes an assignment after receiving a response, notify affected participants and require a new response where the change materially affects their responsibilities, date, time or location.
+
+---
+
+# 7. ADMINISTRATOR AMENDMENTS AND REASSIGNMENT WORKFLOW
+
+Administrators must be able to manage assignments professionally after creation.
+
+Support:
+- Edit assignment details.
+- Change the scheduled date.
+- Change the scheduled time.
+- Change the venue.
+- Change the assigned minister or responsible person.
+- Add or remove participants.
+- Change the order of ministry activities.
+- Update preparation instructions.
+- Extend or shorten an activity.
+- Reschedule an occurrence.
+- Cancel an occurrence.
+- Replace an unavailable participant.
+- Amend a recurring series.
+- Add an urgent replacement assignment.
+
+Before saving significant changes, show a confirmation dialog identifying:
+- What is changing.
+- The previous assignment details.
+- The new assignment details.
+- Which users will be affected.
+- Whether new responses will be required.
+
+After a successful amendment:
+1. Persist the change in the database.
+2. Record the change in the audit trail.
+3. Notify affected participants.
+4. Clearly highlight the updated information.
+5. Preserve the previous assignment information in the history.
+
+Do not silently overwrite historical assignment details.
+
+If a participant is replaced, notify both the removed and newly assigned participants as appropriate.
+
+---
+
+# 8. COMPLETION AND ACTIVITY ACCOUNTABILITY
+
+An assignment must not simply disappear after its scheduled date.
+
+Provide a proper completion workflow for both modules.
+
+### Completion statuses
+
+Support relevant statuses such as:
+
+- Scheduled.
+- Awaiting Response.
+- Confirmed.
+- Accepted by Default.
+- In Progress.
+- Completed.
+- Partially Completed.
+- Not Completed.
+- Postponed.
+- Cancelled.
+- Requires Follow-up.
+
+### Completion confirmation
+
+Allow the assigned responsible person or authorized coordinator to submit a completion update.
+
+The completion form should support:
+- Completion status.
+- Actual completion date and time.
+- Work performed.
+- Outcome or result.
+- Outstanding issues.
+- Reason for incomplete work.
+- Follow-up required.
+- Optional supporting attachments.
+- Optional remarks.
+
+For pastoral ministry assignments, completion confirmation can include:
+- Whether the assigned minister served.
+- Whether the preaching or ministry activity took place.
+- Whether the programme was completed as scheduled.
+- Relevant remarks for the authorized pastoral administrator.
+
+For general church activities, include:
+- Whether the assigned responsibility was completed.
+- What was accomplished.
+- What remains outstanding.
+- Any issues requiring attention.
+
+### Verification
+
+Where appropriate, require the responsible administrator or supervisor to verify completion.
+
+A participant submitting a task as completed should not automatically mean that every assignment has been officially verified.
+
+Provide:
+- Completion submitted.
+- Awaiting verification.
+- Verified completed.
+- Returned for clarification.
+- Not completed.
+
+Notify the responsible administrator when completion is submitted and notify the assigned participant when the completion is verified or returned.
+
+Keep a permanent record of completion and verification history according to the church's retention policy.
+
+---
+
+# 9. INTERNAL USER EXPERIENCE: MY TIMETABLE
+
+Add a dedicated section to the authenticated user dashboard:
+
+**My Timetable & Assignments**
+
+Each user should see only the activities and assignments they are authorized to access.
+
+Display:
+- My upcoming assignments.
+- Today's activities.
+- This week's timetable.
+- This month's timetable.
+- Urgent assignments.
+- Pending responses.
+- Confirmed assignments.
+- Accepted-by-default assignments.
+- Tasks in progress.
+- Outstanding tasks.
+- Completed activities.
+- Rescheduled or cancelled assignments.
+
+Provide an individual assignment detail page with:
+- Complete assignment information.
+- Date and time.
+- Venue.
+- Preparation requirements.
+- Assigned team members where permitted.
+- Response controls.
+- Relevant notifications.
+- Completion submission controls where permitted.
+- Assignment history where authorized.
+
+Allow users to switch between:
+- List view.
+- Calendar view.
+- Daily view.
+- Weekly view.
+- Monthly view.
+
+Provide search, filters and date navigation.
+
+Users must not be able to view private assignments, comments, personal information or administrative notes belonging to unrelated users.
+
+---
+
+# 10. ADMIN DASHBOARD AND MANAGEMENT REPORTS
+
+Each timetable module must have its own management overview.
+
+### Pastoral timetable dashboard
+
+Show:
+- Total upcoming preaching assignments.
+- Today's ministry activities.
+- This week's preaching schedule.
+- This month's ministry schedule.
+- Ministers assigned.
+- Awaiting responses.
+- Unavailable ministers.
+- Assignments requiring reassignment.
+- Urgent ministry assignments.
+- Completed ministry activities.
+- Cancelled or postponed assignments.
+
+### General activities dashboard
+
+Show:
+- Total upcoming activities.
+- Activities today.
+- Activities this week.
+- Activities this month.
+- Departmental assignments.
+- Assigned personnel.
+- Awaiting responses.
+- Unavailable participants.
+- Outstanding responsibilities.
+- Activities in progress.
+- Completed activities.
+- Activities awaiting verification.
+- Overdue activities.
+
+All dashboard statistics must come from actual database records.
+
+Provide filters for:
+- Date range.
+- Department or ministry.
+- Activity type.
+- Assigned person.
+- Responsible coordinator.
+- Status.
+- Priority.
+- Scheduling frequency.
+
+Provide detailed assignment reports and individual responsibility reports.
+
+---
+
+# 11. PRINTING, PRINT PREVIEW AND BUILDER STUDIO PREVIEW
+
+Printing is a major requirement. Both timetables must be professionally printable and must render correctly in the application's normal environment and Builder Studio Preview.
+
+### Printing features
+
+Provide:
+- Print today's timetable.
+- Print daily schedules.
+- Print weekly schedules.
+- Print monthly schedules.
+- Print urgent assignments.
+- Print a specific minister's timetable.
+- Print a department's activities.
+- Print an individual user's assignments.
+- Print all activities within a selected date range.
+- Print completed and outstanding activity reports.
+- Print the order of service or pulpit programme.
+
+### Professional print layout
+
+Every printed timetable should include, where configured:
+- Grace Gospel Church name and logo.
+- Report title.
+- Timetable type.
+- Selected date range.
+- Department or ministry.
+- Generation date.
+- Relevant schedule details.
+- Page numbers.
+- Professional header and footer.
+
+Use clear tables with columns appropriate to each report.
+
+For a pastoral timetable, suitable columns include:
+
+| Date | Service / Activity | Minister | Ministry Time | Venue | Topic / Scripture | Status |
+
+For general activities, suitable columns include:
+
+| Date | Activity | Department | Responsible Person | Time | Venue | Status |
+
+Adapt columns intelligently for other report types.
+
+### Print quality requirements
+
+- A4 portrait and landscape support.
+- Appropriate margins.
+- Readable typography.
+- Professional church branding.
+- Adequate table cell padding.
+- Proper alignment and wrapping.
+- Repeated table headers on subsequent pages.
+- Avoid splitting important assignment rows across pages where possible.
+- Handle long descriptions without clipping.
+- Handle large timetables across multiple pages.
+- Avoid overlapping headers, footers, tables and page numbers.
+- Hide navigation, buttons, filters and other unnecessary interface elements in print output.
+
+### Builder Studio Preview compatibility
+
+Test the actual timetable interface and its print functionality inside Builder Studio Preview, not only in the normal development browser.
+
+Ensure:
+- Timetable pages render correctly in the preview environment.
+- Preview data does not falsely suggest that database persistence has been implemented.
+- Print actions work from the preview environment where printing is supported.
+- Print CSS is loaded correctly.
+- Preview layouts do not clip tables, modals or calendar views.
+- Desktop and mobile layouts remain usable.
+- If the preview environment restricts printing or browser capabilities, document the exact limitation and verify the same functionality in the supported runtime.
+
+Provide an on-screen **Print Preview** before printing, so administrators can inspect the selected timetable and page layout.
+
+Support PDF, Excel and CSV exports where the existing application supports them. Exports must respect the same authorization and data-scope rules as on-screen records.
+
+---
+
+# 12. INTERNAL ACCESS, SECURITY AND RBAC
+
+These timetable modules are internal-only.
+
+Enforce backend authorization for every operation. Hiding a menu item in the frontend is not sufficient.
+
+Create or adapt granular permissions following the existing permission conventions.
+
+Suggested permissions:
+
+**Pastoral timetable**
+- `timetable.pastoral.view`
+- `timetable.pastoral.create`
+- `timetable.pastoral.update`
+- `timetable.pastoral.cancel`
+- `timetable.pastoral.assign`
+- `timetable.pastoral.reassign`
+- `timetable.pastoral.manage_responses`
+- `timetable.pastoral.verify_completion`
+- `timetable.pastoral.print`
+- `timetable.pastoral.export`
+- `timetable.pastoral.manage_settings`
+
+**General activities**
+- `timetable.activities.view`
+- `timetable.activities.create`
+- `timetable.activities.update`
+- `timetable.activities.cancel`
+- `timetable.activities.assign`
+- `timetable.activities.reassign`
+- `timetable.activities.manage_responses`
+- `timetable.activities.verify_completion`
+- `timetable.activities.print`
+- `timetable.activities.export`
+- `timetable.activities.manage_settings`
+
+**Personal assignments**
+- `timetable.my_assignments.view`
+- `timetable.my_assignments.respond`
+- `timetable.my_assignments.submit_completion`
+
+Adapt these permissions to the application's existing RBAC structure rather than introducing a conflicting authorization system.
+
+Examples of access:
+- A pastor may view their own ministry timetable and respond to their assignments.
+- A ministry leader may manage activities within their authorized ministry or department.
+- A timetable administrator may manage the schedules they are assigned to administer.
+- A general member must not automatically access internal administrative timetables.
+- A super administrator may access all timetables only according to the existing authorization model.
+
+All list, detail, search, calendar, print, export, attachment and API requests must enforce permissions and resource-level access.
+
+Never expose internal timetables through public website routes or public APIs.
+
+---
+
+# 13. DATABASE DESIGN AND DATA INTEGRITY
+
+Implement persistent database storage using the existing database architecture.
+
+Design appropriate entities or tables for:
+- Timetable types.
+- Activities and assignments.
+- Recurrence rules.
+- Individual scheduled occurrences.
+- Assigned participants.
+- Participant responses.
+- Response comments.
+- Notification schedules and delivery records.
+- Preparation checklists.
+- Completion submissions.
+- Completion verification.
+- Assignment amendments.
+- Assignment history.
+- Supporting attachments.
+- Timetable configuration.
+
+Use appropriate:
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Transactions.
+- Referential integrity.
+- Database migrations.
+- Timestamp handling.
+
+Prevent duplicate recurring occurrences, duplicate participant assignments and duplicate notifications.
+
+Use soft cancellation or archival where appropriate rather than deleting important historical records.
+
+Historical assignments must remain accurate even when a user's profile, role or department changes later.
+
+Ensure assignment amendments, response history and completion records remain traceable.
+
+---
+
+# 14. NOTIFICATION AND ACTIVITY AUDIT INTEGRATION
+
+Integrate with the existing notification system and Global System Activity Centre.
+
+Record important events, including:
+- Assignment created.
+- User assigned.
+- Assignment amended.
+- Participant response received.
+- Response deadline passed.
+- Assignment accepted by default.
+- Participant unavailable.
+- Reassignment performed.
+- Urgent activity created.
+- Reminder sent or failed.
+- Assignment cancelled.
+- Completion submitted.
+- Completion verified.
+- Completion returned for clarification.
+
+Audit records should capture:
+- Actor.
+- Action.
+- Timetable and assignment reference.
+- Previous and new values where applicable.
+- Timestamp.
+- Outcome.
+- Relevant reason.
+- Request or correlation reference where available.
+
+Do not place confidential sermon notes, private pastoral discussions or sensitive personal comments in general system activity logs.
+
+Only authorized administrators should access detailed audit records.
+
+---
+
+# 15. UI/UX AND RESPONSIVE DESIGN
+
+Follow the existing Grace Gospel Church design system.
+
+Build a clean, professional, modern and easy-to-use interface.
+
+Requirements:
+- Responsive desktop, tablet and mobile layouts.
+- Clear daily, weekly and monthly navigation.
+- Searchable assignment lists.
+- Readable calendar layouts.
+- Easy assignment creation and editing.
+- Accessible response buttons.
+- Clear status labels.
+- Priority indicators for urgent activities.
+- Confirmation dialogs for important changes.
+- Loading skeletons.
+- Empty states.
+- Error handling.
+- Success and failure notifications.
+- Proper form validation.
+- No clipped modals or overflowing tables.
+- Accessible keyboard navigation and focus states.
+- Support the existing light and dark themes.
+
+Use sensible status colours consistently, with text labels so status is never communicated by colour alone.
+
+Avoid overcrowded dashboards and excessively long forms. Organize assignment forms into logical sections.
+
+---
+
+# 16. AUTOMATION, SCHEDULER AND RELIABILITY
+
+Use the existing background-job or scheduler infrastructure where available.
+
+Implement reliable server-side automation for:
+- Generating recurring occurrences.
+- Sending advance reminders.
+- Applying the automatic acceptance default after response deadlines.
+- Identifying overdue activities.
+- Sending completion reminders.
+- Identifying assignments awaiting verification.
+
+Automation must not depend on an administrator keeping a browser open.
+
+Ensure scheduled jobs are:
+- Idempotent.
+- Safe to retry.
+- Protected against duplicate execution.
+- Logged.
+- Recoverable after temporary downtime.
+- Compatible with multiple application instances.
+
+The database and server must remain authoritative for scheduling and status transitions.
+
+---
+
+# 17. REQUIRED TESTING AND ACCEPTANCE CRITERIA
+
+Do not consider the feature complete until the following have been tested.
+
+**Scheduling**
+- Create daily, weekly, monthly and urgent assignments.
+- Create recurring assignments.
+- Edit one occurrence without changing the entire series.
+- Modify an entire recurring series intentionally.
+- Prevent duplicate occurrences.
+- Handle timezones and date boundaries correctly.
+
+**Notifications and responses**
+- Notify all assigned registered users.
+- Send configurable advance reminders.
+- Prevent duplicate notifications.
+- Record Available, Unavailable, Request Change and Need Clarification.
+- Apply Accepted by Default only after the configured response deadline.
+- Preserve the distinction between explicit confirmation and automatic acceptance.
+- Notify relevant administrators and participants after responses.
+- Cancel or update reminders when assignments change.
+
+**Administration**
+- Amend assignments.
+- Reassign unavailable participants.
+- Notify affected users.
+- Preserve assignment history.
+- Enforce permissions on all actions.
+
+**Completion**
+- Submit completion reports.
+- Return reports for clarification.
+- Verify completion.
+- Track overdue and incomplete activities.
+- Preserve completion history.
+
+**Printing and preview**
+- Print daily, weekly and monthly schedules.
+- Print individual user timetables.
+- Print pastoral and general activity reports.
+- Verify page breaks and repeated headers.
+- Verify PDF and other supported exports.
+- Test actual Builder Studio Preview rendering and print behaviour.
+
+**Security**
+- Test unauthorized users accessing internal pages.
+- Test direct API access without permission.
+- Test access to another user's private assignments.
+- Test unauthorized printing and exporting.
+- Test attachment access.
+- Test role and permission changes.
+- Test resource-level authorization.
+
+**Regression**
+- Ensure existing authentication, dashboard, notification, RBAC, printing, church management and other application modules continue working.
+
+---
+
+# 18. FINAL IMPLEMENTATION REPORT
+
+After implementing and testing the features, provide an honest report containing:
+
+1. Existing architecture and modules reused.
+2. New dashboard navigation and pages created.
+3. Database entities and migrations implemented.
+4. Scheduling and recurrence functionality implemented.
+5. Notification and reminder functionality implemented.
+6. Availability response and automatic acceptance behaviour implemented.
+7. Administrator amendment and reassignment workflows implemented.
+8. Completion and verification workflows implemented.
+9. RBAC permissions implemented and tested.
+10. Printing, PDF/export and Builder Studio Preview results.
+11. Automated and manual test results.
+12. Any external dependencies or configuration still required.
+13. Any limitations or unresolved issues.
+
+Use these result labels:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+Do not mark a feature PASS merely because its UI exists. Verify its backend behaviour, persistence, authorization and relevant tests.
+
+## FINAL ACCEPTANCE STANDARD
+
+Both timetable modules must function as real internal church management systems, not static calendars or demonstration interfaces.
+
+Every assignment must have a clear responsible person, scheduled time, relevant instructions, appropriate notification, availability response mechanism, amendment history and completion outcome.
+
+Registered participants must receive timely in-app notifications and be able to respond. Administrators must be able to react to availability issues, amend assignments and notify everyone affected.
+
+The automatic acceptance rule must remain transparent: no response by the deadline means accepted by default, not an explicitly submitted confirmation.
+
+The finished system must be secure, responsive, database-driven, easy to administer, easy for church members and ministers to understand, and professionally printable from both the normal application and supported Builder Studio Preview environment.
+
+Preserve all existing working functionality and do not claim production readiness without test evidence.
+
+NB: Important design recommendation: Keep the two timetables separate but connect them to one shared scheduling and notification engine. This avoids duplication while allowing pastoral administrators and general church administrators to manage their respective responsibilities independently.

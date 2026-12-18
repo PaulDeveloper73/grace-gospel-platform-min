@@ -1,0 +1,361 @@
+# GRACE GOSPEL CHURCH APP – PICKUP & DELIVERY ZONES MANAGEMENT, QUICK EDITING & RECORD UPDATES ENHANCEMENT
+
+## 1. PRIMARY OBJECTIVE
+
+Enhance the existing **Online Store → Pickup & Delivery Zones** functionality to provide a complete, professional and user-friendly zone management system.
+
+The system must allow authenticated and appropriately authorized administrators to easily update existing pickup and delivery zone records after they have been created.
+
+**IMPORTANT: Creating a zone must not be the only available operation. Authorized users must be able to revisit any existing zone, edit its details, update delivery charges, change availability, modify coverage areas and save changes quickly without deleting and recreating the zone.**
+
+Inspect the existing application architecture, authentication, RBAC, database, store checkout and delivery configuration before implementing changes.
+
+Preserve all existing zone records, customer orders and delivery information.
+
+## 2. ADD COMPLETE EDIT AND UPDATE FUNCTIONALITY
+
+Enhance the existing Pickup & Delivery Zones management page.
+
+For every existing zone, provide an Actions column with:
+
+- View Details.
+- Edit Zone.
+- Enable/Disable.
+- Duplicate Zone, where appropriate.
+- Delete Zone, subject to safe deletion rules.
+
+The **Edit Zone** action must open a professional, pre-populated editing form containing the existing saved information.
+
+The administrator must be able to update the record without having to enter all the original information again.
+
+After editing, provide:
+- Save Changes.
+- Cancel.
+- Reset Changes, where appropriate.
+
+On successful saving:
+- Persist changes to the database.
+- Refresh the displayed record.
+- Show a clear success notification.
+- Record the administrator responsible.
+- Update the last-modified timestamp.
+
+Do not use mock or frontend-only editing.
+
+## 3. ZONE INFORMATION THAT MUST BE EDITABLE
+
+Allow authorized administrators to update the following fields, according to the existing zone structure:
+
+### A. Basic Zone Information
+- Zone Name.
+- Zone Code or Identifier.
+- Description.
+- Zone Type.
+- Coverage Area.
+- Country.
+- Region.
+- District.
+- City or Municipality.
+- Parish or Subcounty.
+- Specific Locations or Neighborhoods.
+
+### B. Delivery Configuration
+- Delivery Fee.
+- Free Delivery Eligibility.
+- Minimum Order Amount.
+- Maximum Order Amount, if supported.
+- Estimated Delivery Time.
+- Delivery Instructions.
+- Delivery Availability.
+- Delivery Service Type.
+
+### C. Pickup Configuration
+- Pickup Availability.
+- Pickup Location.
+- Pickup Instructions.
+- Pickup Contact Information.
+- Pickup Operating Hours.
+- Pickup Schedule.
+- Collection Requirements.
+
+### D. Status and Availability
+- Active.
+- Inactive.
+- Temporarily Suspended.
+- Scheduled Availability, if supported.
+
+Ensure the administrator can change the status without deleting the zone.
+
+## 4. FAST AND EASY EDITING EXPERIENCE
+
+Make editing convenient and efficient.
+
+Implement:
+- An easily visible Edit button or icon.
+- A clear action menu on each zone record.
+- Pre-filled forms.
+- Logical field grouping.
+- Inline editing for safe, simple fields where appropriate.
+- A dedicated edit dialog or page for complex changes.
+- Immediate validation feedback.
+- Clear saving indicators.
+- Success and error messages.
+
+For desktop users, use a well-organized table with an Actions column.
+
+For mobile users, display each zone in a responsive card with accessible Edit and Status controls.
+
+Avoid forcing administrators to navigate through several pages to make simple changes.
+
+Do not use inline editing for fields that require complex validation or have significant checkout implications.
+
+## 5. SEARCH, FILTERING AND ZONE MANAGEMENT
+
+Enhance the zone listing with:
+
+- Search by zone name.
+- Search by location.
+- Search by zone code.
+- Filter by active/inactive status.
+- Filter by zone type.
+- Filter by country or region.
+- Sort by name.
+- Sort by delivery fee.
+- Sort by last updated.
+- Pagination for large datasets.
+
+Display useful information in the listing:
+
+| Field | Description |
+|---|---|
+| Zone Name | Registered zone |
+| Coverage | Locations served |
+| Delivery Fee | Current charge |
+| Pickup | Available or unavailable |
+| Delivery | Available or unavailable |
+| Status | Active or inactive |
+| Last Updated | Most recent modification |
+| Actions | View, Edit, Disable or Delete |
+
+## 6. UPDATE VALIDATION AND DATA INTEGRITY
+
+Validate every update on both the frontend and backend.
+
+Examples:
+- Zone name must not be blank.
+- Zone code must be unique where required.
+- Delivery fee must be a valid non-negative monetary amount.
+- Coverage details must be valid.
+- Required pickup information must be provided when pickup is enabled.
+- Required delivery information must be provided when delivery is enabled.
+- Estimated delivery times must follow the expected format.
+- Invalid or conflicting location records must be rejected.
+
+Prevent accidental duplicate zones.
+
+Display clear validation messages beside the relevant fields.
+
+Do not allow an invalid update to overwrite an existing valid record.
+
+Use appropriate database transactions where multiple related records are updated together.
+
+## 7. PROTECT EXISTING ORDERS AND DELIVERY RECORDS
+
+This is particularly important.
+
+Updating a pickup or delivery zone must not corrupt existing customer orders.
+
+When an administrator changes:
+- Delivery fees.
+- Coverage areas.
+- Pickup locations.
+- Availability.
+- Delivery schedules.
+
+Apply the updated configuration to future eligible checkouts.
+
+For orders already placed:
+- Preserve the original delivery or pickup information.
+- Preserve the delivery fee charged at the time of checkout.
+- Preserve the selected zone.
+- Preserve historical order details.
+- Do not silently recalculate or change confirmed order totals.
+
+If a zone is disabled or its coverage changes, warn the administrator about any potential impact on pending orders.
+
+Where necessary, preserve historical zone information through order snapshots or suitable references and versioning.
+
+## 8. SAFE DELETE AND DISABLE FUNCTIONALITY
+
+Provide separate Disable and Delete actions.
+
+**Disable Zone:**
+- Immediately prevent new eligible checkout selections.
+- Preserve the zone record.
+- Preserve its historical orders.
+- Allow authorized administrators to reactivate it.
+
+**Delete Zone:**
+- Check whether the zone is referenced by existing orders or other records.
+- Block permanent deletion when it would compromise historical data or financial records.
+- Where appropriate, offer archival or deactivation instead.
+- Require explicit confirmation.
+
+Never delete historical order information simply because a zone is no longer in use.
+
+## 9. BACKEND AUTHORIZATION AND SECURITY
+
+Only authenticated users with the appropriate permissions should manage pickup and delivery zones.
+
+Implement or reuse permissions such as:
+
+- `store.delivery_zones.view`
+- `store.delivery_zones.create`
+- `store.delivery_zones.edit`
+- `store.delivery_zones.update`
+- `store.delivery_zones.disable`
+- `store.delivery_zones.activate`
+- `store.delivery_zones.delete`
+
+Enforce permissions on the backend for every operation.
+
+Do not rely on hiding buttons in the frontend.
+
+Prevent:
+- Unauthorized direct API updates.
+- IDOR vulnerabilities.
+- Mass assignment.
+- Manipulation of delivery charges.
+- Unauthorized deletion.
+- Modification of another administrator's protected records where restrictions apply.
+
+The authenticated user's permissions must be checked on every request.
+
+## 10. AUDIT LOGGING AND GLOBAL SYSTEM ACTIVITY CENTRE
+
+Integrate zone management actions with the existing Global System Activity Centre.
+
+Record:
+- Zone created.
+- Zone updated.
+- Delivery fee changed.
+- Coverage area changed.
+- Pickup location changed.
+- Availability changed.
+- Zone disabled.
+- Zone reactivated.
+- Zone archived or deleted.
+
+For each event, capture:
+- Administrator responsible.
+- Zone identifier.
+- Previous values.
+- New values.
+- Reason, where provided.
+- Date and time.
+- Action result.
+
+Provide an authorized administrator with a way to view the update history of an individual zone.
+
+Do not store passwords, tokens or unnecessary sensitive data in audit records.
+
+## 11. DATABASE AND PERSISTENCE
+
+Inspect the existing zone database schema before making changes.
+
+Ensure the application supports reliable updates to existing records.
+
+Use appropriate update operations rather than creating duplicate records every time an administrator edits a zone.
+
+Preserve:
+- Original creation timestamp.
+- Original creator.
+- Last updated timestamp.
+- Last updated by.
+- Zone status.
+- Historical order references.
+
+Implement safe database migrations if needed.
+
+Changes must persist after:
+- Page refresh.
+- Logout and login.
+- Application restart.
+- Server restart.
+
+Ensure multiple administrators see the latest saved zone information.
+
+Use concurrency protection or version checking to prevent one administrator from silently overwriting another administrator's recent changes.
+
+## 12. PROFESSIONAL USER INTERFACE
+
+Maintain the existing Grace Gospel Church branding and design system.
+
+Ensure:
+- Clean and intuitive layout.
+- Responsive desktop, tablet and mobile experience.
+- Clearly labelled fields.
+- Proper spacing.
+- Accessible buttons and icons.
+- Professional confirmation dialogs.
+- Loading indicators.
+- Success and error notifications.
+- No clipped edit forms or modals.
+- Clear unsaved changes warnings.
+
+Display the last updated date and responsible administrator where permitted.
+
+## 13. MANDATORY TESTING
+
+Test the complete zone management workflow.
+
+1. Authorized user can view existing zones.
+2. Authorized user can edit an existing zone.
+3. Existing values are correctly pre-filled.
+4. Delivery fees can be updated.
+5. Pickup details can be updated.
+6. Coverage areas can be updated.
+7. Zone status can be changed.
+8. Changes persist after refreshing.
+9. Changes are visible to other authorized administrators.
+10. Invalid data is rejected.
+11. Duplicate zone codes are prevented.
+12. Unauthorized users cannot update zones.
+13. Direct API requests cannot bypass RBAC.
+14. Existing orders retain their original delivery information.
+15. Disabled zones are unavailable for new eligible checkouts.
+16. Historical orders remain accessible.
+17. Delete protections work.
+18. Audit records capture changes accurately.
+19. Concurrent edits are handled safely.
+20. Mobile and desktop editing experiences work correctly.
+
+## 14. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+- Existing zones can be edited after creation.
+- Edit forms are pre-populated.
+- Authorized users can update all applicable zone details.
+- Changes save directly to the backend and database.
+- The interface refreshes with the latest saved values.
+- Zone status can be managed without deleting records.
+- Existing orders remain historically accurate.
+- Permissions are enforced server-side.
+- Changes are recorded in the Global System Activity Centre.
+- Search, filtering and responsive editing work correctly.
+- All relevant tests pass.
+
+## FINAL DIRECTIVE
+
+Enhance the existing Online Store → Pickup & Delivery Zones module into a complete CRUD management system with particular emphasis on fast, easy and professional editing of existing records.
+
+**Once an authorized user creates a pickup or delivery zone, they must always be able to return later, open that zone, edit its information, update delivery fees, modify coverage areas, change pickup or delivery settings, save the changes and immediately see the updated record.**
+
+Do not force administrators to delete and recreate zones just to make changes.
+
+Implement actual backend and database updates, protect existing orders, enforce permissions and integrate all important changes into the Global System Activity Centre.
+
+Preserve the existing application functionality and provide evidence-based testing results.
+
+NB: Key requirement: Changes to a zone should affect future checkouts, while already placed orders retain the delivery or pickup details and fees agreed upon when those orders were created.

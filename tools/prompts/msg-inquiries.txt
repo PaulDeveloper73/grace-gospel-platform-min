@@ -1,0 +1,589 @@
+# MASTER IMPLEMENTATION PROMPT: SECURE CONTACT & INQUIRY MANAGEMENT, DASHBOARD ACCESS AND CHURCH EMAIL NOTIFICATIONS
+
+Act as a senior full-stack software architect, backend engineer, cybersecurity specialist, database engineer and UI/UX developer. Audit, enhance and fully implement the existing Grace Gospel Church App contact and inquiry management system to ensure that **every message submitted through any public contact, inquiry or relevant communication form is securely captured, permanently stored, professionally managed through the dashboard by authorized authenticated users, and reliably delivered to the church email address configured in System Settings.**
+
+The implementation must be secure, fast, responsive, reliable, database-driven and production-ready. Do not merely redesign the forms or create demonstration interfaces. Implement the complete frontend, backend, database, email integration, authorization, notifications, error handling and testing.
+
+## 1. Audit all existing contact and inquiry forms
+
+Inspect the entire application and identify every form that collects communication from visitors, members or other users, including:
+
+- Main Contact Us form.
+- General inquiries.
+- Prayer requests, where applicable.
+- Event and programme inquiries.
+- Membership inquiries.
+- Ministry and department inquiries.
+- Volunteer and participation inquiries.
+- Website and technical support inquiries.
+- Any other public-facing form that sends a message to the church.
+
+For every form, establish:
+
+1. Its actual frontend component and route.
+2. Its backend API or submission handler.
+3. Its database destination.
+4. Its email notification configuration.
+5. Its dashboard destination.
+6. Its current access permissions.
+7. Its validation, spam protection and error-handling mechanisms.
+
+Do not allow any form to display a successful submission message unless the backend has successfully accepted and persisted the submission.
+
+Ensure no existing form is overlooked or left connected to an obsolete, broken or demonstration-only endpoint.
+
+## 2. Centralized Contact & Inquiry Management Centre
+
+Create or enhance a dedicated dashboard section:
+
+**Dashboard → Communication → Contact & Inquiries**
+
+This should become the central management location for all incoming contact and inquiry submissions.
+
+Provide a professional interface with:
+
+- Total submissions.
+- New and unread messages.
+- Read messages.
+- Pending responses.
+- In-progress inquiries.
+- Replied messages.
+- Resolved inquiries.
+- Archived messages.
+- Failed email notifications.
+- Recent submission activity.
+
+Display submissions in a clean, responsive, searchable and sortable table on desktop, with professional mobile-friendly cards on smaller screens.
+
+Recommended columns:
+
+- Submission reference.
+- Submission type.
+- Sender's name.
+- Email address.
+- Phone number.
+- Subject.
+- Date and time received.
+- Assigned administrator.
+- Status.
+- Email delivery status.
+- Available actions.
+
+Provide filters for:
+
+- Submission type.
+- Status.
+- Read/unread.
+- Date range.
+- Assigned administrator.
+- Email delivery status.
+- Search by name, email, phone, reference or subject.
+
+Implement server-side pagination, sorting and filtering where appropriate for large submission volumes.
+
+## 3. Secure submission storage and data integrity
+
+Every successful submission must be stored in the actual application database.
+
+Create or enhance appropriate database structures for contact submissions and inquiries.
+
+Each record should support:
+
+- Unique submission reference.
+- Sender's full name.
+- Email address.
+- Phone number, where provided.
+- Subject.
+- Message.
+- Submission category/type.
+- Submission source and originating form.
+- Submission timestamp.
+- Read/unread state.
+- Current processing status.
+- Assigned administrator.
+- Internal administrative notes.
+- Response history.
+- Email notification status.
+- Last updated timestamp.
+- Resolution and archive information, where applicable.
+
+Requirements:
+
+- Use the existing database architecture and migration conventions.
+- Apply appropriate foreign keys, indexes and constraints.
+- Store timestamps consistently in UTC and display them using the application's configured Africa/Kampala timezone.
+- Preserve the original submitted message.
+- Prevent accidental duplicate submissions where appropriate using safe idempotency mechanisms.
+- Never silently discard successfully accepted submissions.
+- Protect all personal information from unauthorized access.
+- Avoid storing unnecessary sensitive information.
+
+## 4. Secure dashboard access and granular permissions
+
+Only authenticated users with the appropriate permissions must access contact submissions.
+
+Implement backend-enforced permissions, not just frontend visibility.
+
+Recommended permissions:
+
+- `communication.inquiries.view`
+- `communication.inquiries.view_all`
+- `communication.inquiries.view_assigned`
+- `communication.inquiries.read`
+- `communication.inquiries.assign`
+- `communication.inquiries.update_status`
+- `communication.inquiries.reply`
+- `communication.inquiries.add_notes`
+- `communication.inquiries.archive`
+- `communication.inquiries.restore`
+- `communication.inquiries.export`
+- `communication.inquiries.delete`
+- `communication.inquiries.manage_settings`
+
+Support appropriate access for authorized communication officers, receptionists, administrators and super administrators.
+
+A user who only has permission to view assigned inquiries must never access other users' submissions by manipulating URLs, API requests or record identifiers.
+
+Implement:
+
+- Backend authorization on every API endpoint.
+- Resource-level access checks.
+- Secure session validation.
+- Protection against IDOR and privilege escalation.
+- Deny-by-default access.
+- Safe handling of unauthorized requests.
+
+Do not automatically give every authenticated member access to private contact submissions.
+
+## 5. Professional message details and response management
+
+When an authorized administrator opens a submission, display a complete message details page or well-designed detail panel.
+
+Show:
+
+- Sender information.
+- Submission reference.
+- Submission type.
+- Original message.
+- Submission date and time.
+- Current status.
+- Assigned administrator.
+- Email notification status.
+- Response history.
+- Internal notes.
+- Activity history.
+
+Provide actions:
+
+- Mark as read/unread.
+- Assign or reassign.
+- Change status.
+- Add private internal notes.
+- Reply to the sender.
+- Forward to an authorized church email address, where permitted.
+- Archive.
+- Restore.
+- Export, subject to permission.
+
+Use a clear workflow such as:
+
+`NEW → READ → IN_PROGRESS → AWAITING_RESPONSE → REPLIED → RESOLVED → ARCHIVED`
+
+Allow appropriate transitions without forcing administrators to follow an unnecessarily rigid workflow.
+
+Keep internal notes separate from messages sent to the public. Never expose internal notes in email replies or public-facing interfaces.
+
+## 6. Automatic church email notifications
+
+Integrate the contact and inquiry system with the existing centralized church email configuration.
+
+**Critical requirement:** Whenever a valid submission is successfully saved, automatically initiate an email notification to the church email address configured in the application.
+
+The church email recipient must be dynamically retrieved from the existing system configuration. Do not hardcode an email address.
+
+If the system supports multiple authorized church notification addresses, use the configured recipient list and applicable notification preferences.
+
+The church notification email should include:
+
+- Grace Gospel Church branding.
+- A clear notification subject.
+- Submission reference.
+- Submission type.
+- Sender's name.
+- Sender's email.
+- Sender's phone, if supplied.
+- Subject.
+- Message preview or full message, according to the church's configured privacy policy.
+- Submission date and time.
+- A secure link to view the submission in the authenticated dashboard.
+
+Example subject:
+
+`New Contact Inquiry Received – [Submission Reference]`
+
+Use a professional HTML email template with a plain-text alternative.
+
+The email should be readable on desktop and mobile.
+
+### Important email security requirements
+
+- Never expose SMTP credentials, API keys or email provider secrets in frontend code.
+- Use the existing backend email service and environment-based configuration.
+- Never trust email recipient addresses supplied by public users.
+- Prevent header injection and unsafe email content.
+- Escape user-generated content before inserting it into HTML email templates.
+- Do not expose private dashboard information through public email links.
+- Dashboard links must require normal authentication and authorization.
+- Do not include internal notes or confidential administrative information in public-facing emails.
+
+## 7. Email delivery reliability and failure handling
+
+Do not assume that an email was delivered merely because an email function was called.
+
+Implement reliable email notification processing.
+
+Recommended approach:
+
+1. Validate the incoming submission.
+2. Save the submission to the database.
+3. Create a notification delivery record or durable email job.
+4. Attempt email delivery through the configured provider.
+5. Record the actual provider response and delivery state.
+6. Retry temporary failures using a controlled retry policy.
+7. Mark permanently failed deliveries for administrative attention.
+
+Support statuses such as:
+
+- QUEUED.
+- PROCESSING.
+- SENT.
+- DELIVERED, only when confirmed by provider delivery events.
+- FAILED.
+- RETRY_SCHEDULED.
+
+Use a transactional outbox or another reliable architecture compatible with the existing stack to prevent lost notification jobs.
+
+Implement:
+
+- Retry limits.
+- Exponential backoff where appropriate.
+- Duplicate notification prevention.
+- Email queue monitoring.
+- Safe failure logging.
+- Administrator visibility into failed notifications.
+- Manual retry by authorized users.
+
+Do not resend the original inquiry to the church every time an administrator changes its status.
+
+If the church email configuration is missing or invalid, preserve the database submission, mark the notification as failed or blocked, and alert authorized administrators to configure the email service.
+
+**A failed email must never cause an otherwise successfully saved inquiry to disappear.**
+
+Where provider delivery webhooks are available, implement secure signature verification and idempotent event processing.
+
+## 8. Automatic acknowledgement to the person submitting the form
+
+Where enabled in Communication Settings, automatically send a professional acknowledgement to the sender after successful database persistence.
+
+Example:
+
+**Subject: We Have Received Your Message – Grace Gospel Church**
+
+Dear [Sender's Name],
+
+Thank you for contacting Grace Gospel Church. We have successfully received your message and our team will review it.
+
+Your submission reference is [Reference Number].
+
+We appreciate you reaching out to us. May God bless you.
+
+Grace Gospel Church Team.
+
+Requirements:
+
+- Make sender acknowledgement configurable.
+- Use the sender's validated email address.
+- Do not send an acknowledgement if the address is invalid or absent.
+- Do not expose the church's internal notification configuration.
+- Do not send repeated acknowledgements for duplicate submissions.
+- Never falsely imply that a prayer request or inquiry has already been addressed.
+
+Keep sender acknowledgements separate from administrator notification emails.
+
+## 9. Email and communication settings
+
+Integrate the functionality with the existing dashboard settings.
+
+Recommended location:
+
+**Dashboard → Settings → Communication & Email Notifications**
+
+Provide authorized administrators with controls for:
+
+- Church notification email.
+- Additional notification recipients, where supported.
+- Enable/disable contact inquiry notifications.
+- Enable/disable sender acknowledgement.
+- Configure notification categories.
+- Configure email sender name.
+- Configure reply-to address.
+- Configure email templates.
+- View email service configuration status.
+- Test email configuration.
+- View recent delivery failures.
+
+Do not allow public users to modify any of these settings.
+
+Protect email settings with granular permissions, for example:
+
+- `communication.email.view`
+- `communication.email.configure`
+- `communication.email.test`
+- `communication.email.templates.manage`
+- `communication.email.delivery.view`
+- `communication.email.delivery.retry`
+
+Never display SMTP passwords, API keys or other secrets in the dashboard. Provide masked status indicators instead.
+
+Test email functionality must send through the real configured backend provider and report the actual result.
+
+## 10. Professional reply functionality
+
+Allow authorized dashboard users to respond directly to the sender from the inquiry details interface.
+
+Implement:
+
+- Reply editor.
+- Recipient validation.
+- Subject and message.
+- Optional church signature.
+- Preview before sending.
+- Send status.
+- Response timestamp.
+- Administrator identity.
+- Response history.
+
+Send replies through the configured church email service.
+
+Use a properly configured church email sender address and the verified sender address as the recipient.
+
+Prevent email header injection, spoofing and unauthorized recipient manipulation.
+
+Store the response record in the database and link it to the original submission.
+
+Do not mark a message as replied until the reply has been successfully accepted by the configured email service. Clearly distinguish queued, sent and failed states.
+
+Allow administrators to retry failed replies without generating duplicate messages.
+
+## 11. Security, privacy and spam protection
+
+Apply appropriate protections to every public submission endpoint.
+
+Implement:
+
+- Server-side input validation and sanitization.
+- Strict field length limits.
+- Safe HTML escaping.
+- CSRF protection where applicable.
+- Rate limiting.
+- Spam and bot protection.
+- CAPTCHA or equivalent protection where appropriate.
+- Honeypot fields where suitable.
+- Duplicate submission controls.
+- Secure error responses.
+- Abuse monitoring.
+- Secure database queries.
+- XSS protection.
+- SQL injection protection.
+- Request size limits.
+- Safe handling of malicious links and attachments.
+
+Do not expose whether a particular email address already exists in church membership records.
+
+For public forms, return user-friendly messages without exposing internal server errors, database details, stack traces or email provider credentials.
+
+Establish appropriate retention and archival policies for personal inquiry information. Restrict exports and deletion to authorized users and maintain appropriate audit records.
+
+## 12. Global System Activity Centre integration
+
+Integrate important actions with the existing Global System Activity Centre.
+
+Record events including:
+
+- New contact or inquiry received.
+- Inquiry opened or marked as read.
+- Assignment or reassignment.
+- Status changes.
+- Internal notes added.
+- Reply sent or failed.
+- Email notification sent or failed.
+- Email retry initiated.
+- Inquiry archived or restored.
+- Authorized export.
+- Communication settings changed.
+
+Each relevant record should include:
+
+- Actor or system process.
+- Action performed.
+- Submission reference.
+- Timestamp.
+- Previous and new values where applicable.
+- Outcome.
+- Request or correlation ID.
+
+Never log email passwords, authentication tokens or unnecessary message contents.
+
+Protect audit records from unauthorized modification or deletion.
+
+## 13. Dashboard notifications
+
+Provide appropriate dashboard notifications for authorized users when new submissions arrive.
+
+Support:
+
+- New inquiry alerts.
+- Unread message indicators.
+- Failed email notification alerts.
+- Assignment notifications.
+- Reply and status updates.
+
+Notifications must respect role permissions and assignment scope.
+
+Use the application's existing notification infrastructure. If real-time delivery is supported, integrate with it; otherwise, implement reliable polling without excessive server requests.
+
+Do not expose confidential message contents in notifications visible to unauthorized users.
+
+## 14. Performance and user experience
+
+Ensure the complete experience is professional and responsive.
+
+Requirements:
+
+- Fast form submission.
+- Immediate clear submission feedback.
+- Loading and disabled states during submission.
+- Prevent accidental repeated clicks.
+- Clear success and failure messages.
+- Responsive dashboard tables and mobile cards.
+- Efficient server-side pagination.
+- Search and filters.
+- Accessible labels and keyboard navigation.
+- Consistent light and dark themes.
+- Skeleton loading states where appropriate.
+- Empty states and useful error states.
+- Confirmation before destructive actions.
+- Clear visual distinction between read, unread, pending and resolved messages.
+
+Do not block public form submission while waiting for the church notification email to finish sending. Persist first, then process the email reliably.
+
+## 15. Database, architecture and maintainability
+
+Inspect the actual project stack and use its established architecture.
+
+Implement the appropriate entities and relationships, such as:
+
+- ContactSubmissions.
+- InquiryAssignments.
+- InquiryResponses.
+- InquiryInternalNotes.
+- CommunicationNotificationSettings.
+- EmailDeliveryJobs or EmailOutbox.
+- EmailDeliveryAttempts.
+- CommunicationAuditEvents.
+
+Use the existing naming and migration conventions rather than blindly creating duplicate tables.
+
+Implement:
+
+- Appropriate foreign keys.
+- Indexes for common filters and searches.
+- Transaction-safe operations.
+- Data validation.
+- Secure database access.
+- Migration and rollback support.
+- Efficient query patterns.
+- Consistent API response formats.
+
+Preserve all existing contact and inquiry records during migration. Do not delete or reset existing production data.
+
+## 16. Required end-to-end tests
+
+Implement and execute automated tests covering the complete workflow.
+
+At minimum, verify:
+
+1. A visitor submits the Contact Us form.
+2. The inquiry is saved successfully in the database.
+3. A unique reference is generated.
+4. The submission appears in the authorized dashboard.
+5. An unauthorized user cannot access it.
+6. An authorized administrator can view its full details.
+7. The configured church email receives the correct notification.
+8. The sender receives an acknowledgement when enabled.
+9. A missing email configuration does not destroy the submission.
+10. A temporary email provider failure triggers the configured retry mechanism.
+11. A permanently failed email is visible to authorized administrators.
+12. An authorized administrator can retry failed delivery.
+13. A reply is sent and stored in the response history.
+14. Internal notes are never sent to the sender.
+15. Assignment and status changes are persisted.
+16. Duplicate requests do not create unwanted duplicate records or emails.
+17. Public users cannot access dashboard APIs.
+18. API-level IDOR and privilege escalation attempts are rejected.
+19. Search, sorting, filtering and pagination work correctly.
+20. Mobile and desktop interfaces render without clipping or broken controls.
+21. Existing contact forms and other application modules continue working.
+22. Email delivery events, where supported, are processed securely and idempotently.
+
+Use mocked email providers for automated tests where appropriate, but perform a separate real-provider integration test using the actual configured church email service before declaring email delivery verified.
+
+## 17. Final acceptance criteria
+
+The enhancement is complete only when:
+
+- Every relevant public contact and inquiry form has been identified and connected to the correct backend.
+- Every accepted submission is persistently stored.
+- Authorized authenticated users can access and manage submissions through the dashboard.
+- Unauthorized users cannot view or manipulate submissions.
+- The configured church email receives automatic notifications through the real email provider.
+- Email failures are recorded and recoverable.
+- Sender acknowledgements work when enabled.
+- Administrators can respond to inquiries and review response history.
+- Dashboard notifications and activity logs work correctly.
+- The implementation is responsive, accessible and performant.
+- Existing application functionality and historical data remain intact.
+- Automated tests and real integration checks provide evidence of correct operation.
+
+## 18. Final implementation and audit report
+
+After implementation, provide a clear report containing:
+
+1. All contact and inquiry forms discovered.
+2. Forms successfully connected to backend storage.
+3. Database tables and migrations created or updated.
+4. Dashboard components and routes implemented.
+5. Permissions created and tested.
+6. Church email configuration and provider integration status.
+7. Sender acknowledgement status.
+8. Reply functionality status.
+9. Retry and email delivery monitoring status.
+10. Security improvements implemented.
+11. Automated test results.
+12. Real email integration test results.
+13. Any remaining external configuration requirements.
+14. Any unresolved issues or production blockers.
+
+Classify every item as:
+
+- PASS — implemented and verified.
+- PARTIAL — implemented but not fully verified.
+- FAIL — failed or not working.
+- BLOCKED — awaiting an external dependency or configuration.
+- NOT APPLICABLE — genuinely not relevant.
+
+Give a final release recommendation of **GO, CONDITIONAL GO or NO-GO** based on actual evidence.
+
+Do not fabricate successful email delivery, tests, database operations or security results. Do not claim the feature is production-ready while critical access-control, data-loss, email reliability or privacy issues remain unresolved.
+
+**FINAL OBJECTIVE:** Grace Gospel Church must have one reliable, secure and professionally managed communication system where every legitimate contact or inquiry is captured, preserved, accessible to the right authenticated church personnel, automatically communicated to the church email configured in the system, and traceable from initial submission through response and resolution.

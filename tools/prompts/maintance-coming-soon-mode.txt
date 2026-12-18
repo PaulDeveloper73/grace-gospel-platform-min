@@ -1,0 +1,720 @@
+# GRACE GOSPEL CHURCH APP – PROFESSIONAL MAINTENANCE MODE & COMING SOON MODE MANAGEMENT SYSTEM
+
+## 1. PRIMARY OBJECTIVE
+
+Implement a complete, production-ready Maintenance Mode and Coming Soon Mode management system within the existing Grace Gospel Church App.
+
+The system must allow authorized administrators to temporarily restrict public access to the website during:
+- Scheduled system maintenance.
+- Emergency repairs.
+- Security updates.
+- Database upgrades.
+- Application upgrades.
+- Server migration.
+- Performance optimization.
+- New feature development.
+- Initial website launch preparation.
+- Other operational activities requiring temporary public access restrictions.
+
+Implement two separate, independently configurable modes:
+
+1. **Maintenance Mode** – For an already launched website that is temporarily unavailable while the technical team performs maintenance, repairs or upgrades.
+2. **Coming Soon Mode** – For a website or major public launch that is not yet ready for public access.
+
+Both modes must work independently, with their own settings, public-facing pages, countdown timers, messages, schedules, permissions and activation controls.
+
+The implementation must be real and fully integrated into the existing backend, frontend, database, authentication, RBAC and routing architecture.
+
+Do not create a standalone mockup or frontend-only solution.
+
+---
+
+## 2. ADMIN DASHBOARD CONFIGURATION
+
+Create a dedicated management section under the existing System Settings or Website Management area.
+
+Suggested navigation:
+
+**System Settings → Website Availability**
+
+Provide two separate management panels.
+
+### A. Maintenance Mode Configuration
+
+Allow authorized administrators to configure:
+
+- Enable Maintenance Mode.
+- Disable Maintenance Mode.
+- Maintenance page title.
+- Main heading.
+- Public explanation/message.
+- Additional information.
+- Maintenance reason or category.
+- Expected start date and time.
+- Expected completion date and time.
+- Countdown timer.
+- Automatic activation.
+- Automatic deactivation.
+- Time extension.
+- Emergency maintenance option.
+- Public contact/support information.
+- Optional church logo.
+- Optional maintenance illustration or background image.
+- Publicly visible progress/status message.
+- Last updated information.
+
+Provide a clear activation confirmation before enabling Maintenance Mode.
+
+### B. Coming Soon Mode Configuration
+
+Allow authorized administrators to configure:
+
+- Enable Coming Soon Mode.
+- Disable Coming Soon Mode.
+- Page title.
+- Main heading.
+- Launch announcement.
+- Website description.
+- Expected launch date and time.
+- Countdown timer.
+- Optional launch information.
+- Church logo.
+- Background or hero image.
+- Public contact information.
+- Support information.
+- Social media links where applicable.
+- Launch notification or subscription form, if approved and supported.
+- Automatic activation.
+- Automatic deactivation.
+- Schedule adjustments.
+- Last updated information.
+
+The Coming Soon page must communicate that the website is being prepared for its official launch rather than displaying a maintenance error.
+
+---
+
+## 3. STRICT ADMINISTRATOR ACCESS DURING RESTRICTED MODES
+
+This is one of the most important requirements.
+
+When Maintenance Mode or Coming Soon Mode is active, the public website must be restricted, but authorized administrators must retain access to the application.
+
+Only users with explicitly authorized roles and permissions may bypass the restriction.
+
+Default permitted roles:
+
+- Super Administrator.
+- System Administrator.
+
+However, access must depend on explicit backend permissions, not merely the role name.
+
+Implement a dedicated permission such as:
+
+`system.availability.bypass`
+
+The backend must verify that permission before allowing a user to bypass either mode.
+
+### Administrator access requirements
+
+Authorized administrators must be able to:
+
+- Log in.
+- Access their authorized dashboards.
+- Access the administration panel.
+- Configure website availability.
+- Review and manage maintenance settings.
+- Review and manage Coming Soon settings.
+- Perform authorized repairs and upgrades.
+- Access required administrative modules.
+- Monitor system status.
+- Extend or end the restricted period.
+- Disable the active mode.
+
+They must retain their normal RBAC restrictions inside the application.
+
+**Important:** Being a Super Administrator or System Administrator must not automatically grant access to every financial, membership or confidential module unless separately authorized.
+
+### Unauthorized administrators and ordinary users
+
+Users without the explicit bypass permission must see the appropriate restricted public page, even if they know the administrative URL.
+
+Do not allow ordinary users to bypass the mode by:
+- Entering an admin URL manually.
+- Calling an API directly.
+- Changing browser storage.
+- Modifying frontend role information.
+- Reusing an existing browser session.
+- Manipulating request parameters.
+
+Every bypass must be enforced on the backend.
+
+---
+
+## 4. CENTRALIZED PUBLIC ROUTE RESTRICTION
+
+When either mode is active, restrict all public-facing routes consistently.
+
+Do not rely on manually hiding individual pages.
+
+Implement centralized availability middleware or an equivalent server-side routing mechanism appropriate to the existing architecture.
+
+### During Maintenance Mode
+
+Public visitors must only access:
+
+- Maintenance Mode page.
+- Login page, where necessary for authorized administrator access.
+- Password recovery and authentication verification routes required for authorized administrators.
+- Essential static assets needed to display the maintenance page.
+- Explicitly approved public support/contact routes, if enabled.
+
+All other public routes must be temporarily unavailable to ordinary visitors.
+
+### During Coming Soon Mode
+
+Public visitors must only access:
+
+- Coming Soon page.
+- Login page, where necessary for authorized administrator access.
+- Password recovery and authentication verification routes required for authorized administrators.
+- Essential static assets needed to display the Coming Soon page.
+- Explicitly approved public contact or notification subscription routes, if enabled.
+
+All other public routes must remain restricted.
+
+### Apply restrictions to all public application areas
+
+Including, where present:
+
+- Homepage.
+- About Us.
+- Weekly Church Programme.
+- Sermons.
+- Devotions.
+- Media and Resources.
+- Gallery.
+- Live streams.
+- Community.
+- Ministries.
+- Departments.
+- Events.
+- Advertisements.
+- Announcements.
+- Church documents.
+- Certifications.
+- Donations.
+- Store.
+- Product pages.
+- Customer pages.
+- Public search.
+- Public APIs.
+- Public feeds.
+- Public downloads.
+
+Ensure APIs do not continue exposing restricted public content while the frontend displays a maintenance page.
+
+Do not accidentally expose restricted information through search endpoints, cached pages, API responses, RSS feeds, previews, direct URLs or file links.
+
+---
+
+## 5. MODE PRIORITY AND CONFLICT PREVENTION
+
+Maintenance Mode and Coming Soon Mode must not conflict.
+
+Implement a clear system-level availability state.
+
+Recommended states:
+
+- ONLINE.
+- MAINTENANCE.
+- COMING_SOON.
+- SCHEDULED_MAINTENANCE.
+- SCHEDULED_COMING_SOON.
+
+Only one public restriction mode may be active at a time.
+
+Prevent administrators from activating both modes simultaneously without a defined resolution.
+
+Recommended priority:
+
+1. Emergency Maintenance Mode.
+2. Scheduled or manually activated Maintenance Mode.
+3. Coming Soon Mode.
+4. Normal Online Mode.
+
+When a higher-priority mode becomes active, it must determine the public experience.
+
+Require clear confirmation when changing from one restricted mode to another.
+
+Maintain an audit record of every transition.
+
+---
+
+## 6. COUNTDOWN TIMER AND AUTOMATIC MODE TRANSITIONS
+
+Implement a fully functional countdown timer for both modes.
+
+The administrator must configure the expected end date and time.
+
+The public page must clearly display the remaining time, including appropriate units:
+
+- Days.
+- Hours.
+- Minutes.
+- Seconds.
+
+Example:
+
+**We will be back soon!**
+
+Our team is currently performing scheduled system maintenance to improve your experience.
+
+<text>Expected completion</text>
+
+**02 Days : 08 Hours : 35 Minutes : 20 Seconds**
+
+Use a clear, professional countdown design.
+
+### Automatic expiry
+
+When the configured end time is reached:
+
+- Maintenance Mode must automatically deactivate.
+- Coming Soon Mode must automatically deactivate.
+- The system must return to normal public availability unless another valid mode is scheduled or active.
+- Public routes must become accessible again.
+- The administrator must not need to log in to manually restore public access.
+
+### Important implementation rules
+
+Do not depend only on a browser JavaScript timer.
+
+The backend must be the authoritative source of time and mode status.
+
+Implement reliable server-side expiry using:
+- Scheduled background jobs where available.
+- A database-backed availability state.
+- Request-time expiry validation.
+- Recovery checks after application restarts.
+
+Even if the scheduled job fails or the application restarts, expired modes must not remain active indefinitely.
+
+Use UTC for database storage and Africa/Kampala as the default church display timezone.
+
+The countdown must calculate from the actual configured end timestamp.
+
+Do not use a hardcoded countdown duration.
+
+---
+
+## 7. ADMINISTRATOR TIME EXTENSION AND SCHEDULE MANAGEMENT
+
+Allow authorized administrators to update the expected completion or launch time at any point.
+
+For example:
+
+Original maintenance completion: 4:00 PM.
+
+New expected completion: 7:00 PM.
+
+When the administrator saves the extension:
+
+- Update the database.
+- Update the public countdown automatically.
+- Update the expected completion message.
+- Update the administrator dashboard.
+- Record the previous and new values in the audit log.
+- Preserve the current active mode.
+- Ensure all application instances receive the updated configuration.
+
+Allow administrators to:
+- Extend the deadline.
+- Bring the completion time forward.
+- Reschedule the start.
+- Cancel scheduled maintenance.
+- End maintenance immediately.
+- Reschedule a launch.
+- End Coming Soon Mode early.
+
+Validate dates and times to prevent invalid configurations.
+
+Do not allow an end time earlier than a required start time.
+
+Display clear confirmation before major schedule changes.
+
+---
+
+## 8. AUTOMATIC SCHEDULING
+
+Allow administrators to schedule either mode in advance.
+
+Example:
+
+- Mode: Maintenance.
+- Start: 14 December 2026, 10:00 PM.
+- Expected end: 15 December 2026, 2:00 AM.
+- Status: Scheduled.
+
+At the configured start time, the backend automatically activates the mode.
+
+At the configured end time, the backend automatically deactivates it.
+
+Support:
+- Immediate activation.
+- Scheduled activation.
+- Scheduled expiry.
+- Manual extension.
+- Manual cancellation.
+- Early restoration.
+
+Scheduled transitions must remain reliable across deployments and application restarts.
+
+Avoid duplicate activation jobs and conflicting schedules.
+
+---
+
+## 9. PROFESSIONAL MAINTENANCE PAGE DESIGN
+
+Create a beautiful, modern, responsive Maintenance Mode page consistent with the Grace Gospel Church brand.
+
+Suggested design:
+
+- Church logo.
+- Professional background or illustration.
+- Clear maintenance heading.
+- Short, friendly explanation.
+- Countdown timer.
+- Expected return date and time.
+- Optional progress or status information.
+- Support contact information.
+- Church contact details.
+- Optional social media links.
+- Footer with church identity.
+
+Suggested public message:
+
+**We Are Improving Your Experience**
+
+Grace Gospel Church is currently undergoing scheduled system maintenance and improvements.
+
+Our technical team is working to restore full access as quickly as possible. Thank you for your patience and understanding.
+
+**We expect to be back online in:**
+
+[Dynamic Countdown Timer]
+
+For urgent enquiries, please contact our support team.
+
+Use polished typography, accessible contrast, responsive spacing and subtle animations.
+
+Do not expose internal technical errors, database details, server information or security-sensitive maintenance information.
+
+---
+
+## 10. PROFESSIONAL COMING SOON PAGE DESIGN
+
+Create a separate, visually distinct Coming Soon page.
+
+It must communicate that the website is being prepared for launch.
+
+Suggested public message:
+
+**Something Wonderful Is Coming Soon!**
+
+Grace Gospel Church is preparing an improved digital experience to help you stay connected, access church resources and keep up with what is happening in our church community.
+
+We are working hard behind the scenes and look forward to welcoming you.
+
+**Official launch in:**
+
+[Dynamic Countdown Timer]
+
+Include the church logo, contact details and approved social media links.
+
+The design should be modern, welcoming, responsive and visually attractive.
+
+Do not display the maintenance message when Coming Soon Mode is active.
+
+Do not display the Coming Soon message when Maintenance Mode is active.
+
+---
+
+## 11. PUBLIC HTTP STATUS AND SEARCH ENGINE HANDLING
+
+Implement correct HTTP and SEO behavior.
+
+### Maintenance Mode
+
+- Return HTTP 503 Service Unavailable for restricted public pages and APIs.
+- Include an appropriate Retry-After header when a reliable expected recovery time is available.
+- Serve a properly rendered maintenance page.
+- Avoid returning HTTP 200 for unavailable content in a way that could cause search engines to index the maintenance page as the actual website.
+- Avoid unnecessary search-engine deindexing during short maintenance periods.
+- Use appropriate temporary availability handling.
+
+### Coming Soon Mode
+
+- Serve the intended Coming Soon experience.
+- Prevent unfinished public pages from being indexed.
+- Apply appropriate robots directives and metadata.
+- Do not expose unpublished content through public APIs.
+
+Ensure the correct status behavior is applied to HTML pages, APIs and other protected resources.
+
+Do not redirect API requests to HTML pages in a way that breaks API clients or leaks content.
+
+---
+
+## 12. CACHE, CDN AND STATIC FILE SECURITY
+
+Ensure availability-mode changes take effect promptly.
+
+Audit:
+- Browser caching.
+- Server-side caching.
+- CDN caching.
+- Reverse proxies.
+- API response caching.
+- Static page generation.
+- Service workers.
+- Application-level caches.
+
+Prevent a cached normal website page from remaining publicly accessible after Maintenance Mode is activated.
+
+Prevent a cached maintenance page from remaining visible after the application returns online.
+
+Invalidate or update relevant caches when:
+- A mode is activated.
+- A mode is deactivated.
+- A schedule changes.
+- A deadline is extended.
+- A mode is switched.
+
+Ensure authorized administrators can access the application without receiving stale public restriction pages.
+
+Do not cache personalized administrator responses in shared public caches.
+
+---
+
+## 13. API, AUTHENTICATION AND BACKGROUND PROCESS PROTECTION
+
+Apply availability-mode checks to backend APIs, not only browser routes.
+
+During restricted modes:
+- Block ordinary public API access to restricted content.
+- Preserve only essential authentication endpoints needed by authorized administrators.
+- Preserve authorized administrative APIs.
+- Protect file downloads and previews.
+- Restrict public data exports.
+- Prevent unauthorized access through alternate API versions.
+- Ensure background jobs continue only where operationally required.
+
+Do not break:
+- Administrator login.
+- Administrator session refresh.
+- Password recovery for authorized administrators.
+- Essential administrative APIs.
+- Internal maintenance and deployment operations.
+
+Background jobs and internal system-to-system requests must use trusted server-side authorization, not publicly accessible bypass parameters.
+
+---
+
+## 14. ADMIN DASHBOARD STATUS AND CONTROLS
+
+Create a professional Website Availability dashboard displaying:
+
+- Current website status.
+- Active mode.
+- Activation time.
+- Expected completion or launch time.
+- Remaining countdown.
+- Scheduled mode changes.
+- Last updated by.
+- Last updated date.
+- Automatic expiry status.
+- Recent mode transition history.
+
+Provide clear controls:
+- Enable Maintenance Mode.
+- Disable Maintenance Mode.
+- Enable Coming Soon Mode.
+- Disable Coming Soon Mode.
+- Schedule Mode.
+- Extend Deadline.
+- Edit Public Message.
+- Preview Public Page.
+- End Mode Immediately.
+
+Use confirmation dialogs for activation, switching and deactivation.
+
+Clearly distinguish:
+- Active.
+- Scheduled.
+- Expired.
+- Disabled.
+- Emergency Maintenance.
+
+Do not allow unauthorized administrators to modify website availability settings.
+
+---
+
+## 15. SECURITY AND RBAC
+
+Enforce all availability settings through the existing backend authorization architecture.
+
+Suggested permissions:
+
+- `system.availability.view`
+- `system.availability.configure`
+- `system.availability.activate_maintenance`
+- `system.availability.deactivate_maintenance`
+- `system.availability.activate_coming_soon`
+- `system.availability.deactivate_coming_soon`
+- `system.availability.schedule`
+- `system.availability.extend`
+- `system.availability.bypass`
+- `system.availability.audit`
+
+Only explicitly authorized Super Administrators and System Administrators should receive the bypass permission by default.
+
+Do not automatically grant all administrators this permission.
+
+Validate every action on the backend.
+
+Protect against:
+- Unauthorized mode activation.
+- Unauthorized mode deactivation.
+- Unauthorized schedule modification.
+- Privilege escalation.
+- Direct API bypass.
+- Browser manipulation.
+- Unauthorized access to administrative routes.
+- Public access to private APIs.
+
+Log all availability configuration changes.
+
+---
+
+## 16. DATABASE AND IMPLEMENTATION REQUIREMENTS
+
+Inspect the existing database before introducing new structures.
+
+Implement suitable persistent records for:
+- Availability configuration.
+- Maintenance configuration.
+- Coming Soon configuration.
+- Scheduled transitions.
+- Current active mode.
+- Expected completion timestamps.
+- Activation and deactivation history.
+- Administrator actions.
+- Public messages.
+- Audit records.
+
+Use appropriate migrations, constraints, indexes and transactions.
+
+Do not hardcode mode status or countdown information in frontend source code.
+
+The database and backend must remain the source of truth across application restarts, deployments and multiple server instances.
+
+Ensure configuration changes are propagated reliably to all running instances.
+
+---
+
+## 17. MANDATORY TESTING
+
+Test the complete feature using real user roles.
+
+### Maintenance Mode tests
+
+1. Enable Maintenance Mode.
+2. Verify public homepage is restricted.
+3. Verify every other public route is restricted.
+4. Verify public APIs do not expose restricted content.
+5. Verify unauthorized users cannot bypass the mode.
+6. Verify authorized administrators can log in.
+7. Verify authorized administrators can access permitted dashboard features.
+8. Verify ordinary administrators without bypass permission remain restricted.
+9. Extend the expected completion time.
+10. Verify the public countdown updates.
+11. Allow the deadline to expire.
+12. Verify automatic restoration of normal public access.
+13. Restart the application and verify expiry remains correct.
+14. Verify cache invalidation.
+15. Verify scheduled activation and expiry.
+
+### Coming Soon Mode tests
+
+1. Enable Coming Soon Mode.
+2. Verify the Coming Soon page is displayed.
+3. Verify normal public pages are restricted.
+4. Verify restricted public APIs are blocked.
+5. Verify authorized administrators can access the backend.
+6. Verify the launch countdown.
+7. Change the launch date.
+8. Verify countdown updates.
+9. Verify automatic return to normal availability.
+10. Verify application restart does not break scheduling.
+
+### Conflict and security tests
+
+- Attempt to enable both modes simultaneously.
+- Attempt unauthorized mode switching.
+- Attempt direct API bypass.
+- Attempt access using an ordinary member account.
+- Attempt access using a suspended account.
+- Attempt access with an expired session.
+- Attempt to access private files.
+- Attempt to access public pages through cached URLs.
+- Verify all authorization decisions are enforced by the backend.
+
+---
+
+## 18. FINAL ACCEPTANCE CRITERIA
+
+Do not consider this feature complete until:
+
+- Both modes are independently configurable.
+- Both modes have separate public pages.
+- Administrators can schedule activation.
+- Administrators can configure expected end times.
+- Countdown timers work correctly.
+- Deadlines can be extended.
+- Modes automatically expire.
+- Public routes are centrally restricted.
+- Public APIs are protected.
+- Only explicitly authorized administrators can bypass restrictions.
+- Existing RBAC remains enforced inside the administration area.
+- Cache and CDN behavior is handled correctly.
+- Settings persist across application restarts.
+- Scheduled transitions work reliably.
+- Public visitors receive correct messages and HTTP responses.
+- No restricted content leaks through direct URLs, APIs, exports or downloads.
+- All critical automated and manual tests pass.
+
+---
+
+## 19. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+1. Architecture changes.
+2. Database changes and migrations.
+3. New permissions.
+4. Protected public routes and APIs.
+5. Administrator bypass implementation.
+6. Maintenance page implementation.
+7. Coming Soon page implementation.
+8. Countdown implementation.
+9. Scheduling and automatic expiry implementation.
+10. Cache/CDN handling.
+11. Security testing results.
+12. Browser and device testing results.
+13. Remaining issues and limitations.
+
+Use PASS, PARTIAL, FAIL, BLOCKED and NOT APPLICABLE accurately.
+
+Do not claim full completion without testing the actual functionality.
+
+**FINAL DIRECTIVE:** Implement a reliable, centralized, backend-enforced Website Availability Management System that gives authorized Super Administrators and System Administrators controlled access during Maintenance Mode or Coming Soon Mode while restricting all ordinary public users to the correct status page. Automatically restore public access when the configured deadline expires, while allowing authorized administrators to change schedules, extend deadlines or end a mode early. Preserve security, existing functionality and data integrity throughout.

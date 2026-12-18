@@ -1,0 +1,963 @@
+# GRACE GOSPEL CHURCH APP – ULTIMATE GLOBAL MODULE MANAGEMENT, SYSTEM SETTINGS, SAFE ACTION CONTROLS, NOTIFICATION & GLOBAL SYSTEM ACTIVITY CENTRE
+
+## 1. PRIMARY OBJECTIVE
+
+Enhance the entire existing Grace Gospel Church App by implementing a centralized, professional **Global Module Management & System Configuration Centre**, together with a comprehensive **Global System Activity Centre**, accessible from the administration dashboard.
+
+The objective is to give authorized Super Administrators an easy, secure and reliable way to manage the availability of application-wide modules and important system features from one central location.
+
+The Super Administrator must be able to enable or disable global modules using intuitive ON/OFF toggle controls without modifying code, manually editing database records or navigating multiple configuration pages.
+
+However, because global configuration changes can affect many users, the system must prevent accidental or unauthorized actions through:
+
+- Intelligent impact warnings.
+- Clear explanations of consequences.
+- Confirmation dialogs.
+- Additional verification for critical actions.
+- Backend permission enforcement.
+- Real-time in-app notifications.
+- Persistent audit records.
+- A centralized Global System Activity Centre.
+- Safe recovery and rollback mechanisms where applicable.
+
+**NON-NEGOTIABLE REQUIREMENT: No potentially disruptive global action must execute silently or accidentally. Every important global action must explain what will happen, which modules and users may be affected, and what functionality may become unavailable before the administrator confirms it.**
+
+Inspect the existing application architecture, modules, backend, database, authentication, RBAC and notification system before implementation.
+
+Integrate with existing functionality. Do not create duplicate systems, mock interfaces or frontend-only controls.
+
+---
+
+## 2. CENTRALIZED DASHBOARD SETTINGS
+
+Create or enhance:
+
+**Dashboard → Settings → Global Modules & System Configuration**
+
+Organize the interface into professional, searchable sections:
+
+1. Global Module Management.
+2. Website & Public Access.
+3. User Access & Membership.
+4. Communication & Notifications.
+5. Church Content & Media.
+6. Community & Engagement.
+7. Church Administration.
+8. Accounting & Financial Management.
+9. Church Store & Digital Resources.
+10. Documents & Certifications.
+11. Support & Help Centre.
+12. Security & Access Control.
+13. System Integrations.
+14. Global Notifications & Alerts.
+15. System Maintenance & Availability.
+16. Advanced System Configuration.
+
+Provide a clear separation between:
+- Module availability.
+- Module-specific configuration.
+- User permissions.
+- Global system settings.
+- Security-sensitive controls.
+
+Do not confuse disabling a module globally with removing individual users' permissions.
+
+---
+
+## 3. GLOBAL MODULE MANAGEMENT CENTRE
+
+Create a centralized module registry that identifies all existing application modules and their global availability.
+
+For every applicable module, display:
+
+- Module name.
+- Icon.
+- Description.
+- Category.
+- Current status.
+- ON/OFF toggle.
+- Public visibility.
+- User access status.
+- Dependencies.
+- Risk classification.
+- Number of affected users, where reliably measurable.
+- Last status change.
+- Administrator responsible.
+- Relevant configuration shortcut.
+- View impact details.
+
+### Modules to include
+
+Inspect the actual application and register all applicable modules.
+
+**A. Website & Public Features**
+- Public Website.
+- Homepage.
+- About Us.
+- Weekly Church Programme.
+- Public Contact Pages.
+- Public Search.
+
+**B. User Management & Membership**
+- User Registration.
+- User Login.
+- Member Management.
+- Member Profiles.
+- Member Directory.
+- User Dashboard.
+- Ministry Management.
+- Department Management.
+
+**C. Church Content & Media**
+- Sermons.
+- Devotions.
+- Media & Resources.
+- Audio Resources.
+- Video Resources.
+- Gallery.
+- YouTube Live.
+- TikTok Live.
+
+**D. Community & Engagement**
+- Public Community.
+- Discussions.
+- Posts.
+- Comments.
+- Reactions.
+- Messaging, where implemented.
+- Moderation Tools.
+
+**E. Communication**
+- In-App Notifications.
+- Email Notifications.
+- SMS Notifications.
+- Announcements.
+- Church Banners.
+- Advertisements.
+- Support Tickets.
+
+**F. Administration**
+- Events.
+- Church Documents.
+- Certifications.
+- Privacy Policy.
+- Terms of Use.
+- Printing & Exporting.
+- Reports & Analytics.
+
+**G. Accounting & Financial Management**
+- Financial Dashboard.
+- Income Management.
+- Expense Management.
+- Donations & Offerings.
+- Financial Accounts.
+- Funds.
+- Budgets.
+- Approvals.
+- Payments.
+- Reconciliation.
+- Financial Reports.
+- Financial Analytics.
+
+**H. Church Store**
+- Product Catalogue.
+- Shopping Cart.
+- Checkout.
+- Orders.
+- Payments.
+- Physical Products.
+- Digital Products.
+- Free Resources.
+- Customer Downloads.
+
+**I. System Management**
+- User Roles.
+- Permissions.
+- System Settings.
+- Security Audit Logs.
+- Integrations.
+- Maintenance Mode.
+- Coming Soon Mode.
+
+Only register features that exist or are intentionally being implemented. Clearly identify unavailable or planned modules. Do not create fake functional switches for nonexistent features.
+
+---
+
+## 4. PROFESSIONAL ON/OFF TOGGLE CONTROLS
+
+Each module must have an intuitive ON/OFF toggle.
+
+Use clear status labels:
+
+- ON – Enabled.
+- OFF – Disabled.
+- SCHEDULED – A future status change is configured.
+- RESTRICTED – Limited by another configuration or dependency.
+- ERROR – Configuration could not be applied.
+- UNAVAILABLE – Not implemented or not installed.
+
+Each toggle must reflect the actual backend configuration.
+
+### When enabling a module
+
+1. Validate the administrator's permission.
+2. Check module dependencies.
+3. Explain what functionality will become available.
+4. Display a confirmation where appropriate.
+5. Apply the change securely on the backend.
+6. Verify the saved status.
+7. Update the interface.
+8. Generate the appropriate in-app notification.
+9. Record the event in the Global System Activity Centre.
+
+### When disabling a module
+
+Never immediately disable an important global module without an impact assessment and explicit confirmation.
+
+Display a professional confirmation dialog containing:
+
+- Module name.
+- Current status.
+- Proposed status.
+- Reason for disabling.
+- Functionality that will become unavailable.
+- User groups affected.
+- Dependent modules affected.
+- Pending workflows that may be interrupted.
+- Whether existing data will remain available.
+- Whether the action is reversible.
+- Suggested precautions.
+
+Provide two clear actions:
+
+- **Cancel – Keep Enabled**
+- **Confirm & Disable**
+
+For HIGH and CRITICAL risk actions, require additional verification, such as typing a confirmation phrase or re-authenticating.
+
+Example:
+
+`DISABLE ACCOUNTING`
+
+Never include data deletion in a simple ON/OFF operation.
+
+---
+
+## 5. GLOBAL ACTION IMPACT ASSESSMENT
+
+Before applying a global configuration change, calculate and display its potential impact.
+
+Identify:
+
+- Affected modules.
+- Dependent modules.
+- Public pages affected.
+- Dashboard pages affected.
+- User roles affected.
+- Background jobs affected.
+- API endpoints affected.
+- Scheduled tasks affected.
+- External integrations affected.
+- Active workflows affected.
+- Pending transactions affected.
+
+Where reliable database information is available, show an estimated affected-user count.
+
+Example:
+
+**You are about to disable Community & Discussions.**
+
+Potential impact:
+- Public community access will be suspended.
+- Members cannot create or view community posts.
+- Comments and reactions become unavailable.
+- Moderation operations may be suspended.
+- Existing posts and comments remain stored.
+
+Estimated affected users: 245.
+
+The figure must come from actual application data and be clearly identified as an estimate.
+
+If the impact cannot be established, display:
+
+"Impact estimate unavailable. Review the affected functionality before proceeding."
+
+Never invent user counts or impact information.
+
+### Risk classifications
+
+- LOW – Limited impact.
+- MEDIUM – Affects one module or a limited user group.
+- HIGH – Affects multiple modules or a substantial user group.
+- CRITICAL – May interrupt essential system functionality, financial operations, security or administrator access.
+
+Use the risk level to determine the required confirmation process.
+
+---
+
+## 6. MODULE DEPENDENCY MANAGEMENT
+
+Implement a centralized module dependency registry.
+
+Examples:
+
+- Shopping Cart depends on the Store and Product Catalogue.
+- Checkout depends on the Store and Shopping Cart.
+- Digital Downloads depend on the Store or Resource Entitlement System.
+- Financial Reports depend on Accounting Data.
+- Financial Approvals depend on Expense and Approval Workflows.
+- Community Notifications depend on the Notification System.
+- Member-only resources depend on Authentication and Membership.
+- Scheduled announcements depend on background scheduling.
+- Maintenance Mode and Coming Soon Mode depend on the Website Availability Controller.
+
+When disabling a parent module, identify all dependent modules and explain the consequences.
+
+Possible outcomes:
+
+1. Block the change because a critical dependency cannot be disabled safely.
+2. Require separate confirmation for dependent modules.
+3. Execute a controlled dependency shutdown.
+4. Permit the change only when a documented alternative exists.
+
+Never silently disable dependent modules or leave them in a broken state.
+
+### Critical module safeguards
+
+Protect essential modules such as:
+
+- Authentication and authorization.
+- Database connectivity.
+- Core routing.
+- Security monitoring.
+- Audit logging.
+- Essential background scheduling.
+- Payment verification where active workflows depend on it.
+
+Do not expose critical services to ordinary ON/OFF controls where disabling them could compromise security or lock out administrators.
+
+---
+
+## 7. GLOBAL ACTION CONFIRMATION AND PROTECTION
+
+Every important global action must have an appropriate confirmation process.
+
+Examples include:
+
+- Enabling or disabling a module.
+- Disabling registration.
+- Disabling public access.
+- Changing global visibility.
+- Disabling notifications.
+- Changing authentication configuration.
+- Changing global permissions.
+- Modifying payment configuration.
+- Disabling a payment method.
+- Changing financial approval rules.
+- Activating Maintenance Mode.
+- Activating Coming Soon Mode.
+- Changing document visibility.
+- Disabling integrations.
+- Modifying global security settings.
+
+For each action, display:
+
+1. Action title.
+2. Description.
+3. Current value.
+4. Proposed value.
+5. Impact assessment.
+6. Affected users and modules.
+7. Risk classification.
+8. Confirmation requirements.
+
+For HIGH and CRITICAL actions:
+- Require explicit confirmation.
+- Require additional verification where appropriate.
+- Display an understandable warning.
+- Prevent accidental double submission.
+- Log the administrator's decision.
+
+Do not interrupt harmless viewing or navigation actions with unnecessary confirmation dialogs.
+
+---
+
+## 8. GLOBAL IN-APP NOTIFICATION CENTRE
+
+Implement a centralized notification system for global administrative actions.
+
+Whenever an important global configuration action occurs, generate an in-app notification.
+
+Examples:
+
+- Accounting module enabled.
+- Community module disabled.
+- User registration disabled.
+- Maintenance Mode activated.
+- Coming Soon Mode activated.
+- Email notifications disabled.
+- Store checkout suspended.
+- Payment integration disabled.
+- Global document visibility changed.
+- Security configuration updated.
+
+### Notification content
+
+Each notification should contain:
+
+- Title.
+- Action description.
+- Module or setting affected.
+- Previous status.
+- New status.
+- Administrator responsible, according to visibility permissions.
+- Date and time.
+- Risk level.
+- Impact summary.
+- Action result.
+- Link to relevant activity details, where authorized.
+
+### Notification recipients
+
+Provide configurable notification audiences.
+
+By default:
+- Super Administrators.
+- System Administrators.
+- Relevant module administrators.
+
+For changes that materially affect ordinary users, optionally notify the affected users through approved channels.
+
+Do not expose internal administrative details to ordinary users.
+
+Example member notification:
+
+"Community discussions are temporarily unavailable while we carry out system updates. Your existing posts and discussions remain safely stored."
+
+Example customer notification:
+
+"Store checkout is temporarily unavailable. You can still access your previous orders and eligible digital purchases."
+
+### Notification features
+
+Provide:
+
+- Unread notification indicators.
+- Read/unread status.
+- Notification history.
+- Search.
+- Filters.
+- Mark as read.
+- Mark all as read.
+- Notification details.
+- Relevant module shortcuts.
+- User notification preferences where appropriate.
+
+Avoid duplicate notifications when multiple application instances process the same configuration event.
+
+---
+
+## 9. GLOBAL SYSTEM ACTIVITY CENTRE – MANDATORY
+
+Implement a dedicated **Global System Activity Centre** as a first-class feature of the administration dashboard, integrated with Global Module Management and System Settings.
+
+Suggested navigation:
+
+**Dashboard → System Management → Global System Activity**
+
+Its purpose is to give the Super Administrator a centralized view of every important global action performed throughout the application.
+
+The Super Administrator must be able to understand:
+
+- Who performed an action.
+- What was changed.
+- Which module or setting was affected.
+- What the previous value was.
+- What the new value became.
+- When the action occurred.
+- Why the action was performed.
+- Who or what may have been affected.
+- Whether the action succeeded, failed or was rolled back.
+- Whether the change is still active.
+
+### A. Activity dashboard statistics
+
+Display database-driven statistics:
+
+- Total global actions.
+- Successful actions.
+- Failed actions.
+- Pending scheduled changes.
+- Reversed or rolled-back actions.
+- High-risk actions.
+- Critical actions.
+- Module activations.
+- Module deactivations.
+- Actions performed today.
+- Actions performed this month.
+
+Do not use hardcoded statistics.
+
+### B. Global activity table
+
+Display:
+
+| Column | Description |
+|---|---|
+| Date & Time | Exact action timestamp |
+| Administrator | Person responsible |
+| Role | Administrator's role at the time |
+| Action | What was performed |
+| Module/Setting | What was affected |
+| Previous State | Value before the action |
+| New State | Value after the action |
+| Impact | Affected modules or users |
+| Risk | LOW, MEDIUM, HIGH or CRITICAL |
+| Result | Success, Failed, Pending or Rolled Back |
+| Details | View complete activity |
+
+Provide sorting, pagination and filtering.
+
+### C. Activity details
+
+When an authorized administrator opens an activity record, show:
+
+- Unique activity ID.
+- Administrator identity.
+- Administrator role at the time.
+- Action performed.
+- Affected module.
+- Previous configuration.
+- New configuration.
+- Reason supplied.
+- Confirmation details.
+- Impact assessment.
+- Affected user groups.
+- Affected modules.
+- Execution result.
+- Error details where appropriate and safe.
+- Date and time.
+- Relevant request or correlation ID.
+- Related notification.
+- Related scheduled action.
+- Rollback history, if applicable.
+
+### D. Activity filters and search
+
+Allow filtering by:
+
+- Date range.
+- Administrator.
+- Role.
+- Module.
+- Action type.
+- Risk level.
+- Success or failure.
+- Scheduled or immediate action.
+- Active or reversed configuration.
+
+Include keyword search and sorting.
+
+### E. Activity notifications and shortcuts
+
+Where an activity record relates to a module, provide a shortcut to its configuration page.
+
+Where an activity generated a notification, allow authorized administrators to open the corresponding notification.
+
+### F. Security and integrity
+
+The Global System Activity Centre must use protected backend audit records.
+
+Ordinary administrators must not be able to alter or delete evidence of their own actions.
+
+Do not allow users to modify activity records through direct API calls.
+
+Restrict access to sensitive audit information using dedicated permissions.
+
+Provide authorized export and reporting capabilities.
+
+**Important:** The Global System Activity Centre must not be merely a visual history of frontend events. It must be backed by persistent server-side audit records generated from actual configuration operations.
+
+---
+
+## 10. GLOBAL CONFIGURATION AUDIT LOG
+
+In addition to the activity interface, implement a secure, persistent audit mechanism.
+
+Record:
+
+- Unique event ID.
+- Administrator ID.
+- Administrator role.
+- Action performed.
+- Module or setting affected.
+- Previous value.
+- New value.
+- Reason.
+- Impact assessment.
+- Risk classification.
+- Timestamp.
+- Request or correlation ID.
+- Execution result.
+
+Record relevant rejected or failed attempts as well.
+
+Protect audit history against unauthorized modification or deletion.
+
+Never log passwords, access tokens, payment secrets or unnecessary sensitive personal information.
+
+Ensure that the Global System Activity Centre reads from this authoritative audit data.
+
+---
+
+## 11. GLOBAL MODULE STATE MANAGEMENT
+
+Implement persistent, backend-controlled configuration.
+
+Store suitable information for:
+
+- Module identifier.
+- Module name.
+- Description.
+- Category.
+- Enabled state.
+- Default state.
+- Risk level.
+- Dependencies.
+- Public visibility.
+- Activation restrictions.
+- Last updated by.
+- Last updated timestamp.
+- Configuration version.
+
+Do not hardcode module status in frontend components.
+
+Use database transactions for important changes.
+
+For multi-module changes, use controlled execution with validation and rollback.
+
+If an operation fails:
+- Preserve the previous confirmed configuration.
+- Restore the interface to the actual backend state.
+- Display a clear error.
+- Record the failure.
+- Notify the administrator where appropriate.
+
+A failed toggle must never display a false success message.
+
+---
+
+## 12. GLOBAL CONFIGURATION CHANGE PROPAGATION
+
+Ensure changes are consistently applied across:
+
+- Public website.
+- Admin dashboard.
+- Member dashboard.
+- Ministry dashboards.
+- Department dashboards.
+- Desktop interfaces.
+- Mobile interfaces.
+- Backend APIs.
+- Background workers.
+- Scheduled jobs.
+- Integrations.
+- Cached responses.
+- Multiple application instances.
+
+Use appropriate cache invalidation, configuration versioning, event publishing or real-time updates based on the existing architecture.
+
+Do not rely on browser refresh alone for critical configuration changes.
+
+Ensure all running application instances receive and enforce the latest configuration.
+
+---
+
+## 13. SCHEDULED MODULE ACTIVATION AND DEACTIVATION
+
+Where useful, allow authorized Super Administrators to schedule module changes.
+
+Support:
+
+- Scheduled activation.
+- Scheduled deactivation.
+- Temporary module suspension.
+- Automatic restoration.
+- Maintenance-window scheduling.
+
+Configure:
+- Start date and time.
+- Expected end date and time.
+- Timezone.
+- Reason.
+- Notification audience.
+- Automatic restoration.
+
+Use UTC for database storage and Africa/Kampala as the default display timezone.
+
+Ensure schedules survive application restarts.
+
+Never automatically restore a module if its dependencies or safety conditions are no longer valid.
+
+Display all upcoming scheduled changes in the Global System Activity Centre.
+
+---
+
+## 14. SUPER ADMINISTRATOR SECURITY
+
+Only explicitly authorized Super Administrators should manage global module availability by default.
+
+Implement dedicated permissions such as:
+
+- `system.modules.view`
+- `system.modules.enable`
+- `system.modules.disable`
+- `system.modules.configure`
+- `system.modules.schedule`
+- `system.modules.view_impact`
+- `system.global_actions.confirm`
+- `system.global_actions.audit`
+- `system.global_settings.manage`
+- `system.activity.view`
+- `system.activity.export`
+
+Enforce all permissions on the backend.
+
+For critical operations:
+- Require re-authentication.
+- Apply MFA where supported.
+- Record the action.
+- Prevent administrator self-lockout.
+- Maintain a secure recovery procedure.
+
+Never trust client-provided role or permission information.
+
+---
+
+## 15. PROFESSIONAL USER INTERFACE
+
+Build a polished, responsive interface consistent with the existing Grace Gospel Church branding.
+
+### Global Module Management page
+
+Include:
+
+- Overview statistics.
+- Searchable module registry.
+- Module cards or table.
+- Clear ON/OFF toggles.
+- Risk indicators.
+- Dependency warnings.
+- Last updated information.
+- Impact details.
+- Configure shortcuts.
+
+### Global System Activity Centre
+
+Include:
+
+- Activity statistics.
+- Recent global activity.
+- Activity history.
+- Filters and search.
+- Detailed activity view.
+- Risk indicators.
+- Success/failure statuses.
+- Related notification shortcuts.
+- Authorized export.
+
+### Responsive design
+
+Ensure that:
+- Desktop users can efficiently manage multiple modules.
+- Tablet users can access all controls.
+- Mobile users can read impact warnings and complete confirmations comfortably.
+- Dialogs do not clip.
+- Tables remain usable.
+- Toggle states remain clear.
+- Loading and error states are professional.
+
+Prevent repeated submissions while a global operation is processing.
+
+---
+
+## 16. DATA PRESERVATION AND SAFE SHUTDOWN
+
+Disabling a module must never automatically delete its existing records.
+
+Examples:
+
+- Community: preserve posts, comments and reactions.
+- Accounting: preserve financial transactions and audit history.
+- Store: preserve products, customer orders and payment history.
+- Sermons: preserve sermons and media files.
+- Membership: preserve member records.
+- Documents: preserve documents and versions.
+- Notifications: preserve notification history.
+
+A module toggle controls availability, not data destruction.
+
+Before disabling sensitive modules, inspect active and pending workflows.
+
+### Module-specific shutdown procedures
+
+**Accounting**
+- Warn about pending approvals, payments and reconciliations.
+- Prevent new operations if disabled.
+- Preserve all existing financial records.
+- Protect active financial transactions.
+
+**Store**
+- Warn about active carts and pending checkouts.
+- Preserve orders.
+- Do not cancel verified payments.
+- Inform customers of checkout availability.
+
+**Community**
+- Explain that posting, comments and reactions will be unavailable.
+- Preserve existing content and moderation history.
+
+**Notifications**
+- Warn about queued messages.
+- Define the treatment of pending notifications.
+- Do not silently discard critical messages.
+
+**Authentication and Security**
+- Do not provide ordinary ON/OFF toggles for essential security controls.
+- Require specialized procedures for sensitive changes.
+- Never permit accidental administrator lockout.
+
+---
+
+## 17. MANDATORY TESTING
+
+Test the complete system with actual test accounts and different roles.
+
+At minimum, verify:
+
+1. Super Administrator can access Global Module Management.
+2. Unauthorized administrators cannot change global settings.
+3. Ordinary members cannot access the configuration centre.
+4. Direct API requests cannot bypass permissions.
+5. Toggles reflect actual backend status.
+6. Disabling a module displays impact information.
+7. Cancelling confirmation preserves the original state.
+8. Confirming applies the correct configuration.
+9. Failed operations do not display false success.
+10. Dependencies are handled safely.
+11. Critical modules are protected.
+12. Global actions generate persistent in-app notifications.
+13. Relevant administrators receive notifications.
+14. Audit logs capture previous and new values.
+15. Activity Centre displays real backend records.
+16. Activity filters and search work correctly.
+17. Unauthorized users cannot alter audit history.
+18. Ordinary users cannot view private administrator details.
+19. Existing module data remains intact.
+20. Scheduled changes execute correctly.
+21. Configuration changes propagate across application instances.
+22. Caches do not retain outdated module states.
+23. Mobile and desktop controls work correctly.
+24. Application restarts do not reset configuration.
+25. Concurrent administrative changes are handled safely.
+26. Rollback and recovery procedures work where applicable.
+
+Add automated tests for permissions, dependency validation, state transitions, notifications, audit records and activity reporting.
+
+---
+
+## 18. FINAL ACCEPTANCE CRITERIA
+
+Do not declare implementation complete until:
+
+- Centralized Global Module Management exists.
+- Super Administrators can manage applicable modules from one settings page.
+- All toggles control actual backend behavior.
+- High-impact actions require confirmation.
+- Impact warnings are accurate and understandable.
+- Dependency conflicts are detected.
+- Critical modules have appropriate safeguards.
+- Global actions generate appropriate in-app notifications.
+- Relevant administrators receive alerts.
+- Global configuration actions are recorded persistently.
+- The Global System Activity Centre displays actual audit records.
+- Administrators can identify who performed each action.
+- Previous and new values are recorded.
+- Affected users and modules are identified where possible.
+- Success, failure and rollback statuses are visible.
+- Audit records are protected.
+- Changes propagate across the application.
+- Existing data is preserved.
+- Failed operations recover safely.
+- Scheduled changes work reliably.
+- RBAC is enforced server-side.
+- Mobile and desktop experiences work correctly.
+- All mandatory tests pass.
+
+---
+
+## 19. FINAL IMPLEMENTATION REPORT
+
+Provide a complete report containing:
+
+1. Modules discovered.
+2. Modules registered in the global configuration system.
+3. Modules not yet implemented.
+4. Global settings created or enhanced.
+5. New permissions.
+6. Dependency relationships.
+7. Critical module safeguards.
+8. Confirmation and impact-warning implementation.
+9. Notification implementation.
+10. Global System Activity Centre implementation.
+11. Audit logging implementation.
+12. Database migrations and changes.
+13. Cache and configuration propagation.
+14. Scheduled change implementation.
+15. Security and functional test results.
+16. Outstanding risks and limitations.
+
+Use accurate statuses:
+
+- PASS – Implemented and verified.
+- PARTIAL – Implemented but not fully verified.
+- FAIL – Not working or a defect remains.
+- BLOCKED – Could not be completed or tested.
+- NOT APPLICABLE – Not relevant to the existing architecture.
+
+Do not claim a module is manageable if its toggle does not actually control backend behavior.
+
+Do not claim notifications work if they are not persisted.
+
+Do not claim the Global System Activity Centre works if it only displays frontend events.
+
+Do not claim audit logging works if actions are not recorded in protected backend storage.
+
+---
+
+## 20. FINAL NON-NEGOTIABLE DIRECTIVE
+
+Build a centralized, secure and intelligent Global Module Management & System Configuration Centre, fully integrated with a dedicated Global System Activity Centre.
+
+The Super Administrator must be able to manage application-wide module availability from one dashboard settings page.
+
+Every important global action must include:
+
+1. Backend authorization.
+2. Impact assessment.
+3. Clear warning.
+4. Explicit confirmation.
+5. Safe configuration execution.
+6. Persistent state update.
+7. In-app notification.
+8. Protected audit record.
+9. Global System Activity Centre entry.
+10. Recovery or rollback where applicable.
+
+The Global System Activity Centre must provide a reliable history of who changed what, when it happened, why it happened, what was affected and whether the operation succeeded.
+
+**Make accidental global changes difficult, intentional changes easy, their consequences clear, their execution traceable and their recovery manageable.**
+
+Preserve existing application data, user permissions, security controls and functionality. Implement the complete solution, test it across the application and provide evidence of successful operation.
+
+NB: Key distinction: The Global Module Management Centre controls whether a feature is available application-wide; RBAC controls which individual users can access that feature. Both must work together, and neither should override the other's security restrictions.

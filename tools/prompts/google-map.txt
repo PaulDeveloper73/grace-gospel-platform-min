@@ -1,0 +1,334 @@
+# IMPLEMENTATION PROMPT: ADMIN-MANAGED GOOGLE MAP ON THE CHURCH CONTACT PAGE
+
+Act as a senior full-stack developer, UI/UX designer and system architect. Enhance the existing Grace Gospel Church App by adding a professionally designed, fully responsive and administrator-managed Google Map directly below the **“Write to Our Church Office”** section on the public Contact page.
+
+The implementation must be functional, secure, database-driven, responsive and consistent with the existing application design.
+
+## 1. Contact page placement
+
+Locate the existing public Contact page and identify the section titled:
+
+**“Write to Our Church Office”**
+
+Immediately below this section, introduce a new section titled:
+
+**Find Us on the Map**
+
+Suggested description:
+
+"Visit Grace Gospel Church. Use the map below to find our location and plan your visit. We look forward to welcoming you."
+
+Display the Google Map beneath the description.
+
+Ensure the map integrates naturally with the existing Contact page layout, church branding, typography, spacing, light/dark theme and responsive design.
+
+Do not move, remove or break the existing contact form, church contact information or other Contact page sections.
+
+## 2. Centralized administrator map management
+
+Create or integrate a map configuration section in the existing dashboard.
+
+Recommended location:
+
+**Dashboard → Settings → Website & Contact Settings → Google Map Configuration**
+
+Only authenticated administrators with the appropriate permissions should manage this configuration.
+
+Allow authorized administrators to:
+
+- Enable or disable the Contact page map.
+- Add or update a Google Maps embed code.
+- Add or update a Google Maps embed URL.
+- Add or update a Google Maps share link where supported.
+- Set the map section heading.
+- Set the map description.
+- Set the map height for desktop.
+- Set the map height for tablet.
+- Set the map height for mobile.
+- Configure the initial map zoom level where supported by the selected Google Maps integration.
+- Configure map display preferences.
+- Preview the map before publishing.
+- Save changes.
+- Publish or unpublish the map.
+- Restore default settings.
+
+**Important:** Administrators should be able to manage the map without editing application source code or requesting a developer to change the Contact page.
+
+Persist all settings in the existing application database.
+
+## 3. Google Maps integration options
+
+Support the following configuration approaches:
+
+**Option A: Google Maps Embed URL**
+
+Allow administrators to paste a valid Google Maps Embed URL generated through Google Maps.
+
+**Option B: Google Maps Embed Code**
+
+Allow administrators to paste the Google Maps iframe embed code copied from Google Maps.
+
+**Option C: Google Maps Share Link**
+
+Where technically supported, allow administrators to enter a Google Maps share link and convert or resolve it into a valid embeddable map URL using a safe, supported approach.
+
+Validate the submitted configuration on the backend.
+
+Do not blindly render arbitrary HTML or JavaScript supplied by administrators.
+
+For iframe embed codes:
+
+- Extract and validate the permitted iframe source.
+- Restrict sources to trusted Google Maps domains and approved embed URL formats.
+- Reject arbitrary scripts, event handlers and unrelated HTML.
+- Apply a restrictive iframe sandbox and permissions policy compatible with the required map functionality.
+- Use an appropriate referrer policy.
+- Avoid exposing API keys in public frontend code.
+- Never allow a public visitor to inject or change map configuration.
+
+If an API key is required for a chosen integration, store it securely in backend environment configuration and follow Google's applicable API restrictions.
+
+## 4. Responsive map dimensions and automatic width
+
+The map must automatically expand to use the available width of its parent Contact page content container.
+
+**Width must be fluid and automatically responsive, not fixed to an unnecessarily narrow width.**
+
+Implement:
+
+- `width: 100%`.
+- Responsive container behavior.
+- Appropriate maximum-width inheritance from the Contact page layout.
+- No horizontal overflow.
+- No fixed pixel width that prevents expansion.
+- Correct border-radius and overflow handling.
+- Full-width display within the available content area.
+
+### Administrator-controlled map height
+
+Provide separate height controls for:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Use sensible defaults, for example:
+
+| Device | Default height |
+|---|---:|
+| Desktop | 450px |
+| Tablet | 380px |
+| Mobile | 300px |
+
+These are starting defaults only. Administrators must be able to adjust them.
+
+Use responsive CSS or the existing styling system to apply the correct height based on viewport size.
+
+Validate minimum and maximum values to prevent unusably small or excessively large map displays.
+
+## 5. Interactive zoom and map display controls
+
+Where supported by the configured Google Maps integration, allow administrators to configure the initial map zoom level.
+
+Provide a clear zoom setting or selector in the dashboard.
+
+The administrator should be able to:
+
+- Set the initial zoom level.
+- Preview the selected zoom.
+- Adjust the map height.
+- Preview desktop, tablet and mobile layouts.
+
+Do not confuse iframe container height with map zoom.
+
+**Important technical distinction:** Changing an iframe's CSS height does not change the map zoom level. For ordinary Google Maps embed URLs, zoom control may be limited by the URL or Google Maps interface. Use a supported Maps Embed API configuration or another officially supported method where programmatic zoom configuration is required.
+
+If the selected embed type does not support a particular zoom setting, clearly communicate that limitation in the dashboard rather than pretending the setting works.
+
+The public visitor should still be able to use the Google Maps controls supported by the selected embed.
+
+## 6. Professional map presentation
+
+Design the map section to look modern and professional.
+
+Requirements:
+
+- Clear section heading.
+- Short descriptive text.
+- Full-width responsive map.
+- Consistent church branding.
+- Appropriate rounded corners.
+- Subtle border or shadow.
+- Proper spacing above and below.
+- No unnecessary decorative elements.
+- No clipped map controls.
+- Consistent light and dark themes.
+
+Optionally include a clearly visible **Get Directions** link or button that opens the configured Google Maps location in a new browser tab.
+
+The directions destination must come from the administrator's saved configuration. Never invent a church address or map destination.
+
+## 7. Loading, error and fallback handling
+
+Implement professional map loading behavior.
+
+Before the map loads:
+
+- Show a suitable map skeleton or loading placeholder.
+- Prevent unnecessary layout shifts.
+
+If the map fails to load:
+
+- Display a friendly message.
+- Provide a Get Directions or Open in Google Maps link if a valid destination is configured.
+- Avoid exposing technical errors or API credentials.
+
+If the map is disabled or not configured:
+
+- Do not display a broken iframe.
+- Hide the public map section or show a sensible fallback based on the administrator's published visibility settings.
+
+Use lazy loading where appropriate to avoid delaying the Contact page's initial rendering.
+
+## 8. Database and configuration management
+
+Create or extend the existing centralized settings architecture.
+
+Store appropriate configuration fields, such as:
+
+- Map enabled status.
+- Publication status.
+- Map embed URL.
+- Validated embed configuration.
+- Google Maps directions URL.
+- Section heading.
+- Section description.
+- Desktop height.
+- Tablet height.
+- Mobile height.
+- Initial zoom level, where supported.
+- Configuration type.
+- Last updated by.
+- Last updated timestamp.
+
+Use the existing database migration conventions.
+
+Ensure settings persist after page refresh, application restart and deployment.
+
+Do not hardcode the map URL, location, height or zoom configuration into the Contact page component.
+
+## 9. Permissions and security
+
+Implement granular permissions, following the existing RBAC architecture.
+
+Suggested permissions:
+
+- `system.contact_map.view`
+- `system.contact_map.configure`
+- `system.contact_map.publish`
+- `system.contact_map.preview`
+- `system.contact_map.reset`
+
+Only authorized users should be able to modify or publish the map configuration.
+
+Enforce authorization on the backend for every configuration operation.
+
+Validate and sanitize all submitted values.
+
+Protect against:
+
+- Arbitrary iframe injection.
+- Script injection.
+- Malicious URLs.
+- HTML injection.
+- Unauthorized settings modification.
+- API key exposure.
+- Privilege escalation.
+
+Public visitors should only receive the published map configuration, never administrative configuration controls or private credentials.
+
+## 10. Global System Activity Centre integration
+
+Record important map configuration changes in the existing Global System Activity Centre.
+
+Track:
+
+- Administrator who made the change.
+- Previous configuration.
+- New configuration.
+- Whether the map was enabled or disabled.
+- Whether the map was published or unpublished.
+- Date and time.
+- Operation result.
+
+Do not store sensitive API secrets in activity logs.
+
+## 11. User experience and accessibility
+
+Ensure the map:
+
+- Works on desktop, tablet and mobile.
+- Resizes correctly when the device orientation changes.
+- Does not cause horizontal scrolling.
+- Does not interfere with normal page scrolling.
+- Supports accessible section headings.
+- Has an appropriate title attribute on the iframe.
+- Provides a keyboard-accessible directions link.
+- Uses a sensible loading state.
+- Respects the existing application theme.
+
+Ensure the map does not negatively affect the Contact form's usability or page performance.
+
+## 12. Testing and acceptance criteria
+
+Test the following:
+
+1. The map appears immediately below "Write to Our Church Office".
+2. An authorized administrator can configure the map.
+3. An authorized administrator can update the Google Maps embed URL.
+4. Valid Google Maps embed codes are accepted.
+5. Invalid and untrusted iframe URLs are rejected.
+6. Map configuration persists in the database.
+7. Changes appear on the public Contact page after publication.
+8. The map width automatically fills available content space.
+9. Desktop height can be adjusted independently.
+10. Tablet height can be adjusted independently.
+11. Mobile height can be adjusted independently.
+12. Initial zoom works where supported by the selected integration.
+13. The preview accurately reflects saved configuration.
+14. Unauthorized users cannot change the map.
+15. Disabled or unpublished maps are handled correctly.
+16. Directions links open the configured destination.
+17. The map loads without breaking other Contact page content.
+18. Light and dark themes work correctly.
+19. The map works across common browsers and screen sizes.
+20. No existing Contact page functionality is broken.
+
+## 13. Final implementation requirements
+
+Implement this functionality directly in the existing application.
+
+Do not deliver only a static map, mockup, hardcoded iframe or frontend-only configuration.
+
+Complete the frontend, backend, database persistence, administrator settings, permission enforcement, validation, responsive behavior and testing.
+
+Provide an implementation report containing:
+
+- Files and components changed.
+- Database changes.
+- Dashboard configuration features implemented.
+- Permissions implemented.
+- Google Maps integration method used.
+- Responsive height settings tested.
+- Zoom configuration limitations, if any.
+- Security validation results.
+- Test results.
+- Any external Google configuration still required.
+
+Classify results as PASS, PARTIAL, FAIL or BLOCKED.
+
+Do not claim successful map integration until a real configured Google Maps location has been tested.
+
+**FINAL OBJECTIVE:** Grace Gospel Church administrators must be able to manage the Contact page Google Map entirely from the dashboard by entering the required Google Maps link or embed code, adjusting desktop/tablet/mobile height, configuring supported zoom behavior, previewing and publishing changes, while the public Contact page automatically displays a clean, full-width, responsive and interactive map.
+
+NB: My recommendation: Use the Google Maps Embed URL as the default configuration method. It is simpler to manage, avoids unnecessary API-key exposure and is suitable for displaying the church's location on the Contact page.

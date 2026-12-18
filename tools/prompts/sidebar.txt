@@ -1,0 +1,817 @@
+# MASTER IMPLEMENTATION PROMPT: PROFESSIONAL ADMIN SIDEBAR, COLLAPSIBLE NAVIGATION, CENTRALIZED RBAC, ACTION CONFIRMATIONS, USER NOTIFICATIONS AND FULL APPLICATION PRODUCTION READINESS
+
+Act as a senior software architect, full-stack engineer, cybersecurity specialist, UI/UX designer and quality assurance engineer.
+
+Conduct a comprehensive audit and enhancement of the entire existing Grace Gospel Church App to deliver a professional, secure, efficient and intuitive administration experience.
+
+The primary objectives are:
+
+1. Organize the admin sidebar into logical, collapsible and expandable categories to eliminate excessive scrolling.
+2. Ensure every sidebar category, submenu, page, button, action, API and data operation is protected by appropriate backend-enforced Role-Based Access Control (RBAC).
+3. Ensure users only see and access the features, records and operations they are authorized or assigned to access.
+4. Introduce professional confirmation dialogs before important, destructive or irreversible actions.
+5. Provide clear success, warning, error and informational notifications after actions so users always understand what happened.
+6. Introduce a professional logout confirmation.
+7. Audit and enhance the entire application for security, usability, reliability, performance and production readiness.
+
+**IMPORTANT:** Inspect the existing project architecture, components, database, authentication, roles, permissions, routes and navigation before implementation. Reuse and improve existing functionality. Do not unnecessarily rebuild the application, introduce duplicate systems or break existing features.
+
+---
+
+## 1. Professional admin sidebar redesign
+
+The current administration sidebar must be redesigned to avoid becoming unnecessarily long and difficult to navigate.
+
+Organize all existing dashboard navigation options into clearly defined functional groups.
+
+Use the existing application modules to determine the appropriate categories. Suggested organization:
+
+### A. Main Dashboard
+- Dashboard Overview.
+- My Profile.
+- My Notifications.
+- Help & Support.
+
+### B. Church Management
+- Members.
+- Membership Applications.
+- Ministries & Departments.
+- Church Leadership.
+- Volunteers.
+- Church Documents.
+- Certifications.
+
+### C. Content & Media
+- Sermons.
+- Devotions.
+- Media Library.
+- Gallery.
+- Live Streams.
+- Website Pages.
+- Weekly Church Programme.
+
+### D. Events & Programmes
+- Events.
+- Programmes.
+- Event Registrations.
+- Programme Registrations.
+- Attendance Management.
+
+### E. Community & Engagement
+- Community Hub.
+- Discussions.
+- Posts & Comments.
+- Community Moderation.
+- Community Categories.
+
+### F. Communication
+- Contact & Inquiries.
+- Prayer Requests, where applicable.
+- Announcements.
+- Newsletter Subscribers.
+- Email Notifications.
+- Communication Settings.
+
+### G. Advertising & Promotions
+- Church Banner Advertisements.
+- Partner Placements.
+- Advertisement Management.
+- Advertisement Analytics.
+
+### H. Accounting & Finance
+Retain and improve the existing Accounting collapsible group, including:
+- Financial Overview.
+- Income & Receipts.
+- Donations & Offerings.
+- Expenses.
+- Funds & Accounts.
+- Budgets.
+- Approvals.
+- Transfers.
+- Reconciliation.
+- Suppliers.
+- Chart of Accounts.
+- Financial Reports.
+- Financial Analytics.
+- Accounting Settings.
+
+### I. Online Store
+- Store Overview.
+- Products.
+- Product Categories.
+- Orders.
+- Customers.
+- Coupons.
+- Pickup & Delivery Zones.
+- Payments.
+- Digital Resources.
+- Store Reports.
+- Store Settings.
+
+### J. Administration & System Management
+- User Management.
+- Roles & Permissions.
+- Global Module Management.
+- Global System Activity Centre.
+- System Settings.
+- Currency Settings.
+- Appearance & Design Management.
+- Maintenance Mode.
+- Coming Soon Mode.
+- Privacy Policy & Terms.
+- Security & Access Logs.
+- Backup and System Health, where supported.
+
+These are organizational suggestions, not instructions to create duplicate modules. Map every existing dashboard option to its correct functional group. Retain any other legitimate modules already implemented.
+
+## 2. Collapsible and expandable sidebar groups
+
+Every logical sidebar category must support independent expand/collapse functionality.
+
+Requirements:
+
+- Each category has a clear title and suitable Lucide icon.
+- Clicking a category expands or collapses its submenu.
+- Use a smooth, professional animation.
+- Show a directional indicator, such as a chevron, to indicate expanded or collapsed state.
+- Expanded groups display their authorized submenu items.
+- Collapsed groups conserve vertical space.
+- Multiple groups may be expanded simultaneously if that provides the best navigation experience.
+- Preserve the existing Accounting group functionality and apply the same behavior consistently to all other groups.
+- Automatically expand the relevant group when a user navigates to one of its submenu pages.
+- Highlight the currently active page and its parent category.
+- Ensure active navigation remains visible and does not get hidden when navigating between pages.
+- Prevent accidental navigation when users only intend to expand or collapse a category.
+- Provide appropriate hover, focus, active and expanded states.
+- Ensure all controls are accessible by keyboard and screen readers.
+
+### Sidebar state persistence
+
+Remember each user's sidebar preferences appropriately.
+
+For example:
+- Which groups were expanded.
+- Which groups were collapsed.
+- Whether the sidebar itself is expanded or minimized.
+
+Persist these preferences per user where appropriate, using the existing application architecture.
+
+Do not allow one user's navigation preferences to unintentionally overwrite another user's preferences.
+
+If persistence is unavailable, use sensible defaults.
+
+## 3. Responsive sidebar and compact navigation
+
+The sidebar must work professionally across desktop, tablet and mobile.
+
+### Desktop
+- Use a clean, compact sidebar with grouped navigation.
+- Avoid excessive vertical spacing.
+- Support an optional minimized icon-only mode.
+- Display tooltips when the sidebar is minimized.
+- Keep the navigation scrollable independently from the main content area.
+- Keep the sidebar header and relevant navigation controls accessible.
+
+### Tablet
+- Support compact and expanded modes.
+- Prevent navigation from covering essential dashboard content.
+
+### Mobile
+- Use a professional slide-out navigation drawer.
+- Include a clear menu button.
+- Close the drawer after selecting a navigation destination.
+- Close it when the user clicks outside, presses Escape or selects an appropriate close control.
+- Prevent background scrolling when the drawer is open.
+- Ensure submenu expansion and navigation work correctly.
+
+Never allow the sidebar to cover critical content, trap users or cause horizontal page overflow.
+
+## 4. Centralized RBAC across the entire application
+
+This is a critical security requirement.
+
+Conduct a complete audit of the existing roles and permissions and implement a consistent, centralized authorization system.
+
+**A sidebar item being hidden does not mean the underlying functionality is protected.**
+
+Authorization must be enforced on the backend for every protected operation.
+
+Implement a centralized permission-checking service that determines whether the authenticated user can perform a specific action on a specific resource.
+
+Evaluate:
+
+- User authentication.
+- Account status.
+- Assigned role.
+- Explicit permissions.
+- Resource ownership.
+- Department or ministry scope.
+- Record assignment.
+- Current access restrictions.
+- Requested action.
+
+Use deny-by-default authorization.
+
+### Apply RBAC to every navigation and application layer
+
+Protect:
+
+- Sidebar categories.
+- Sidebar submenu items.
+- Dashboard routes.
+- Individual pages.
+- Buttons and action menus.
+- Forms.
+- API endpoints.
+- Server actions.
+- Database operations.
+- Reports and analytics.
+- Search results.
+- File previews and downloads.
+- Exports and printing.
+- Background jobs and scheduled operations.
+
+No user should gain access by manually entering a URL, modifying frontend state, changing browser storage or sending a direct API request.
+
+### Example permission structure
+
+Use the existing permission naming conventions where possible. Otherwise, introduce a consistent structure such as:
+
+- `dashboard.view`
+- `members.view`
+- `members.create`
+- `members.update`
+- `members.delete`
+- `events.view`
+- `events.create`
+- `events.update`
+- `events.delete`
+- `accounting.view`
+- `accounting.income.manage`
+- `accounting.expenses.manage`
+- `accounting.reports.view`
+- `store.products.view`
+- `store.products.manage`
+- `store.orders.view`
+- `store.orders.manage`
+- `communication.inquiries.view`
+- `communication.inquiries.reply`
+- `communication.inquiries.assign`
+- `system.users.manage`
+- `system.roles.manage`
+- `system.permissions.manage`
+- `system.modules.manage`
+- `system.settings.manage`
+- `system.activity.view`
+
+Create granular permissions for every relevant module rather than relying on broad administrator labels.
+
+### Role-based and assignment-based access
+
+Support appropriate roles such as:
+
+- Super Administrator.
+- System Administrator.
+- Church Administrator.
+- Department or Ministry Administrator.
+- Finance Officer.
+- Communication Officer.
+- Content Manager.
+- Store Manager.
+- General Member.
+- Other existing application roles.
+
+Do not assume every application needs every role above. Map the actual existing roles to legitimate responsibilities.
+
+Support both role-based permissions and individual resource assignments.
+
+For example:
+
+- A finance officer should access authorized accounting functions without automatically accessing all system settings.
+- A communication officer should manage assigned inquiries without accessing private financial records.
+- A content manager should manage authorized media without accessing member financial information.
+- A ministry administrator should access only the departments, members and records within their authorized scope.
+- A general member should never gain dashboard administration privileges merely because they are authenticated.
+
+### Permission changes
+
+When an authorized administrator changes a user's role or permissions:
+
+- Persist the changes in the database.
+- Apply the new permissions promptly.
+- Invalidate outdated sessions or permission caches where necessary.
+- Prevent users from continuing to use revoked privileges.
+- Record the change in the Global System Activity Centre.
+- Notify the affected user when appropriate.
+
+Protect critical permissions, especially Super Administrator access and security configuration, from accidental removal or privilege escalation.
+
+## 5. Professional confirmation dialogs before important actions
+
+Introduce a centralized confirmation dialog system across the entire application.
+
+Before a user performs an important, destructive, irreversible or sensitive action, clearly explain what they are about to do.
+
+Examples include:
+
+- Deleting a member.
+- Deleting a ministry.
+- Deleting an event.
+- Deleting a sermon or media item.
+- Deleting a document.
+- Deleting a product.
+- Deleting an order.
+- Deleting or archiving an inquiry.
+- Removing a user.
+- Disabling an application module.
+- Changing a user's role.
+- Revoking permissions.
+- Publishing or unpublishing content.
+- Cancelling an event or programme.
+- Changing accounting records.
+- Approving or rejecting financial transactions.
+- Issuing refunds.
+- Changing system-wide settings.
+- Resetting configurations.
+- Removing uploaded files.
+- Permanently deleting records.
+
+### Confirmation dialog requirements
+
+Every dialog should clearly display:
+
+1. What action is about to happen.
+2. Which record or item is affected.
+3. The consequences of the action.
+4. Whether the operation can be reversed.
+5. Any related records or users that may be affected.
+6. The appropriate confirmation and cancellation controls.
+
+Example:
+
+**Delete Ministry**
+
+You are about to delete the ministry "Youth Ministry".
+
+This action may affect related records and existing ministry assignments. Review the dependencies before proceeding.
+
+[Cancel] [Confirm Delete]
+
+Use dynamic record names and actual operation details. Never display generic or misleading confirmation messages.
+
+### Destructive action protection
+
+- Use clearly distinguishable destructive styling.
+- Make Cancel the safe and obvious alternative.
+- Disable repeated submission while an operation is processing.
+- Prevent accidental double-click operations.
+- Revalidate permissions on the backend.
+- Perform the actual operation only after valid confirmation.
+- Return clear success or failure feedback.
+- Require stronger confirmation for irreversible or particularly sensitive operations where justified.
+- Consider soft deletion or archiving where appropriate.
+- Protect records referenced by financial transactions, orders, registrations or other dependent records.
+
+Never allow a frontend confirmation dialog to be treated as a substitute for backend authorization.
+
+## 6. Professional notifications after every important action
+
+Introduce a centralized notification and feedback system that provides meaningful feedback after user actions.
+
+The user should never be left wondering whether an operation succeeded, failed, was cancelled or is still processing.
+
+Use professional toast notifications, alerts, banners or dialogs depending on the importance of the event.
+
+### Success notifications
+
+Examples:
+
+- "Member details updated successfully."
+- "Event created successfully."
+- "Inquiry assigned successfully."
+- "Changes saved successfully."
+- "Product published successfully."
+- "Permissions updated successfully."
+- "Expense submitted successfully."
+- "Message sent successfully."
+- "Settings updated successfully."
+
+### Error notifications
+
+Examples:
+
+- "Unable to save changes. Please try again."
+- "The operation could not be completed because the record has already been updated."
+- "You do not have permission to perform this action."
+- "Email delivery failed. The inquiry has been saved and the notification is available for retry."
+- "This record cannot be deleted because it is linked to existing transactions."
+
+Provide useful explanations without exposing database errors, stack traces, sensitive information or internal server details.
+
+### Warning notifications
+
+Use warnings for:
+
+- Unsaved changes.
+- Expiring sessions.
+- Pending approvals.
+- Missing required information.
+- Actions that affect multiple records.
+- Configuration changes that may affect other modules.
+- Failed or delayed background operations.
+
+### Informational notifications
+
+Use these for:
+
+- Scheduled tasks.
+- Background processing.
+- Pending email delivery.
+- Successful imports.
+- New assignments.
+- Status changes.
+- Other non-critical system information.
+
+### Notification design
+
+Implement:
+
+- Consistent visual styling.
+- Appropriate Lucide icons.
+- Clear notification titles.
+- Short, meaningful descriptions.
+- Appropriate success, warning, error and information indicators.
+- Dismiss controls.
+- Suitable display duration.
+- Persistent notifications for important unresolved failures.
+- Mobile-friendly positioning.
+- Light and dark theme support.
+- Screen-reader accessible announcements.
+
+Do not overwhelm users with excessive notifications for every minor interface interaction.
+
+Use the appropriate feedback level for the importance of each operation.
+
+## 7. Confirmation before navigation away from unsaved changes
+
+Implement protection against accidental loss of work.
+
+When a user has made changes to a form, editor or configuration but has not saved them, and attempts to:
+
+- Navigate to another page.
+- Close a modal.
+- Close an editor.
+- Change tabs.
+- Collapse or close a relevant interface.
+- Refresh or leave the page.
+
+Display a confirmation:
+
+**Unsaved Changes**
+
+You have unsaved changes. Would you like to save them before leaving?
+
+[Continue Editing] [Discard Changes]
+
+Only display this when actual unsaved changes exist.
+
+Do not unnecessarily interrupt users who have not modified anything.
+
+Support the application's routing and browser navigation mechanisms correctly.
+
+## 8. Professional logout confirmation
+
+Enhance the logout experience across the entire application.
+
+When an authenticated user clicks Logout, display a confirmation dialog.
+
+Example:
+
+**Confirm Logout**
+
+Are you sure you want to sign out of Grace Gospel Church?
+
+Any unsaved work may be lost. Please ensure your changes are saved before continuing.
+
+[Cancel] [Yes, Log Out]
+
+Requirements:
+
+- Do not immediately log out when the user clicks Logout.
+- Clicking Cancel closes the dialog and keeps the user authenticated.
+- Clicking Yes, Log Out initiates the real backend logout process.
+- Invalidate the authenticated session or refresh token according to the existing authentication architecture.
+- Clear appropriate client-side authentication state.
+- Invalidate protected cached data.
+- Prevent back-button access to protected content after logout.
+- Redirect to the appropriate public page or login page.
+- Show a clear confirmation after successful logout.
+- Handle logout failures safely and honestly.
+
+Ensure all logout controls, including sidebar, profile menu, mobile navigation and other logout locations, use the same centralized implementation.
+
+Do not allow frontend-only logout that leaves valid server-side sessions active.
+
+## 9. Centralized action and notification management
+
+Create reusable application-wide services instead of implementing separate, inconsistent confirmation and notification logic in individual modules.
+
+Recommended shared components/services:
+
+- `ConfirmationDialog`
+- `NotificationProvider`
+- `ToastNotification`
+- `ActionFeedback`
+- `UnsavedChangesGuard`
+- `PermissionGuard`
+- `ProtectedRoute`
+- `AuthorizedNavigation`
+- `usePermissions` or equivalent permission service.
+- Centralized logout handler.
+- Standardized API error and success handling.
+
+Adapt names and implementation to the existing project architecture.
+
+Every module should use the same consistent interaction patterns.
+
+### Standard action lifecycle
+
+For important operations, follow this sequence:
+
+1. User initiates an action.
+2. System checks the user's permission.
+3. If confirmation is required, display an accurate confirmation dialog.
+4. User confirms or cancels.
+5. Backend independently validates authorization and data.
+6. System executes the operation safely.
+7. Database changes are committed.
+8. The interface reflects the actual result.
+9. A meaningful success or failure notification appears.
+10. Important actions are recorded in the Global System Activity Centre.
+
+For asynchronous operations, show processing feedback and prevent duplicate submissions.
+
+Never display a success message before the backend confirms successful completion.
+
+## 10. Apply consistent action feedback to all modules
+
+Audit every existing module, including:
+
+- Dashboard.
+- Membership.
+- User Management.
+- Ministries and Departments.
+- Events and Programmes.
+- Registrations.
+- Sermons and Devotions.
+- Gallery and Media.
+- Live Streams.
+- Community Hub.
+- Contact and Inquiries.
+- Prayer Requests.
+- Announcements.
+- Advertising.
+- Church Documents.
+- Certifications.
+- Accounting and Finance.
+- Online Store.
+- Products and Categories.
+- Orders and Payments.
+- Coupons.
+- Pickup and Delivery Zones.
+- Newsletter Subscribers.
+- System Settings.
+- Currency Configuration.
+- Appearance Management.
+- Global Module Management.
+- Maintenance and Coming Soon.
+- Privacy Policy and Terms.
+- Global System Activity Centre.
+
+Ensure every relevant create, view, update, delete, approve, reject, publish, unpublish, archive, restore, assign, export and configuration operation uses appropriate permissions and feedback.
+
+Do not apply identical confirmation behavior to every action indiscriminately. For example:
+
+- Viewing a record normally requires no confirmation.
+- Saving a normal edit should generally provide success or error feedback without an unnecessary confirmation.
+- Deleting a record should require confirmation.
+- Publishing or sending a message may require confirmation depending on its impact.
+- Financial approvals and refunds should use stronger, action-specific confirmation.
+- Logging out should require confirmation.
+
+## 11. Global System Activity Centre integration
+
+Use the existing Global System Activity Centre as the authoritative audit location for important administrative and security-related actions.
+
+Record:
+
+- User who performed the action.
+- Action type.
+- Affected module.
+- Affected record or resource reference.
+- Previous value where appropriate.
+- New value where appropriate.
+- Timestamp.
+- Outcome.
+- Request or correlation ID.
+- Reason, where required.
+
+Include relevant events such as:
+
+- Login and logout.
+- Failed authorization attempts.
+- Role and permission changes.
+- Record creation and updates.
+- Deletions and archival.
+- Financial approvals.
+- Store order updates.
+- System setting changes.
+- Module activation and deactivation.
+- Maintenance mode changes.
+- Important communication actions.
+
+Protect audit logs from unauthorized alteration and deletion.
+
+Do not log passwords, tokens, secrets or unnecessary personal data.
+
+## 12. Accessibility and professional interface standards
+
+Ensure:
+
+- Consistent design across all pages.
+- Proper spacing and typography.
+- Clear hierarchy.
+- Appropriate button sizes.
+- Accessible colors and contrast.
+- Visible keyboard focus.
+- Correct ARIA attributes where needed.
+- Keyboard-operable dialogs.
+- Escape-key behavior where appropriate.
+- Focus trapping and restoration in modal dialogs.
+- Screen-reader-friendly notifications.
+- Responsive layouts.
+- Consistent light and dark modes.
+
+Avoid unnecessary animations, oversized elements and excessive decorative styling.
+
+The interface must feel like a modern, professionally engineered church administration platform.
+
+## 13. Performance and reliability
+
+Optimize the implementation for speed and efficiency.
+
+Requirements:
+
+- Avoid unnecessary sidebar re-renders.
+- Avoid repeatedly fetching permission data without need.
+- Use efficient permission caching with reliable invalidation.
+- Use lazy loading or route-level code splitting where appropriate.
+- Avoid unnecessary API requests.
+- Keep notification processing efficient.
+- Avoid blocking the main interface during background operations.
+- Handle network failures gracefully.
+- Prevent duplicate operations.
+- Ensure concurrent updates do not silently overwrite one another.
+- Maintain correct state after refresh and navigation.
+
+Never sacrifice security for frontend performance.
+
+## 14. Comprehensive security audit
+
+Perform a complete security review of the navigation, authentication, authorization and action-handling architecture.
+
+At minimum, test for:
+
+- Broken access control.
+- Privilege escalation.
+- IDOR.
+- Unauthorized API access.
+- Direct URL access.
+- Mass assignment.
+- CSRF.
+- XSS.
+- SQL injection.
+- Session fixation.
+- Insecure session invalidation.
+- Unauthorized exports and downloads.
+- Stale permission caches.
+- Race conditions.
+- Repeated destructive requests.
+- Unauthorized system setting changes.
+
+All authorization decisions must be made and enforced on the backend.
+
+## 15. Mandatory testing and acceptance criteria
+
+Create automated tests for:
+
+### Sidebar and navigation
+- All existing modules are represented in appropriate categories.
+- Every group expands and collapses correctly.
+- Active pages automatically expand their parent group.
+- Sidebar preferences persist correctly.
+- Desktop, tablet and mobile navigation work.
+- Users cannot see unauthorized navigation options.
+
+### RBAC
+- Every role sees only authorized navigation.
+- Direct URL access is protected.
+- Direct API access is protected.
+- Users cannot access records outside their assignments.
+- Permission changes take effect correctly.
+- Revoked permissions cannot be reused through stale sessions or caches.
+
+### Confirmations and notifications
+- Destructive actions require appropriate confirmation.
+- Cancelled actions do not execute.
+- Confirmed actions execute only once.
+- Success notifications appear only after successful operations.
+- Failed operations display useful errors.
+- Unsaved changes are protected.
+- Logout confirmation works consistently.
+- Failed logout is handled safely.
+
+### Regression
+- Existing modules continue working.
+- Existing database records remain intact.
+- Existing authentication and RBAC remain functional.
+- Accounting and store operations remain accurate.
+- Printing, exports, forms and uploads are not broken.
+
+Perform automated tests, API tests, integration tests and realistic browser-based tests.
+
+Do not claim that a feature passed unless it was actually tested.
+
+## 16. Final production-readiness assessment
+
+After implementing the changes, perform a full application audit rather than limiting the work to the sidebar.
+
+Evaluate:
+
+- Navigation and user experience.
+- Authentication and session management.
+- RBAC and resource-level authorization.
+- Database integrity.
+- Destructive action safety.
+- Notifications and user feedback.
+- Application security.
+- API reliability.
+- Performance.
+- Responsive design.
+- Accessibility.
+- Error handling.
+- Logging and monitoring.
+- Backup and recovery.
+- Deployment readiness.
+- Regression test results.
+
+Provide an evidence-based report with:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Include:
+- Features implemented.
+- Permissions created or corrected.
+- Sidebar groups and navigation changes.
+- Confirmation and notification coverage.
+- Security vulnerabilities discovered and resolved.
+- Tests executed and actual results.
+- Outstanding issues.
+- External dependencies.
+- Recommended next actions.
+
+Give a final release decision:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Critical security, authorization, data integrity or session-management failures must prevent a GO decision regardless of the overall score.
+
+**Do not claim 100% security or absolute production readiness without evidence.** The target is the highest practical and verifiable production standard, with no unresolved critical or high-risk blockers and all applicable acceptance criteria passed.
+
+---
+
+## FINAL EXPECTED RESULT
+
+Deliver a Grace Gospel Church administration system with:
+
+1. A clean, compact, professionally grouped and collapsible admin sidebar.
+2. Minimal unnecessary scrolling and fast access to authorized modules.
+3. Consistent navigation across desktop, tablet and mobile.
+4. Strict, centralized, backend-enforced RBAC throughout the application.
+5. Resource-level and assignment-based access control.
+6. Clear confirmations before destructive and sensitive actions.
+7. Meaningful success, warning, error and informational notifications.
+8. Unsaved-changes protection.
+9. A consistent and secure logout confirmation.
+10. Comprehensive audit trails through the Global System Activity Centre.
+11. Consistent interaction patterns across every application module.
+12. Verified security, reliability, performance and regression tests.
+
+**Implementation instruction:** Make the actual changes in the existing application. Do not stop after producing recommendations, mockups, sample components or a checklist. Inspect, implement, test, fix and document the real application functionality.
+NB:A user must not gain access to a restricted feature simply by entering its URL or calling its API directly. It also ensures that confirmations and notifications reflect real backend outcomes rather than merely displaying attractive messages.

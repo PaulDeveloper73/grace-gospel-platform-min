@@ -1,0 +1,1538 @@
+# ULTIMATE FINAL PRODUCTION READINESS, SECURITY, PERFORMANCE & QUALITY ASSURANCE MASTER PROMPT — GRACE GOSPEL CHURCH APP
+
+## ROLE AND MISSION
+
+Act as a senior software architect, full-stack engineering team, DevSecOps engineer, database administrator, cybersecurity specialist, QA automation engineer, UI/UX designer and production infrastructure specialist.
+
+Your responsibility is to conduct a complete, rigorous, end-to-end audit of the existing **Grace Gospel Church App**, fix identified problems, complete unfinished functionality, optimize every module and verify the entire system before recommending production deployment.
+
+This is the FINAL comprehensive production-readiness exercise.
+
+The goal is to deliver a professional, reliable, fast, secure, responsive, maintainable and fully functional church management and digital ministry platform.
+
+**Do not merely inspect the application and generate recommendations. Implement all safe, authorized fixes directly in the existing codebase, test them and provide evidence.**
+
+### Non-negotiable principles
+
+1. Do not rebuild the application unnecessarily.
+2. Do not remove, break or downgrade existing working features.
+3. Do not replace real functionality with mockups, static data or simulated success messages.
+4. Do not leave buttons, links, forms, tables, filters, exports or dashboard controls non-functional.
+5. Do not bypass backend validation, authentication or authorization.
+6. Do not sacrifice security for convenience or performance.
+7. Do not introduce unnecessary dependencies or architectural complexity.
+8. Preserve existing records, relationships, uploaded files, financial history and user accounts.
+9. Use the actual existing project architecture, database, libraries and conventions.
+10. Never claim 100% security or production readiness without evidence. Identify residual risks honestly.
+
+---
+
+# PHASE 1: COMPLETE APPLICATION DISCOVERY AND TECHNICAL AUDIT
+
+Before changing anything, inspect the entire project.
+
+Review:
+
+- Frontend architecture and routing.
+- Backend architecture and API structure.
+- Database schema, relationships and migrations.
+- Authentication and authorization.
+- Session and token management.
+- All dashboard modules and public-facing pages.
+- File uploads, storage, previews and downloads.
+- Background jobs, schedulers and notifications.
+- Payment and third-party integrations.
+- Environment configuration.
+- Deployment and hosting configuration.
+- Logging, monitoring and backup processes.
+- Automated tests and existing documentation.
+
+Identify:
+
+- Missing features.
+- Incomplete workflows.
+- Broken functionality.
+- Duplicate or conflicting implementations.
+- Security vulnerabilities.
+- Performance bottlenecks.
+- Database integrity problems.
+- Poor user experiences.
+- Unhandled errors.
+- Inconsistent UI components.
+- Mobile responsiveness issues.
+- Dead code and unnecessary dependencies.
+- Inconsistent business rules across modules.
+
+Create a technical inventory of every major module, its frontend, backend, database dependencies, permissions and integrations.
+
+Do not assume that something works because its interface exists. Verify the complete workflow from user interaction to backend processing and database persistence.
+
+---
+
+# PHASE 2: COMPLETE MODULE-BY-MODULE FUNCTIONAL AUDIT
+
+Audit and test every existing module.
+
+## A. Public Website and Church Information
+
+Verify:
+
+- Homepage and all navigation links.
+- About Us and Who We Are.
+- Church contacts and multiple phone numbers and email addresses.
+- Ministries and departments.
+- Events and activities.
+- Sermons and media resources.
+- Devotions.
+- Live streaming integrations, including YouTube and TikTok where configured.
+- Image gallery and popup zoom.
+- Public documents and certifications.
+- Privacy Policy and Terms of Use.
+- Weekly Church Programme.
+- Advertisements, banners and announcements.
+- Contact and enquiry forms.
+- Donation and giving entry points.
+- Public registration and login.
+
+Ensure all content is accurate, properly displayed, responsive and connected to the correct backend records.
+
+## B. Membership Management
+
+Verify:
+
+- Registration and account creation.
+- Member login and logout.
+- Member profiles.
+- Profile editing.
+- Account verification and approval.
+- Membership records.
+- Member categories and statuses.
+- Search, filters, sorting and pagination.
+- Member communication.
+- Member record exports.
+- Appropriate privacy restrictions.
+
+Ensure users can only access information permitted by their roles and resource-level permissions.
+
+## C. Authentication and Account Security
+
+Test all supported authentication methods, including:
+
+- Existing email/password registration and login.
+- Google Sign-In and Google Sign-Up.
+- Secure account linking and unlinking.
+- Email verification where configured.
+- Password reset and recovery.
+- Session management.
+- Logout and session revocation.
+- Account suspension and reactivation.
+- Failed login handling.
+- Secure authentication callbacks.
+
+For Google authentication, verify:
+
+- Actual Google identity-token validation on the backend.
+- Signature, issuer, audience and expiration validation.
+- State, nonce and CSRF protections as applicable.
+- Duplicate account prevention.
+- Verified email requirements.
+- Secure identity linking.
+- No automatic administrator privilege assignment.
+- Safe behavior when Google authentication is disabled.
+
+Never treat frontend-provided identity, roles or permissions as trusted.
+
+## D. Role-Based Access Control
+
+Audit the complete authorization system.
+
+Verify:
+
+- Super Administrator.
+- System Administrator.
+- Other administrative roles.
+- General users.
+- Members.
+- Public visitors.
+- Ministry or department-specific roles where applicable.
+
+Ensure permissions are enforced on:
+
+- Frontend routes.
+- Backend APIs.
+- Server actions.
+- Database operations.
+- File access.
+- Reports and analytics.
+- Printing and exports.
+- Background jobs.
+- Account and system settings.
+
+Test direct API access, IDOR, privilege escalation, manipulated request parameters and unauthorized resource access.
+
+The backend must remain the final authority for every access decision.
+
+## E. Dashboard and Administration
+
+Verify:
+
+- Dashboard overview.
+- Statistics and analytics.
+- Sidebar navigation.
+- Module availability.
+- Role-aware navigation.
+- Notifications.
+- Help and Support.
+- Global settings.
+- Administrative actions.
+- Search and filtering.
+- Data tables.
+- Forms and validation.
+- Confirmation dialogs.
+- Empty states.
+- Loading states.
+- Error handling.
+
+All dashboard statistics must come from reliable data sources and use accurate calculations.
+
+## F. Ministries, Departments and Events
+
+Verify:
+
+- Create, edit, view and archive operations.
+- Category management.
+- Event scheduling.
+- Recurring events where supported.
+- Event visibility.
+- Registration workflows.
+- Participant management.
+- Notifications.
+- Search and filtering.
+- Public and administrative views.
+- Print and export.
+
+Prevent deletion of categories or records that are still referenced unless a safe, validated archival process exists.
+
+## G. Media, Sermons, Devotions and Live Streaming
+
+Verify:
+
+- Sermon management.
+- Devotion management.
+- Media categories.
+- Video and audio resources.
+- YouTube integrations.
+- TikTok integrations.
+- Live streaming carousel.
+- Resource visibility.
+- Media thumbnails.
+- Media upload and storage.
+- Playback and external links.
+- Search and filters.
+- Secure administration.
+
+Handle unavailable external streams gracefully. Never display fake live-stream status.
+
+## H. Gallery and Image Management
+
+Verify:
+
+- Image uploads.
+- Gallery selection.
+- Preview.
+- Zoom and popup functionality.
+- Image replacement.
+- Image deletion.
+- Thumbnail generation.
+- File validation.
+- Image optimization.
+- Responsive display.
+- Storage permissions.
+
+All image-related forms across the application must support the intended upload workflows:
+
+- Upload directly from a computer.
+- Select from the existing system gallery where supported.
+- Enter a direct image URL where permitted.
+
+Validate uploaded files on the backend, not only in the browser.
+
+## I. Community Discussions and Public Chat
+
+Verify:
+
+- Public community access rules.
+- Registration requirements where configured.
+- Creating discussions.
+- Posting and commenting.
+- Replies.
+- Likes and reactions.
+- Emoji support.
+- Editing and deleting permitted content.
+- Reporting inappropriate content.
+- Blocking and moderation.
+- Admin moderation tools.
+- Notifications.
+- Pagination and performance.
+
+Protect against spam, abusive content, XSS, malicious links, impersonation and unauthorized moderation actions.
+
+Do not expose private member information in public discussions.
+
+## J. Advertising, Church Banners and Announcements
+
+Verify:
+
+- Partner advertising.
+- Church banner advertisements.
+- Announcement management.
+- Scheduling and publication.
+- Automatic activation.
+- Automatic expiry.
+- Priority and display order.
+- Homepage visibility.
+- Dashboard visibility.
+- Target audience.
+- Responsive banners.
+- Image handling.
+- Click-through links.
+- Archive and history.
+
+Expired advertisements and announcements must stop displaying automatically without losing their historical records.
+
+## K. Help and Support Centre
+
+Verify:
+
+- Public help access.
+- Authenticated user support.
+- Support ticket creation.
+- Ticket tracking.
+- Responses and attachments.
+- Ticket status.
+- Assignment.
+- Administrative handling.
+- Notifications.
+- Support history.
+- Contact information.
+- Knowledge-base resources where implemented.
+
+Ensure private support conversations are only accessible to authorized users and support personnel.
+
+## L. Privacy Policy, Terms of Use and Legal Documents
+
+Verify:
+
+- Administrative document management.
+- Draft and published versions.
+- Approval workflows where configured.
+- Version history.
+- Public display.
+- Terms acceptance.
+- Privacy acknowledgements.
+- Acceptance timestamps.
+- User and document-version tracking.
+- Print and export.
+
+Ensure acceptance records are not overwritten when a policy changes.
+
+Review privacy practices against applicable Ugandan data-protection requirements, including the Data Protection and Privacy Act, 2019. Identify any compliance requirements that need legal review.
+
+## M. Documents and Certifications
+
+Verify:
+
+- Document categories.
+- Uploading and editing.
+- Document previews.
+- Secure downloads.
+- Public and private visibility.
+- Role-restricted documents.
+- Certification management.
+- Certificate status.
+- Issue and expiry dates where applicable.
+- Version management.
+- Document archival.
+- About Us → Certifications navigation.
+
+Enforce separate permissions for viewing, previewing, downloading, editing, publishing and deleting.
+
+Never rely on hiding a download button as document protection.
+
+## N. Weekly Church Programme
+
+Verify:
+
+- Dynamic programme creation.
+- Multiple weekly programmes.
+- Programme editing.
+- Recurring schedules.
+- Publication start and expiry dates.
+- Automatic hiding after expiry.
+- Archiving.
+- Emergency programme updates.
+- Cancellation and rescheduling.
+- Public programme page.
+- Administrative management.
+- Printing and export.
+
+Use a consistent timezone strategy: store timestamps in UTC and display scheduled church times in Africa/Kampala.
+
+Public printing must not expose internal administrative data.
+
+## O. Accounting and Financial Management
+
+Conduct a particularly rigorous financial audit.
+
+Verify:
+
+- Financial overview.
+- Income and receipts.
+- Donations and offerings.
+- Expenses.
+- Funds and accounts.
+- Budgets.
+- Approvals.
+- Transfers.
+- Reconciliation.
+- Suppliers.
+- Reports and analytics.
+- Chart of Accounts.
+- Accounting settings.
+- Attachments.
+- Financial exports.
+
+Verify that:
+
+1. Income is recorded correctly.
+2. Expenses are recorded correctly.
+3. Transactions use the configured system currency.
+4. Historical transaction currency remains unchanged.
+5. Approval workflows enforce separation of duties.
+6. Unauthorized users cannot approve their own restricted transactions.
+7. Posted transactions cannot be silently altered.
+8. Corrections use proper reversal or adjustment procedures.
+9. Financial totals reconcile with underlying transaction records.
+10. Reports use consistent date ranges and filters.
+11. Attachments are securely stored.
+12. Audit records capture important financial changes.
+
+If double-entry accounting is implemented, verify that every posted journal balances.
+
+Do not present a balance sheet, cash flow statement or other formal financial statement as accurate unless the underlying accounting data supports it.
+
+Use precise decimal database types rather than floating-point arithmetic for financial values.
+
+## P. Online Church Store
+
+Verify the complete shopping experience:
+
+- Physical products.
+- Digital products.
+- Books.
+- Softcopy resources.
+- CDs.
+- T-shirts.
+- Church merchandise.
+- Free signed-in resources.
+- Product categories.
+- Product images.
+- Product variants.
+- Inventory.
+- Cart.
+- Checkout.
+- Orders.
+- Payments.
+- Cash payment.
+- Pay-on-delivery.
+- Direct or online payments where configured.
+- Pickup and delivery.
+- Customer accounts.
+- Order history.
+- Digital entitlements.
+- Secure digital downloads.
+- Receipts and notifications.
+
+Verify:
+
+- Prices are accurate.
+- Discounts and coupons are validated server-side.
+- Inventory cannot be oversold through concurrent requests.
+- Payment status comes from trusted backend verification.
+- Webhooks are authenticated and idempotent.
+- Customers cannot access other customers' orders.
+- Digital resources cannot be accessed without entitlement.
+- Download links cannot be abused or shared indefinitely where access restrictions apply.
+- Existing orders retain their original transaction details.
+
+### Coupon management
+
+Verify:
+
+- Immediate activation.
+- Scheduled activation.
+- Expiry.
+- Usage limits.
+- Per-user restrictions.
+- Redemption history.
+- Automatic expiry.
+- Checkout validation.
+- Concurrency protection.
+
+### Pickup and delivery zones
+
+Verify:
+
+- Creating zones.
+- Editing existing zones.
+- Delivery fees.
+- Pickup options.
+- Delivery coverage.
+- Availability.
+- Minimum and maximum order restrictions.
+- Historical order preservation.
+
+Updates to delivery zones must not silently change fees or delivery details on previously placed orders.
+
+---
+
+# PHASE 3: GLOBAL SETTINGS AND SYSTEM MANAGEMENT
+
+## A. Global Module Management
+
+Verify the centralized module management system.
+
+Authorized administrators must be able to manage supported modules without damaging the application.
+
+Confirm:
+
+- Module enable/disable controls work.
+- Dependencies are respected.
+- Critical system services cannot be casually disabled.
+- Disabling a module does not delete its data.
+- Dependent modules receive appropriate warnings.
+- Scheduled changes work safely.
+- State persists in the database.
+- All affected backend routes enforce module availability.
+
+Keep these concepts separate:
+
+1. Module availability.
+2. User authorization.
+3. Public visibility.
+4. Maintenance Mode.
+5. Coming Soon Mode.
+
+## B. Global System Activity Centre
+
+Verify the centralized activity and audit system.
+
+It should record relevant system changes, including:
+
+- Who performed an action.
+- What was changed.
+- Previous and new values.
+- Affected module.
+- Date and time.
+- Reason where applicable.
+- Result.
+- Related user or resource.
+- Reversal or rollback status.
+
+Verify:
+
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Detail views.
+- Secure export.
+- Role restrictions.
+- Immutable or appropriately tamper-resistant audit storage.
+
+Ordinary administrators must not be able to silently erase or alter important audit history.
+
+## C. Global Currency Management
+
+Verify that the currency configuration supports at least 40 currencies.
+
+Confirm:
+
+- Searchable currency selection.
+- ISO currency codes.
+- Symbols.
+- Country identification.
+- Appropriate decimal precision.
+- Locale-aware formatting.
+- One authoritative system operating currency.
+
+Ensure the configured operating currency is applied consistently across:
+
+- Accounting.
+- Donations.
+- Offerings.
+- Expenses.
+- Budgets.
+- Store products.
+- Checkout.
+- Orders.
+- Receipts.
+- Payments.
+- Financial reports.
+- Analytics.
+- Exports.
+
+Critical rules:
+
+- New transactions use the currently configured operating currency.
+- Historical transactions retain their original currency and value.
+- Changing the system currency must never reinterpret historical amounts.
+- Payment gateway currency support must be verified.
+- No automatic currency conversion without a configured and transparent exchange-rate process.
+- Financial calculations must not use floating-point arithmetic.
+
+## D. Appearance and Design Management
+
+Verify centralized dashboard control over:
+
+- Global brand colors.
+- Primary and secondary colors.
+- Buttons.
+- Floating buttons.
+- Icons and icon sizes.
+- Background images.
+- Typography.
+- Borders.
+- Shadows.
+- Spacing.
+- Light and dark themes.
+- Homepage appearance.
+- Dashboard appearance.
+- Sidebar appearance.
+- Cards and components.
+- Responsive appearance.
+
+Verify:
+
+- Administrators can preview changes.
+- Draft changes are separated from published changes.
+- Invalid configurations are rejected.
+- Safe defaults exist.
+- Last valid published configuration can be restored.
+- User theme preferences are handled consistently.
+- Appearance changes propagate correctly across the application.
+
+Do not permit arbitrary unsafe JavaScript or executable CSS through appearance settings.
+
+## E. Maintenance and Coming Soon Modes
+
+Verify these independent availability modes.
+
+Confirm:
+
+- Correct mode priority.
+- Configurable public pages.
+- Scheduled activation.
+- Automatic expiry.
+- Safe administrative bypass.
+- Backend-enforced restrictions.
+- Correct HTTP status behavior.
+- Cache invalidation.
+- No unauthorized API access during restricted modes.
+- Proper restoration of normal service.
+
+Only explicitly authorized administrators may bypass these restrictions.
+
+---
+
+# PHASE 4: COMPLETE SECURITY AUDIT
+
+Conduct a comprehensive application security review using current OWASP guidance and applicable security standards.
+
+Do not assume that using a framework automatically makes the application secure.
+
+## A. Authentication security
+
+Verify:
+
+- Secure password hashing using an appropriate modern algorithm.
+- Secure password reset.
+- Session protection.
+- Cookie security.
+- Session expiration.
+- Session revocation.
+- Authentication rate limits.
+- Protection against brute force.
+- Secure Google OAuth/OpenID Connect implementation.
+- MFA for privileged accounts where supported.
+- Secure logout.
+
+## B. Authorization security
+
+Test:
+
+- IDOR.
+- Privilege escalation.
+- Horizontal privilege escalation.
+- Vertical privilege escalation.
+- Unauthorized API calls.
+- Direct file access.
+- Unauthorized exports.
+- Unauthorized report access.
+- Mass assignment.
+- Role manipulation.
+- Account takeover.
+
+Enforce deny-by-default authorization.
+
+## C. Application vulnerabilities
+
+Review and test:
+
+- SQL injection.
+- Cross-site scripting.
+- Cross-site request forgery.
+- Server-side request forgery.
+- Broken access control.
+- Insecure direct object references.
+- Path traversal.
+- Command injection.
+- Unsafe deserialization.
+- Open redirects.
+- Security misconfiguration.
+- Sensitive information disclosure.
+- Dependency vulnerabilities.
+- Insecure file handling.
+- Rate-limit bypass.
+- Improper error handling.
+
+## D. File and upload security
+
+Verify:
+
+- File extension validation.
+- Actual file-type validation.
+- File-size limits.
+- Safe filename generation.
+- Path traversal prevention.
+- Malware scanning where supported.
+- Storage outside executable public directories where appropriate.
+- Secure access-controlled delivery.
+- Safe image and document processing.
+- Protection against malicious SVG and other active content.
+- Secure file deletion and retention policies.
+
+## E. API and backend security
+
+Verify:
+
+- Input validation.
+- Output encoding.
+- Request size limits.
+- Authentication middleware.
+- Authorization middleware.
+- CORS configuration.
+- Secure HTTP headers.
+- Rate limiting.
+- API error handling.
+- Database query safety.
+- Transaction handling.
+- Webhook authentication.
+- Idempotency.
+- Secret management.
+
+## F. Data privacy
+
+Ensure:
+
+- Sensitive personal information is collected only when necessary.
+- User records are protected.
+- Private member data is not exposed publicly.
+- Financial information has strict access controls.
+- Support tickets remain private.
+- Logs do not contain passwords, secrets or authentication tokens.
+- Data exports respect authorization.
+- Data retention and deletion procedures are documented.
+
+Never claim absolute immunity from attacks.
+
+---
+
+# PHASE 5: PERFORMANCE AND SPEED OPTIMIZATION
+
+Optimize the entire application without breaking functionality.
+
+## A. Frontend performance
+
+Review:
+
+- Initial page loading.
+- JavaScript bundle size.
+- Code splitting.
+- Lazy loading.
+- Image optimization.
+- Font loading.
+- Unnecessary component rendering.
+- Expensive calculations.
+- Large lists.
+- Dashboard charts.
+- Table rendering.
+- Third-party scripts.
+- Caching.
+
+Implement appropriate optimizations:
+
+- Lazy load non-critical modules.
+- Load images efficiently.
+- Use responsive image sizes.
+- Optimize large assets.
+- Reduce unnecessary dependencies.
+- Split large bundles.
+- Avoid duplicate requests.
+- Prevent memory leaks.
+- Use pagination or virtualization for large datasets where appropriate.
+
+## B. Backend performance
+
+Review:
+
+- API response times.
+- Database query efficiency.
+- N+1 queries.
+- Index coverage.
+- Slow endpoints.
+- Connection pooling.
+- Transaction duration.
+- Unnecessary database operations.
+- Background processing.
+- File delivery performance.
+
+Use database indexes based on actual query patterns.
+
+Do not add indiscriminate indexes that unnecessarily slow down writes.
+
+## C. Caching
+
+Implement appropriate caching for:
+
+- Public content.
+- Static assets.
+- Configuration.
+- Frequently accessed reference data.
+- Appropriate dashboard summaries.
+
+Ensure private user data, financial data and authorization decisions are never served from an unsafe shared cache.
+
+Invalidate affected caches when important settings or records change.
+
+## D. Performance testing
+
+Test with realistic datasets and concurrent users.
+
+Measure:
+
+- Page load performance.
+- API latency.
+- Database query performance.
+- Authentication response time.
+- Dashboard loading.
+- Store checkout performance.
+- Report generation.
+- File delivery.
+- Error rates under load.
+
+Set realistic performance targets based on the actual hosting environment and baseline measurements.
+
+Do not fabricate performance scores.
+
+---
+
+# PHASE 6: DATABASE INTEGRITY AND RELIABILITY
+
+Audit the complete database.
+
+Verify:
+
+- Foreign keys.
+- Unique constraints.
+- Required fields.
+- Data types.
+- Indexes.
+- Transactions.
+- Cascading behavior.
+- Referential integrity.
+- Migration consistency.
+- Data validation.
+- Duplicate prevention.
+- Historical record preservation.
+
+Pay particular attention to:
+
+- User accounts.
+- Roles and permissions.
+- Membership records.
+- Financial transactions.
+- Store orders.
+- Payments.
+- Digital entitlements.
+- Documents.
+- Announcements.
+- Programmes.
+- System settings.
+- Audit history.
+
+Requirements:
+
+1. All important operations must persist correctly.
+2. Failed operations must not leave partially corrupted records.
+3. Multi-step financial and checkout operations must use safe transactions.
+4. Database migrations must be repeatable and documented.
+5. Production migrations must not destroy existing records.
+6. Backup and restore procedures must be verified.
+7. Database credentials must be protected.
+8. Production database access must follow least privilege.
+
+Perform a controlled backup before significant migrations or data changes.
+
+Never test destructive operations on production data without an approved recovery procedure.
+
+---
+
+# PHASE 7: USER INTERFACE, DESIGN AND RESPONSIVENESS
+
+Conduct a visual and interaction audit across the entire application.
+
+## A. Desktop
+
+Verify:
+
+- Navigation.
+- Sidebar.
+- Dashboard cards.
+- Data tables.
+- Forms.
+- Modals.
+- Charts.
+- Buttons.
+- Floating controls.
+- Content spacing.
+- Page alignment.
+- Print layouts.
+
+## B. Tablet
+
+Verify:
+
+- Navigation behavior.
+- Sidebar collapse.
+- Table responsiveness.
+- Forms.
+- Cards.
+- Modal dimensions.
+- Floating button positioning.
+
+## C. Mobile
+
+Verify:
+
+- No horizontal overflow.
+- No clipped text.
+- No inaccessible controls.
+- No overlapping floating buttons.
+- No truncated important actions.
+- Forms fit screen dimensions.
+- Tables have an appropriate responsive presentation.
+- Menus work properly.
+- Modals remain usable.
+- Buttons have comfortable touch targets.
+
+## D. Global UI consistency
+
+Standardize:
+
+- Button dimensions.
+- Icon sizes.
+- Typography.
+- Colors.
+- Borders.
+- Shadows.
+- Spacing.
+- Input fields.
+- Dropdowns.
+- Tables.
+- Confirmation dialogs.
+- Notification styles.
+- Loading skeletons.
+- Empty states.
+- Error messages.
+
+All floating controls, including WhatsApp, call, support, chat, help and scroll-to-top, must be visually consistent and positioned without overlapping important content.
+
+## E. Accessibility
+
+Review:
+
+- Keyboard navigation.
+- Focus visibility.
+- Screen-reader labels.
+- Form labels.
+- Color contrast.
+- Accessible error messages.
+- Semantic HTML.
+- Modal focus handling.
+- Reduced-motion preferences.
+
+Target WCAG 2.2 AA where applicable.
+
+---
+
+# PHASE 8: PRINTING, EXPORTS AND REPORTING
+
+Test printing and exporting throughout the application.
+
+Verify:
+
+- Print preview.
+- PDF generation.
+- Excel exports where supported.
+- CSV exports where supported.
+- Custom date ranges.
+- Sorting.
+- Filtering.
+- Correct totals.
+- Church branding.
+- Church header and footer.
+- Page numbers.
+- Repeated table headings.
+- Table padding.
+- Text wrapping.
+- Long URLs.
+- Column widths.
+- Page breaks.
+- Landscape and portrait layouts.
+
+Ensure printed documents do not have:
+
+- Overlapping headers.
+- Clipped columns.
+- Truncated important values.
+- Broken page layouts.
+- Unreadable font sizes.
+- Missing totals.
+
+Ensure export permissions are enforced by the backend.
+
+Exported financial and membership information must only contain records the requesting user is authorized to access.
+
+---
+
+# PHASE 9: NOTIFICATIONS AND BACKGROUND PROCESSES
+
+Verify all configured notification channels and background jobs.
+
+Test:
+
+- Registration notifications.
+- Account verification.
+- Password recovery.
+- Important announcements.
+- Event reminders.
+- Support ticket updates.
+- Store order notifications.
+- Payment status updates.
+- Coupon activation and expiry.
+- Programme updates.
+- System alerts.
+- Administrative activity notifications.
+
+Verify:
+
+- Notifications are not duplicated unnecessarily.
+- Failed jobs can be retried safely.
+- Background jobs are idempotent where appropriate.
+- Expired scheduled content is handled correctly.
+- Timezones are handled consistently.
+- Failed email or external service requests do not corrupt application data.
+
+Do not claim that an email, SMS or payment notification was delivered unless the provider confirms delivery or the available delivery status is accurately reported.
+
+---
+
+# PHASE 10: SEO, CONTENT AND PUBLIC WEBSITE QUALITY
+
+Audit all public-facing pages.
+
+Verify:
+
+- Page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing previews.
+- Sitemap.
+- Robots directives.
+- Structured data where appropriate.
+- Accessible navigation.
+- Descriptive image alt text.
+- Broken links.
+- Missing pages.
+- Duplicate metadata.
+- Search engine visibility.
+
+Ensure:
+
+- Private dashboards are not indexed.
+- Login-protected content is not exposed through public metadata.
+- Maintenance and Coming Soon modes have appropriate search-engine behavior.
+- Public pages have meaningful, unique metadata.
+- Church identity and contact details are consistent.
+
+---
+
+# PHASE 11: LOGGING, MONITORING AND PRODUCTION OPERATIONS
+
+Verify:
+
+- Centralized error handling.
+- Structured application logs.
+- Security event logging.
+- Database error monitoring.
+- API error monitoring.
+- Background job monitoring.
+- Authentication monitoring.
+- Payment integration monitoring.
+- Server health monitoring.
+- Storage capacity monitoring.
+
+Ensure logs:
+
+- Do not expose passwords.
+- Do not expose tokens.
+- Do not expose secret keys.
+- Do not unnecessarily expose personal information.
+- Have suitable retention and access controls.
+
+Provide useful alerts for critical system failures.
+
+Implement health checks for:
+
+- Application availability.
+- Database connectivity.
+- Required integrations.
+- Background processing.
+- Storage availability.
+
+Distinguish between application health and external provider availability.
+
+---
+
+# PHASE 12: BACKUP, DISASTER RECOVERY AND ROLLBACK
+
+Create and verify a realistic backup and recovery plan.
+
+Include:
+
+- Database backups.
+- Uploaded files.
+- Important application configuration.
+- Required encryption keys and secrets managed through secure backup procedures.
+- Backup retention.
+- Backup access restrictions.
+- Restore documentation.
+- Recovery testing.
+
+Define realistic:
+
+- Recovery Point Objective (RPO).
+- Recovery Time Objective (RTO).
+
+Test restoring a backup in a safe environment.
+
+Do not consider a backup strategy complete simply because a backup file exists. Verify that it can actually be restored and that restored data is consistent.
+
+Document:
+
+- Backup schedule.
+- Backup storage location.
+- Restore process.
+- Recovery responsibilities.
+- Rollback procedures.
+- Data integrity verification.
+
+---
+
+# PHASE 13: ENVIRONMENT AND DEPLOYMENT READINESS
+
+Review development, staging and production environments.
+
+Verify:
+
+- Environment variables.
+- Database connection settings.
+- Production secrets.
+- HTTPS.
+- Domain configuration.
+- OAuth origins and callbacks.
+- Payment provider configuration.
+- Email configuration.
+- Storage configuration.
+- CORS.
+- Security headers.
+- Production logging.
+- Build configuration.
+- Deployment scripts.
+- Database migrations.
+- Health checks.
+
+Requirements:
+
+1. No development credentials in production.
+2. No committed secrets.
+3. No debug mode exposed publicly.
+4. No test payment credentials accidentally used for live transactions.
+5. No unapproved test accounts or demo data exposed.
+6. No development-only routes publicly accessible.
+7. No missing critical environment variables.
+8. No deployment that silently discards user data.
+9. No migration without an appropriate backup and recovery plan.
+
+Use a staging deployment for final verification before production release.
+
+Implement safe deployment and rollback procedures.
+
+---
+
+# PHASE 14: COMPREHENSIVE AUTOMATED AND MANUAL TESTING
+
+Do not stop after static code inspection.
+
+Run the available project checks and create or improve tests where necessary.
+
+## A. Code quality
+
+Run applicable commands for:
+
+- Production build.
+- Type checking.
+- Linting.
+- Formatting checks.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Database migration validation.
+- Dependency security audits.
+
+Use the actual scripts and package manager configured in the project.
+
+Do not invent successful test results.
+
+## B. End-to-end user journeys
+
+Test complete workflows:
+
+**Public visitor**
+- Opens the website.
+- Navigates public pages.
+- Views church information.
+- Registers using email/password.
+- Registers using Google where configured.
+- Signs in.
+- Accesses permitted public resources.
+
+**Registered member**
+- Signs in.
+- Views profile.
+- Updates permitted details.
+- Views member resources.
+- Participates in permitted discussions.
+- Receives relevant notifications.
+
+**Administrator**
+- Signs in.
+- Manages authorized modules.
+- Creates and updates content.
+- Manages announcements.
+- Manages documents.
+- Manages members.
+- Reviews activity logs.
+
+**Finance user**
+- Records income.
+- Records expenses.
+- Submits transactions.
+- Approves authorized transactions.
+- Generates reports.
+- Prints and exports financial records.
+
+**Store customer**
+- Browses products.
+- Adds items to cart.
+- Applies a valid coupon.
+- Completes checkout.
+- Selects an available payment method.
+- Views order history.
+- Accesses authorized digital resources.
+
+**System administrator**
+- Manages global modules.
+- Manages currency settings.
+- Manages appearance.
+- Reviews system activity.
+- Configures authentication providers.
+- Tests maintenance and Coming Soon modes.
+
+## C. Regression testing
+
+After every major fix, verify that previously working modules remain functional.
+
+Do not accept a feature improvement that breaks another module.
+
+## D. Negative and abuse testing
+
+Test:
+
+- Invalid input.
+- Missing required fields.
+- Duplicate submissions.
+- Unauthorized requests.
+- Expired sessions.
+- Invalid tokens.
+- Invalid payment callbacks.
+- Duplicate webhooks.
+- Concurrent inventory updates.
+- Concurrent coupon redemption.
+- Unauthorized downloads.
+- Invalid file uploads.
+- Expired scheduled records.
+- Failed database transactions.
+- External service downtime.
+
+---
+
+# PHASE 15: PERFORMANCE, SECURITY AND QUALITY SCORECARD
+
+Produce a transparent score out of 100 based on actual evidence.
+
+Use the following weighting:
+
+| Assessment category | Weight |
+|---|---:|
+| Core functionality and module completeness | 15 |
+| Authentication and authorization | 12 |
+| Application security and privacy | 15 |
+| Database integrity and reliability | 10 |
+| Accounting and financial accuracy | 8 |
+| Online store and payment reliability | 8 |
+| UI/UX, responsiveness and accessibility | 7 |
+| Performance and scalability | 7 |
+| Automated testing and regression coverage | 8 |
+| Monitoring, backup and disaster recovery | 5 |
+| Deployment and operational readiness | 5 |
+| **Total** | **100** |
+
+For each category:
+
+- Explain what was inspected.
+- Identify tests performed.
+- State the actual result.
+- Provide evidence.
+- Identify outstanding issues.
+- Explain why the score was awarded.
+
+Do not award points simply because a feature exists in the interface.
+
+A module is complete only when its important user workflows, backend logic, database persistence, permissions, validation and error handling work correctly.
+
+---
+
+# PHASE 16: CRITICAL RELEASE BLOCKERS
+
+The following issues must prevent an unconditional production approval:
+
+- Authentication bypass.
+- Privilege escalation.
+- Unauthorized financial access.
+- Exposed private member information.
+- Insecure document or digital download access.
+- Unverified payment acceptance.
+- Incorrect financial calculations.
+- Destructive database migration risks.
+- Critical data loss or corruption.
+- Unprotected administrator endpoints.
+- Exposed production secrets.
+- Unhandled critical vulnerabilities.
+- Broken essential registration or login.
+- Critical checkout or order integrity failures.
+- Missing recoverable backups where required.
+- Broken application startup or production build.
+
+Do not ignore a critical issue because the overall application score is high.
+
+A high score cannot override a critical security or data-integrity failure.
+
+---
+
+# PHASE 17: FINAL ACCEPTANCE AND RELEASE DECISION
+
+At the end of the audit, provide one of these decisions:
+
+<escape>GO — PRODUCTION READY</escape>
+
+Only when critical workflows, security controls, database integrity, testing, backups, deployment and required integrations have been verified.
+
+<escape>CONDITIONAL GO — LIMITED PRODUCTION READINESS</escape>
+
+When the application is operational but specific non-critical requirements or external configurations remain outstanding, with documented limitations and an approved mitigation plan.
+
+<escape>NO-GO — NOT READY FOR PRODUCTION</escape>
+
+When critical security, functionality, financial integrity, reliability or operational issues remain unresolved.
+
+Do not recommend GO if critical blockers remain.
+
+---
+
+# PHASE 18: FINAL DELIVERABLES
+
+Provide the following final report.
+
+## 1. Executive Summary
+
+- Overall production-readiness status.
+- Total score out of 100.
+- Major improvements implemented.
+- Critical findings.
+- Remaining limitations.
+- Recommended release decision.
+
+## 2. Module-by-Module Audit
+
+Provide a table containing:
+
+| Module | Functionality | Security | Performance | Database | Final status |
+|---|---|---|---|---|---|
+
+Use only evidence-based statuses:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+## 3. Security Findings
+
+Document:
+
+- Vulnerability.
+- Severity.
+- Affected component.
+- Risk.
+- Fix implemented.
+- Verification performed.
+- Remaining risk.
+
+## 4. Performance Findings
+
+Document:
+
+- Initial measurements.
+- Improvements made.
+- Final measurements.
+- Test environment.
+- Remaining bottlenecks.
+
+## 5. Database Findings
+
+Document:
+
+- Migrations.
+- Integrity checks.
+- Index improvements.
+- Backup verification.
+- Recovery test results.
+- Remaining risks.
+
+## 6. Testing Evidence
+
+List:
+
+- Commands executed.
+- Automated test results.
+- End-to-end scenarios.
+- Regression results.
+- Failed tests.
+- Tests blocked by missing external credentials.
+- Manual verification performed.
+
+## 7. Outstanding External Configuration
+
+Clearly identify anything requiring action outside the application codebase, including:
+
+- Google Cloud OAuth configuration.
+- Production email credentials.
+- Payment gateway activation.
+- Domain and HTTPS configuration.
+- Hosting configuration.
+- Third-party integration credentials.
+- Production monitoring services.
+
+Never mark external integrations fully verified without testing the real configured services.
+
+## 8. Deployment and Recovery Guide
+
+Provide:
+
+- Required production environment variables.
+- Build and deployment commands.
+- Database migration instructions.
+- Backup instructions.
+- Health-check instructions.
+- Rollback procedure.
+- Recovery procedure.
+
+Do not expose actual secret values in the report.
+
+## 9. Final Recommendation
+
+State clearly whether the application is:
+
+- Ready for production.
+- Ready with documented conditions.
+- Not ready for production.
+
+Include the remaining blockers and the exact actions required before launch.
+
+---
+
+# FINAL ENGINEERING DIRECTIVE
+
+Treat this as a real production system serving a church community, members, administrators, donors, customers and financial users.
+
+The application must be:
+
+- Professionally designed.
+- Fast and responsive.
+- Reliable.
+- Secure by design.
+- Accessible.
+- Maintainable.
+- Database-driven.
+- Properly authorized.
+- Financially accurate.
+- Recoverable.
+- Tested.
+- Properly documented.
+- Ready to scale within the limits of its architecture and hosting environment.
+
+**Do not leave obvious bugs, unfinished workflows, broken buttons, misleading status indicators, placeholder functionality or known critical vulnerabilities.**
+
+Do not hide problems by removing functionality. Fix the underlying causes.
+
+Do not introduce unnecessary redesigns or replace existing working features.
+
+Preserve the church's existing data, user accounts, integrations and established business rules.
+
+If a requirement cannot be completed because external credentials, hosting access, third-party approval or another dependency is unavailable, implement everything possible safely and clearly identify the outstanding requirement.
+
+**The final objective is the highest verifiable level of production readiness—not an artificial claim of 100%. Every important feature must be tested, every critical risk must be addressed, and every production-readiness claim must be supported by evidence.**

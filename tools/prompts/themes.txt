@@ -1,0 +1,800 @@
+# MASTER IMPLEMENTATION PROMPT: SEVEN UNIQUE PUBLIC WEBSITE THEMES WITH THEME-AWARE ADMIN DASHBOARD, INDEPENDENT DESIGN CONTROLS AND LIVE PREVIEW
+
+## 1. OBJECTIVE
+
+Act as a senior UI/UX architect, frontend engineer, full-stack developer and design systems specialist.
+
+Enhance the existing Grace Gospel Church App by introducing a professional, flexible and fully functional **7-Theme Public Website Design Management System**.
+
+
+I want the public-facing church website to have seven genuinely different, professionally designed visual themes that administrators can select, configure, preview, publish and change directly from the admin dashboard.
+
+Showcase seven distinctive Grace Gospel Church website and admin dashboard themes: Grace Classic (default), Grace Royal, Grace Elegance, Grace Modern, Grace Worship, Grace Nature, and Grace Heritage, each featuring its own colour palette, typography, imagery, navigation, hero layout and visual identity. Present each theme with a consistent, professional dashboard featuring church statistics, navigation, charts and recent activities, highlighting the flexibility of one integrated church app with seven customizable themes.
+
+This is not a request to introduce seven colour variations of the same layout.
+
+**Each theme must have its own unique visual identity, layout composition, component arrangements, typography, navigation style, hero presentation, section structure, backgrounds, card designs and responsive behaviour.**
+
+The existing website design must remain available as the default theme. The attached reference image must be recreated as another selectable theme, and five additional unique themes must be introduced.
+
+The dashboard must dynamically adapt to the currently selected theme so administrators only see the controls that actually apply to that theme.
+
+The implementation must work live throughout the existing application, not as a static demonstration.
+
+---
+
+# 2. EXACTLY SEVEN PUBLIC WEBSITE THEMES
+
+Create the following seven themes.
+
+## THEME 01 — GRACE CLASSIC (EXISTING DEFAULT)
+
+<badge>DEFAULT THEME</badge>
+
+Preserve the existing public website design currently implemented in the application.
+
+Requirements:
+- Maintain the current Grace Gospel Church visual identity.
+- Preserve its existing page structure and design wherever possible.
+- Preserve existing navigation, functionality, content and integrations.
+- Retain the current brand colours, typography and components.
+- Ensure existing public pages continue to work correctly.
+- Make this the default theme on initial implementation.
+
+Do not redesign this theme unnecessarily. It is the existing baseline and must remain available even after other themes are introduced.
+
+## THEME 02 — GRACE ROYAL (ATTACHED REFERENCE DESIGN)
+
+<badge color="success">REFERENCE DESIGN</badge>
+
+Recreate the attached Grace Gospel Church homepage design as a complete selectable public website theme.
+
+Use the attached image as the visual design reference:
+
+**Grace Gospel Church Homepage.webp**
+
+The reference design features:
+- Deep royal purple and violet backgrounds.
+- Elegant gold and yellow accents.
+- Grace Gospel Church logo and branding.
+- A prominent top navigation bar.
+- A large photographic hero section.
+- A worshipper raising a hand in praise.
+- Large elegant serif typography.
+- A strong church welcome message.
+- Watch Live and Learn More buttons.
+- A purple quick-access navigation strip.
+- A welcoming church introduction section.
+- A church building photograph.
+- A pastor profile section.
+- Service times.
+- Recent media cards.
+- Upcoming events.
+- Quick links.
+- A branded purple footer.
+- Contact information.
+- Social media links.
+- Email subscription section.
+
+### Important design instructions
+
+Reproduce the visual composition, spacing, proportions, colours, typography, imagery placement, card treatment and overall premium church presentation as closely as reasonably possible.
+
+Use the supplied reference as the design guide, not as a reason to hardcode the displayed text, dates, images or contact information.
+
+All content must remain connected to the existing church CMS and actual database records.
+
+Create a complete responsive theme, not just a homepage screenshot.
+
+Build matching visual treatments for:
+- Homepage.
+- About Us.
+- Ministries.
+- Media and Sermons.
+- Events.
+- Resources.
+- Contact.
+- Authentication pages where public-facing.
+- Other existing public website pages.
+
+Preserve the church logo and branding assets already configured in the application.
+
+## THEME 03 — GRACE ELEGANCE
+
+Create a premium, elegant and welcoming church website design.
+
+Visual identity:
+- Warm ivory and white backgrounds.
+- Rich burgundy or wine accents.
+- Subtle gold highlights.
+- Elegant serif headings.
+- Modern, readable sans-serif body typography.
+- Generous whitespace.
+- Refined photography.
+- Sophisticated editorial-style section layouts.
+
+Design direction:
+- A beautiful full-width hero with an elegant text-and-image composition.
+- Refined navigation.
+- Spacious introduction sections.
+- Elegant pastor and leadership profiles.
+- Beautiful ministry cards.
+- Carefully arranged event and media sections.
+- Premium footer with well-organized information.
+
+The overall appearance should communicate warmth, faith, excellence and spiritual maturity.
+
+## THEME 04 — GRACE MODERN
+
+Create a contemporary, clean and technology-forward church website.
+
+Visual identity:
+- Clean white and soft grey surfaces.
+- Deep navy or royal blue.
+- Contemporary accent colours.
+- Modern sans-serif typography.
+- Clean grid layouts.
+- Subtle gradients.
+- Minimal decorative effects.
+- Modern card-based components.
+
+Design direction:
+- A modern split-layout hero.
+- Clear calls to action.
+- Responsive navigation.
+- Contemporary ministry cards.
+- Modern sermon and video presentation.
+- Clean event listings.
+- Attractive member engagement sections.
+- Well-organized footer.
+
+The website should feel current, professional, approachable and easy to navigate.
+
+## THEME 05 — GRACE WORSHIP
+
+Create a visually expressive theme inspired by worship, praise and church gatherings.
+
+Visual identity:
+- Deep indigo.
+- Midnight blue.
+- Violet.
+- Warm gold accents.
+- Dramatic but tasteful photography.
+- Large expressive headings.
+- Carefully controlled image overlays.
+- Rich media presentation.
+
+Design direction:
+- Immersive photographic hero.
+- Prominent Watch Live experience.
+- Featured sermons.
+- Worship and praise gallery.
+- Upcoming worship gatherings.
+- Church event highlights.
+- Strong ministry storytelling.
+- Clear visitor calls to action.
+
+The design must remain readable, accessible and professional. Avoid excessive animation or distracting visual effects.
+
+## THEME 06 — GRACE NATURE
+
+Create a calm, welcoming and peaceful church website design.
+
+Visual identity:
+- Soft cream.
+- Natural green.
+- Sage.
+- Earth-inspired accents.
+- Warm neutral backgrounds.
+- Organic visual details.
+- Elegant readable typography.
+- Natural lighting in photographs.
+
+Design direction:
+- Peaceful photographic hero.
+- Welcoming church introduction.
+- Ministry and community sections.
+- Pastor and leadership presentation.
+- Scripture-inspired visual highlights.
+- Upcoming programmes.
+- Community outreach.
+- Clean, natural footer.
+
+The design should communicate peace, hope, belonging and spiritual growth.
+
+## THEME 07 — GRACE HERITAGE
+
+Create a timeless, traditional and distinguished church website.
+
+Visual identity:
+- Deep navy.
+- Royal burgundy.
+- Antique gold.
+- Ivory backgrounds.
+- Classic serif typography.
+- Elegant borders.
+- Traditional editorial layouts.
+- Refined church photography.
+
+Design direction:
+- Traditional but premium hero.
+- Elegant church history and About Us sections.
+- Leadership profiles.
+- Ministries and departments.
+- Scripture and church values.
+- Events and service schedules.
+- Sermons and resources.
+- Formal branded footer.
+
+The design should communicate stability, biblical foundation, church heritage, trust and spiritual authority.
+
+---
+
+# 3. CENTRALIZED THEME MANAGEMENT IN THE ADMIN DASHBOARD
+
+Create a dedicated administrative location:
+
+**Dashboard → Settings → Appearance & Design Management → Public Website Themes**
+
+The interface must be intuitive, professional and easy to manage.
+
+Display all seven themes as attractive preview cards.
+
+Each card must show:
+- Theme number.
+- Theme name.
+- Theme thumbnail or homepage preview.
+- Short design description.
+- Theme status.
+- Current publication status.
+- Available configuration options.
+- Preview action.
+- Customize action.
+- Select/activate action.
+
+Show which theme is currently active.
+
+Administrators must be able to:
+- Preview a theme.
+- Customize a theme.
+- Select a theme.
+- Publish a selected theme.
+- Return to the existing default theme.
+- Restore a theme's default settings.
+- Save configuration changes as drafts.
+- Discard unpublished changes.
+
+Only one public website theme may be active at a time.
+
+All seven themes must remain available for selection.
+
+Do not duplicate the entire public website or create seven disconnected websites. Use one public website content system with seven independently designed presentation systems.
+
+---
+
+# 4. CRITICAL REQUIREMENT: THE DASHBOARD MUST BE THEME-AWARE
+
+This is one of the most important requirements.
+
+**When an administrator selects a particular theme, only the design settings and controls relevant to that specific theme must be displayed.**
+
+Do not show every possible design control for all seven themes simultaneously.
+
+Do not overwhelm administrators with irrelevant settings.
+
+Implement a dynamic theme configuration interface.
+
+### Example behaviour
+
+When Theme 01 — Grace Classic is selected:
+
+Display the existing theme's applicable configuration controls, preserving its existing design management functionality.
+
+When Theme 02 — Grace Royal is selected:
+
+Display the controls relevant to the Royal design, such as:
+- Royal purple and violet colour palette.
+- Gold accent settings.
+- Hero image and overlay.
+- Hero text alignment.
+- Hero height.
+- Navigation appearance.
+- Quick-access navigation strip.
+- Pastor profile layout.
+- Service times panel.
+- Media card layout.
+- Events presentation.
+- Footer appearance.
+
+Do not show controls that do not exist in the Royal theme.
+
+When Theme 03 — Grace Elegance is selected:
+
+Display its relevant controls, including:
+- Ivory and burgundy palette.
+- Gold accents.
+- Serif heading typography.
+- Editorial section layout.
+- Elegant image presentation.
+- Profile layouts.
+- Card styling.
+- Footer presentation.
+
+When Theme 04 — Grace Modern is selected:
+
+Display:
+- Modern colour palette.
+- Contemporary hero layout.
+- Grid and card arrangements.
+- Modern navigation.
+- Typography.
+- Section spacing.
+- Media and event presentation.
+
+When Theme 05 — Grace Worship is selected:
+
+Display:
+- Indigo and violet palette.
+- Worship photography.
+- Hero overlays.
+- Watch Live presentation.
+- Media layouts.
+- Worship highlights.
+- Event presentation.
+
+When Theme 06 — Grace Nature is selected:
+
+Display:
+- Natural colour palette.
+- Background treatments.
+- Nature-inspired imagery.
+- Typography.
+- Organic card styling.
+- Community and outreach sections.
+
+When Theme 07 — Grace Heritage is selected:
+
+Display:
+- Navy, burgundy and antique gold palette.
+- Traditional typography.
+- Classic section layouts.
+- Borders and decorative details.
+- Leadership and church history presentation.
+- Formal footer configuration.
+
+### Dynamic controls implementation
+
+Build a theme-specific configuration registry or equivalent architecture.
+
+Each theme must define:
+- Its supported settings.
+- Its default design configuration.
+- Its editable sections.
+- Its allowed colour tokens.
+- Its supported layout options.
+- Its supported typography options.
+- Its supported image slots.
+- Its preview behaviour.
+
+The dashboard must dynamically render the appropriate configuration controls based on the selected theme's capabilities.
+
+Do not create one huge settings form containing every possible setting.
+
+Do not allow controls for one theme to modify unrelated components in another theme.
+
+Preserve the settings of inactive themes.
+
+---
+
+# 5. INDEPENDENT CONFIGURATION FOR EACH THEME
+
+Every theme must have its own independent saved configuration.
+
+Allow administrators to customize the applicable settings, including:
+
+### Brand colours
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+- Background colour.
+- Surface colour.
+- Heading colour.
+- Body text colour.
+- Link colour.
+- Button colours.
+- Border colours.
+
+### Typography
+- Heading font.
+- Body font.
+- Heading weight.
+- Body weight.
+- Font sizes.
+- Line heights.
+- Text alignment.
+
+### Hero section
+- Background image.
+- Image position.
+- Image size.
+- Overlay colour.
+- Overlay opacity.
+- Hero height.
+- Text position.
+- Heading.
+- Description.
+- CTA labels.
+- CTA destinations.
+
+### Navigation
+- Logo.
+- Logo size.
+- Navigation layout.
+- Menu colours.
+- Active link styling.
+- Dropdown appearance.
+- Header background.
+- Header spacing.
+- Sticky navigation behaviour where supported.
+
+### Section appearance
+- Section backgrounds.
+- Section ordering where supported.
+- Section spacing.
+- Image placement.
+- Card styles.
+- Borders.
+- Shadows.
+- Content alignment.
+
+### Footer
+- Footer background.
+- Logo size.
+- Contact presentation.
+- Social links.
+- Newsletter appearance.
+- Copyright text.
+- Footer column arrangement.
+
+Only expose settings supported by the active theme.
+
+Use safe configuration limits and validation.
+
+Do not expose arbitrary executable HTML, JavaScript or unrestricted CSS as a normal theme customization feature.
+
+---
+
+# 6. THEME-SPECIFIC PAGE LAYOUTS
+
+Every theme must provide a complete presentation system across all existing public pages.
+
+The themes must not change the actual business logic or content management system.
+
+Use the existing database and CMS records for:
+- Church information.
+- Ministries.
+- Events.
+- Sermons.
+- Devotions.
+- Media.
+- Announcements.
+- Banners.
+- Pastor profiles.
+- Service times.
+- Church documents.
+- Contact information.
+- Social media links.
+- Subscription content.
+
+Each theme may arrange and present these records differently, but must not create separate copies of the content.
+
+If a theme has a unique section, it must use real existing data or an appropriately configured CMS source.
+
+Do not show fake records, invented events or placeholder media as live church content.
+
+Preserve all existing public routes and navigation destinations.
+
+---
+
+# 7. LIVE THEME PREVIEW AND PUBLISHING WORKFLOW
+
+Provide a professional preview environment.
+
+Administrators should be able to preview each theme before activating it.
+
+Support:
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Light appearance preview.
+- Dark appearance preview where supported.
+
+The preview must show actual church content while using the selected theme's draft configuration.
+
+Implement this publishing workflow:
+
+1. Administrator opens Public Website Themes.
+2. Administrator selects a theme.
+3. The dashboard displays only that theme's controls.
+4. Administrator customizes its appearance.
+5. Administrator saves the draft.
+6. Administrator opens the live preview.
+7. Administrator checks desktop, tablet and mobile.
+8. Administrator publishes the selected theme.
+9. The public website changes to the newly published theme.
+10. The previous theme configuration remains saved.
+
+Use clear confirmation before replacing the currently published theme.
+
+Show unsaved changes warnings.
+
+If publication fails, retain the previously active public theme.
+
+Support rollback to the previous successfully published theme.
+
+Do not publish incomplete or invalid theme configurations.
+
+---
+
+# 8. LIGHT AND DARK MODE COMPATIBILITY
+
+All seven themes must support professionally designed light and dark appearance modes.
+
+However, each theme must retain its own visual identity in both modes.
+
+For example:
+- Grace Royal must retain its royal purple and gold identity.
+- Grace Elegance must retain its ivory and burgundy identity.
+- Grace Modern must retain its contemporary identity.
+- Grace Worship must retain its worship-inspired identity.
+- Grace Nature must retain its natural identity.
+- Grace Heritage must retain its traditional identity.
+
+Do not simply invert all colours.
+
+Create independent light and dark design tokens for every theme.
+
+Verify:
+- Backgrounds.
+- Text.
+- Navigation.
+- Cards.
+- Tables.
+- Forms.
+- Buttons.
+- Modals.
+- Footer.
+- Images and overlays.
+- Hover and focus states.
+
+Maintain sufficient colour contrast and readable text.
+
+Respect the existing user's theme preference and the application's established theme policy.
+
+---
+
+# 9. RESPONSIVE DESIGN
+
+Every theme must be individually optimized for:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+- Large displays.
+
+Test at widths including:
+320px, 360px, 375px, 390px, 414px, 768px, 1024px, 1280px, 1440px and 1920px.
+
+Ensure:
+- Responsive navigation.
+- Proper image cropping.
+- Readable headings.
+- Flexible content sections.
+- Responsive cards.
+- Adaptable media grids.
+- Properly stacked content.
+- Touch-friendly buttons.
+- No horizontal overflow.
+- No overlapping sections.
+- No clipped text.
+- No distorted images.
+- No broken footer layouts.
+
+Do not make all seven themes responsive through one generic layout that destroys their individual identities.
+
+Each theme must have its own appropriate responsive composition.
+
+---
+
+# 10. THEME SETTINGS, DATABASE AND PERSISTENCE
+
+Implement real backend and database persistence using the existing architecture.
+
+Store:
+- Theme identifiers.
+- Theme names.
+- Theme descriptions.
+- Theme defaults.
+- Theme-specific configuration.
+- Draft configuration.
+- Published configuration.
+- Active theme identifier.
+- Previous published theme.
+- Publication history.
+- Updated by.
+- Updated timestamps.
+
+Use an architecture that separates:
+1. Theme definitions.
+2. Theme-specific design configuration.
+3. Active published theme.
+4. Draft changes.
+5. Publication history.
+
+Do not store critical theme settings only in browser local storage.
+
+The selected theme must remain active after:
+- Refreshing the page.
+- Logging out and back in.
+- Restarting the application.
+- Deploying a new application version, unless an intentional migration changes it.
+
+Changes must propagate reliably to public website visitors.
+
+Use appropriate cache invalidation and versioning.
+
+---
+
+# 11. PERMISSIONS AND SECURITY
+
+Use the existing centralized RBAC system.
+
+Suggested permissions:
+
+- public_themes.view
+- public_themes.preview
+- public_themes.configure
+- public_themes.manage_theme_settings
+- public_themes.save_draft
+- public_themes.publish
+- public_themes.rollback
+- public_themes.reset
+
+Only authorized administrators may change or publish public website themes.
+
+Enforce all permissions on the backend.
+
+Do not rely on hiding dashboard controls as the only security mechanism.
+
+Validate uploaded theme images and restrict file types and sizes.
+
+Reject unsafe external URLs and executable content.
+
+Protect configuration endpoints against unauthorized changes.
+
+Record important theme actions in the Global System Activity Centre:
+- Theme selected.
+- Theme settings changed.
+- Draft saved.
+- Theme published.
+- Theme restored.
+- Theme reset.
+- Publication failed.
+
+Record the actor, theme, timestamp, previous configuration reference, new configuration reference and result.
+
+Do not log credentials or sensitive information.
+
+---
+
+# 12. PERFORMANCE AND MAINTAINABILITY
+
+Ensure seven themes do not make the public website unnecessarily slow.
+
+Requirements:
+- Load only the active theme's required presentation assets.
+- Avoid loading all seven theme bundles simultaneously.
+- Use efficient shared components where appropriate.
+- Preserve theme-specific layouts.
+- Optimize images.
+- Lazy-load below-the-fold imagery.
+- Avoid excessive animation.
+- Avoid duplicate styles.
+- Avoid large unnecessary dependencies.
+- Use efficient caching.
+- Prevent layout shifts.
+- Keep public page loading fast.
+
+Use a maintainable theme architecture with clear separation of concerns.
+
+Do not introduce duplicated business logic across the seven themes.
+
+---
+
+# 13. THEME ACCEPTANCE TESTS
+
+Test all seven themes independently.
+
+For every theme verify:
+
+- Correct theme loads.
+- Correct visual identity appears.
+- Correct theme-specific controls are displayed.
+- Irrelevant theme controls are hidden.
+- Theme settings save correctly.
+- Draft preview works.
+- Publishing works.
+- Reload preserves the active theme.
+- Other themes retain their saved configurations.
+- Existing public content remains connected.
+- All public navigation works.
+- All existing public pages render correctly.
+- All CTA buttons work.
+- Images load correctly.
+- Light mode works.
+- Dark mode works.
+- Mobile layout works.
+- Tablet layout works.
+- Desktop layout works.
+- Printing remains functional where applicable.
+- SEO metadata remains correct.
+- No console-breaking errors occur.
+
+Specifically verify the attached Grace Royal reference against the provided image.
+
+Check that the resulting theme captures the intended purple-and-gold appearance and page composition rather than merely using purple backgrounds on the old layout.
+
+Test switching from Theme 01 to Theme 02, then Theme 03, and back to Theme 01. Verify that each theme retains its own settings and no design configuration leaks into another theme.
+
+---
+
+# 14. FINAL IMPLEMENTATION REPORT
+
+After implementation, provide:
+
+1. The seven implemented theme names.
+2. Confirmation that Grace Classic preserves the existing default design.
+3. Confirmation that Grace Royal reproduces the attached reference design.
+4. Screenshots of all seven themes.
+5. Screenshots of the theme-aware admin controls.
+6. Confirmation that only relevant settings appear for each selected theme.
+7. Theme-specific configuration and database changes.
+8. Draft, preview, publish and rollback test results.
+9. Light and dark mode test results.
+10. Desktop, tablet and mobile test results.
+11. Performance measurements.
+12. RBAC and security test results.
+13. Any outstanding issues.
+
+Use PASS, PARTIAL, FAIL or BLOCKED for every acceptance criterion.
+
+Do not mark a theme as implemented merely because its preview card exists.
+
+A theme is complete only when its full public website presentation, dashboard configuration, database persistence, publishing workflow and responsive behaviour have been verified.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+- Exactly seven selectable public website themes.
+- Theme 01 retains the existing application design as the default.
+- Theme 02 recreates the attached Grace Gospel Church reference design.
+- Themes 03–07 are five additional genuinely unique designs.
+- Only one public theme is active at a time.
+- All seven theme configurations are independently saved.
+- The admin dashboard is dynamically theme-aware.
+- Only controls relevant to the selected theme are visible.
+- Switching themes never destroys another theme's settings.
+- Each theme has its own appropriate light and dark design.
+- Each theme is fully responsive.
+- All themes use the same real church content and existing application functionality.
+- Publishing must update the actual public website.
+- Preview must work before publication.
+- Theme changes must be reversible.
+- All administrative actions must respect RBAC.
+- No fake content or mock functionality.
+- No unnecessary redesign of the existing default theme.
+
+**ULTIMATE GOAL: Transform the Grace Gospel Church App into a professional multi-theme church website platform with seven distinct, fully functional public website designs, each independently configurable from one intelligent admin dashboard, while preserving the existing church CMS, business logic, security, performance and application functionality.**
+NB: My strongest recommendation: Make the seven themes independent presentation systems sharing one CMS, database and backend. This gives the church the freedom to change its entire public website appearance without losing sermons, events, ministry information, registrations, media, settings or existing content.

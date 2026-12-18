@@ -1,0 +1,579 @@
+# GRACE GOSPEL CHURCH APP – ULTIMATE GLOBAL CURRENCY MANAGEMENT & SYSTEM-WIDE CURRENCY CONFIGURATION ENHANCEMENT
+
+## 1. PRIMARY OBJECTIVE
+
+Enhance the existing **Settings → Currency Configuration** functionality to support more than 30 internationally recognized currencies, allowing churches in different countries to configure the application according to their preferred operating currency.
+
+Currently, the system provides USD and UGX. Expand this to include at least 30 widely used international currencies, with professional search, selection, configuration, formatting and system-wide integration.
+
+**MOST IMPORTANT REQUIREMENT: The entire application must operate using ONE centrally configured system currency at a time.**
+
+The currency selected in the global system settings must become the authoritative default currency for all financial and monetary operations throughout the application.
+
+For example:
+- A church in Uganda selects UGX.
+- A church in the United States selects USD.
+- A church in the United Kingdom selects GBP.
+- A church in Kenya selects KES.
+- A church in South Africa selects ZAR.
+
+Once configured, the selected currency must automatically apply consistently throughout the entire application.
+
+Do not allow individual modules to silently use different currencies or introduce conflicting currency settings.
+
+Inspect the existing architecture, database, financial modules, store, reports, payment integrations and currency formatting before implementation.
+
+Preserve existing financial records and functionality.
+
+---
+
+## 2. SUPPORT AT LEAST 30+ INTERNATIONAL CURRENCIES
+
+Expand the existing currency dropdown to include at least the following 40 currencies.
+
+| No. | Currency | Code | Symbol |
+|---:|---|---|---|
+| 1 | Ugandan Shilling | UGX | USh |
+| 2 | United States Dollar | USD | $ |
+| 3 | British Pound Sterling | GBP | £ |
+| 4 | Euro | EUR | € |
+| 5 | Kenyan Shilling | KES | KSh |
+| 6 | Tanzanian Shilling | TZS | TSh |
+| 7 | Rwandan Franc | RWF | FRw |
+| 8 | South African Rand | ZAR | R |
+| 9 | Nigerian Naira | NGN | ₦ |
+| 10 | Ghanaian Cedi | GHS | GH₵ |
+| 11 | Ethiopian Birr | ETB | Br |
+| 12 | Zambian Kwacha | ZMW | ZK |
+| 13 | Malawian Kwacha | MWK | MK |
+| 14 | Botswana Pula | BWP | P |
+| 15 | Egyptian Pound | EGP | E£ |
+| 16 | Moroccan Dirham | MAD | د.م. |
+| 17 | Australian Dollar | AUD | A$ |
+| 18 | Canadian Dollar | CAD | C$ |
+| 19 | New Zealand Dollar | NZD | NZ$ |
+| 20 | Swiss Franc | CHF | CHF |
+| 21 | Japanese Yen | JPY | ¥ |
+| 22 | Chinese Yuan Renminbi | CNY | CN¥ |
+| 23 | Indian Rupee | INR | ₹ |
+| 24 | Pakistani Rupee | PKR | Rs |
+| 25 | Bangladeshi Taka | BDT | ৳ |
+| 26 | Singapore Dollar | SGD | S$ |
+| 27 | Hong Kong Dollar | HKD | HK$ |
+| 28 | United Arab Emirates Dirham | AED | د.إ |
+| 29 | Saudi Riyal | SAR | ر.س |
+| 30 | Qatari Riyal | QAR | ر.ق |
+| 31 | Turkish Lira | TRY | ₺ |
+| 32 | Brazilian Real | BRL | R$ |
+| 33 | Mexican Peso | MXN | Mex$ |
+| 34 | Argentine Peso | ARS | $ |
+| 35 | Swedish Krona | SEK | kr |
+| 36 | Norwegian Krone | NOK | kr |
+| 37 | Danish Krone | DKK | kr |
+| 38 | Polish Złoty | PLN | zł |
+| 39 | Thai Baht | THB | ฿ |
+| 40 | Indonesian Rupiah | IDR | Rp |
+
+Use accurate ISO 4217 currency codes and appropriate currency metadata. Treat the symbols above as display preferences; use locale-aware formatting where symbols are ambiguous.
+
+The architecture must make it easy to add more currencies later without rewriting application logic.
+
+---
+
+## 3. PROFESSIONAL CURRENCY SETTINGS INTERFACE
+
+Enhance:
+
+**Dashboard → Settings → Currency & Regional Configuration**
+
+Create a professional interface containing:
+
+### A. System Default Currency
+
+Provide a searchable dropdown with:
+- Currency name.
+- ISO currency code.
+- Currency symbol.
+- Country or region.
+- Optional country flag.
+- Search by currency name, code or symbol.
+
+Example:
+
+**Ugandan Shilling (UGX) – USh 🇺🇬**
+
+### B. Currency Preview
+
+When an administrator selects a currency, immediately display a preview of how monetary values will appear throughout the application.
+
+Example:
+
+Selected currency: UGX
+
+- 1,000 → USh 1,000
+- 25,000 → USh 25,000
+- 1,500,000 → USh 1,500,000
+
+For USD:
+
+- 1,000 → $1,000.00
+- 25,000 → $25,000.00
+- 1,500,000 → $1,500,000.00
+
+Use appropriate formatting rules for each currency, including currencies that do not normally use decimal minor units.
+
+### C. Configuration Controls
+
+Provide:
+- Default system currency.
+- Currency display format.
+- Decimal precision, with safe currency-specific defaults.
+- Thousands separator.
+- Decimal separator.
+- Currency symbol placement.
+- Locale preference.
+- Optional country or regional preference.
+
+Do not allow custom formatting to violate the underlying currency's accounting precision.
+
+### D. Save and Apply
+
+Provide:
+- Save Currency Settings.
+- Cancel Changes.
+- Preview Changes.
+- Restore Default Formatting.
+
+Require confirmation before changing an already active system currency.
+
+---
+
+## 4. ONE GLOBAL CURRENCY ACROSS THE ENTIRE APPLICATION
+
+Create one authoritative global currency configuration service.
+
+Every module that displays, collects, records, reports or processes monetary values must obtain the currency from this centralized service.
+
+Apply the configured system currency consistently to:
+
+### A. Accounting & Financial Management
+- Financial Dashboard.
+- Income.
+- Offerings.
+- Donations.
+- Tithes.
+- Expenses.
+- Financial Accounts.
+- Funds.
+- Budgets.
+- Transfers.
+- Approvals.
+- Payments.
+- Reconciliation.
+- Financial Reports.
+- Financial Statements.
+- Financial Analytics.
+- Charts and Statistics.
+
+### B. Church Store
+- Product Prices.
+- Product Variations.
+- Shopping Cart.
+- Checkout.
+- Order Totals.
+- Discounts.
+- Taxes.
+- Delivery Fees.
+- Payment Summaries.
+- Receipts.
+- Customer Order History.
+- Refunds.
+- Financial Reports.
+
+### C. Other Application Modules
+- Event Registration Fees.
+- Donations and Fundraising Campaigns.
+- Ministry Contributions.
+- Department Budgets.
+- Advertisements and Partner Packages, if priced.
+- Membership Fees, where applicable.
+- Any other module that handles monetary values.
+
+No module should independently hardcode USD, UGX or another currency.
+
+Remove inconsistent currency formatting and duplicate configuration sources.
+
+**The system currency must be read from one authoritative configuration source, not separately configured in individual components.**
+
+---
+
+## 5. CENTRALIZED CURRENCY SERVICE
+
+Implement a reusable backend and frontend currency service appropriate to the existing architecture.
+
+It should provide functions equivalent to:
+
+- Get current system currency.
+- Get currency metadata.
+- Format monetary amounts.
+- Parse validated monetary input.
+- Validate currency codes.
+- Get currency decimal precision.
+- Get locale formatting rules.
+- Preview currency formatting.
+- Retrieve currency configuration version.
+
+All monetary components must reuse this service.
+
+Avoid duplicating currency formatting logic throughout the codebase.
+
+Use appropriate internationalization support, such as `Intl.NumberFormat`, where supported by the existing frontend environment.
+
+Ensure currency formatting works consistently in:
+- Tables.
+- Cards.
+- Forms.
+- Dashboards.
+- Charts.
+- Notifications.
+- Print layouts.
+- PDF exports.
+- Excel exports.
+- CSV exports.
+- Receipts.
+- Invoices.
+- Mobile layouts.
+
+---
+
+## 6. IMPORTANT: SAFE CURRENCY CHANGE MANAGEMENT
+
+Changing the system currency must not silently alter the numerical value of existing financial records.
+
+For example, if a church changes its configured currency from UGX to USD, the application must not automatically interpret 100,000 UGX as 100,000 USD.
+
+This is a critical accounting integrity requirement.
+
+When an administrator attempts to change the system currency:
+
+1. Display the current currency.
+2. Display the proposed currency.
+3. Explain that existing financial records will retain their original monetary meaning.
+4. Identify affected modules.
+5. Explain any implications for historical records, budgets, orders and financial reports.
+6. Explain whether new transactions will use the new currency.
+7. Require explicit confirmation.
+8. Record the change in the Global System Activity Centre.
+9. Generate appropriate administrator notifications.
+10. Apply the change transactionally and verify the result.
+
+### Historical financial records
+
+Every existing financial transaction must retain its original currency identity.
+
+Where the existing database does not store a currency code on each transaction, design a safe migration strategy.
+
+Do not simply reinterpret historical amounts using the new global setting.
+
+For a system that supports only one operating currency, preserve the historical currency applicable when each record was created.
+
+### New transactions
+
+After the configuration change has been successfully applied:
+- New financial transactions use the new system currency.
+- New product prices use the new system currency.
+- New budgets use the new system currency.
+- New expense records use the new system currency.
+- New donation records use the new system currency.
+- New orders use the new system currency.
+
+Prevent mixing currencies in calculations unless a properly implemented currency conversion process exists.
+
+---
+
+## 7. MULTI-CURRENCY DATA INTEGRITY
+
+Although the application should operate using one global currency at a time, its data model must preserve currency identity.
+
+For monetary records, use suitable fields such as:
+
+- Amount.
+- Currency Code.
+- Original Currency.
+- Exchange Rate, where conversion is supported.
+- Converted Amount, where conversion is supported.
+- Transaction Date.
+
+Do not assume every existing financial table needs all these fields. Design them according to actual business requirements.
+
+Use suitable database precision, such as DECIMAL or NUMERIC, rather than floating-point values for financial calculations.
+
+Avoid binary floating-point errors in:
+- Payments.
+- Donations.
+- Expenses.
+- Discounts.
+- Taxes.
+- Refunds.
+- Financial totals.
+
+Apply appropriate currency-specific decimal precision and rounding rules.
+
+---
+
+## 8. PAYMENT GATEWAY COMPATIBILITY
+
+Ensure that the selected global currency is compatible with configured payment methods and gateways.
+
+Do not assume every payment provider supports every currency.
+
+For each payment integration:
+- Check supported currencies.
+- Validate the transaction currency before checkout.
+- Send the correct ISO currency code.
+- Validate gateway responses and webhooks.
+- Record the actual transaction currency.
+- Handle unsupported currencies gracefully.
+
+If a gateway does not support the configured currency:
+- Display a clear administrator warning.
+- Prevent invalid checkout attempts.
+- Explain the limitation.
+- Do not silently convert the payment.
+- Do not claim a payment was successful without verified gateway confirmation.
+
+Where conversion is supported, make it an explicit, auditable payment or settlement process.
+
+---
+
+## 9. OPTIONAL EXCHANGE RATE SUPPORT
+
+Prepare the architecture for future exchange-rate functionality without making exchange-rate conversion mandatory for the core system.
+
+If implemented, provide:
+- Exchange-rate provider configuration.
+- Rate retrieval timestamps.
+- Source identification.
+- Base currency.
+- Target currency.
+- Manual rate override with authorization.
+- Conversion history.
+- Rate refresh controls.
+- Stale-rate warnings.
+
+Never use an unknown or invented exchange rate.
+
+Do not change stored transaction values when exchange rates update.
+
+The configured system currency remains the application's operating currency.
+
+---
+
+## 10. CURRENCY CHANGE PERMISSIONS AND SECURITY
+
+Only authorized Super Administrators should change the global system currency by default.
+
+Introduce suitable permissions, such as:
+
+- `system.currency.view`
+- `system.currency.configure`
+- `system.currency.change`
+- `system.currency.preview`
+- `system.currency.audit`
+
+Enforce permissions on the backend.
+
+For a global currency change:
+- Require confirmation.
+- Require re-authentication where appropriate.
+- Record the administrator.
+- Record the previous currency.
+- Record the new currency.
+- Record the reason.
+- Record the timestamp.
+- Record the outcome.
+
+Ordinary users must not be able to change the global currency through frontend manipulation or direct API requests.
+
+---
+
+## 11. INTEGRATION WITH GLOBAL SYSTEM ACTIVITY CENTRE
+
+Integrate currency configuration changes into the existing Global System Activity Centre.
+
+Every currency configuration change must create a persistent audit record.
+
+Display:
+
+- Administrator responsible.
+- Previous system currency.
+- New system currency.
+- Date and time.
+- Reason for the change.
+- Affected modules.
+- Confirmation status.
+- Execution result.
+
+Provide a detailed activity view.
+
+Also generate an appropriate notification for authorized Super Administrators and relevant financial administrators.
+
+If the change fails, record the failure and preserve the previous active currency.
+
+Do not display a successful currency change until the backend confirms it.
+
+---
+
+## 12. DATABASE AND MIGRATION REQUIREMENTS
+
+Inspect the existing database schema before changing it.
+
+Implement appropriate:
+- Currency metadata storage or a validated centralized registry.
+- Global currency configuration.
+- Currency configuration history.
+- Currency codes on relevant monetary records.
+- Safe migrations for existing transactions.
+- Database constraints.
+- Indexes where appropriate.
+
+Use migrations compatible with the existing database technology.
+
+Preserve all existing data.
+
+Ensure configuration survives:
+- Browser refresh.
+- User logout and login.
+- Application restart.
+- Server restart.
+- Deployment.
+- Multiple application instances.
+
+Avoid storing the authoritative global currency only in localStorage or frontend state.
+
+The backend must remain the source of truth.
+
+---
+
+## 13. REPORTS, PRINTING AND EXPORTS
+
+Update all reports and export systems to use the configured system currency where appropriate.
+
+Ensure:
+- Currency symbols are correct.
+- ISO currency codes are available in detailed financial reports.
+- Column widths accommodate longer currency formats.
+- Totals and subtotals use consistent formatting.
+- PDF exports preserve formatting.
+- Excel exports contain usable numeric values and currency formatting.
+- CSV exports preserve numerical data and clearly identify the currency.
+- Receipts and invoices display the correct currency.
+- Historical records display their original currency.
+
+Never use a formatted text string as the underlying financial calculation value.
+
+---
+
+## 14. USER EXPERIENCE AND ERROR HANDLING
+
+Provide a professional experience with:
+
+- Searchable currency selection.
+- Clear currency names and codes.
+- Currency preview.
+- Loading indicators.
+- Validation messages.
+- Confirmation dialogs.
+- Success notifications.
+- Failure notifications.
+- Unsaved changes warnings.
+- Responsive desktop and mobile layouts.
+
+If the system currency cannot be retrieved, do not silently assume USD or UGX.
+
+Display a clear configuration error and prevent unsafe financial operations until the authoritative currency configuration is available.
+
+---
+
+## 15. MANDATORY TESTING
+
+Verify the following:
+
+1. At least 40 currencies are available.
+2. Currency search works by name, symbol and ISO code.
+3. Super Administrator can change the global currency.
+4. Unauthorized users cannot change it.
+5. Currency selection persists after restart.
+6. The entire application uses the selected currency for new monetary operations.
+7. Accounting uses the configured currency.
+8. Store products and checkout use the configured currency.
+9. Reports and analytics use correct currency formatting.
+10. Receipts and exports display the correct currency.
+11. Historical transactions retain their original currency.
+12. Changing currency does not silently convert existing balances.
+13. Currency-specific decimal precision works.
+14. Payment gateways reject unsupported currencies safely.
+15. Failed currency changes preserve the previous setting.
+16. Concurrent changes are handled safely.
+17. Audit logs record previous and new currency values.
+18. The Global System Activity Centre displays currency changes.
+19. Notifications are generated appropriately.
+20. No module continues using hardcoded currency values.
+21. No floating-point financial calculation errors are introduced.
+22. Mobile and desktop interfaces work correctly.
+
+Search the entire codebase for hardcoded currency symbols, codes, formatting functions and default currency assumptions.
+
+Replace inconsistent implementations with the centralized currency service.
+
+---
+
+## 16. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+- The settings page supports at least 40 currencies.
+- Currency search and selection work correctly.
+- The system has one authoritative global operating currency.
+- The selected currency applies consistently across all applicable modules.
+- All new financial records use the configured currency.
+- Historical financial records preserve their original currency.
+- Currency changes require authorization and confirmation.
+- Currency changes are recorded in the Global System Activity Centre.
+- Financial calculations use safe decimal precision.
+- Payment integrations respect currency compatibility.
+- Reports, receipts and exports use correct currency information.
+- Configuration persists across application restarts.
+- Automated and manual tests verify the implementation.
+
+## 17. FINAL IMPLEMENTATION REPORT
+
+After implementation, provide:
+
+1. Currencies added.
+2. Total supported currencies.
+3. Global currency configuration architecture.
+4. Modules integrated.
+5. Hardcoded currency references removed.
+6. Database migrations performed.
+7. Historical transaction preservation strategy.
+8. Payment gateway compatibility results.
+9. Security and permission tests.
+10. Reporting and export test results.
+11. Outstanding limitations.
+
+Use PASS, PARTIAL, FAIL, BLOCKED and NOT APPLICABLE accurately.
+
+Do not claim full system-wide currency support if any financial module still uses an independent hardcoded currency.
+
+## FINAL DIRECTIVE
+
+Transform the existing USD/UGX-only setting into a professional international currency configuration system supporting at least 40 currencies.
+
+Allow each church to select its preferred operating currency through one centralized settings page.
+
+Once selected, that currency must become the authoritative operating currency throughout the application, including Accounting, Donations, Offerings, Expenses, Budgets, Store, Checkout, Orders, Payments, Reports, Analytics, Receipts and Exports.
+
+Maintain strict financial integrity, preserve historical transaction values, prevent accidental currency changes and integrate every global currency change into the Global System Activity Centre.
+
+**One church. One configured operating currency. One authoritative system-wide currency configuration. Consistent financial values everywhere.**

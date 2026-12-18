@@ -1,0 +1,899 @@
+# COMPLETE EVENTS, PROGRAMMES, REGISTRATION, SUBSCRIBER MANAGEMENT & CENTRALIZED DASHBOARD INTEGRATION ENHANCEMENT
+
+## ROLE
+
+Act as a senior full-stack software architect, database engineer, UX/UI designer and business systems specialist.
+
+Enhance the existing Grace Gospel Church App to provide a complete, professionally integrated management system for Events, Programmes, Event Registrations, Programme Registrations and Website Subscribers.
+
+The primary objective is to ensure that every person registering for an event or programme through the public website is automatically recorded in the database and made available to authorized administrators through the dashboard.
+
+Administrators must be able to access, search, filter, manage, print and export registration records at any time, either for an individual event/programme or collectively across all events and programmes.
+
+Additionally, every person subscribing through the public website must have their subscriber record securely stored and accessible from the appropriate dashboard section.
+
+**IMPORTANT:** Do not create disconnected dashboard pages or duplicate registration systems. Connect every public form, registration workflow, database record, notification and administrative section through a consistent backend architecture.
+
+---
+
+# 1. COMPLETE EXISTING SYSTEM AUDIT
+
+Before implementation, inspect:
+
+- Existing Events module.
+- Existing Programmes module.
+- Public event and programme pages.
+- Event and programme registration forms.
+- Existing membership and user management.
+- Website newsletter/subscription forms.
+- Dashboard navigation and administrative sections.
+- Database tables and relationships.
+- Existing notification and email services.
+- Printing and export functionality.
+- Existing permissions and role-based access control.
+
+Identify:
+
+- Registration forms that do not save records.
+- Missing database relationships.
+- Dashboard sections that do not display their respective records.
+- Forms that submit without confirming persistence.
+- Duplicate or disconnected subscriber lists.
+- Missing registration statuses.
+- Missing printing and export capabilities.
+- Broken dashboard navigation.
+- Incomplete filters and search.
+- Missing notifications.
+- Inconsistent record counts.
+
+Preserve existing data and working functionality. Extend the existing architecture instead of unnecessarily rebuilding it.
+
+# 2. EVENT REGISTRATION MANAGEMENT
+
+Every event displayed on the public website must have a properly connected registration workflow whenever registration is enabled.
+
+## Public registration
+
+When a visitor registers for an event, capture the fields configured for that event.
+
+Typical fields may include:
+
+- Full name.
+- Email address.
+- Phone number.
+- Membership status, if relevant.
+- Ministry or department, if applicable.
+- Number of attendees.
+- Additional participant details where required.
+- Special requests or comments.
+- Emergency contact where appropriate and justified.
+- Registration date and time.
+- Event identifier.
+- Consent and privacy acknowledgement where applicable.
+
+Support both:
+
+- Authenticated users registering through their existing account.
+- Public visitors registering without an account when the event allows it.
+
+If an authenticated user registers, associate the registration with their existing account.
+
+If a visitor registers without an account, retain the registration as a guest registration without automatically creating an unauthorized account.
+
+## Backend persistence
+
+Every successful registration must:
+
+1. Be validated on the backend.
+2. Be associated with the correct event.
+3. Be saved permanently in the database.
+4. Receive a unique registration reference.
+5. Record the submission timestamp.
+6. Record the current registration status.
+7. Trigger the appropriate confirmation workflow.
+8. Become immediately available in the dashboard.
+
+Never display a successful registration message if the database operation failed.
+
+## Duplicate registrations
+
+Implement appropriate duplicate protection.
+
+For example:
+
+- Prevent accidental repeated submissions.
+- Identify possible duplicate registrations using appropriate event-specific rules.
+- Allow legitimate multiple attendees when the event configuration permits it.
+- Do not incorrectly prevent family or group registrations.
+- Handle simultaneous submissions safely.
+
+## Registration status management
+
+Support appropriate statuses, such as:
+
+- Pending.
+- Confirmed.
+- Awaiting Approval.
+- Waitlisted.
+- Attended.
+- Cancelled.
+- Rejected.
+- No Show.
+
+Use only statuses that are relevant to the actual event workflow.
+
+Authorized administrators must be able to update registration statuses, with important changes recorded in the audit log.
+
+# 3. PROGRAMME REGISTRATION MANAGEMENT
+
+Apply the same professional registration architecture to programmes that require registration.
+
+Support:
+
+- Individual programme registration.
+- Recurring programme registration where appropriate.
+- Multiple programme sessions.
+- Programme-specific registration forms.
+- Participant information.
+- Registration limits.
+- Approval workflows.
+- Waitlists where required.
+- Programme attendance.
+- Registration cancellation.
+- Participant communication.
+
+Each registration must be connected to the exact programme and, where applicable, the relevant session.
+
+Do not mix programme registrations with unrelated event registrations.
+
+Provide a clear distinction between:
+
+- Events.
+- Programmes.
+- Programme sessions.
+- Event registrations.
+- Programme registrations.
+
+# 4. CENTRALIZED DASHBOARD REGISTRATION MANAGEMENT
+
+Create or enhance the appropriate dashboard sections:
+
+**Dashboard → Events → Registrations**
+
+**Dashboard → Programmes → Registrations**
+
+**Dashboard → Registration Management → All Registrations**
+
+The exact navigation must follow the existing application structure.
+
+## A. Individual event registration records
+
+When an administrator opens a specific event, provide a dedicated Registrations section or tab.
+
+Display:
+
+- Event title.
+- Event date.
+- Event location.
+- Registration status.
+- Total registered participants.
+- Confirmed registrations.
+- Pending registrations.
+- Waitlisted participants.
+- Cancelled registrations.
+- Attendance totals where available.
+
+Provide a detailed registration table with:
+
+- Registration reference.
+- Participant name.
+- Email.
+- Phone.
+- Registration date.
+- Number of attendees.
+- Registration status.
+- Payment status, only if applicable.
+- Available actions.
+
+Allow authorized administrators to:
+
+- View complete registration details.
+- Edit permitted participant details.
+- Confirm registrations.
+- Approve or reject registrations.
+- Cancel registrations.
+- Mark attendance.
+- Add internal administrative notes.
+- Print individual registration details.
+- Export the event's participant list.
+
+## B. Individual programme registration records
+
+Every programme must have its own participant list and registration management area.
+
+Display the same relevant registration details, adjusted to the programme workflow.
+
+Ensure programme sessions can be distinguished so administrators can identify which session each participant registered for.
+
+## C. All registrations across the application
+
+Create a centralized registration overview.
+
+Display registrations from all relevant events and programmes in one searchable management area.
+
+Include filters for:
+
+- Event.
+- Programme.
+- Registration type.
+- Registration date.
+- Event or programme date.
+- Participant name.
+- Email.
+- Phone.
+- Registration reference.
+- Registration status.
+- Attendance status.
+
+Allow administrators to switch between:
+
+- All registrations.
+- Event registrations.
+- Programme registrations.
+- Confirmed registrations.
+- Pending registrations.
+- Cancelled registrations.
+- Waitlisted registrations.
+- Attended participants.
+
+Ensure the centralized list does not duplicate records when combining different registration sources.
+
+Provide a clear indication of the source event or programme for every record.
+
+# 5. PROFESSIONAL PRINTING AND EXPORTING
+
+This is a critical requirement.
+
+All event and programme registration records must remain available for printing and exporting at any time, subject to permissions.
+
+## A. Individual event printing
+
+Inside each event's registration management section, provide:
+
+- Print registrations.
+- Print confirmed participants.
+- Print pending registrations.
+- Print attendance list.
+- Print full participant details where authorized.
+- Export registrations.
+
+## B. Individual programme printing
+
+Provide equivalent printing and export functionality for each programme.
+
+Where programmes have multiple sessions, allow printing:
+
+- All programme participants.
+- Participants for a selected session.
+- Attendance lists for a selected session.
+- Complete programme registration reports.
+
+## C. All events and programmes printing
+
+From the centralized registration management section, allow administrators to print:
+
+- All event registrations.
+- All programme registrations.
+- All registrations combined.
+- Registrations for a selected date range.
+- Registrations for selected events.
+- Registrations for selected programmes.
+- Confirmed participants.
+- Pending participants.
+- Attendance records.
+
+## D. Print-ready report design
+
+Create professional, clean, well-formatted reports using the church's branding.
+
+Include:
+
+- Grace Gospel Church name.
+- Church logo where available.
+- Report title.
+- Event or programme title.
+- Venue and date where applicable.
+- Selected date range.
+- Report generation date.
+- Total participant count.
+- Relevant registration details.
+- Page numbers.
+- Footer.
+- Appropriate table headings.
+
+Use clear table columns with:
+
+- Registration number.
+- Participant name.
+- Phone.
+- Email.
+- Number of attendees.
+- Registration date.
+- Status.
+- Attendance.
+
+Only include fields relevant to the selected report.
+
+For detailed reports, include other permitted participant information.
+
+### Print layout requirements
+
+- Support A4 portrait and landscape.
+- Repeat table headings on subsequent pages.
+- Use appropriate page breaks.
+- Prevent overlapping headers and footers.
+- Prevent clipped columns.
+- Wrap long names and email addresses.
+- Maintain readable font sizes.
+- Provide sufficient table padding.
+- Display correct totals.
+- Prevent blank pages where possible.
+- Hide unnecessary dashboard controls in print view.
+
+Allow the administrator to select the desired report type before printing.
+
+## E. Export formats
+
+Where supported by the existing application, provide:
+
+- PDF.
+- Excel.
+- CSV.
+
+Ensure exports:
+
+- Respect the active filters.
+- Include accurate records.
+- Preserve relevant date and status information.
+- Respect authorization and data privacy.
+- Never expose records outside the administrator's permitted scope.
+
+Do not generate fake export files or placeholder download links.
+
+# 6. WEBSITE SUBSCRIBER MANAGEMENT
+
+Every visitor subscribing through any public website subscription form must be recorded and manageable from the dashboard.
+
+First identify all subscription forms across the website to ensure they connect to the same centralized subscriber management service.
+
+## A. Public subscription forms
+
+Capture appropriate information, such as:
+
+- Email address.
+- Name, if requested.
+- Subscription date.
+- Subscription source or page.
+- Consent status.
+- Subscription status.
+
+Do not collect unnecessary personal information.
+
+Clearly communicate what the person is subscribing to and how their information will be used.
+
+Where applicable, implement consent confirmation and double opt-in.
+
+Do not automatically subscribe users to unrelated marketing communications.
+
+## B. Centralized subscriber database
+
+Create or enhance:
+
+**Dashboard → Communication → Website Subscribers**
+
+Display:
+
+- Subscriber name.
+- Email address.
+- Subscription date.
+- Subscription source.
+- Subscription status.
+- Consent status.
+- Verification status where applicable.
+- Last communication date where available.
+
+Support statuses such as:
+
+- Pending Confirmation.
+- Subscribed.
+- Unsubscribed.
+- Suppressed.
+- Bounced.
+
+Use appropriate status transitions and preserve historical subscription records.
+
+## C. Subscriber management
+
+Authorized administrators should be able to:
+
+- View subscriber details.
+- Search subscribers.
+- Filter subscribers.
+- Sort records.
+- Paginate records.
+- View subscription history.
+- Update permitted subscriber information.
+- Unsubscribe a subscriber where authorized.
+- Export subscriber lists.
+- Print subscriber reports.
+- Review consent records.
+- Identify duplicate email addresses.
+
+Ensure one email address is not accidentally added repeatedly to the same subscription list.
+
+Where multiple subscription categories are supported, preserve separate subscription preferences and consent records.
+
+## D. Subscriber printing and exports
+
+Provide professional printing for:
+
+- All subscribers.
+- Active subscribers.
+- Pending confirmations.
+- Unsubscribed subscribers.
+- Subscribers within a selected date range.
+- Subscribers from a selected source.
+- Selected subscriber records.
+
+Print reports must include:
+
+- Church branding.
+- Report title.
+- Generation date.
+- Date range.
+- Subscriber count.
+- Subscriber name.
+- Email address.
+- Subscription date.
+- Subscription status.
+- Consent status where appropriate.
+- Page numbers.
+
+Support PDF, Excel and CSV exports where available.
+
+Ensure exports are permission-controlled because subscriber records contain personal information.
+
+## E. Subscriber communication
+
+If the application has a configured email communication service, integrate subscribers with the appropriate communication workflow.
+
+Support:
+
+- Subscription confirmation.
+- Welcome email where configured.
+- Unsubscribe confirmation.
+- Relevant church updates where consent permits.
+- Failed delivery tracking where available.
+
+Do not send marketing or bulk communication to people who have unsubscribed or withdrawn the relevant consent.
+
+Never claim an email was delivered unless the email provider supplies the corresponding delivery result.
+
+# 7. CENTRALIZED DASHBOARD CONNECTIVITY — ALL SECTIONS
+
+Conduct a complete audit to ensure every public-facing form and application module is connected to its correct dashboard management section.
+
+The dashboard must serve as the central management point for all information submitted through the website.
+
+Inspect every existing public-facing form, including:
+
+- Event registrations.
+- Programme registrations.
+- Website subscriptions.
+- Contact forms.
+- Prayer requests, if available.
+- Enquiries.
+- Membership applications.
+- Volunteer applications, if available.
+- Donations and giving forms.
+- Support requests.
+- Store orders.
+- Other public submissions already supported by the application.
+
+For every form, verify the following complete flow:
+
+**Public form → Frontend validation → Backend validation → Database persistence → Appropriate dashboard section → Administrative actions → Notifications → Print/export where relevant.**
+
+Create a mapping document that identifies:
+
+| Public-facing section/form | Backend endpoint/service | Database record | Dashboard destination | Print/export |
+|---|---|---|---|---|
+
+Every submission must reach its correct management section.
+
+Important requirements:
+
+- Do not place unrelated records into one generic list.
+- Do not duplicate the same submission across unrelated modules.
+- Maintain clear relationships between records and their source modules.
+- Ensure dashboard counts reflect actual database records.
+- Ensure updates are reflected consistently.
+- Ensure deleted, cancelled or archived records follow the appropriate retention rules.
+- Ensure all dashboard navigation links lead to the correct functional management page.
+
+## Dashboard completeness
+
+Verify that every management section has:
+
+- A proper listing view.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination where necessary.
+- Detail view.
+- Appropriate create/edit actions.
+- Appropriate status management.
+- Permission enforcement.
+- Loading states.
+- Empty states.
+- Error handling.
+- Print/export where relevant.
+
+Do not create dashboard menu items that lead to empty pages or placeholder functionality.
+
+# 8. DASHBOARD STATISTICS AND REPORTING
+
+Enhance dashboard overview cards to display meaningful, database-driven statistics.
+
+Where relevant, include:
+
+- Total events.
+- Upcoming events.
+- Past events.
+- Total programme registrations.
+- Total event registrations.
+- Total registered participants.
+- Confirmed registrations.
+- Pending registrations.
+- Attendance figures.
+- Total website subscribers.
+- Active subscribers.
+- Pending subscriber confirmations.
+- Unsubscribed records.
+
+Allow authorized administrators to open the appropriate detailed section directly from a statistic card.
+
+Ensure:
+
+- Counts are calculated from the correct records.
+- Date filters are respected.
+- Cancelled registrations are not incorrectly counted as confirmed.
+- Multiple attendees are counted correctly when measuring participant totals.
+- Registration records and participant counts are not confused.
+- No statistics are hardcoded.
+
+# 9. REGISTRATION CAPACITY AND ATTENDANCE
+
+Where applicable, support configurable event and programme capacity.
+
+Implement:
+
+- Maximum registration capacity.
+- Current confirmed registration count.
+- Remaining capacity.
+- Registration closing date.
+- Waitlist handling.
+- Registration closure.
+- Manual administrator override with permission.
+
+Ensure capacity is enforced on the backend using safe database transactions or equivalent concurrency controls.
+
+Support attendance management:
+
+- Mark participant as attended.
+- Mark as absent.
+- Record attendance time where appropriate.
+- Record the responsible administrator.
+- Print attendance sheets.
+- Generate attendance summaries.
+
+Do not allow unauthorized users to change attendance records.
+
+# 10. NOTIFICATIONS AND REGISTRATION CONFIRMATIONS
+
+Connect registration and subscription workflows to the existing notification system.
+
+Where the necessary services are configured, support:
+
+- Successful event registration confirmation.
+- Successful programme registration confirmation.
+- Approval or rejection notifications.
+- Cancellation notifications.
+- Event reminder notifications.
+- Programme session reminders.
+- Subscriber confirmation.
+- Welcome notifications.
+- Unsubscription confirmation.
+
+Include relevant details, such as:
+
+- Registration reference.
+- Event or programme name.
+- Date.
+- Venue.
+- Time.
+- Contact information.
+
+Use existing notification templates and branding.
+
+Avoid duplicate notifications when users refresh or resubmit forms.
+
+# 11. DATABASE ARCHITECTURE AND DATA INTEGRITY
+
+Inspect the existing schema before making changes.
+
+Extend the database safely to support:
+
+- Events.
+- Programmes.
+- Programme sessions where applicable.
+- Event registrations.
+- Programme registrations.
+- Registration participants where group registrations are supported.
+- Attendance records.
+- Website subscribers.
+- Subscription preferences.
+- Consent records.
+- Notification history where applicable.
+- Administrative audit records.
+
+Use appropriate:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Transactions.
+- Validation.
+- Timestamps.
+- Status fields.
+
+Avoid duplicate tables or unnecessary parallel systems.
+
+Protect historical registration and subscriber records.
+
+Do not permanently delete important records merely because an event or programme has ended.
+
+Use appropriate archival and retention policies.
+
+Ensure all database migrations preserve existing data.
+
+# 12. SECURITY AND PRIVACY
+
+Enforce:
+
+- Backend authentication.
+- Role-based permissions.
+- Resource-level authorization.
+- Secure public form submission.
+- Rate limiting.
+- CSRF protection where applicable.
+- Input validation.
+- Output encoding.
+- Spam protection.
+- Duplicate submission protection.
+- Secure file handling for attachments.
+- Protection against SQL injection and XSS.
+- Secure personal information handling.
+
+Create suitable permissions, adapting them to the existing RBAC system:
+
+- `events.registrations.view`
+- `events.registrations.manage`
+- `events.registrations.approve`
+- `events.registrations.cancel`
+- `events.registrations.attendance.manage`
+- `events.registrations.print`
+- `events.registrations.export`
+- `programmes.registrations.view`
+- `programmes.registrations.manage`
+- `programmes.registrations.print`
+- `programmes.registrations.export`
+- `subscribers.view`
+- `subscribers.manage`
+- `subscribers.print`
+- `subscribers.export`
+- `subscribers.communicate`
+
+Do not assume these exact names already exist; integrate them into the current permission conventions.
+
+Only authorized administrators should access private registration and subscriber information.
+
+Public registration forms must never expose existing participant lists.
+
+Log important administrative actions in the Global System Activity Centre.
+
+# 13. USER INTERFACE AND EXPERIENCE
+
+Deliver a professional and consistent management experience.
+
+Ensure:
+
+- Clean dashboard navigation.
+- Modern registration tables.
+- Responsive mobile layouts.
+- Clear registration status indicators.
+- Search and filter controls.
+- Useful summary cards.
+- Detail panels or pages.
+- Confirmation dialogs.
+- Clear success and error alerts.
+- Loading skeletons.
+- Empty-state messages.
+- Accessible forms.
+- Consistent icons and buttons.
+- Proper date and time formatting.
+
+Provide intuitive actions such as:
+
+- View.
+- Edit.
+- Confirm.
+- Approve.
+- Cancel.
+- Mark Attendance.
+- Print.
+- Export.
+
+Only display actions that the current user is authorized to perform.
+
+Avoid overcrowding tables with unnecessary columns or controls.
+
+# 14. GLOBAL SYSTEM ACTIVITY CENTRE INTEGRATION
+
+Record important actions, including:
+
+- Event registration created.
+- Programme registration created.
+- Registration updated.
+- Registration approved or rejected.
+- Registration cancelled.
+- Attendance updated.
+- Subscriber added.
+- Subscriber preference changed.
+- Subscriber unsubscribed.
+- Registration report printed or exported where audit policy requires it.
+- Administrative configuration changed.
+
+Capture:
+
+- Actor.
+- Action.
+- Record type.
+- Record reference.
+- Previous and new values where applicable.
+- Timestamp.
+- Outcome.
+- Relevant request ID.
+
+Do not log unnecessary personal information or sensitive consent details in general activity descriptions.
+
+# 15. TESTING AND ACCEPTANCE REQUIREMENTS
+
+Run actual tests covering the complete workflow.
+
+### Event tests
+
+1. A visitor registers for an event.
+2. The registration is saved in the database.
+3. The registration appears in the correct dashboard event.
+4. The registration appears in the centralized registration overview.
+5. An administrator views the registration details.
+6. An authorized administrator updates its status.
+7. The event participant list prints correctly.
+8. Event registration exports contain the correct records.
+9. Multiple registrations do not create accidental duplicates.
+10. Capacity restrictions are enforced correctly.
+
+### Programme tests
+
+1. A visitor registers for a programme.
+2. The registration is saved correctly.
+3. The registration appears under the correct programme.
+4. Session associations are correct where applicable.
+5. Administrators can update registration status.
+6. Programme attendance can be recorded.
+7. Programme reports print correctly.
+8. Programme exports contain the correct records.
+
+### Subscriber tests
+
+1. A visitor subscribes through the public website.
+2. The subscriber record is saved.
+3. The record appears in the dashboard subscriber section.
+4. Duplicate subscriptions are handled correctly.
+5. Consent status is preserved.
+6. Unsubscription is processed correctly.
+7. Subscriber records can be filtered.
+8. Subscriber reports print correctly.
+9. Authorized exports contain accurate information.
+10. Unsubscribed users are excluded from communications requiring active consent.
+
+### Dashboard integration tests
+
+1. Every public form submits to its intended backend service.
+2. Every submission is persisted.
+3. Every submission appears in the correct dashboard section.
+4. Every dashboard count is accurate.
+5. Every detail page displays the correct record.
+6. Every print action generates the intended report.
+7. Every export respects filters and permissions.
+8. Unauthorized users cannot access restricted records.
+9. Updates are reflected consistently across relevant sections.
+10. Existing dashboard modules remain functional.
+
+### Regression tests
+
+Verify that existing:
+
+- Events.
+- Programmes.
+- Membership.
+- Authentication.
+- Community.
+- Accounting.
+- Online Store.
+- Documents.
+- Notifications.
+- Global Settings.
+- Printing and exports.
+
+continue working after implementation.
+
+# 16. FINAL ACCEPTANCE CRITERIA
+
+The enhancement is complete only when:
+
+- Every event registration is saved and accessible from the correct dashboard section.
+- Every programme registration is saved and accessible from the correct dashboard section.
+- Administrators can retrieve records for individual events and programmes.
+- Administrators can retrieve all registrations collectively.
+- Individual and combined reports can be printed at any time, subject to permissions.
+- Subscriber records from all public subscription forms are centrally accessible.
+- Subscriber lists can be searched, filtered, printed and exported.
+- All public-facing forms are mapped to their correct dashboard destinations.
+- All dashboard sections are connected to real backend records.
+- Registration and subscriber statistics are accurate.
+- Security and privacy controls are enforced.
+- Existing application features remain intact.
+- Automated and manual tests pass.
+
+# 17. FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide:
+
+1. Existing architecture and functionality discovered.
+2. Modules and dashboard sections enhanced.
+3. Public forms connected.
+4. Backend services and endpoints changed.
+5. Database migrations performed.
+6. Printing and export functionality implemented.
+7. Subscriber management improvements.
+8. Registration management improvements.
+9. RBAC and security changes.
+10. Test scenarios executed and results.
+11. Known limitations and unresolved dependencies.
+12. Files changed.
+13. Any deployment or migration steps required.
+
+Classify every acceptance requirement as:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+Do not claim successful implementation without actual verification.
+
+**FINAL DIRECTIVE:** Implement this as a unified, database-driven management system within the existing Grace Gospel Church App. Every public registration and subscription must have a reliable destination in the dashboard, and every authorized administrator must be able to retrieve, manage, print and export the appropriate records whenever required. Maintain professional presentation, strong privacy protection, accurate reporting and reliable performance across desktop, tablet and mobile.

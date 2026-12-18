@@ -1,0 +1,576 @@
+# MASTER IMPLEMENTATION PROMPT: DYNAMIC FLOATING ACTION ICONS MANAGEMENT WITH COMMUNITY LIVE CHAT INTEGRATION
+
+Act as a senior full-stack software architect, UI/UX designer, backend engineer, cybersecurity specialist and real-time communication systems developer.
+
+Enhance the existing Grace Gospel Church App floating action icons system to support a professional, dynamic, fully configurable and database-managed floating action module.
+
+**The main enhancement is to introduce a Live Chat floating icon that connects directly to the existing Church Community Hub live chat functionality**, allowing visitors and authenticated users to easily initiate a conversation or join an available chat discussion.
+
+Additionally, upgrade the entire floating icons management system so authorized administrators can add, edit, update, reorder, enable, disable, configure and remove floating icons from the dashboard at any time without requiring source-code changes.
+
+Do not create an isolated live chat system if the application already has a Community Hub live chat. Reuse the existing chat infrastructure, authentication, messaging, permissions, notifications and database architecture.
+
+## 1. Centralized Floating Icons Management Centre
+
+Create or enhance the existing dashboard configuration section:
+
+**Dashboard → Settings → Appearance & Design Management → Floating Action Icons**
+
+This must be the single centralized location for managing all floating action icons displayed throughout the application.
+
+The administrator should have complete control over the floating icons through a professional interface.
+
+Allow authorized administrators to:
+
+- View all existing floating icons.
+- Add new floating icons.
+- Edit existing icons.
+- Update icon labels and descriptions.
+- Change icons and visual styles.
+- Enable or disable individual icons.
+- Change display order.
+- Configure destinations and actions.
+- Configure visibility on desktop, tablet and mobile.
+- Configure visibility on public pages, authenticated pages or both.
+- Configure visibility by user role or permission where appropriate.
+- Configure position and spacing.
+- Preview changes before publishing.
+- Publish changes.
+- Restore default configuration.
+- Archive or remove unnecessary icons safely.
+
+The system must dynamically render the floating icons based on the saved database configuration.
+
+Never require a developer to edit source code simply to add another supported floating action icon.
+
+## 2. Introduce the Live Chat Floating Icon
+
+Add a new floating action icon:
+
+**Live Chat**
+
+Use an appropriate Lucide message-circle or messages icon.
+
+The icon must be visually consistent with the existing floating action icons.
+
+Suggested tooltip:
+
+"Live Chat – Chat with our church community"
+
+Suggested accessible label:
+
+"Open Grace Gospel Church Live Chat"
+
+When clicked, the icon should connect to the existing Community Hub live chat functionality.
+
+It must not simply redirect users to an unrelated messaging page or display a non-functional chat popup.
+
+### Expected behavior
+
+When a user clicks Live Chat:
+
+1. Open the existing Community Hub live chat interface or its dedicated chat entry point.
+2. Check whether the user is authenticated.
+3. Determine which chat conversations or discussions the user is authorized to access.
+4. Show available chat discussions or the appropriate conversation interface.
+5. Allow the user to initiate a new conversation or join an available discussion according to the configured community access rules.
+6. Update chat messages and notifications using the existing real-time communication architecture where supported.
+
+If the application supports both public and authenticated community access, respect those settings.
+
+Do not automatically expose private member discussions to public visitors.
+
+## 3. Live Chat interaction and user experience
+
+When Live Chat is clicked, provide a clean, modern and convenient experience.
+
+Use the existing Community Hub design and functionality.
+
+Depending on the existing application architecture, support:
+
+- Open the Community Hub live chat panel.
+- View available public chat discussions.
+- View eligible group conversations.
+- Start an authorized new conversation.
+- Join an available discussion.
+- Continue an existing conversation.
+- View unread message indicators.
+- Receive new-message notifications.
+- Navigate to the full Community Hub chat page.
+
+If a floating chat panel is implemented, ensure it is responsive and does not cover important page content.
+
+### Chat panel requirements
+
+Where the existing chat infrastructure supports a floating panel, include:
+
+- Conversation list.
+- Chat title.
+- Online or availability indicator, only when reliably supported.
+- Message history.
+- Message input.
+- Send button.
+- Unread count.
+- Loading states.
+- Empty states.
+- Error handling.
+- Minimize and close controls.
+- Link to open the full Community Hub.
+
+Do not introduce a second messaging engine or duplicate chat history.
+
+All messages must be saved through the existing backend and displayed consistently in the Community Hub.
+
+## 4. Authentication and guest access handling
+
+The floating Live Chat icon should be visible according to the administrator's visibility settings.
+
+When a visitor clicks it:
+
+- If guest chat is enabled, allow only the permitted public chat functionality.
+- If authentication is required, display a professional login/sign-up prompt.
+- Preserve the intended destination after successful authentication.
+- Return the user to the chat entry point after login.
+- Do not expose private conversation data before authentication.
+
+For authenticated users:
+
+- Load only their authorized conversations.
+- Enforce membership and group permissions.
+- Prevent users from joining restricted conversations.
+- Prevent unauthorized message access through manipulated conversation IDs.
+- Apply the existing account suspension and moderation rules.
+
+All access decisions must be enforced by the backend.
+
+## 5. Live Chat availability and administrator controls
+
+Integrate Live Chat with the existing Community Hub and community settings.
+
+Allow appropriately authorized administrators to configure:
+
+- Live Chat enabled or disabled.
+- Guest chat availability.
+- Authenticated member chat availability.
+- Public discussion access.
+- Group conversation access.
+- Whether users can initiate new conversations.
+- Whether users can join existing discussions.
+- Whether the floating icon is visible when chat is unavailable.
+- An optional unavailable message.
+- An optional link to the Community Hub.
+- Chat entry behavior: floating panel or dedicated page, where supported.
+
+If chat is temporarily unavailable, display a professional message such as:
+
+"Live Chat is currently unavailable. Please visit our Community Hub to explore other ways to connect."
+
+Do not display a false online status or availability indicator.
+
+## 6. Dynamic floating icon creation
+
+Allow administrators to add additional floating action icons to the existing list.
+
+Create a flexible configuration structure supporting different action types.
+
+Suggested supported types:
+
+| Action type | Function |
+|---|---|
+| WhatsApp | Open configured WhatsApp contact |
+| Phone | Initiate a phone call |
+| Email | Open configured email contact |
+| Live Chat | Open Community Hub live chat |
+| Help & Support | Open the support centre |
+| Scroll to Top | Scroll to page top |
+| Share | Open supported sharing options |
+| Directions | Open configured church location |
+| Custom Internal Link | Navigate to an authorized application page |
+| External Link | Open an approved external destination |
+| Custom Supported Action | Execute a registered, approved application action |
+
+The administrator should be able to configure:
+
+- Icon name.
+- Display label.
+- Tooltip.
+- Description.
+- Icon artwork from an approved Lucide icon list.
+- Action type.
+- Destination URL or internal route.
+- Background color.
+- Icon color.
+- Hover color.
+- Border color.
+- Icon size.
+- Button dimensions.
+- Shape.
+- Border radius.
+- Shadow.
+- Opacity.
+- Tooltip position.
+- Display order.
+- Desktop visibility.
+- Tablet visibility.
+- Mobile visibility.
+- Public page visibility.
+- Authenticated page visibility.
+- Role-based visibility where appropriate.
+- Active/inactive status.
+
+For custom actions, use a predefined, validated action registry rather than allowing administrators to enter arbitrary JavaScript or executable code.
+
+## 7. Floating icon layout and positioning
+
+Provide flexible positioning controls.
+
+Allow administrators to configure:
+
+- Bottom-right positioning.
+- Bottom-left positioning.
+- Right-side vertical positioning.
+- Left-side vertical positioning.
+- Appropriate spacing between icons.
+- Vertical or horizontal arrangement where supported.
+- Mobile-specific positioning.
+- Desktop-specific positioning.
+- Tablet-specific positioning.
+
+Ensure floating icons do not overlap:
+
+- Contact form controls.
+- Cookie consent banners.
+- Important navigation.
+- Checkout controls.
+- Accessibility widgets.
+- Other existing floating elements.
+
+Implement responsive safe-area spacing for mobile devices.
+
+Prevent floating icons from blocking important content or creating horizontal overflow.
+
+Where multiple icons are enabled, maintain consistent alignment and spacing.
+
+## 8. Expandable floating action menu
+
+Where appropriate, introduce an optional expandable floating action menu.
+
+For example, a main contact/action button can expand to reveal:
+
+- WhatsApp.
+- Call.
+- Email.
+- Live Chat.
+- Help & Support.
+
+Allow administrators to configure whether icons display individually or inside an expandable group.
+
+Requirements:
+
+- Smooth but lightweight animation.
+- Clear open/close state.
+- Accessible keyboard operation.
+- Appropriate tooltips.
+- Click-outside handling.
+- Escape-key handling.
+- Mobile-friendly behavior.
+- No obstruction of important page elements.
+
+Do not force expandable grouping if individually displayed icons provide a better experience.
+
+## 9. Professional visual customization
+
+Integrate all floating icon customization into the existing Appearance & Design Management system.
+
+Support:
+
+- Light and dark theme compatibility.
+- Global brand color integration.
+- Individual icon colors.
+- Background images where appropriate.
+- Consistent icon sizing.
+- Hover and focus effects.
+- Active states.
+- Disabled states.
+- Loading states where required.
+- Responsive styling.
+- Consistent shadows and borders.
+
+Use approved icon libraries already available in the application, particularly Lucide.
+
+Do not use arbitrary untrusted SVG, HTML or JavaScript uploads.
+
+Allow administrators to preview the appearance of each floating icon before publishing.
+
+## 10. Live preview and device testing
+
+Provide an administrator preview interface showing:
+
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Light theme.
+- Dark theme.
+- Individual icon preview.
+- Expanded floating menu preview, where enabled.
+
+Allow administrators to test:
+
+- Icon positioning.
+- Spacing.
+- Icon size.
+- Background colors.
+- Hover states.
+- Tooltip behavior.
+- Live Chat opening behavior.
+- Responsive layout.
+
+Preview configuration changes without immediately publishing them to public users.
+
+Support:
+
+- Save as draft.
+- Publish changes.
+- Discard unsaved changes.
+- Restore defaults.
+
+## 11. Centralized RBAC and administrative permissions
+
+Only authorized authenticated administrators may manage floating icons.
+
+Use the existing centralized RBAC implementation.
+
+Suggested permissions:
+
+- `system.appearance.floating_buttons.view`
+- `system.appearance.floating_buttons.create`
+- `system.appearance.floating_buttons.update`
+- `system.appearance.floating_buttons.enable`
+- `system.appearance.floating_buttons.disable`
+- `system.appearance.floating_buttons.delete`
+- `system.appearance.floating_buttons.reorder`
+- `system.appearance.floating_buttons.preview`
+- `system.appearance.floating_buttons.publish`
+- `community.chat.view`
+- `community.chat.initiate`
+- `community.chat.join`
+- `community.chat.moderate`
+- `community.chat.settings.manage`
+
+Adapt these to the application's existing permission naming conventions.
+
+Enforce permissions on the backend.
+
+Hiding management controls in the frontend is not sufficient.
+
+Do not automatically grant all authenticated users administrator permissions.
+
+Ensure users can only initiate, join or manage chat conversations according to their actual authorization.
+
+## 12. Secure database persistence and configuration
+
+Store floating icon configurations in the existing application database.
+
+Use a reusable configuration model rather than hardcoding the icon list inside a frontend component.
+
+Each floating action should support appropriate fields, including:
+
+- Unique ID.
+- Name.
+- Label.
+- Tooltip.
+- Description.
+- Icon identifier.
+- Action type.
+- Destination.
+- Display order.
+- Visibility settings.
+- Device settings.
+- Style configuration.
+- Enabled status.
+- Publication status.
+- Created by.
+- Updated by.
+- Created timestamp.
+- Updated timestamp.
+
+Use database migrations and validation consistent with the existing architecture.
+
+Ensure:
+
+- Configuration survives refresh and deployment.
+- Changes propagate across application instances.
+- Caches are invalidated appropriately.
+- Existing floating icons are preserved during migration.
+- Disabling an icon does not delete its configuration.
+- Removing an icon does not delete associated chat messages or other business records.
+
+## 13. Global System Activity Centre integration
+
+Record all important floating icon and live chat configuration changes in the existing Global System Activity Centre.
+
+Track:
+
+- Administrator.
+- Action performed.
+- Icon affected.
+- Previous configuration.
+- New configuration.
+- Enable/disable changes.
+- Reordering.
+- Publication.
+- Deletion or archival.
+- Timestamp.
+- Operation result.
+
+Also record relevant security and administrative events for chat configuration.
+
+Do not log passwords, tokens, secrets or private message contents unnecessarily.
+
+## 14. Security and privacy requirements
+
+Apply security controls across both floating icon management and Community Hub live chat.
+
+For floating icons:
+
+- Validate destinations.
+- Restrict external links to approved URL protocols.
+- Prevent javascript URLs and unsafe schemes.
+- Prevent HTML and script injection.
+- Restrict custom actions to approved handlers.
+- Enforce backend RBAC.
+- Protect configuration endpoints.
+- Prevent unauthorized publication.
+
+For live chat:
+
+- Authenticate users where required.
+- Enforce conversation-level authorization.
+- Prevent IDOR.
+- Validate and sanitize message content.
+- Protect against XSS.
+- Apply rate limiting.
+- Prevent spam and message flooding.
+- Enforce moderation and reporting policies.
+- Secure file attachments if supported.
+- Protect private member information.
+- Apply existing blocking, suspension and moderation rules.
+- Do not expose private conversations through public API endpoints.
+
+Never trust frontend-only permissions or conversation IDs.
+
+## 15. Performance and reliability
+
+Ensure:
+
+- Floating icons load efficiently.
+- Icon configuration is fetched efficiently.
+- The system does not make unnecessary API requests.
+- Lazy loading is used where appropriate.
+- Animations do not affect performance.
+- Chat connections are properly managed.
+- Reconnection works where real-time messaging is supported.
+- Event listeners are cleaned up.
+- Unread counts remain accurate.
+- Failed message sends are clearly reported.
+- Duplicate messages are prevented.
+- Floating icons do not cause layout shifts.
+- Public pages remain fast even when chat is unavailable.
+
+Use the application's existing WebSocket, SSE or polling architecture rather than introducing unnecessary parallel communication infrastructure.
+
+## 16. Testing and acceptance criteria
+
+Perform comprehensive automated and integration testing.
+
+### Floating icon management
+1. Existing floating icons are preserved.
+2. Authorized administrators can view the icon list.
+3. Authorized administrators can add a new supported icon.
+4. Administrators can edit existing icons.
+5. Administrators can enable and disable icons.
+6. Administrators can reorder icons.
+7. Administrators can configure desktop, tablet and mobile visibility.
+8. Administrators can preview changes.
+9. Administrators can publish changes.
+10. Unauthorized users cannot modify configurations.
+11. Changes persist after refresh and restart.
+12. Removed icons do not destroy unrelated application data.
+
+### Live Chat
+13. The Live Chat icon opens the actual Community Hub chat.
+14. Authenticated users can access authorized discussions.
+15. Guest users receive the correct login or public-access experience.
+16. Unauthorized users cannot join private conversations.
+17. Users can initiate new conversations when permitted.
+18. Users can join available discussions when permitted.
+19. Messages persist in the existing chat database.
+20. Unread counts and notifications work correctly.
+21. Moderation and blocking rules are enforced.
+22. Chat failures are handled gracefully.
+
+### Responsive and visual testing
+23. Floating icons render correctly on desktop.
+24. Floating icons render correctly on tablet.
+25. Floating icons render correctly on mobile.
+26. Icons do not overlap important page controls.
+27. Light and dark themes render correctly.
+28. Tooltips and accessible labels work.
+29. Expandable menus work where enabled.
+30. The interface remains accessible by keyboard.
+
+### Security and regression testing
+31. Unauthorized configuration API calls are rejected.
+32. Malicious destination URLs are rejected.
+33. Direct conversation ID manipulation is rejected.
+34. Unauthorized message access is rejected.
+35. Rate limiting and spam controls work.
+36. Existing Community Hub features remain functional.
+37. Existing floating buttons continue working.
+38. Existing appearance settings are preserved.
+
+## 17. Final implementation report
+
+After implementation, provide an evidence-based report covering:
+
+- Existing floating icons discovered.
+- New Live Chat integration.
+- Supported action types.
+- Dashboard management features.
+- Device-specific customization.
+- Database changes.
+- Permissions implemented.
+- Security improvements.
+- Community Hub integration details.
+- Real-time messaging behavior.
+- Automated and integration test results.
+- Remaining limitations or external dependencies.
+
+Classify every item as:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Do not report features as completed unless they have been implemented and verified.
+
+## FINAL EXPECTED RESULT
+
+Deliver a professional, flexible floating action system for Grace Gospel Church where:
+
+1. The Live Chat icon connects directly to the existing Community Hub live chat.
+2. Visitors and members can conveniently initiate or join permitted conversations.
+3. All existing floating icons remain functional.
+4. Authorized administrators can add new floating icons whenever needed.
+5. Administrators can edit, update, enable, disable, reorder, publish and remove icons from the dashboard.
+6. All visual styling, destinations, visibility and responsive positioning are configurable.
+7. The system respects authentication, RBAC, conversation permissions and privacy.
+8. All configuration is database-driven and persistent.
+9. All important changes are recorded in the Global System Activity Centre.
+10. The experience is fast, accessible, responsive and production-grade.
+
+**IMPLEMENTATION INSTRUCTION:** Do not deliver a mockup, static icon or disconnected chat interface. Inspect the existing application, integrate the actual Community Hub messaging functionality, implement the dashboard management system, persist configuration, enforce authorization, test all workflows and document the verified results.
+
+NB: Important architectural requirement: The Live Chat floating icon should be an entry point into the existing Community Hub, not a separate messaging system. This keeps conversations, permissions, moderation, unread counts and notifications consistent throughout the church application.

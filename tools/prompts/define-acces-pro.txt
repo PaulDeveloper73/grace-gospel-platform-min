@@ -1,0 +1,536 @@
+# GRACE GOSPEL CHURCH APP – CENTRALIZED BACKEND AUTHORIZATION & ZERO-UNAUTHORIZED-ACCESS IMPLEMENTATION
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a complete audit, implementation and verification of a centralized, backend-enforced authorization system across the entire existing Grace Gospel Church App.
+
+**The backend must be the single source of truth for all authentication and authorization decisions.**
+
+Never trust the frontend to determine whether a user is authorized.
+
+A hidden sidebar item, disabled button, protected frontend route, successful login or client-side role check must NEVER be considered sufficient security.
+
+Every incoming request must be independently verified against:
+1. The authenticated user's identity.
+2. The user's current account status.
+3. The user's current roles.
+4. The user's current permissions.
+5. The specific resource being accessed.
+6. The user's ownership, assignment or permitted organizational scope.
+7. The requested action.
+8. Any applicable workflow, approval or entitlement restrictions.
+
+**Default behavior: DENY ACCESS unless the backend explicitly verifies that the requested action is authorized.**
+
+Do not merely write recommendations. Inspect the existing architecture and implement the actual working solution.
+
+Preserve existing application functionality, data, user accounts, database relationships and integrations.
+
+---
+
+## 2. CREATE ONE CENTRALIZED BACKEND AUTHORIZATION ENGINE
+
+Inspect the existing backend architecture and implement a reusable authorization service that all protected controllers, routes, APIs, services and background operations must use.
+
+Avoid scattered, inconsistent permission checks throughout the codebase.
+
+Create a centralized authorization mechanism appropriate to the existing stack.
+
+Its responsibilities must include:
+
+- Authentication verification.
+- Active account verification.
+- Current role retrieval.
+- Current permission retrieval.
+- Permission validation.
+- Resource ownership verification.
+- Ministry and department scope verification.
+- Record-level access verification.
+- Action-level authorization.
+- Approval workflow verification.
+- Digital product entitlement verification.
+- Administrative privilege verification.
+- Secure denial and audit logging.
+
+Provide reusable authorization methods following the existing project conventions, such as:
+
+- `requireAuthenticatedUser()`
+- `requireActiveAccount()`
+- `requirePermission()`
+- `requireAnyPermission()`
+- `requireAllPermissions()`
+- `authorizeResourceAccess()`
+- `authorizeResourceOwnership()`
+- `authorizeMinistryScope()`
+- `authorizeDepartmentScope()`
+- `authorizeFinancialAccess()`
+- `authorizeDocumentAccess()`
+- `authorizeOrderOwnership()`
+- `authorizeDigitalEntitlement()`
+
+These are conceptual examples. Adapt names and implementation to the actual application.
+
+Ensure authorization middleware is applied consistently and cannot be accidentally omitted from protected endpoints.
+
+Do not create a bypass or an unrestricted default permission.
+
+---
+
+## 3. CHECK PERMISSIONS ON EVERY REQUEST
+
+Every protected API request must perform authorization on the server.
+
+Do not assume that a previous successful request means the user remains authorized.
+
+Do not permanently trust permissions stored in:
+- localStorage.
+- sessionStorage.
+- Cookies controlled by frontend JavaScript.
+- React state.
+- Redux or other client-side stores.
+- URL parameters.
+- Request bodies.
+- Browser memory.
+- Client-provided role fields.
+- Client-provided permission arrays.
+
+The backend must retrieve or securely validate the current authorization state using trusted server-side information.
+
+Where permissions are cached for performance, implement reliable invalidation and versioning so role or permission changes take effect promptly.
+
+A user's access must be revoked when:
+- Their account is suspended.
+- Their account is deactivated.
+- Their role is removed.
+- Their permission is revoked.
+- Their ministry or department assignment is removed.
+- Their session is revoked.
+- Their digital purchase entitlement is withdrawn where legally and operationally applicable.
+- An administrator explicitly blocks their access.
+
+Do not allow stale browser sessions to retain privileges after authorization changes.
+
+---
+
+## 4. IMPLEMENT RESOURCE-LEVEL AUTHORIZATION
+
+Checking whether a user has permission to open a module is not enough.
+
+The backend must also verify whether the user can access the exact record being requested.
+
+For every record operation, check:
+- Who owns the record?
+- Who created it?
+- Which ministry or department does it belong to?
+- Is the user assigned to that scope?
+- Is the record public, private or restricted?
+- Does the user have permission to perform the requested action?
+- Is the record in a state that allows the requested action?
+
+For example:
+
+A ministry leader may have permission to view ministry records but must not automatically access every ministry.
+
+A finance officer may have permission to view financial transactions but must not automatically access every account, fund or transaction.
+
+A registered member may have permission to view their own profile but must not access another member's private information.
+
+A store customer may have permission to view their orders but must not access another customer's orders.
+
+Apply these checks to:
+- List endpoints.
+- Detail endpoints.
+- Search endpoints.
+- Filtered endpoints.
+- Pagination.
+- Create operations.
+- Update operations.
+- Delete operations.
+- Bulk operations.
+- Reports.
+- Analytics.
+- Printing.
+- Exports.
+- File previews.
+- Downloads.
+- Background jobs.
+
+Where possible, enforce ownership and scope directly in database queries instead of retrieving unrestricted records and filtering them afterward.
+
+Never trust record IDs or ownership fields submitted by the browser.
+
+---
+
+## 5. STRICT PROTECTION FOR CRITICAL APPLICATION MODULES
+
+### A. Accounting and Financial Management
+
+Implement strict backend authorization for every financial operation.
+
+Check access independently for:
+- Financial dashboards.
+- Income.
+- Expenses.
+- Donations.
+- Tithes and offerings.
+- Receipts.
+- Financial accounts.
+- Bank accounts.
+- Mobile money accounts.
+- Petty cash.
+- Funds.
+- Budgets.
+- Approvals.
+- Payments.
+- Transfers.
+- Suppliers.
+- Journal entries.
+- General ledger.
+- Financial reports.
+- Analytics.
+- Financial attachments.
+- Financial exports.
+
+Enforce permission distinctions between viewing, creating, editing, submitting, approving, paying, reconciling, exporting and administering.
+
+A user who can submit an expense must not automatically be able to approve or pay it.
+
+Enforce separation of duties where configured.
+
+Never expose financial records outside the user's authorized ministry, department, fund, account or assigned scope.
+
+### B. Member Records
+
+Ensure users cannot access other members' confidential information without explicit permission.
+
+Protect:
+- Contact information.
+- Personal profiles.
+- Family information.
+- Membership records.
+- Private notes.
+- Member documents.
+- Ministry assignments.
+- Membership history.
+- Account status.
+- Restricted administrative information.
+
+Apply resource ownership and administrator permissions on every request.
+
+### C. Church Documents and Certifications
+
+Protect:
+- Private church documents.
+- Internal policies.
+- Restricted records.
+- Administrative documents.
+- Legal documents.
+- Financial attachments.
+- Certificates with controlled visibility.
+
+Verify access separately for:
+- Document listing.
+- Document details.
+- Preview.
+- Original file retrieval.
+- Download.
+- Printing.
+- Editing.
+- Publishing.
+- Archiving.
+- Deletion.
+
+A private document must remain inaccessible even when someone obtains its direct file URL.
+
+### D. Store Orders and Customer Accounts
+
+Ensure customers can only access their own:
+- Orders.
+- Addresses.
+- Order history.
+- Receipts.
+- Payment records.
+- Customer information.
+- Digital purchases.
+- Download history.
+
+Never trust a customer ID or order ID provided by the frontend without checking ownership.
+
+Store administrators must only receive the permissions assigned to their responsibilities.
+
+### E. Digital Downloads and Free Resources
+
+Implement backend verification before allowing access to a digital resource.
+
+For paid resources, verify:
+- The authenticated customer.
+- The correct product.
+- The relevant order.
+- Verified payment status.
+- Current purchase entitlement.
+- Any download restrictions.
+
+For free resources:
+- Enforce sign-in if the resource is configured as members-only.
+- Verify that the resource is published and available.
+- Apply any configured role restrictions.
+
+Use secure download endpoints or short-lived signed URLs where appropriate.
+
+Never expose private file storage locations or permanent unrestricted download links.
+
+### F. Other Modules
+
+Apply the same authorization standard to:
+- Sermons.
+- Devotions.
+- Media.
+- Live streams.
+- Community discussions.
+- Comments.
+- Moderation.
+- Advertisements.
+- Announcements.
+- Weekly Church Programme.
+- Ministries.
+- Departments.
+- Events.
+- Help and Support.
+- System Settings.
+- User Management.
+- Role Management.
+- Permission Management.
+
+No module is exempt.
+
+---
+
+## 6. PREVENT ALL COMMON AUTHORIZATION BYPASS TECHNIQUES
+
+Audit and eliminate:
+
+### IDOR attacks
+Changing an ID in a URL or API request must never expose another user's record.
+
+### Privilege escalation
+A user must never grant themselves administrator access by manipulating request data.
+
+### Mass assignment
+Never accept sensitive fields such as role, permissions, owner ID, approval status, payment status or administrative flags directly from untrusted user input without explicit server-side authorization and validation.
+
+### Direct API access
+Calling a protected API outside the application interface must not bypass security.
+
+### Frontend manipulation
+Changing JavaScript variables, localStorage, sessionStorage, cookies or browser state must never grant unauthorized privileges.
+
+### Route bypass
+Entering a protected URL manually must still trigger backend authorization.
+
+### Insecure file access
+Guessing, copying or modifying file URLs must not expose private documents.
+
+### Unauthorized bulk operations
+Bulk exports, updates, deletions and imports must enforce authorization for every affected record.
+
+### Search and analytics leakage
+Search suggestions, totals, charts, statistics and report results must not expose information outside the user's authorized scope.
+
+### Background process bypass
+Scheduled jobs, webhooks and asynchronous operations must use trusted service identities and enforce applicable access and workflow rules.
+
+---
+
+## 7. ROLE AND PERMISSION CHANGES MUST TAKE EFFECT PROMPTLY
+
+Implement secure authorization refresh and revocation.
+
+When an administrator:
+- Changes a user's role.
+- Removes a permission.
+- Suspends an account.
+- Changes ministry assignments.
+- Changes department assignments.
+- Revokes a session.
+- Disables an account.
+
+The backend must stop honoring the previous access rights.
+
+Do not require the user to log out and log back in before a security-sensitive revocation becomes effective.
+
+If permissions are cached:
+- Use permission versioning or another reliable invalidation mechanism.
+- Invalidate affected user sessions or authorization caches as appropriate.
+- Ensure every application instance receives the updated authorization state.
+- Fail closed when authorization state cannot be verified.
+
+Do not introduce excessive database queries unnecessarily. Optimize securely without weakening enforcement.
+
+---
+
+## 8. FRONTEND MUST REFLECT BACKEND PERMISSIONS
+
+After implementing backend authorization, align the frontend with the verified permission system.
+
+- Display only authorized sidebar items.
+- Display only authorized dashboard cards.
+- Display only authorized buttons and actions.
+- Protect frontend routes for better navigation.
+- Show professional access-denied messages.
+- Avoid exposing confidential data while loading.
+- Refresh user permissions when appropriate.
+- Handle expired or revoked sessions safely.
+- Do not show successful action notifications until the backend confirms success.
+
+Important: Frontend checks improve user experience but never replace backend authorization.
+
+---
+
+## 9. CENTRALIZED AUTHORIZATION AUDIT LOGGING
+
+Record important authorization events, including:
+
+- Successful access to sensitive resources.
+- Denied access attempts.
+- Failed permission checks.
+- Unauthorized record access attempts.
+- Privilege escalation attempts.
+- Role changes.
+- Permission changes.
+- Financial access.
+- Sensitive document downloads.
+- Customer order access.
+- Digital resource access.
+- Administrative actions.
+
+Include relevant user, action, resource, timestamp and outcome information.
+
+Protect logs against unauthorized modification.
+
+Avoid recording passwords, access tokens, secrets or unnecessary personal data.
+
+Provide authorized administrators with security audit visibility.
+
+---
+
+## 10. MANDATORY AUTOMATED TESTING
+
+Build a comprehensive role-permission-resource test matrix.
+
+For each important role, test every relevant module and operation.
+
+At minimum, test the following:
+
+1. Unauthenticated user requests a protected endpoint.
+2. Authenticated user without permission requests a protected endpoint.
+3. User with view permission attempts to edit.
+4. User with edit permission attempts to publish.
+5. User with submit permission attempts to approve.
+6. User attempts to access another member's record.
+7. Ministry leader accesses an unassigned ministry.
+8. Finance officer accesses an unauthorized financial account.
+9. Store customer accesses another customer's order.
+10. Customer attempts to download an unpurchased product.
+11. User attempts to access a private document through a direct URL.
+12. User attempts to access a protected export endpoint.
+13. User changes an ID in the API request.
+14. User submits forged role and permission fields.
+15. User manipulates browser storage.
+16. User attempts access after account suspension.
+17. User attempts access after permission revocation.
+18. User attempts access with a revoked session.
+19. User attempts unauthorized bulk operations.
+20. User attempts to access restricted analytics.
+21. User attempts to bypass ministry or department scope.
+22. User attempts to access restricted attachments.
+23. User attempts to perform administrative operations through direct API calls.
+24. User attempts to access a resource after its publication or entitlement has expired.
+25. User attempts to exploit an endpoint without an authorization middleware.
+
+Verify both the response and the underlying data state.
+
+An unauthorized request must not reveal protected information or perform the requested operation.
+
+Run tests against a dedicated test environment using different test accounts.
+
+Add regression tests so future development cannot silently remove authorization protections.
+
+---
+
+## 11. FINAL AUTHORIZATION ACCEPTANCE CRITERIA
+
+Do not approve this implementation until:
+
+- One centralized backend authorization mechanism exists.
+- Every protected endpoint uses it.
+- Every sensitive operation checks the required permission.
+- Every sensitive record has ownership or scope validation.
+- No authorization decision relies solely on frontend data.
+- Permission changes take effect promptly.
+- Suspended accounts cannot continue accessing protected resources.
+- IDOR tests pass.
+- Privilege escalation tests pass.
+- Cross-user access tests pass.
+- Cross-ministry access tests pass.
+- Financial access restrictions pass.
+- Document and file restrictions pass.
+- Store order ownership tests pass.
+- Digital download entitlement tests pass.
+- Search, exports, analytics and background jobs are protected.
+- Automated authorization tests pass.
+- No critical unauthorized access path remains.
+
+Any protected endpoint missing backend authorization is a release blocker.
+
+Any private resource accessible through a direct URL without permission verification is a release blocker.
+
+Any ordinary user able to change their own role or permissions is a release blocker.
+
+Any user able to access another user's protected financial, membership, document or order records is a release blocker.
+
+---
+
+## 12. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+1. Complete inventory of frontend routes and backend endpoints.
+2. List of protected and public endpoints.
+3. Centralized authorization architecture implemented.
+4. Complete role-permission matrix.
+5. Resource ownership and scope enforcement details.
+6. List of modules secured.
+7. List of authorization vulnerabilities discovered.
+8. List of vulnerabilities fixed.
+9. Automated test results.
+10. Manual attack simulation results.
+11. Remaining risks and limitations.
+12. Evidence for every claimed PASS.
+
+Use these statuses:
+
+- PASS – Implemented and verified successfully.
+- FAIL – Security weakness remains.
+- PARTIAL – Implemented but not fully verified.
+- BLOCKED – Testing or implementation could not be completed.
+- NOT APPLICABLE – Not relevant to the actual application.
+
+Provide a final decision:
+
+- GO – All mandatory authorization requirements pass.
+- CONDITIONAL GO – Only formally accepted non-critical risks remain.
+- NO-GO – Any critical authorization weakness remains.
+
+## FINAL NON-NEGOTIABLE DIRECTIVE
+
+Implement authorization as a mandatory backend security layer across the entire Grace Gospel Church App.
+
+**Every single request must be checked against the user's current identity, account status, current permissions, requested action and the exact resource being accessed.**
+
+No user must gain access merely because they know a URL, manipulate the browser, call an API directly, change an ID, alter client-side storage, reuse an old session or access a file through its direct link.
+
+Do not trust the frontend. Do not trust user-submitted roles. Do not trust client-provided ownership information. Do not trust stale permissions.
+
+**The backend must independently authorize every protected request, every time, before returning sensitive data or performing a protected operation.**
+
+Implement, test, document and verify this throughout the complete application without breaking existing functionality.

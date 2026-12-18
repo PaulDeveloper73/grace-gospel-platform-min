@@ -1,0 +1,851 @@
+# GRACE GOSPEL CHURCH APP — ULTIMATE CHURCH COMMUNITY HUB PRODUCTION READINESS, SECURITY & REAL-TIME DISCUSSION ENHANCEMENT
+
+## ROLE AND OBJECTIVE
+
+Act as a senior real-time application architect, full-stack developer, database engineer, cybersecurity specialist, community-platform product designer and QA automation engineer.
+
+Your task is to comprehensively audit, enhance, implement and test the existing **Church Community Hub** in the Grace Gospel Church App.
+
+Transform it into a professional, modern, reliable and secure church community discussion platform that provides an engaging experience similar to established community platforms while maintaining the identity, values, moderation standards and privacy requirements of Grace Gospel Church.
+
+The Community Hub must support meaningful interaction among church members and authorized public users, including discussions, posts, comments, replies, reactions, media sharing, notifications, reporting, moderation and community administration.
+
+**IMPORTANT:** Do not simply redesign the interface. Implement real backend functionality, persistent database records, secure APIs, reliable real-time updates where supported and complete administrative controls.
+
+Do not claim 100% security. Target the highest verifiable production-readiness standard and report any remaining risks honestly.
+
+---
+
+# PHASE 1: AUDIT THE EXISTING COMMUNITY HUB
+
+Inspect the complete existing implementation before making changes.
+
+Review:
+
+- Community Hub public interface.
+- Dashboard administration.
+- Post creation and editing.
+- Comments and replies.
+- Likes and reactions.
+- User authentication.
+- Member profiles.
+- Roles and permissions.
+- Database structure.
+- Real-time communication infrastructure.
+- Notifications.
+- Media uploads.
+- Reporting and moderation.
+- Search and filtering.
+- Mobile responsiveness.
+- Existing community settings.
+
+Identify:
+
+- Buttons that do not work.
+- Missing backend operations.
+- Missing database persistence.
+- Broken or incomplete workflows.
+- Incorrect permissions.
+- Duplicate posts or comments.
+- Poor performance.
+- Missing notifications.
+- Incomplete moderation.
+- Security vulnerabilities.
+- Unhandled errors.
+- UI inconsistencies.
+
+Preserve existing community data and working features. Extend the existing architecture rather than replacing it unnecessarily.
+
+# PHASE 2: PROFESSIONAL COMMUNITY HUB EXPERIENCE
+
+Create a modern, attractive and intuitive community interface.
+
+The Community Hub should have a clean discussion feed with:
+
+- Church Community Hub title and description.
+- Community guidelines.
+- Search.
+- Category navigation.
+- Create Post action.
+- Recent discussions.
+- Popular discussions.
+- Announcements.
+- Pinned posts.
+- Trending discussions where supported by reliable engagement data.
+- User profile information.
+- Notification indicators.
+- Responsive discussion cards.
+
+Organize the interface professionally without overcrowding it.
+
+Support:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Ensure all content remains readable and usable across screen sizes.
+
+# PHASE 3: USER ACCESS AND COMMUNITY IDENTITY
+
+Integrate Community Hub access with the existing authentication and RBAC systems.
+
+Support the configured access policy for:
+
+- Registered members.
+- Authenticated general users.
+- Authorized church administrators.
+- Public visitors where explicitly permitted.
+
+Provide appropriate identity information for each participant.
+
+Where privacy settings allow, display:
+
+- Profile picture.
+- Display name.
+- Member or role indicator where appropriate.
+- Post date and time.
+- Relevant profile information.
+
+Never expose private member information.
+
+Allow users to manage permitted profile details and profile images.
+
+Do not allow users to impersonate another member or modify their account identity through manipulated requests.
+
+Apply account restrictions and suspension rules consistently.
+
+# PHASE 4: COMMUNITY POST MANAGEMENT
+
+Implement complete post creation and management.
+
+Users with appropriate permissions must be able to:
+
+- Create posts.
+- Edit their own posts.
+- Delete their own posts subject to retention policy.
+- View published posts.
+- Share permitted posts.
+- Attach images.
+- Attach supported documents where enabled.
+- Add links.
+- Format text safely.
+- Select a discussion category.
+- Save drafts where supported.
+- View their own posting history.
+
+Support post types such as:
+
+- General Discussion.
+- Prayer Request.
+- Testimony.
+- Bible Study.
+- Church News.
+- Questions.
+- Encouragement.
+- Announcements.
+- Ministry Discussion.
+
+Administrators must be able to create, manage and organize categories.
+
+Support post statuses:
+
+- Draft.
+- Pending Review.
+- Published.
+- Hidden.
+- Locked.
+- Archived.
+- Removed.
+
+Use appropriate statuses for the actual moderation workflow.
+
+Ensure publishing permissions and moderation rules are enforced by the backend.
+
+# PHASE 5: COMMENTS, REPLIES AND DISCUSSION THREADS
+
+Implement fully functional discussion threads.
+
+Users must be able to:
+
+- Comment on posts.
+- Reply to comments.
+- View replies.
+- Edit permitted comments.
+- Delete permitted comments.
+- React to comments where enabled.
+- Report inappropriate comments.
+- Follow discussions where supported.
+
+Support clearly structured threaded conversations.
+
+Ensure:
+
+- Comments are saved permanently.
+- Replies are linked to the correct parent comment.
+- Discussion order is consistent.
+- Pagination or progressive loading works for large discussions.
+- Deleted content follows the configured retention policy.
+- Comment counts remain accurate.
+- Duplicate submissions are prevented.
+
+Prevent users from commenting on locked, removed or inaccessible posts.
+
+# PHASE 6: REACTIONS AND ENGAGEMENT
+
+Provide a professional reaction system.
+
+Support reactions such as:
+
+- Like.
+- Love.
+- Pray.
+- Celebrate.
+- Support.
+- Other appropriate reactions.
+
+Use recognizable emoji or icons with accessible labels.
+
+Requirements:
+
+- Users can react and remove their reaction.
+- Each user can have only the permitted reaction state per content item.
+- Reaction totals update correctly.
+- Concurrent reactions do not create duplicate records.
+- Users cannot manipulate reaction counts through frontend requests.
+- Reaction information is persisted in the database.
+
+Display reaction summaries and participant information only where permitted by privacy settings.
+
+Do not use fake engagement numbers.
+
+# PHASE 7: REAL-TIME DISCUSSION UPDATES
+
+Where supported by the existing infrastructure, implement reliable real-time updates using the project's established real-time technology.
+
+Support:
+
+- New post notifications.
+- New comments.
+- New replies.
+- Reaction count updates.
+- Moderation status changes.
+- Community announcements.
+- Relevant activity notifications.
+
+Requirements:
+
+- Secure authenticated connections.
+- Server-side authorization for real-time subscriptions.
+- Reconnection handling.
+- Connection state indicators where useful.
+- Duplicate event prevention.
+- Proper event ordering where applicable.
+- Resource cleanup.
+- Efficient message delivery.
+- Safe fallback when real-time connectivity is unavailable.
+
+If real-time functionality cannot be supported by the current infrastructure, implement a reliable alternative such as controlled polling and document the limitation.
+
+Do not pretend that the system is real-time if updates only occur after manual page refresh.
+
+# PHASE 8: COMMUNITY NOTIFICATIONS
+
+Implement a proper notification system connected to the existing application notifications.
+
+Notify users when relevant events occur:
+
+- Someone comments on their post.
+- Someone replies to their comment.
+- Someone reacts to their post or comment.
+- A followed discussion receives activity.
+- An administrator responds to a reported post.
+- A community announcement is published.
+- A user's post requires moderation.
+
+Provide:
+
+- In-app notifications.
+- Unread counts.
+- Read/unread status.
+- Mark as read.
+- Mark all as read.
+- Notification history.
+- Relevant deep links to the discussion.
+
+Where email or push notifications are configured, support optional delivery based on user preferences.
+
+Prevent notification duplication and excessive notifications.
+
+Do not expose private content in notification previews that unauthorized recipients could access.
+
+# PHASE 9: COMMUNITY SEARCH AND DISCOVERY
+
+Provide useful community discovery features.
+
+Allow users to search by:
+
+- Post title.
+- Post content.
+- Category.
+- Author where permitted.
+- Date.
+- Discussion type.
+
+Support filters such as:
+
+- Latest.
+- Most discussed.
+- Most reacted to.
+- Pinned.
+- My posts.
+- Following.
+- Category.
+- Date range.
+
+Ensure search results respect visibility and authorization rules.
+
+Use database-backed search and pagination rather than loading the entire community dataset into the browser.
+
+# PHASE 10: COMMUNITY MODERATION AND REPORTING
+
+This is a critical production feature.
+
+Implement a complete moderation system.
+
+## A. Report content
+
+Allow users to report:
+
+- Posts.
+- Comments.
+- Replies.
+- Inappropriate profile information where supported.
+
+Provide report reasons such as:
+
+- Spam.
+- Harassment.
+- Bullying.
+- Hate or discriminatory content.
+- Impersonation.
+- Scams.
+- Inappropriate content.
+- Misinformation.
+- Other.
+
+Allow an optional explanation.
+
+Prevent repeated abuse of the reporting system through rate limits and duplicate-report controls.
+
+## B. Moderation dashboard
+
+Create or enhance:
+
+**Dashboard → Community Management → Moderation Centre**
+
+Display:
+
+- Pending reports.
+- Under-review reports.
+- Resolved reports.
+- Dismissed reports.
+- Hidden content.
+- Locked discussions.
+- Suspended accounts where relevant.
+
+Provide authorized moderators with actions to:
+
+- Review reports.
+- View reported content and relevant context.
+- Hide content.
+- Restore content.
+- Remove content according to policy.
+- Lock discussions.
+- Issue warnings.
+- Restrict posting.
+- Escalate cases.
+- Suspend accounts where authorized.
+- Record moderation notes.
+- Resolve or dismiss reports.
+
+## C. Moderation safeguards
+
+- Enforce permissions on the backend.
+- Record every important moderation action.
+- Preserve relevant evidence according to retention policy.
+- Protect reporters' identities from unnecessary disclosure.
+- Prevent moderators from abusing their privileges.
+- Support appeal or review workflows where appropriate.
+- Do not permanently delete reported evidence automatically.
+
+Create a transparent moderation policy and accessible Community Guidelines.
+
+# PHASE 11: DIRECT COMMUNITY MESSAGING — IF INCLUDED IN THE EXISTING DESIGN
+
+If the existing Community Hub includes or is intended to include private messaging, audit and complete that functionality as a separate, clearly defined feature.
+
+Support:
+
+- One-to-one conversations.
+- Conversation history.
+- Message timestamps.
+- Read status where appropriate.
+- Message notifications.
+- Blocking and reporting.
+- Message deletion policies.
+- Secure attachment handling.
+
+Enforce strict conversation membership authorization.
+
+Users must never access another person's private conversations by manipulating IDs or API requests.
+
+If private messaging is not part of the existing Community Hub scope, do not introduce it unnecessarily or confuse private messaging with public discussion threads.
+
+# PHASE 12: MEDIA AND FILE ATTACHMENTS
+
+Allow permitted community posts and comments to include supported media.
+
+Support appropriate:
+
+- Images.
+- Documents.
+- Links.
+- Other safe file types if required.
+
+Requirements:
+
+- File-size limits.
+- File-type validation.
+- Safe filenames.
+- Malware scanning where available.
+- Secure storage.
+- Access control.
+- Image optimization.
+- Thumbnail generation.
+- Safe previews.
+- Upload progress.
+- Upload error handling.
+- Safe deletion and retention.
+
+Prevent executable or malicious files from being uploaded or served unsafely.
+
+Never expose private attachments through unrestricted public URLs.
+
+# PHASE 13: COMMUNITY ADMINISTRATION DASHBOARD
+
+Create a comprehensive administrative area:
+
+**Dashboard → Community Management**
+
+Recommended sections:
+
+1. Community Overview.
+2. All Discussions.
+3. Posts Management.
+4. Comments Management.
+5. Categories.
+6. Reports & Moderation.
+7. Pinned Posts.
+8. Announcements.
+9. Member Activity.
+10. Community Settings.
+11. Community Guidelines.
+12. Analytics and Reports.
+
+Adapt these sections to the existing application navigation.
+
+## Community Overview
+
+Display accurate, database-driven statistics:
+
+- Total published posts.
+- Total comments.
+- Total reactions.
+- Active participants.
+- New posts within selected periods.
+- Pending reports.
+- Resolved reports.
+- Most active discussion categories.
+- Moderation activity.
+
+Provide appropriate date filters.
+
+All dashboard statistics must use actual records and accurate calculations.
+
+## Administration actions
+
+Authorized administrators must be able to:
+
+- Search discussions.
+- Filter discussions.
+- Sort records.
+- View post details.
+- Edit or moderate content where permitted.
+- Pin and unpin posts.
+- Lock and unlock discussions.
+- Manage categories.
+- Manage announcements.
+- Review user reports.
+- Review moderation history.
+- Export authorized reports.
+
+# PHASE 14: COMMUNITY SETTINGS AND GUIDELINES
+
+Provide centralized configuration for:
+
+- Community availability.
+- Public or authenticated access.
+- Posting permissions.
+- Comment permissions.
+- Allowed attachment types.
+- Attachment size limits.
+- Moderation requirements.
+- Reporting configuration.
+- Reaction options.
+- Notification preferences.
+- Post editing rules.
+- Discussion retention.
+- Community guidelines.
+
+All settings must be:
+
+- Database-backed.
+- Permission-controlled.
+- Validated.
+- Audited.
+- Applied consistently by the backend.
+
+Do not let changing community settings bypass global module availability or account authorization rules.
+
+# PHASE 15: DATABASE AND DATA INTEGRITY
+
+Inspect the current database before adding tables or migrations.
+
+Implement or enhance appropriate entities for:
+
+- Community posts.
+- Post categories.
+- Comments.
+- Threaded replies.
+- Reactions.
+- Post attachments.
+- Comment attachments where supported.
+- Content reports.
+- Moderation actions.
+- User follows.
+- Notifications.
+- Community settings.
+- Community audit records.
+
+Use appropriate:
+
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Transactions.
+- Timestamps.
+- Status fields.
+- Soft deletion or archival where appropriate.
+
+Important requirements:
+
+1. Every post must have a valid author relationship.
+2. Every comment must reference a valid post.
+3. Replies must reference valid parent comments.
+4. Reactions must be unique according to the configured user/content rules.
+5. Reports must reference valid reported content.
+6. Moderation actions must record the responsible administrator.
+7. Deleted or archived content must follow the retention policy.
+8. Concurrent operations must not corrupt counts or relationships.
+9. Database migrations must preserve existing community records.
+
+# PHASE 16: COMPREHENSIVE SECURITY AUDIT
+
+Apply secure-by-design principles and current OWASP recommendations.
+
+Test and protect against:
+
+- SQL injection.
+- Stored XSS.
+- Reflected XSS.
+- CSRF.
+- IDOR.
+- Broken access control.
+- Privilege escalation.
+- Account impersonation.
+- Spam and automated abuse.
+- Malicious file uploads.
+- Path traversal.
+- Unauthorized downloads.
+- Session attacks.
+- API abuse.
+- Rate-limit bypass.
+- Notification information leakage.
+- WebSocket authorization failures where applicable.
+
+Requirements:
+
+- Validate every request on the backend.
+- Encode user-generated content safely.
+- Sanitize supported rich text.
+- Never render user content as trusted HTML.
+- Protect all private records.
+- Apply rate limits to post creation, comments, reactions and reports.
+- Restrict upload operations.
+- Enforce current user permissions on every operation.
+- Do not trust frontend role information.
+- Avoid exposing sensitive information in logs.
+- Use secure HTTP headers and HTTPS in production.
+
+## Suggested granular permissions
+
+Adapt these to the existing RBAC system:
+
+- `community.view`
+- `community.post.create`
+- `community.post.edit.own`
+- `community.post.delete.own`
+- `community.post.manage`
+- `community.comment.create`
+- `community.comment.edit.own`
+- `community.comment.delete.own`
+- `community.reaction.create`
+- `community.report.create`
+- `community.moderation.view`
+- `community.moderation.manage`
+- `community.category.manage`
+- `community.announcement.manage`
+- `community.settings.manage`
+- `community.analytics.view`
+- `community.export`
+
+Ensure users can only manage their own content unless explicitly granted broader permissions.
+
+# PHASE 17: PERFORMANCE AND SCALABILITY
+
+Optimize the Community Hub for real-world use.
+
+Review:
+
+- Initial feed loading.
+- Database query efficiency.
+- Large discussion threads.
+- Comment loading.
+- Reaction updates.
+- Media loading.
+- Notification delivery.
+- Real-time connections.
+- Search.
+- Pagination.
+- Memory consumption.
+- Mobile performance.
+
+Implement where appropriate:
+
+- Cursor-based or efficient pagination.
+- Database indexes.
+- Lazy-loaded media.
+- Image optimization.
+- Efficient reaction updates.
+- Cached public configuration.
+- Efficient notification queries.
+- Connection cleanup.
+- Rate limiting.
+- Background processing for expensive operations.
+
+Avoid loading all posts, comments and reactions at once.
+
+Never use unsafe shared caching for private conversations or authorization-sensitive data.
+
+Test with realistic discussion volumes and concurrent users.
+
+# PHASE 18: PROFESSIONAL MOBILE AND USER EXPERIENCE
+
+Test the entire Community Hub on desktop, tablet and mobile.
+
+Ensure:
+
+- Discussion cards are readable.
+- Post composer works on small screens.
+- Comments and replies remain easy to navigate.
+- Reaction buttons are accessible.
+- Upload controls are usable.
+- Modals do not overflow.
+- Navigation is intuitive.
+- Notifications are easy to access.
+- Long posts are displayed properly.
+- Images scale correctly.
+- No horizontal scrolling is introduced unnecessarily.
+
+Use consistent church branding and the existing centralized Appearance & Design Management settings.
+
+Provide:
+
+- Loading skeletons.
+- Empty states.
+- Clear error states.
+- Confirmation dialogs.
+- Accessible buttons.
+- Keyboard navigation.
+- Visible focus states.
+- Screen-reader labels.
+
+# PHASE 19: GLOBAL SYSTEM ACTIVITY CENTRE INTEGRATION
+
+Record important administrative and security-related community actions.
+
+Examples:
+
+- Community settings changed.
+- Category created or modified.
+- Post hidden or restored.
+- Discussion locked or unlocked.
+- Report resolved.
+- User restriction applied.
+- Announcement published.
+- Community module enabled or disabled.
+
+Capture:
+
+- Actor.
+- Action.
+- Affected record.
+- Previous and new values where relevant.
+- Timestamp.
+- Outcome.
+- Request ID where available.
+
+Protect audit records from unauthorized modification and deletion.
+
+Do not place private discussion content or unnecessary personal information into general activity descriptions.
+
+# PHASE 20: COMPREHENSIVE TESTING
+
+Run real automated and manual tests.
+
+### User functionality
+
+1. Authorized users can create posts.
+2. Posts persist after refresh and logout.
+3. Users can edit their own permitted posts.
+4. Unauthorized users cannot edit another user's posts.
+5. Users can comment.
+6. Users can reply to comments.
+7. Reaction counts remain accurate.
+8. Duplicate reactions are prevented.
+9. Media uploads work securely.
+10. Search and filters return correct records.
+11. Notifications work correctly.
+12. Pinned posts appear correctly.
+13. Locked discussions reject new comments.
+14. Archived content follows visibility rules.
+
+### Moderation
+
+1. Users can report inappropriate content.
+2. Reports appear in the moderation dashboard.
+3. Authorized moderators can review reports.
+4. Moderation actions are persisted.
+5. Unauthorized users cannot perform moderation.
+6. Hidden content is not publicly exposed.
+7. Restored content becomes available according to policy.
+8. Moderation history remains available.
+
+### Security
+
+1. Direct API access cannot bypass permissions.
+2. IDOR attempts are rejected.
+3. XSS payloads are safely handled.
+4. Invalid attachments are rejected.
+5. Unauthorized users cannot access private files.
+6. Rate limits work.
+7. Suspended accounts cannot bypass restrictions.
+8. Real-time subscriptions enforce authorization.
+9. Private notifications do not leak restricted information.
+
+### Performance and reliability
+
+1. Large feeds load efficiently.
+2. Pagination works.
+3. Concurrent comments do not corrupt counts.
+4. Reconnection works where real-time communication is implemented.
+5. Temporary service failures are handled gracefully.
+6. Mobile layouts remain usable.
+7. Existing authentication and other application modules continue working.
+
+# PHASE 21: FINAL ACCEPTANCE CRITERIA
+
+The Community Hub must not be marked complete simply because the UI looks professional.
+
+Completion requires:
+
+- Real database-backed posts.
+- Real database-backed comments and replies.
+- Persistent reactions.
+- Secure media uploads.
+- Reliable discussion loading.
+- Proper search and filtering.
+- Real-time updates where configured and supported.
+- Working notifications.
+- Complete moderation workflows.
+- Functional administrative dashboard.
+- Granular backend permissions.
+- Secure user-generated content handling.
+- Accurate community analytics.
+- Responsive desktop, tablet and mobile experience.
+- Global System Activity Centre integration.
+- Passing automated and manual tests.
+- No unresolved critical security or data-integrity blockers.
+
+# PHASE 22: FINAL IMPLEMENTATION REPORT
+
+After implementation, provide:
+
+1. Existing Community Hub architecture discovered.
+2. Features audited.
+3. Features implemented or enhanced.
+4. Database migrations.
+5. API and backend changes.
+6. Real-time implementation details.
+7. Security improvements.
+8. Moderation improvements.
+9. Performance optimizations.
+10. UI/UX improvements.
+11. Automated test results.
+12. Manual verification results.
+13. Outstanding limitations.
+14. Required environment configuration.
+15. Deployment and rollback instructions.
+
+Use the following status classifications:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Provide a final Community Hub readiness assessment with evidence.
+
+Do not fabricate test results or claim that external services work without actual verification.
+
+---
+
+# FINAL ENGINEERING DIRECTIVE
+
+The Grace Gospel Church Community Hub must function as a real community platform, not a static discussion page.
+
+Every post, comment, reply, reaction, report, moderation action and notification must follow a reliable backend workflow.
+
+Protect members and visitors against abuse, impersonation, unauthorized access, spam and exposure of private information.
+
+Make the platform engaging, easy to use, fast, responsive, professionally designed and manageable by authorized church administrators.
+
+Preserve existing application features and data.
+
+Implement every safe improvement directly, verify it and document anything that still requires external configuration or further work.
+
+**The final objective is a production-ready Church Community Hub with the highest verifiable level of security, reliability, usability and performance—not an artificial promise of 100% security.**
+
+Also ensure to add the badge for "End to end messages are securely encrypted" lable professinally showing.

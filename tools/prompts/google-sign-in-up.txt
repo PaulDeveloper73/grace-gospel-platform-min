@@ -1,0 +1,359 @@
+# IMPLEMENT SECURE GOOGLE SIGN-IN & SIGN-UP FOR PUBLIC USERS
+
+Act as a senior authentication engineer, cybersecurity specialist and full-stack software architect. Enhance the existing **Grace Gospel Church App** by professionally integrating Google Sign-In and Google Sign-Up as additional authentication options for public users.
+
+The objective is to allow public visitors and members to conveniently create an account or sign in using their Google account, while preserving all existing authentication methods, user records, roles, permissions and security controls.
+
+**Important:** Do not claim 100% security. Implement industry-standard security controls, test the integration thoroughly and report any remaining risks or limitations honestly.
+
+## 1. Inspect the Existing Authentication System First
+
+Before implementation:
+
+- Inspect the current authentication architecture, registration and login pages, backend authentication services, database schema, session/token handling and RBAC.
+- Identify how public users, registered members, administrators and privileged accounts are distinguished.
+- Identify existing authentication providers and ensure Google authentication integrates with the current system rather than creating a separate, disconnected authentication system.
+- Preserve existing user accounts, passwords, sessions, permissions and login workflows.
+- Do not rebuild or replace working authentication functionality unnecessarily.
+
+## 2. Add Google Sign-In and Sign-Up to Public Authentication
+
+On the existing public Sign In and Sign Up pages, introduce a professionally designed:
+
+**Continue with Google** button.
+
+Position it alongside the existing authentication options, preferably using a clean divider such as:
+
+**OR CONTINUE WITH**
+
+[Google icon] Continue with Google
+
+Requirements:
+
+- Display the Google logo according to Google's official branding requirements.
+- Use a recognizable, accessible and responsive button.
+- Maintain the existing design system, branding, light/dark themes and mobile responsiveness.
+- Make the button available on public registration and login screens.
+- Clearly communicate that users can either create a new account or access an existing linked account.
+- Prevent duplicate submissions and provide loading indicators.
+- Display clear, user-friendly success and error messages.
+- Never expose technical authentication errors, tokens or sensitive information to users.
+
+Google authentication must be an additional option, not a replacement for existing email/password or other supported sign-in methods.
+
+## 3. Implement Google OAuth 2.0 / OpenID Connect Correctly
+
+Use Google's supported authentication integration and recommended security practices.
+
+Requirements:
+
+- Use Google Identity Services or a suitable maintained authentication library compatible with the existing application architecture.
+- Use OpenID Connect for identity verification.
+- Validate Google identity tokens on the backend, not just in the browser.
+- Verify token signature using Google's trusted public keys and supported validation libraries.
+- Validate issuer, audience/client ID, expiration, issued-at time and other required claims.
+- Require a verified email claim before treating the Google email address as verified.
+- Validate nonce where applicable.
+- Implement appropriate OAuth state validation and CSRF protection for the selected authentication flow.
+- Use exact registered redirect URIs and authorized origins.
+- Do not accept arbitrary redirect destinations.
+- Use HTTPS in production.
+- Never trust an email address, user ID, role or account status supplied directly by the frontend.
+
+Use environment variables for all provider configuration.
+
+Example configuration names, adapted to the actual project:
+
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET` (only if required by the chosen server-side OAuth flow)
+- `GOOGLE_REDIRECT_URI`
+
+Never hardcode credentials or commit secrets to Git.
+
+Provide a safe `.env.example` containing placeholders only.
+
+## 4. Secure Account Creation and Existing Account Linking
+
+Implement reliable account matching and linking.
+
+### New Google users
+
+When a visitor successfully authenticates through Google:
+
+1. Validate the Google identity on the backend.
+2. Check whether the verified Google email already belongs to an existing account.
+3. If no matching account exists, create a new public user account.
+4. Store the verified identity-provider relationship.
+5. Apply the existing default public-user registration workflow.
+6. Assign only the existing default public-user role.
+7. Apply existing membership approval or verification requirements where configured.
+8. Complete the sign-in process using the application's established secure session mechanism.
+
+### Existing users
+
+If the Google email matches an existing account:
+
+- Do not create a duplicate account.
+- Do not overwrite the existing password.
+- Do not reset or modify existing account roles.
+- Do not change account approval or suspension status.
+- Do not automatically grant membership, administrator privileges or additional permissions.
+- Only link the Google identity when the matching account has a verified email and the account-linking policy safely permits it.
+- Where additional proof is required, request the user to authenticate through their existing account before linking Google.
+
+Provide a secure account-linking and unlinking workflow where appropriate.
+
+Never allow an attacker to take over an existing account simply by presenting an unverified or matching email claim.
+
+## 5. Preserve Role-Based Access Control
+
+Google authentication must never become a way to bypass the existing authorization system.
+
+Requirements:
+
+- Google authentication establishes identity only.
+- The application remains responsible for roles, permissions, account approval and access decisions.
+- New public Google accounts receive the existing default public-user role.
+- Existing administrators must not gain access through the public Google sign-in route.
+- Suspended, disabled, pending or blocked accounts must remain subject to existing account restrictions.
+- Every protected backend endpoint must continue checking the authenticated user's current permissions.
+- Never accept role or permission assignments from Google profile information.
+- Enforce authorization on the backend regardless of frontend visibility.
+
+Keep the existing centralized authorization service as the single authority for access decisions.
+
+## 6. Database and Identity Provider Management
+
+Inspect the current database before designing migrations.
+
+Implement a suitable provider identity relationship, preferably using a separate identity-provider table or the existing equivalent.
+
+Store only the information necessary for authentication and account management, such as:
+
+- Internal user ID.
+- Provider name (`google`).
+- Google's stable subject identifier (`sub`).
+- Verified provider email where necessary.
+- Provider email verification status.
+- Account-linking timestamp.
+- Last successful provider authentication timestamp.
+- Relevant audit metadata.
+
+Database requirements:
+
+- Use a unique constraint on provider name and provider subject identifier.
+- Prevent the same Google identity from being linked to multiple accounts.
+- Enforce appropriate user foreign keys.
+- Use transactions for account creation and identity linking.
+- Prevent duplicate account creation during simultaneous login attempts.
+- Use secure database migrations.
+- Avoid storing Google passwords or unnecessary Google access/refresh tokens.
+- Do not store identity tokens as permanent login credentials.
+
+Never use email alone as Google's permanent identity identifier; use the verified provider subject identifier.
+
+## 7. Secure Application Sessions
+
+After successful Google authentication, issue the application's normal authenticated session.
+
+Follow the existing architecture and use secure session practices:
+
+- Secure, HttpOnly cookies where cookie-based sessions are used.
+- Appropriate SameSite settings.
+- Secure cookie transmission over HTTPS in production.
+- CSRF protection for state-changing requests where required.
+- Session rotation after successful authentication.
+- Session expiration and revocation.
+- Secure logout.
+- Protection against session fixation and replay.
+- Appropriate token storage and refresh handling if the application uses tokens.
+
+Do not expose access tokens, refresh tokens, client secrets or internal authentication credentials in browser logs, URLs or frontend storage.
+
+## 8. Account Security and Authentication Abuse Protection
+
+Implement:
+
+- Rate limiting for authentication initiation and callback endpoints.
+- Protection against repeated failed authentication attempts.
+- Secure OAuth state and nonce validation.
+- Callback replay protection where applicable.
+- Safe handling of cancelled Google authentication.
+- Validation of all callback parameters.
+- Protection against open redirects.
+- Generic account-existence responses where appropriate.
+- Security event logging without logging tokens or secrets.
+- Monitoring of suspicious login and account-linking attempts.
+
+Do not lock out legitimate users simply because a third-party authentication request fails temporarily.
+
+## 9. Google Account Linking and Unlinking
+
+If the application supports multiple authentication methods, provide a secure account security section in the user's profile.
+
+Allow users to:
+
+- See whether Google is connected.
+- View the linked Google email where appropriate.
+- Connect a Google account.
+- Disconnect Google after re-authentication.
+- Retain access through another valid authentication method.
+
+Never allow a user to disconnect their only working authentication method without first establishing another valid sign-in method.
+
+Log all linking and unlinking actions.
+
+## 10. Authentication User Experience
+
+Ensure all public authentication screens work consistently.
+
+Include:
+
+- Google sign-in on the public login screen.
+- Google sign-up on the public registration screen.
+- A clear loading state during authentication.
+- Success feedback when authentication completes.
+- Clear recovery instructions when Google authentication is cancelled or unavailable.
+- A useful message when the Google account is already linked to another application account.
+- A safe option to return to existing email/password authentication.
+- Responsive layouts for desktop, tablet and mobile.
+- Keyboard accessibility, readable labels and accessible focus states.
+
+Do not expose administrative sign-in privileges through the public authentication interface.
+
+If administrators are permitted to use Google authentication, require the same existing administrator account authorization and additional security policies. Do not create privileged accounts through public Google registration.
+
+## 11. Dashboard and System Administration
+
+If appropriate to the existing administration structure, add a controlled authentication-provider configuration section under:
+
+**Dashboard → Settings → Authentication & Security → Login Providers**
+
+Allow authorized administrators to:
+
+- Enable or disable Google authentication for public users.
+- View whether Google configuration is complete.
+- View the provider's connection status.
+- Configure approved public authentication behavior.
+- Review relevant authentication activity.
+- See safe configuration guidance.
+
+Requirements:
+
+- Only authorized administrators may manage provider configuration.
+- Do not display client secrets or sensitive credentials in the dashboard.
+- Store configuration securely using the appropriate environment or secret-management mechanism.
+- If Google authentication is disabled, hide or disable its public login option and reject new Google authentication attempts on the backend.
+- Do not delete existing user accounts or linked identities when the provider is disabled.
+- Record configuration changes in the Global System Activity Centre.
+
+## 12. Notifications and Audit Logging
+
+Integrate Google authentication events with the existing notification and Global System Activity Centre systems.
+
+Record relevant events:
+
+- Successful Google sign-in.
+- Failed Google authentication.
+- New Google-based account registration.
+- Google account linking.
+- Google account unlinking.
+- Provider configuration changes.
+- Suspicious authentication activity.
+
+Record appropriate metadata:
+
+- User ID where available.
+- Event type.
+- Provider.
+- Timestamp.
+- Outcome.
+- Request or correlation ID.
+- Relevant security context.
+
+Never record passwords, raw identity tokens, access tokens, refresh tokens or client secrets.
+
+Use existing notification preferences and avoid unnecessary notifications for every routine sign-in.
+
+## 13. Testing and Verification
+
+Implement automated tests and practical end-to-end verification.
+
+Test at minimum:
+
+1. A new visitor can register using Google.
+2. A returning Google user can sign in.
+3. An existing email/password user can securely link Google.
+4. Duplicate accounts are not created.
+5. Duplicate Google identity links are rejected.
+6. An unverified Google email is rejected where verification is required.
+7. Invalid, expired or incorrectly signed identity tokens are rejected.
+8. Incorrect OAuth audience and issuer are rejected.
+9. Invalid state and nonce values are rejected.
+10. Callback replay is rejected.
+11. Suspended accounts cannot bypass restrictions.
+12. Public users cannot obtain administrator privileges.
+13. Direct API requests cannot bypass authorization.
+14. Disabling Google authentication prevents new provider sign-ins.
+15. Existing linked accounts remain intact when Google authentication is disabled.
+16. Users can unlink Google only when another valid authentication method remains.
+17. Existing login, registration, password reset and logout continue working.
+18. Authentication works on supported desktop and mobile browsers.
+19. Temporary Google service failures are handled gracefully.
+20. Authentication events are correctly audited without exposing secrets.
+
+Use a Google OAuth test project or controlled test accounts. Never use real user credentials in automated test fixtures.
+
+## 14. Documentation and Deployment
+
+Provide clear setup documentation covering:
+
+- Creating or configuring a Google Cloud project.
+- Enabling the required Google identity services.
+- Configuring authorized JavaScript origins.
+- Configuring authorized redirect URIs where applicable.
+- Obtaining the required OAuth credentials.
+- Setting production environment variables.
+- Configuring development and production callback URLs.
+- Verifying the domain and completing any applicable Google consent-screen requirements.
+- Testing the integration before production release.
+
+Document the rollback procedure so Google authentication can be disabled without affecting existing authentication methods or accounts.
+
+## 15. Final Acceptance Criteria
+
+The implementation is acceptable only when:
+
+- Google Sign-In and Sign-Up are visible on the public authentication screens.
+- Google authentication works end-to-end using real provider verification.
+- Existing authentication methods remain functional.
+- New accounts are created safely and duplicate accounts are prevented.
+- Existing accounts can be linked securely without account takeover.
+- Existing RBAC and account restrictions remain enforced.
+- Backend authorization cannot be bypassed through frontend manipulation or direct API calls.
+- Sessions are issued using the application's secure authentication mechanism.
+- Provider credentials are protected.
+- Database changes are migrated and verified.
+- Relevant events are recorded in the Global System Activity Centre.
+- Automated tests pass and regression tests confirm existing authentication functionality remains intact.
+
+### Final implementation report
+
+Provide an honest report containing:
+
+1. Files and components changed.
+2. Authentication architecture discovered.
+3. Google integration approach implemented.
+4. Database changes and migrations.
+5. Environment variables required.
+6. Google Cloud configuration steps still required, if any.
+7. Security controls implemented.
+8. Automated and manual test results.
+9. Known limitations and unresolved risks.
+10. Deployment and rollback instructions.
+
+Classify each requirement as **PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE**.
+
+Do not mark the integration fully complete if Google Cloud credentials, domain configuration, provider verification, production callback configuration or real end-to-end testing are still outstanding.
+
+**Final instruction:** Implement Google authentication as a secure, first-class extension of the existing Grace Gospel Church App authentication system. Preserve all current users, data, authentication options and permissions. Do not introduce mock authentication, hardcoded identities, fake success responses or frontend-only security. The result must be maintainable, tested, secure by design and ready for controlled production deployment once external Google configuration is completed.

@@ -1,0 +1,649 @@
+# GRACE GOSPEL CHURCH APP – GLOBAL UI DESIGN SYSTEM, FLOATING BUTTONS, ICONS, BACKGROUNDS & CENTRALIZED ADMIN APPEARANCE MANAGEMENT
+
+## 1. PRIMARY OBJECTIVE
+
+Conduct a comprehensive visual enhancement of the entire existing Grace Gospel Church App, focusing on:
+
+1. Floating buttons and floating action controls.
+2. Floating button colors and background colors.
+3. Floating button background images and decorative backgrounds.
+4. General icon sizes, styles and consistency.
+5. Button dimensions, shapes, shadows and spacing.
+6. Icon alignment and positioning.
+7. Hover, focus, active, disabled and loading states.
+8. Light mode and dark mode consistency.
+9. Responsive behavior across desktop, tablet and mobile.
+10. Centralized administrator control of application appearance.
+11. Dynamic design configuration without requiring code changes.
+
+**MOST IMPORTANT REQUIREMENT: Authorized administrators must be able to manage and customize the application's visual appearance directly from the dashboard.** This must include floating buttons, button colors, icon sizes, background images, general button styles and other configurable visual properties.
+
+Do not make the appearance system dependent on developers editing CSS or source code for routine design changes.
+
+Inspect the existing architecture, design system, themes, components, settings, authentication and RBAC before implementation.
+
+Preserve existing Grace Gospel Church branding, functionality and working features.
+
+---
+
+## 2. CREATE A CENTRALIZED APPEARANCE & DESIGN MANAGEMENT CENTRE
+
+Create or enhance:
+
+**Dashboard → Settings → Appearance & Design Management**
+
+This must become the central location where authorized administrators can manage the visual appearance of the application.
+
+Organize the page into the following sections:
+
+1. Global Brand Colors.
+2. Floating Buttons Management.
+3. General Button Styling.
+4. Icon Management & Sizing.
+5. Background Images & Patterns.
+6. Typography & Text Styling.
+7. Borders, Shadows & Elevation.
+8. Light Mode Appearance.
+9. Dark Mode Appearance.
+10. Responsive Design Settings.
+11. Component Appearance.
+12. Design Preview.
+13. Save, Publish & Restore Settings.
+
+Provide a clean, modern interface with searchable settings, clear descriptions, previews and convenient controls.
+
+Changes must be database-backed and dynamically applied throughout the application.
+
+---
+
+## 3. GLOBAL BRAND COLORS MANAGEMENT
+
+Allow authorized administrators to manage the application's global visual color palette.
+
+Provide configurable values for:
+
+- Primary Brand Color.
+- Secondary Brand Color.
+- Accent Color.
+- Primary Button Color.
+- Secondary Button Color.
+- Success Color.
+- Warning Color.
+- Danger Color.
+- Information Color.
+- Main Background Color.
+- Surface/Card Background Color.
+- Border Color.
+- Primary Text Color.
+- Secondary Text Color.
+- Muted Text Color.
+- Icon Color.
+- Link Color.
+
+Provide a professional color picker and HEX/RGB input where appropriate.
+
+Include:
+- Live color preview.
+- Contrast validation.
+- Light mode preview.
+- Dark mode preview.
+- Reset to default.
+- Save and publish.
+
+Preserve the existing church branding as the initial default theme.
+
+Do not allow an administrator to accidentally select unreadable combinations without displaying a contrast warning.
+
+---
+
+## 4. FLOATING BUTTONS MANAGEMENT – FULL ADMIN CONTROL
+
+Create a dedicated section:
+
+**Appearance & Design Management → Floating Buttons**
+
+Allow authorized administrators to customize floating buttons individually and globally.
+
+Identify all existing floating controls, including:
+
+- WhatsApp floating button.
+- Call floating button.
+- Chat and support button.
+- Scroll-to-top button.
+- Back-to-top button.
+- Floating help button.
+- Floating share button.
+- Floating accessibility controls.
+- Dashboard quick-action buttons.
+- Notification floating controls.
+- Mobile floating actions.
+- Other application-specific floating buttons.
+
+For each floating button, provide configurable settings.
+
+### A. Visibility and Availability
+
+- Enable or disable the floating button.
+- Choose where it appears.
+- Select public website, authenticated dashboard or both, where appropriate.
+- Configure desktop visibility.
+- Configure tablet visibility.
+- Configure mobile visibility.
+- Set visibility by authorized user group or role where appropriate.
+- Configure display priority when several buttons exist.
+
+### B. Button Appearance
+
+Allow configuration of:
+
+- Background color.
+- Icon color.
+- Icon.
+- Icon size.
+- Button width.
+- Button height.
+- Shape.
+- Border radius.
+- Border color.
+- Border width.
+- Shadow.
+- Hover color.
+- Active color.
+- Opacity, where appropriate.
+- Tooltip text.
+- Optional button label.
+
+### C. Positioning
+
+Allow administrators to configure:
+
+- Bottom-left.
+- Bottom-right.
+- Top-left.
+- Top-right.
+- Custom permitted offset.
+- Horizontal spacing.
+- Vertical spacing.
+- Floating group arrangement.
+
+Apply safe positioning rules so controls do not overlap important content, navigation, cookie notices or dialogs.
+
+### D. Floating Button Background Images
+
+Where appropriate, allow administrators to:
+
+- Upload a background image.
+- Select an image from the existing system gallery.
+- Use a permitted image URL.
+- Remove an existing image.
+- Replace an image.
+- Preview image positioning.
+- Configure image sizing.
+- Configure overlay color and opacity.
+- Restore the default background.
+
+Support image cropping and appropriate cover/contain behavior.
+
+Provide a clean fallback color if an image fails to load.
+
+Do not force background images on compact buttons where a solid color provides better clarity.
+
+### E. Preview
+
+Show a live preview of the selected floating button before publishing changes.
+
+The preview should reflect:
+- Actual dimensions.
+- Selected icon.
+- Icon size.
+- Background.
+- Colors.
+- Shape.
+- Shadow.
+- Position.
+
+---
+
+## 5. GENERAL BUTTON STYLING MANAGEMENT
+
+Create:
+
+**Appearance & Design Management → General Button Styling**
+
+Allow authorized administrators to customize global button variants.
+
+Include:
+
+1. Primary.
+2. Secondary.
+3. Outline.
+4. Ghost.
+5. Destructive.
+6. Success.
+7. Warning.
+8. Icon-only.
+9. Loading.
+10. Disabled.
+
+For each variant, provide configurable:
+
+- Background color.
+- Text color.
+- Icon color.
+- Hover background.
+- Hover text color.
+- Border color.
+- Border radius.
+- Button height.
+- Horizontal padding.
+- Vertical padding.
+- Font size.
+- Font weight.
+- Icon size.
+- Icon-to-text spacing.
+- Shadow.
+- Transition effects.
+
+Changes should apply consistently to relevant components across the application.
+
+Preserve semantic distinctions. For example, destructive actions must remain visually distinguishable from ordinary actions.
+
+Do not allow global styling to remove essential action indicators or make important controls inaccessible.
+
+---
+
+## 6. GLOBAL ICON MANAGEMENT & SIZING
+
+Create:
+
+**Appearance & Design Management → Icon Management**
+
+Allow authorized administrators to configure icon appearance globally.
+
+Provide a centralized sizing scale:
+
+| Icon Category | Default Size |
+|---|---:|
+| Extra-small inline | 12–14px |
+| Small interface | 14–16px |
+| Standard interface | 18–20px |
+| Navigation | 18–22px |
+| Primary action | 20–24px |
+| Floating button | 22–26px |
+| Dashboard feature | 24–30px |
+| Large empty state | 36–48px |
+| Decorative | 48–64px |
+
+Allow authorized administrators to adjust these values within sensible limits.
+
+Support:
+- Default icon size.
+- Navigation icon size.
+- Sidebar icon size.
+- Floating button icon size.
+- Table action icon size.
+- Form icon size.
+- Dashboard icon size.
+- Notification icon size.
+- Mobile navigation icon size.
+
+Where the existing icon library supports it, allow consistent icon stroke weight and visual style settings.
+
+If Lucide is already used, preserve it as the preferred icon library.
+
+Do not permit arbitrary icon uploads to replace essential functional icons without validation.
+
+Provide live previews and restore-default controls.
+
+---
+
+## 7. BACKGROUND IMAGES & PATTERNS MANAGEMENT
+
+Create:
+
+**Appearance & Design Management → Backgrounds & Images**
+
+Allow authorized administrators to manage configurable visual backgrounds for applicable areas.
+
+Examples:
+- Homepage hero background.
+- Login and registration backgrounds.
+- Dashboard background.
+- Sidebar background.
+- Card backgrounds.
+- Public promotional sections.
+- Floating action backgrounds.
+- Announcement backgrounds.
+
+For each supported area, allow:
+
+- Upload image from computer.
+- Select from the existing system gallery.
+- Enter an approved image URL.
+- Replace image.
+- Remove image.
+- Set background color.
+- Configure background position.
+- Configure background size.
+- Configure repeat behavior.
+- Set overlay color.
+- Set overlay opacity.
+- Preview changes.
+
+Validate file type, dimensions and file size.
+
+Optimize uploaded images and use secure storage.
+
+Do not allow image customization to interfere with readability or obscure essential content.
+
+Avoid unnecessary background images on data-heavy pages.
+
+---
+
+## 8. LIGHT MODE & DARK MODE DESIGN MANAGEMENT
+
+Provide separate configurable appearance settings for light and dark modes.
+
+Allow administrators to manage:
+
+- Background colors.
+- Surface colors.
+- Text colors.
+- Icon colors.
+- Button colors.
+- Borders.
+- Shadows.
+- Floating controls.
+- Background images.
+- Overlay settings.
+
+Include a live preview for both themes.
+
+Ensure changing one theme does not unintentionally damage the other.
+
+Preserve existing user theme preferences where supported, unless a specific administrator-controlled global policy is intentionally configured.
+
+---
+
+## 9. TYPOGRAPHY, SPACING AND COMPONENT APPEARANCE
+
+Where supported by the existing architecture, allow administrators to manage:
+
+### Typography
+- Primary font family.
+- Secondary font family.
+- Heading sizes.
+- Body text sizes.
+- Button text sizes.
+- Font weights.
+- Line heights.
+
+### Spacing and dimensions
+- Standard button height.
+- Default component spacing.
+- Card padding.
+- Input heights.
+- Border radius.
+- Modal spacing.
+- Table cell padding.
+
+Apply sensible limits and predefined scales to prevent administrators from creating broken or unusable layouts.
+
+Do not expose unrestricted CSS or arbitrary executable code as a customization feature.
+
+---
+
+## 10. LIVE DESIGN PREVIEW AND SAFE PUBLISHING
+
+Every appearance configuration section must provide a preview before changes are published.
+
+Implement:
+
+- Live preview.
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Light mode preview.
+- Dark mode preview.
+- Save as Draft.
+- Publish Changes.
+- Discard Changes.
+- Restore Default.
+- Unsaved Changes Warning.
+
+Separate draft configurations from active published configurations.
+
+Where possible, allow administrators to preview the complete design before making it live.
+
+Require confirmation before publishing major global design changes.
+
+Prevent incomplete or invalid configurations from being published.
+
+---
+
+## 11. ADMINISTRATOR PERMISSIONS
+
+Implement granular permissions such as:
+
+- `system.appearance.view`
+- `system.appearance.configure`
+- `system.appearance.colors.manage`
+- `system.appearance.buttons.manage`
+- `system.appearance.floating_buttons.manage`
+- `system.appearance.icons.manage`
+- `system.appearance.backgrounds.manage`
+- `system.appearance.themes.manage`
+- `system.appearance.preview`
+- `system.appearance.publish`
+- `system.appearance.reset`
+
+By default, Super Administrators should have full control.
+
+Allow the Super Administrator to grant selected appearance-management permissions to other trusted administrators without giving them unrestricted system configuration privileges.
+
+Enforce all permissions on the backend.
+
+Hiding settings in the frontend is not sufficient authorization.
+
+---
+
+## 12. DATABASE-BACKED GLOBAL DESIGN CONFIGURATION
+
+All published design settings must persist in the application's database.
+
+Do not store authoritative appearance configuration only in:
+- Browser localStorage.
+- Session storage.
+- Component state.
+- Hardcoded CSS.
+- Frontend constants.
+
+Implement a suitable configuration structure for:
+
+- Setting identifier.
+- Setting category.
+- Configuration value.
+- Theme.
+- Component or target.
+- Configuration version.
+- Draft/published state.
+- Created by.
+- Updated by.
+- Published by.
+- Updated timestamp.
+
+Use safe configuration validation.
+
+Ensure changes are applied consistently across all application instances.
+
+Use appropriate cache invalidation and configuration versioning.
+
+Ensure the application can recover the last valid published appearance configuration if a new configuration fails.
+
+---
+
+## 13. GLOBAL SYSTEM ACTIVITY CENTRE INTEGRATION
+
+Integrate appearance-management actions with the existing Global System Activity Centre.
+
+Record:
+- Brand color changes.
+- Floating button changes.
+- Icon size changes.
+- Background image changes.
+- General button styling changes.
+- Theme changes.
+- Design publication.
+- Configuration reset.
+- Failed configuration changes.
+
+Record:
+- Administrator responsible.
+- Previous configuration.
+- New configuration.
+- Affected components.
+- Date and time.
+- Execution result.
+
+Do not log unnecessary sensitive information.
+
+Provide a history of appearance changes and authorized access to relevant activity details.
+
+---
+
+## 14. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Ensure all visual changes work across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Narrow mobile screens.
+
+Floating controls must:
+- Avoid covering essential content.
+- Respect mobile safe areas.
+- Avoid overlapping one another.
+- Maintain appropriate touch targets.
+- Remain visible against their backgrounds.
+
+All icons and buttons must maintain sufficient contrast.
+
+Ensure:
+- Keyboard accessibility.
+- Screen-reader labels.
+- Visible focus indicators.
+- Reduced-motion support.
+- Accessible color combinations.
+
+Do not allow administrators to publish a visual configuration that makes important controls unusable without a clear warning.
+
+---
+
+## 15. PERFORMANCE AND SECURITY
+
+Ensure:
+
+- Background images are optimized.
+- Images are lazy-loaded where appropriate.
+- No unnecessary image assets are loaded.
+- Design settings are efficiently cached.
+- Published changes propagate reliably.
+- Failed image loading uses a fallback.
+- Uploaded files undergo validation.
+- Image uploads are securely stored.
+- External image URLs follow safe validation policies.
+- Unauthorized users cannot modify published settings.
+- Configuration values are validated server-side.
+- No arbitrary JavaScript or executable CSS injection is permitted.
+
+Preserve application performance and existing functionality.
+
+---
+
+## 16. MANDATORY TESTING
+
+Test the complete administrator appearance-management workflow.
+
+1. Authorized Super Administrator can open Appearance & Design Management.
+2. Unauthorized users cannot access protected settings.
+3. Authorized administrators can edit permitted appearance settings.
+4. Floating button colors update correctly.
+5. Floating button icons and sizes update correctly.
+6. Floating button positions update correctly.
+7. Background images can be uploaded and replaced.
+8. Gallery selection works where supported.
+9. General button styling updates consistently.
+10. Icon sizing changes apply across relevant modules.
+11. Light and dark modes render correctly.
+12. Desktop, tablet and mobile previews are accurate.
+13. Draft settings do not unintentionally affect live users.
+14. Publishing updates the actual application.
+15. Invalid settings are rejected.
+16. Configuration persists after application restart.
+17. Cache invalidation works correctly.
+18. Previous valid configuration can be restored.
+19. Activity records are created.
+20. No existing functionality is broken.
+
+Perform a visual regression audit across the entire application.
+
+---
+
+## 17. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+- A centralized Appearance & Design Management Centre exists.
+- Authorized administrators can manage floating buttons.
+- Floating button colors, icons, sizes and positions are configurable.
+- Background images can be uploaded, replaced and removed.
+- General button styling is configurable.
+- General icon sizing is configurable.
+- Light and dark themes can be managed.
+- Changes can be previewed before publishing.
+- Published configurations persist in the database.
+- Changes propagate throughout the application.
+- Role-based permissions are enforced server-side.
+- Appearance changes appear in the Global System Activity Centre.
+- Responsive design and accessibility are preserved.
+- All relevant tests pass.
+
+---
+
+## 18. FINAL IMPLEMENTATION REPORT
+
+Provide a detailed report covering:
+
+1. Existing design system audited.
+2. Appearance Management Centre implemented.
+3. Global brand colors configuration.
+4. Floating button management.
+5. General button styling.
+6. Icon management and sizing.
+7. Background image management.
+8. Light and dark mode configuration.
+9. Preview and publishing workflow.
+10. Administrator permissions.
+11. Database changes.
+12. Global System Activity Centre integration.
+13. Responsive and accessibility testing.
+14. Performance testing.
+15. Outstanding limitations.
+
+Use PASS, PARTIAL, FAIL, BLOCKED and NOT APPLICABLE accurately.
+
+Do not claim a setting is dynamically manageable if it only changes a preview or a frontend mockup.
+
+## FINAL NON-NEGOTIABLE DIRECTIVE
+
+Transform the Grace Gospel Church App into a professionally manageable visual platform.
+
+The Super Administrator must have centralized dashboard control over the application's appearance, including floating buttons, button backgrounds, colors, icon sizes, background images, general button styles, themes and supported component dimensions.
+
+Authorized administrators must be able to make these changes, preview them, save drafts, publish them and restore previous settings without editing source code.
+
+**The dashboard must become the central control point for visual customization, while the application maintains a consistent, responsive, accessible and professional appearance across every module.**
+
+Implement actual database-backed settings, backend-enforced permissions, reliable global configuration propagation and complete testing. Preserve existing branding, functionality and data.
