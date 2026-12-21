@@ -1,0 +1,875 @@
+# MASTER IMPLEMENTATION PROMPT: CHURCHOS REAL-TIME CHAT, GROUP MESSAGING, DIRECT MESSAGES, ONLINE PRESENCE & PRIORITY ANNOUNCEMENTS
+
+## 1. OBJECTIVE
+
+Act as a senior real-time application architect, full-stack engineer, database engineer, cybersecurity specialist and UI/UX designer.
+
+Upgrade the existing ChurchOS Chat Module into a fully functional, secure, professional, real-time communication platform where authenticated users can communicate with one another instantly.
+
+The system must support two primary communication experiences:
+
+1. **Church Live Group Chat:** All eligible authenticated users can participate in a shared live church conversation, similar to a modern messaging group.
+2. **Direct Messages:** Every eligible authenticated user can privately send and receive messages from other registered and authenticated users through one-to-one conversations.
+
+Additionally, pastors and authorized administrators must be able to publish and pin important messages in the group chat, ensuring important church announcements remain visible to members.
+
+The implementation must integrate professionally with the existing Community Hub, Community Chat, authentication, RBAC, user management, notification centre, System Activity Centre and global application design system.
+
+This must be a genuine real-time messaging system backed by the existing application's database and backend infrastructure.
+
+Do not implement a mock chat interface or simulated online users.
+
+## 2. FIRST: INSPECT THE EXISTING COMMUNITY CHAT
+
+Before implementing anything, inspect the existing Community Hub and Community Chat module.
+
+Identify:
+
+- Existing chat components.
+- Message database models and tables.
+- Existing message APIs.
+- Real-time communication infrastructure.
+- Existing WebSocket or Socket.IO implementation, if present.
+- Existing online presence implementation.
+- Existing message notifications.
+- Existing pinning functionality.
+- Existing user and role relationships.
+- Existing message permissions.
+- Existing moderation controls.
+- Existing attachments and media handling.
+
+Reuse and extend existing functionality wherever appropriate.
+
+Do not create two competing chat systems, duplicate message databases or separate notification infrastructure unnecessarily.
+
+If the existing Community Chat already supports group messaging and pinned messages, enhance its architecture to support the complete requirements below while preserving existing conversations and records.
+
+## 3. MAIN CHAT EXPERIENCE
+
+Create a professional, centralized **Church Chat** experience accessible to authenticated users through the appropriate dashboard navigation.
+
+The chat interface should contain:
+
+- Church Group Chat.
+- Direct Messages.
+- Online Members.
+- Pinned Messages.
+- Recent Conversations.
+- Unread Messages.
+- Message Search.
+
+Use a familiar, modern messaging layout with:
+
+**Desktop:**
+- Left conversation/navigation panel.
+- Central message conversation area.
+- Optional contextual information panel where useful.
+
+**Mobile:**
+- Conversation list view.
+- Full-screen conversation view.
+- Simple navigation back to conversations.
+- Responsive message composer.
+- No horizontal overflow.
+
+The interface must follow the existing ChurchOS design system and support light and dark themes.
+
+## 4. CHURCH LIVE GROUP CHAT
+
+Implement one shared church group conversation for all eligible authenticated users.
+
+All authorized online users should be able to participate in the same live group conversation.
+
+Features:
+
+- Send messages instantly.
+- Receive messages instantly.
+- View other participants' messages without refreshing the page.
+- Display sender name and profile picture.
+- Display message timestamps.
+- Show online/offline presence.
+- Display message delivery state where appropriate.
+- Display unread message indicators.
+- Automatically load new messages.
+- Maintain message history.
+- Support pagination or incremental history loading.
+- Scroll appropriately when new messages arrive.
+- Preserve the user's reading position when viewing older messages.
+- Show a clear indicator when new messages arrive while the user is reading earlier messages.
+
+### Group conversation behaviour
+
+Every eligible authenticated user should access the same authoritative church group conversation.
+
+A user joining later should be able to retrieve authorized previous messages according to the configured message-retention policy.
+
+Do not create a separate group conversation for every user.
+
+Prevent duplicate message delivery and duplicate message rendering.
+
+## 5. DIRECT ONE-TO-ONE MESSAGING
+
+Implement private direct messaging between authenticated users.
+
+Every eligible user should be able to initiate a private conversation with another registered user.
+
+Provide a searchable member/user directory.
+
+Users should be able to search by:
+
+- Full name.
+- Username.
+- Email address, subject to directory visibility rules.
+- Member Code, where applicable.
+
+Display relevant information:
+
+- Profile picture.
+- Full name.
+- Role or ministry designation where permitted.
+- Online/offline status.
+- Last active time where privacy settings permit.
+
+When a user selects another user, open or create a persistent one-to-one conversation.
+
+### Direct messaging requirements
+
+- User A can send a private message to User B.
+- User B receives the message instantly when connected.
+- If User B is offline, the message is stored and delivered when they reconnect.
+- The conversation remains available after logging out and signing in again.
+- Both participants can view their authorized conversation history.
+- Other users cannot access the conversation.
+- Group chat messages must never appear inside private conversations.
+- Private messages must never appear in the public group conversation.
+
+Enforce participant-level authorization on every backend request.
+
+A user must not be able to access another person's private conversation by changing a conversation ID or API parameter.
+
+### Conversation list
+
+Show:
+
+- Contact name.
+- Profile image.
+- Last message preview, visible only to conversation participants.
+- Last message time.
+- Unread message count.
+- Online indicator.
+- Latest activity.
+
+Sort conversations by most recent activity.
+
+## 6. REAL-TIME ONLINE PRESENCE
+
+Implement genuine online/offline presence.
+
+Use the existing real-time infrastructure where available. If none exists, select an appropriate production-ready solution compatible with the actual backend architecture.
+
+Prefer a reliable WebSocket-based approach such as Socket.IO when appropriate.
+
+Presence must reflect actual authenticated connectivity, not merely whether a user has logged in.
+
+Implement:
+
+- Online status.
+- Offline status.
+- Last seen.
+- Connection establishment.
+- Connection loss detection.
+- Heartbeats or appropriate presence renewal.
+- Reconnection handling.
+- Multiple browser/device sessions.
+- Session-aware presence.
+- Graceful disconnect handling.
+
+A user should remain online if another valid active session remains connected.
+
+Mark a user offline only when all applicable active connections have expired or disconnected.
+
+Avoid incorrectly showing users as permanently online when they close their browser, lose connectivity or their session expires.
+
+Provide privacy settings where appropriate to control last-seen visibility without compromising authorization.
+
+## 7. INSTANT MESSAGE DELIVERY AND REAL-TIME NOTIFICATIONS
+
+This is a critical requirement.
+
+Whenever a message is successfully persisted, deliver it to the intended connected recipients through the real-time communication channel.
+
+### Group messages
+
+When a user sends a group message:
+
+- Persist the message first.
+- Broadcast it to eligible group participants.
+- Update their conversations without page refresh.
+- Update unread counts.
+- Generate appropriate notifications for users who are not actively viewing the conversation.
+
+### Direct messages
+
+When User A sends User B a direct message:
+
+- Save the message.
+- Deliver it immediately if User B is connected.
+- Update User B's unread count.
+- Generate an in-app notification.
+- Deliver the message when User B reconnects if they were offline.
+
+Example notification:
+
+**New Message**
+
+Paul Developer sent you a message.
+
+Open Conversation.
+
+Do not expose private message contents in notifications by default.
+
+### Notification centre integration
+
+Use the existing ChurchOS notification centre.
+
+Support:
+
+- Instant notification delivery.
+- Unread counts.
+- Read/unread state.
+- Click-to-open conversation.
+- Notification timestamps.
+- Notification preferences.
+- Retry handling.
+- Duplicate prevention.
+- Appropriate notification grouping.
+
+Avoid sending excessive notifications to users who are actively viewing the conversation and already receiving the message live.
+
+Browser push notifications should be implemented only where supported, configured and consented to.
+
+## 8. MESSAGE COMPOSER AND CONTENT FEATURES
+
+Provide a professional message composer supporting:
+
+- Text messages.
+- Multiple lines.
+- Emojis.
+- Line breaks.
+- Enter to send where appropriate.
+- Shift + Enter for a new line.
+- Send button.
+- Message length validation.
+- Sending state.
+- Failed message state.
+- Retry failed message.
+
+Where supported by the existing application, add:
+
+- Image attachments.
+- Document attachments.
+- Audio messages.
+- Message replies.
+- Message reactions.
+- Message editing.
+- Message deletion.
+
+Do not introduce complex features that compromise reliability or security.
+
+For attachments, implement secure uploads, file validation, size limits, safe storage and authorization-controlled downloads.
+
+Prevent executable files and unsafe file types from being uploaded.
+
+## 9. PINNED AND IMPORTANT CHURCH MESSAGES
+
+This is a major requirement.
+
+Pastors and authorized administrators must be able to pin important messages in the shared church group chat.
+
+Integrate this with the existing Community Chat pinning functionality.
+
+### Authorized roles
+
+Use the actual ChurchOS RBAC system to determine which roles can:
+
+- Pin messages.
+- Unpin messages.
+- Mark messages as important.
+- Manage pinned announcements.
+- Moderate group messages.
+
+At minimum, support the pastor and explicitly authorized administrative roles.
+
+Do not hardcode role names without inspecting the existing role system.
+
+### Pinning workflow
+
+Authorized users should see an action menu on eligible group messages.
+
+Actions:
+
+- Pin Message.
+- Unpin Message.
+- Mark as Important.
+- Remove Important Status, where supported.
+
+Before pinning or unpinning, show an appropriate confirmation if required by the action's impact.
+
+### Pinned message display
+
+Display pinned messages in a clearly visible section at the top of the group chat.
+
+For each pinned message show:
+
+- Message content.
+- Author.
+- Pinned by.
+- Date pinned.
+- Important status where applicable.
+
+Users should be able to select a pinned message and navigate to its original location in the conversation.
+
+Support multiple pinned messages, subject to a configurable reasonable limit.
+
+Allow authorized pastors and administrators to unpin messages.
+
+Preserve the original message and its history when unpinning.
+
+### Important announcement styling
+
+Support an optional priority indicator for important messages.
+
+Use a clear but restrained visual style that distinguishes:
+
+- Normal messages.
+- Important messages.
+- Official pastor/administrator announcements.
+
+Do not use colour alone to convey importance.
+
+### Notifications for pinned announcements
+
+When an authorized pastor or administrator pins an important church announcement, notify eligible users according to the church notification settings.
+
+Example:
+
+**Important Church Announcement**
+
+An important message has been published in Church Group Chat.
+
+Posted by: [Authorized User]
+
+Action: View Announcement.
+
+Avoid generating unnecessary duplicate notifications when a message is merely unpinned or its display properties are changed.
+
+## 10. MESSAGE REPLIES, REACTIONS AND THREADS
+
+Where supported by the existing architecture, implement:
+
+- Reply to a specific message.
+- View the original message referenced by a reply.
+- Emoji reactions.
+- Reaction counts.
+- User reaction identity.
+- Remove own reaction.
+- Edit own eligible messages.
+- Delete own eligible messages.
+
+Pastors and authorized moderators should be able to moderate inappropriate group messages according to RBAC.
+
+Do not allow ordinary users to edit or delete messages belonging to other users unless an explicitly authorized moderation action is being performed.
+
+Preserve appropriate message edit/delete history for accountability.
+
+## 11. MESSAGE READ AND DELIVERY STATUS
+
+Implement appropriate message status indicators.
+
+For direct conversations, support:
+
+- Sending.
+- Sent.
+- Delivered.
+- Read, where reliable.
+
+For group conversations, support:
+
+- Sent.
+- Delivered to connected recipients where measurable.
+- Read state or last-read position where appropriate.
+
+Do not falsely indicate that a message has been read simply because it was delivered.
+
+For group conversations, avoid excessive per-recipient read-status data if it would create unnecessary performance overhead.
+
+## 12. MESSAGE SEARCH AND HISTORY
+
+Provide efficient message search.
+
+Allow users to search:
+
+- Group conversation messages they are authorized to view.
+- Their own direct conversations.
+- Sender names where permitted.
+- Message dates.
+- Pinned messages.
+
+Provide date filtering and conversation filtering.
+
+Never allow a search result to expose private messages from conversations the user does not participate in.
+
+Implement pagination or cursor-based retrieval.
+
+Do not load the entire conversation history into the browser.
+
+## 13. MESSAGE MODERATION AND CHURCH ADMINISTRATION
+
+Provide authorized moderation capabilities.
+
+Pastors and authorized administrators may:
+
+- Pin important messages.
+- Unpin messages.
+- Remove inappropriate group messages.
+- Review reported messages.
+- Restrict abusive group-chat participation where permitted.
+- Review relevant moderation history.
+
+Provide message reporting for ordinary users.
+
+Moderation actions must:
+
+- Require appropriate permission.
+- Be recorded in the audit system.
+- Preserve relevant history.
+- Provide appropriate feedback to affected users.
+- Avoid exposing private direct conversations to unauthorized moderators.
+
+Administrative access to private messages must not be granted automatically. Any exceptional access must follow an explicit, documented, authorized and audited policy.
+
+## 14. MESSAGE PRIVACY AND SECURITY
+
+Enforce strict privacy.
+
+### Group chat
+
+Only eligible authenticated users can participate.
+
+### Direct messages
+
+Only the actual conversation participants can access private messages.
+
+Implement backend checks on every request and real-time subscription.
+
+Security requirements:
+
+- Authentication before socket connection.
+- Secure session or token validation.
+- Permission checks when joining conversations.
+- Permission checks when sending messages.
+- Permission checks when retrieving history.
+- Permission checks when downloading attachments.
+- Safe rich-text handling.
+- XSS prevention.
+- Input validation.
+- Rate limiting.
+- Message spam protection.
+- Abuse prevention.
+- Secure attachment access.
+- Session expiration handling.
+- Token revocation handling.
+- Safe WebSocket origin configuration.
+- Secure transport through HTTPS/WSS in production.
+
+Never trust a client-provided user ID to determine message ownership.
+
+Derive the sender identity from the authenticated server-side session.
+
+Revalidate authorization when permissions or account status change.
+
+Disconnect or invalidate unauthorized real-time sessions.
+
+## 15. DATABASE AND DATA MODEL
+
+Inspect the existing schema and extend it without duplicating existing functionality.
+
+Use migration-managed, normalized and indexed database structures.
+
+Provide appropriate entities for:
+
+### Conversations
+
+- id
+- conversation_type (group/direct)
+- name, where applicable
+- created_by
+- created_at
+- updated_at
+- status
+
+### Conversation Participants
+
+- id
+- conversation_id
+- user_id
+- joined_at
+- last_read_at
+- notification_preferences
+- status
+
+### Messages
+
+- id
+- conversation_id
+- sender_user_id
+- message_type
+- content
+- parent_message_id, where applicable
+- created_at
+- updated_at
+- deleted_at
+- edited_at
+- status
+
+### Message Attachments
+
+- id
+- message_id
+- storage_reference
+- original_filename
+- MIME type
+- file_size
+- uploaded_by
+- created_at
+
+### Message Pins
+
+- id
+- message_id
+- pinned_by
+- is_important
+- pinned_at
+- status
+
+### Message Reactions
+
+- id
+- message_id
+- user_id
+- reaction
+- created_at
+
+### Message Delivery/Read State
+
+Use an efficient design appropriate to the application's expected scale.
+
+### User Presence
+
+Implement session-aware presence using an appropriate combination of real-time infrastructure, ephemeral state and persistent last-seen information.
+
+### Message Reports and Moderation History
+
+Record:
+
+- Reported message.
+- Reporting user.
+- Reason.
+- Review status.
+- Moderator.
+- Resolution.
+- Timestamps.
+
+Use:
+
+- Foreign keys.
+- Appropriate indexes.
+- Unique constraints.
+- Transactions.
+- Referential integrity.
+- Safe deletion rules.
+- Efficient pagination.
+
+Do not duplicate an existing table or model without a clear architectural justification.
+
+Preserve existing Community Chat records and migrate them safely if schema changes are required.
+
+## 16. REAL-TIME ARCHITECTURE AND SCALABILITY
+
+Implement real-time messaging using an architecture compatible with the existing backend.
+
+If Socket.IO is appropriate:
+
+- Authenticate every connection.
+- Use authorized conversation rooms.
+- Join rooms only after permission verification.
+- Broadcast only to authorized recipients.
+- Handle reconnects.
+- Handle multiple devices.
+- Prevent duplicate event processing.
+- Handle disconnected recipients.
+- Use persistent database storage as the source of truth.
+
+For multiple application server instances, use an appropriate shared message-broker or adapter, such as Redis, where necessary.
+
+Do not assume in-memory socket rooms alone are sufficient for a horizontally scaled production deployment.
+
+Use durable message persistence. Real-time events should notify clients of committed database changes, not replace database storage.
+
+Implement reliable event processing and idempotency.
+
+If the existing project already uses a different proven real-time infrastructure, extend it rather than replacing it unnecessarily.
+
+## 17. CONNECTION AND RECONNECTION EXPERIENCE
+
+When a user loses internet connectivity:
+
+- Show a clear connection status.
+- Preserve unsent message drafts.
+- Indicate pending messages.
+- Reconnect automatically.
+- Authenticate the connection again.
+- Synchronize messages missed during disconnection.
+- Reconcile unread counts.
+- Prevent duplicate messages after reconnection.
+
+Do not display a message as successfully sent before the server confirms persistence.
+
+## 18. CHAT SETTINGS AND CONFIGURATION
+
+Integrate chat settings into the existing administration settings structure.
+
+Where appropriate, allow authorized administrators to configure:
+
+- Group chat availability.
+- Eligible participant roles.
+- Message retention.
+- Attachment size limits.
+- Allowed attachment types.
+- Message rate limits.
+- Group message moderation.
+- Notification preferences.
+- Pinned message limits.
+- Important announcement notifications.
+- Last-seen privacy defaults.
+
+All configuration changes must be backend-validated, authorized and audited.
+
+Do not allow administrators to accidentally disable private-message security or bypass ownership restrictions.
+
+## 19. USER EXPERIENCE AND RESPONSIVE DESIGN
+
+Create a polished messaging interface with:
+
+- Clear conversation list.
+- Search.
+- Online indicators.
+- Unread badges.
+- Message timestamps.
+- Sender identity.
+- Message grouping.
+- Pinned announcements.
+- Message action menus.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Connection status.
+- Mobile-friendly composer.
+
+Follow existing ChurchOS global theme tokens and typography.
+
+Support all applicable themes and light/dark mode.
+
+Do not allow:
+
+- Message text to overflow the viewport.
+- Message composer to disappear behind the mobile keyboard.
+- Dialogs to be clipped.
+- Conversation lists to become unusable on small screens.
+- Pinned messages to cover the conversation.
+- Unread indicators to overlap other controls.
+
+Use accessible controls and keyboard navigation.
+
+## 20. SYSTEM ACTIVITY CENTRE AND AUDIT LOGGING
+
+Integrate relevant events with the existing System Activity Centre.
+
+Record:
+
+- Message creation events where appropriate.
+- Message editing.
+- Message deletion.
+- Message pinning.
+- Message unpinning.
+- Important announcement publication.
+- Message reporting.
+- Moderation actions.
+- Chat configuration changes.
+- User restrictions.
+
+Do not record full private message content in general activity logs.
+
+Ensure audit access respects existing permissions.
+
+## 21. PERFORMANCE AND RELIABILITY
+
+Optimize the messaging system for real usage.
+
+- Use indexed message queries.
+- Use cursor-based history pagination.
+- Avoid loading all messages at once.
+- Avoid polling when an efficient real-time connection is available.
+- Avoid excessive database queries.
+- Optimize unread count calculations.
+- Use appropriate batching.
+- Prevent duplicate event listeners.
+- Clean up socket connections and subscriptions.
+- Implement reconnect backoff.
+- Use background processing for noncritical notifications.
+- Monitor failed delivery.
+- Ensure notification failures do not delete successfully saved messages.
+
+Do not introduce an expensive architectural dependency unless justified by the actual system's expected scale.
+
+## 22. AUTOMATED TESTING AND ACCEPTANCE CRITERIA
+
+Create and execute comprehensive tests.
+
+### Group chat tests
+
+- User A logs in.
+- User B logs in.
+- Both connect to the same church group.
+- User A sends a message.
+- User B receives it without refreshing.
+- User B replies.
+- User A receives the reply.
+- Both users can retrieve authorized message history.
+
+### Direct messaging tests
+
+- User A searches for User B.
+- User A starts a conversation.
+- User A sends a private message.
+- User B receives it instantly when online.
+- User B receives an appropriate notification.
+- User B can retrieve the message after reconnecting.
+- User C cannot access the conversation.
+- Direct URL and API manipulation are blocked.
+
+### Online presence tests
+
+- Connected users appear online.
+- Disconnected users become offline appropriately.
+- Multiple sessions do not incorrectly mark users offline.
+- Expired sessions cannot maintain authenticated presence.
+- Reconnection restores appropriate state.
+
+### Pinning tests
+
+- Ordinary users cannot pin messages without permission.
+- Pastor or authorized administrator can pin a group message.
+- Pinned message appears for eligible group participants.
+- Important status displays correctly.
+- Authorized users can unpin messages.
+- Unauthorized users cannot modify pin state.
+- Pin notifications are delivered correctly.
+
+### Notifications tests
+
+- Group message notifications work according to preferences.
+- Direct-message notifications work.
+- Offline recipients receive pending messages after reconnecting.
+- Unread counts are correct.
+- Notification links open only authorized conversations.
+- Duplicate notifications are prevented.
+- Notification failures are retried.
+
+### Security tests
+
+- Direct-message IDOR.
+- Unauthorized group subscription.
+- Unauthorized socket events.
+- Sender identity spoofing.
+- Permission escalation.
+- Stored XSS.
+- Unsafe attachment uploads.
+- Message spam.
+- Rate-limit bypass.
+- Session expiration.
+- Revoked access.
+
+### UI tests
+
+Test:
+
+- Desktop.
+- Tablet.
+- Mobile.
+- Light mode.
+- Dark mode.
+- Long messages.
+- Empty conversations.
+- Large message histories.
+- Connection interruptions.
+- Multiple active conversations.
+
+Do not claim a test passed unless it was executed and verified.
+
+## 23. IMPLEMENTATION AND FINAL REPORT
+
+After implementation, provide:
+
+1. Existing chat architecture discovered.
+2. Components and files created or modified.
+3. Database migrations completed.
+4. APIs implemented.
+5. Real-time infrastructure implemented.
+6. Group messaging verification.
+7. Direct messaging verification.
+8. Presence verification.
+9. Pinning and important-message verification.
+10. Notification delivery verification.
+11. RBAC and security test results.
+12. Performance findings.
+13. Responsive UI test results.
+14. Remaining limitations.
+15. Deployment requirements.
+
+Use these statuses:
+
+- PASS — Implemented and verified.
+- PARTIAL — Implemented with remaining limitations.
+- FAIL — Not working or failed verification.
+- BLOCKED — Requires an unavailable external dependency.
+- NOT APPLICABLE — Not relevant to the existing architecture.
+
+### GO-LIVE REQUIREMENTS
+
+Recommend GO only when:
+
+- Group messaging works between real authenticated users.
+- Direct messages are private and correctly authorized.
+- Online presence reflects real connectivity.
+- Messages persist reliably.
+- Offline messages are available after reconnection.
+- Important messages can be pinned by authorized pastors and administrators.
+- Notifications are delivered reliably.
+- Revoked or unauthorized users cannot access conversations.
+- No unresolved critical or high-severity security issues remain.
+- Automated tests pass for all critical messaging workflows.
+
+If any critical requirement is not met, report NO-GO or CONDITIONAL GO as appropriate.
+
+## FINAL DIRECTIVE
+
+Deliver a fully integrated, real-time Church Communication System within ChurchOS.
+
+Every eligible authenticated user must be able to participate in the shared church group conversation, see other genuinely online users, communicate privately with any eligible registered user, receive messages and notifications instantly, and retrieve missed messages after reconnecting.
+
+Pastors and authorized administrators must be able to pin and highlight important church messages professionally, ensuring that important announcements remain visible to the congregation.
+
+Reuse and enhance the existing Community Chat functionality wherever possible. Preserve existing conversations and data. Enforce all privacy and RBAC rules on the backend.
+
+**Do not deliver a visual mockup. Implement the complete working system, test real communication between multiple authenticated accounts and provide evidence-based production-readiness results.**

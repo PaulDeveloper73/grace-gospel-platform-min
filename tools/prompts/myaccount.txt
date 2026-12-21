@@ -1,0 +1,454 @@
+# MASTER IMPLEMENTATION PROMPT: Public Website Header Alignment, Help & Support Navigation, Dynamic My Account Menu & Profile Avatar Dropdown
+
+## Objective
+
+Professionally redesign and enhance the **public website header's top-bar navigation and account area** to provide a clean, intuitive, responsive and production-ready user experience.
+
+The implementation must ensure that **Help & Support** and the authenticated user's account controls are aligned to the right side of the public website header, with a dynamic authentication-aware account menu.
+
+The experience must be consistent with the existing dashboard avatar dropdown, while maintaining the public website's visual identity, responsive layout and accessibility.
+
+Do not simply adjust the visual appearance. Inspect and implement the complete functionality, including profile-picture display and updates, authentication-aware navigation, secure sign-out, confirmation alerts and responsive positioning.
+
+---
+
+## 1. Public Website Header: Right-Aligned Navigation
+
+Locate the public website's main header and its top-bar navigation.
+
+Implement the following layout:
+
+- Align **Help & Support** to the right.
+- Display the user's account area immediately next to Help & Support.
+- Keep the account avatar, user label and dropdown trigger visually grouped.
+- Maintain consistent spacing, vertical alignment, typography, icon sizing and hover/focus states.
+- Prevent unnecessary gaps, overlapping elements, clipping or awkward wrapping.
+- Preserve all existing public header functionality, branding, navigation links and theme customizations.
+
+### Required visual arrangement
+
+**Before authentication:**
+
+`Help & Support    Sign In`
+
+**After authentication:**
+
+`Help & Support    [Profile Picture] My Account [Dropdown Indicator]`
+
+The account area must remain positioned on the right side of the header.
+
+Do not display duplicate My Account labels or duplicate account navigation entries.
+
+Use the existing design system, theme variables and icon library rather than introducing inconsistent styling.
+
+---
+
+## 2. Dynamic Authentication-Aware Account Navigation
+
+The account navigation must automatically respond to the user's actual authentication state.
+
+### A. When the visitor is not logged in
+
+Display:
+
+- Appropriate account/login icon.
+- **Sign In** label.
+- Clear clickable navigation to the existing authentication page.
+
+Requirements:
+
+- Do not display My Account for unauthenticated visitors.
+- Do not expose authenticated account actions.
+- Preserve the existing login and registration workflows.
+- If the system supports Google Sign-In, preserve that option.
+- If the visitor has an active valid remembered session, restore the authenticated state correctly instead of incorrectly displaying Sign In.
+
+### B. When the user is logged in
+
+Replace Sign In with:
+
+- The user's actual profile picture.
+- **My Account** label.
+- A clear dropdown indicator.
+
+Display the user's actual profile information from the authenticated account, not hardcoded or placeholder information.
+
+The account menu must open when the user clicks the avatar, My Account label or dropdown indicator.
+
+Support keyboard navigation and appropriate accessibility attributes.
+
+---
+
+## 3. Professional My Account Dropdown Menu
+
+Implement a polished dropdown menu consistent with the dashboard avatar dropdown.
+
+The dropdown should provide quick access to relevant account actions.
+
+Use the application's existing routes and available account features. At minimum, include the following where supported:
+
+1. **Profile / View Profile** – Open the authenticated user's profile.
+2. **Edit Profile** – Update permitted personal information.
+3. **Manage Profile Picture** – Upload, replace, preview or remove the profile picture.
+4. **Change Password** – Open the existing secure password-management workflow.
+5. **My Account / Dashboard** – Navigate to the correct account landing page.
+6. **Help & Support** – Open the appropriate support destination.
+7. **Sign Out** – Securely terminate the authenticated session.
+
+Do not introduce duplicate or unnecessary menu entries where existing dashboard functionality already provides the same actions.
+
+### Dropdown design requirements
+
+- Display a small profile summary at the top.
+- Show the user's profile picture.
+- Display the user's name and an appropriate secondary identifier, such as email, where appropriate.
+- Use appropriate Lucide icons for each action.
+- Separate related actions using subtle dividers.
+- Make the dropdown visually balanced and easy to navigate.
+- Use clear hover, focus, active and disabled states.
+- Prevent the dropdown from extending beyond the viewport.
+- Support outside-click dismissal and Escape-key dismissal.
+- Close the dropdown after a navigation action.
+- Ensure the dropdown overlays the page correctly without being clipped by header containers or other layout elements.
+- Maintain proper z-index and positioning.
+
+The dropdown should feel like a professional account-control interface, not a basic collection of links.
+
+---
+
+## 4. Profile Picture Display and Management
+
+The user's actual profile picture must appear immediately next to the My Account label in the public website header.
+
+This must use the same authoritative profile-picture source used by the dashboard avatar.
+
+### Required functionality
+
+- Load the authenticated user's current profile picture.
+- Display the image consistently across the public header and dashboard.
+- Use a professional circular avatar with appropriate dimensions.
+- Maintain correct image proportions using `object-fit: cover`.
+- Display a graceful fallback avatar or initials if no picture exists.
+- Handle missing, unavailable or invalid image URLs gracefully.
+- Avoid broken-image icons.
+- Refresh the displayed picture after a successful upload or replacement.
+
+### Profile-picture management inside the dropdown
+
+Allow the user to:
+
+- View their current picture.
+- Upload a new picture from their device.
+- Preview the selected picture before saving.
+- Replace the existing picture.
+- Remove the picture where the existing account rules permit it.
+- Cancel an upload without changing the existing picture.
+
+Implement appropriate validation:
+
+- Allowed file types.
+- Maximum file size based on existing application configuration.
+- Server-side file validation.
+- Secure file storage.
+- Safe filenames and upload handling.
+- Appropriate image processing or optimization where supported.
+
+After a successful update, refresh the avatar immediately without requiring a full-page reload.
+
+Ensure the public header, account dropdown, member profile and dashboard avatar all display the same updated image.
+
+Do not store uploaded image binaries or sensitive authentication data in browser localStorage.
+
+---
+
+## 5. Help & Support: Correct Icon and Navigation
+
+Enhance the Help & Support navigation item in the public website header.
+
+### Requirements
+
+- Use an appropriate Lucide icon that clearly communicates help or support.
+- Prefer `life-buoy`, `circle-help` or another suitable existing icon, depending on the application's icon conventions.
+- Display the label **Help & Support**.
+- Ensure the icon and text are properly aligned.
+- Maintain consistent icon size and spacing.
+- Provide accessible hover and keyboard-focus states.
+- Add a descriptive tooltip where appropriate, without making the interface unnecessarily crowded.
+
+### Navigation behaviour
+
+When clicked, Help & Support must navigate to the correct existing support destination.
+
+Inspect the application's existing Help & Support Centre and use its authoritative route.
+
+Do not create a duplicate support page if one already exists.
+
+Ensure that the support destination works for both authenticated and unauthenticated visitors according to the existing access rules.
+
+---
+
+## 6. Secure Sign-Out With Confirmation
+
+The Sign Out option must be available inside the authenticated user's My Account dropdown.
+
+Implement the same professional confirmation behaviour used by the dashboard avatar dropdown.
+
+### Required interaction
+
+When the user clicks Sign Out:
+
+1. Display a confirmation dialog.
+2. Clearly explain that the user is about to sign out.
+3. Provide two actions:
+   - Cancel
+   - Sign Out
+4. If Cancel is selected, close the dialog and keep the user authenticated.
+5. If Sign Out is confirmed, execute the application's actual logout process.
+
+### Security and reliability
+
+The logout operation must:
+
+- Revoke or invalidate the active server-managed session.
+- Revoke the relevant remembered-session credential where required by the existing authentication design.
+- Clear authentication state securely.
+- Clear sensitive client-side cached account data where appropriate.
+- Prevent access to protected pages after logout.
+- Redirect the user to the appropriate public page.
+- Update the public header immediately from My Account to Sign In.
+- Prevent stale authenticated UI from remaining visible.
+- Handle logout errors gracefully without falsely reporting success.
+
+The confirmation dialog must be responsive, accessible and consistent with the dashboard confirmation design.
+
+Do not implement logout as a simple frontend redirect while leaving the backend session valid.
+
+---
+
+## 7. Responsive Design: Desktop, Tablet and Mobile
+
+The implementation must work professionally across all supported screen sizes.
+
+### Desktop
+
+- Keep Help & Support and the account controls aligned to the right.
+- Show the profile picture beside My Account.
+- Keep the account dropdown correctly anchored to the account control.
+- Prevent overlap with the main navigation and other header elements.
+- Maintain balanced spacing and alignment.
+
+### Tablet
+
+- Preserve right-aligned account navigation wherever the available space permits.
+- Adjust spacing and sizing intelligently.
+- Prevent navigation items from colliding.
+- Ensure the dropdown remains within the viewport.
+- Use the existing responsive navigation behaviour where appropriate.
+
+### Mobile
+
+- Integrate Help & Support and the account control into the existing mobile header/navigation design professionally.
+- Do not allow the account controls to overlap the logo, mobile menu button or other header actions.
+- Keep the profile picture visible when the authenticated account control is displayed.
+- Avoid unnecessarily long labels or oversized dropdowns.
+- Ensure the dropdown can fit within the mobile viewport.
+- Allow the dropdown content to scroll where necessary.
+- Make all touch targets comfortably usable.
+- Account for mobile safe areas and viewport constraints.
+- Ensure the mobile navigation menu does not hide, duplicate or incorrectly override account actions.
+
+Do not simply hide important account functionality on mobile. Adapt its presentation while retaining the necessary functionality.
+
+---
+
+## 8. Centralized Account State and Component Reuse
+
+Inspect the existing authentication, profile and dashboard avatar implementations before making changes.
+
+Use a centralized, authoritative authenticated-user state.
+
+The public header and dashboard avatar must not maintain separate, conflicting profile information.
+
+Requirements:
+
+- Reuse existing authentication and profile services.
+- Reuse existing profile-picture upload functionality where available.
+- Keep the current user information synchronized after profile updates.
+- Refresh account information when authentication state changes.
+- Handle expired sessions correctly.
+- Ensure role and permission changes are reflected without requiring the user to rely on stale cached permissions.
+- Avoid unnecessary duplicate API requests.
+- Prevent race conditions during profile updates and sign-out.
+- Follow the existing application architecture and component conventions.
+
+If reusable components already exist, enhance them rather than creating competing implementations.
+
+---
+
+## 9. Accessibility and Interaction Quality
+
+Ensure:
+
+- Proper semantic navigation markup.
+- Accessible names for icon-only controls.
+- Appropriate `aria-expanded`, `aria-haspopup` and menu-related attributes.
+- Keyboard access to all dropdown actions.
+- Visible focus indicators.
+- Escape-key dismissal.
+- Logical tab order.
+- Appropriate colour contrast across all supported themes.
+- Screen-reader-friendly confirmation dialogs.
+- No reliance on colour alone to communicate action states.
+
+Ensure that the account dropdown works with both mouse and touch interaction.
+
+---
+
+## 10. Compatibility With All Existing Website Themes
+
+The updated header and account dropdown must work correctly across all seven existing public website themes:
+
+1. Grace Classic
+2. Grace Royal
+3. Grace Elegance
+4. Grace Modern
+5. Grace Worship
+6. Grace Nature
+7. Grace Heritage
+
+Requirements:
+
+- Use centralized theme tokens.
+- Preserve each theme's identity.
+- Ensure readable text, visible icons and accessible contrast.
+- Maintain correct dropdown backgrounds, borders, shadows and hover states.
+- Support light and dark modes where available.
+- Ensure theme switching updates the header and dropdown consistently.
+- Avoid hardcoded colours that break other themes.
+
+Do not modify or damage unrelated theme layouts.
+
+---
+
+## 11. Performance, Security and Error Handling
+
+Implement with production-quality standards.
+
+- Lazy-load profile images where appropriate.
+- Optimize avatar image dimensions.
+- Avoid unnecessary component re-renders.
+- Prevent repeated authentication requests.
+- Handle network failures gracefully.
+- Validate profile updates on both frontend and backend.
+- Enforce ownership and authorization on profile-picture updates.
+- Prevent unauthorized users from updating another user's profile.
+- Protect upload endpoints against malicious files and unauthorized access.
+- Do not expose session tokens, passwords or sensitive account data.
+- Ensure dropdown actions cannot bypass backend RBAC.
+- Avoid console errors, broken routes and failed network requests.
+
+---
+
+## 12. Testing and Acceptance Criteria
+
+Test the implementation against actual application workflows.
+
+### Authentication tests
+
+- Unauthenticated visitor sees Help & Support and Sign In.
+- Authenticated visitor sees Help & Support and My Account.
+- Signing in updates the public header immediately.
+- Signing out updates the public header immediately.
+- Expired sessions do not leave authenticated account controls visible.
+- Remember Me continues to work according to the existing secure session design.
+
+### Profile-picture tests
+
+- Existing profile picture loads correctly.
+- Default avatar displays when no picture exists.
+- User can upload and preview a new image.
+- User can replace and remove their image where permitted.
+- Changes propagate to the public header and dashboard.
+- Invalid files are rejected safely.
+- Unauthorized users cannot change another user's picture.
+
+### Dropdown tests
+
+- Opens from the avatar, My Account label and dropdown indicator.
+- All menu actions navigate to the correct routes.
+- Outside click closes it.
+- Escape closes it.
+- It does not overflow or get clipped.
+- It works on desktop, tablet and mobile.
+
+### Sign-out tests
+
+- Confirmation appears before logout.
+- Cancel preserves the session.
+- Confirmed logout invalidates the actual session.
+- Protected routes are no longer accessible.
+- Remembered credentials are handled according to the security design.
+- The user returns to the appropriate public page.
+
+### Responsive and visual tests
+
+Test at representative viewport widths, including:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1024px tablet/small laptop.
+- 768px tablet.
+- 430px mobile.
+- 390px mobile.
+- 360px mobile.
+
+Also test all seven themes and light/dark modes where supported.
+
+---
+
+## 13. Final Implementation Requirements
+
+Implement the changes directly in the existing application.
+
+Do not:
+
+- Build a separate authentication system.
+- Create duplicate account pages or profile-picture services.
+- Use fake profile information.
+- Use placeholder menu actions.
+- Simulate successful logout without backend session invalidation.
+- Break the existing dashboard avatar dropdown.
+- Break public navigation, mobile navigation or theme switching.
+- Introduce hardcoded user roles or permissions.
+- Hide functionality on mobile without an equivalent accessible alternative.
+- Modify unrelated modules unnecessarily.
+
+Before completing the task:
+
+1. Inspect the existing implementation.
+2. Identify the authoritative authentication, user-profile, upload and logout services.
+3. Implement the changes using the existing architecture.
+4. Test every interaction and responsive layout.
+5. Fix all issues introduced by the changes.
+6. Verify that existing dashboard account functionality remains intact.
+
+### Required completion report
+
+Provide a concise implementation report containing:
+
+- Files and components changed.
+- Authentication and profile services reused.
+- Routes connected to each dropdown action.
+- Profile-picture upload and synchronization results.
+- Sign-out and session-revocation test results.
+- Desktop, tablet and mobile test results.
+- Theme and light/dark compatibility results.
+- Automated test results.
+- Any remaining issues or external dependencies.
+
+Classify each acceptance criterion as **PASS, PARTIAL, FAIL or BLOCKED**.
+
+**Completion standard:** The feature must be genuinely functional, secure, accessible, responsive and integrated with the existing Church App. Do not declare it production-ready merely because the interface looks correct. No unresolved critical or high-severity issues should remain before recommending release.
+
+
+NB: The key requirement is that the public header and dashboard share the same authenticated user and profile-picture state, so updates and sign-out behave consistently everywhere.
