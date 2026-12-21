@@ -1,0 +1,765 @@
+# MASTER IMPLEMENTATION PROMPT: Global Public Website Page & Module Enable/Disable Management System
+
+## 1. OBJECTIVE
+
+Enhance the existing Grace Gospel Church App Module Management system by introducing comprehensive, centralized control over:
+
+1. Individual public website pages.
+2. Public-facing website modules and features.
+3. Groups of related public pages.
+4. All public website pages through one global action.
+5. All eligible public-facing modules through one global action.
+
+The objective is to give authorized administrators and super administrators complete, simple and reliable control over which pages and public-facing features are accessible to website visitors.
+
+The administrator must be able to enable or disable a specific public page using a simple toggle switch, without editing source code or manually changing routes.
+
+Additionally, provide convenient global controls to:
+
+- Enable all eligible public pages at once.
+- Disable all eligible public pages at once.
+- Enable all eligible public-facing modules at once.
+- Disable all eligible public-facing modules at once.
+
+These actions must be implemented professionally with proper confirmations, RBAC, dependency handling, backend enforcement, audit logging and immediate propagation.
+
+**Important:** Disabling a public page or module must not accidentally delete its data, break unrelated application functionality, disable backend services unnecessarily or compromise the administration dashboard.
+
+Inspect and extend the existing Module Management architecture instead of building a disconnected or duplicate system.
+
+---
+
+## 2. CENTRALIZED DASHBOARD MANAGEMENT INTERFACE
+
+Locate the existing:
+
+**Dashboard → Settings → Module Management**
+
+Enhance this existing section with a clear separation between:
+
+- Application Module Management.
+- Public Website Page Management.
+- Public Website Feature Visibility.
+- Global Activation Controls.
+- Dependency and Configuration Status.
+
+Use a professional tabbed or grouped interface that is easy for administrators to understand.
+
+Suggested sections:
+
+### A. Application Modules
+
+Manage the availability of existing application modules.
+
+### B. Public Website Pages
+
+Manage individual public website pages.
+
+### C. Public Website Features
+
+Manage individual public-facing features and sections.
+
+### D. Global Controls
+
+Enable or disable all eligible public pages and features using controlled bulk actions.
+
+### E. Dependency Overview
+
+Display dependencies and relationships between pages, modules and backend services.
+
+Do not overcrowd the interface. Use collapsible groups, search, filters and clear status indicators.
+
+---
+
+## 3. INDIVIDUAL PUBLIC PAGE ENABLE/DISABLE CONTROLS
+
+Automatically identify and register all existing public website pages from the actual application routes and page architecture.
+
+Do not limit the implementation to a manually selected list.
+
+Include relevant existing public pages, such as:
+
+- Home.
+- About Us.
+- Our Leadership / Pastors.
+- Church History.
+- Weekly Church Programme.
+- Ministries and Departments.
+- Events and Programmes.
+- Sermons.
+- Devotions.
+- Media and Gallery.
+- Community Hub.
+- Contact Us.
+- Help & Support.
+- Church Store.
+- Product Details.
+- Checkout, where appropriate.
+- Membership information and registration.
+- Other existing public-facing pages.
+
+The actual page list must be generated from the application's real route configuration and feature registry.
+
+Do not create fake page entries for routes that do not exist.
+
+### Individual page controls
+
+Each page must have:
+
+- Page name.
+- Route/path.
+- Short description.
+- Current status.
+- Enable/Disable toggle.
+- Last updated timestamp.
+- Administrator who last changed the setting, where available.
+- Relevant dependency information.
+
+Example:
+
+| Public Page | Status | Action |
+|---|---|---|
+| Home | Enabled | Toggle |
+| About Us | Enabled | Toggle |
+| Weekly Programme | Enabled | Toggle |
+| Sermons | Enabled | Toggle |
+| Events | Enabled | Toggle |
+| Contact Us | Enabled | Toggle |
+| Church Store | Enabled | Toggle |
+
+The table is illustrative. Use the actual discovered public pages.
+
+### Toggle behaviour
+
+When an authorized administrator disables a page:
+
+- The page must immediately become unavailable to public visitors.
+- Its navigation link must disappear from the public website.
+- Footer links and other internal navigation references must not expose it.
+- Direct URL access must be handled by the backend or authoritative routing layer.
+- The visitor must receive a professional unavailable-page experience or be redirected to a suitable active public page.
+- The page's existing data must remain intact.
+- Administrative access to the page's management functionality must remain available according to RBAC.
+
+When an administrator re-enables the page:
+
+- Restore its public availability.
+- Restore its relevant navigation links.
+- Restore appropriate internal links and entry points.
+- Make its existing content available without requiring data recreation.
+
+Do not delete or reset page content when disabling a page.
+
+---
+
+## 4. GLOBAL PUBLIC PAGE CONTROLS: ENABLE ALL / DISABLE ALL
+
+Implement a clearly visible global control section within Public Website Page Management.
+
+Provide two prominent actions:
+
+**Enable All Public Pages**
+
+**Disable All Public Pages**
+
+These actions must operate on all eligible public pages registered in the system.
+
+### Enable All Public Pages
+
+When selected:
+
+- Display a confirmation dialog.
+- Explain that all eligible public pages will become publicly accessible.
+- Show the number of affected pages.
+- Allow the administrator to cancel or confirm.
+- Apply the changes through a secure backend bulk operation.
+- Refresh public navigation and page availability.
+- Preserve existing page configurations and content.
+
+### Disable All Public Pages
+
+When selected:
+
+- Display a stronger confirmation dialog.
+- Explain that public access to eligible pages will be disabled.
+- Clearly state which pages will be affected.
+- Allow the administrator to cancel or confirm.
+- Execute the operation securely.
+- Preserve the underlying page content and database records.
+- Keep essential administrative and recovery functionality accessible.
+
+### Critical exclusions
+
+Do not allow the global Disable All operation to accidentally disable essential system recovery or administrative capabilities.
+
+Protect:
+
+- Administrative login and dashboard access.
+- Authentication and session-management infrastructure.
+- System settings required to restore public access.
+- Necessary health and recovery endpoints.
+- Other critical backend services.
+
+Do not interpret Disable All Public Pages as disabling the entire backend application.
+
+### Bulk operation reliability
+
+- Use a transactional backend operation where supported.
+- Validate all affected records before applying changes.
+- Prevent partially applied bulk operations where possible.
+- Return a clear operation summary.
+- Record an audit event.
+- Handle concurrent administrator changes safely.
+
+After completion, display an accurate result indicating how many pages were successfully enabled or disabled and whether any were excluded or failed.
+
+---
+
+## 5. PUBLIC-FACING MODULE ENABLE/DISABLE MANAGEMENT
+
+Extend the same management interface to cover public-facing application modules.
+
+Examples may include:
+
+- Sermons.
+- Devotions.
+- Events.
+- Ministries.
+- Gallery.
+- Community Hub.
+- Church Store.
+- Membership Registration.
+- Weekly Programme.
+- Public Testimonials.
+- Advertisements.
+- Announcements.
+- Public Media.
+- Other existing modules.
+
+The final list must reflect the actual modules discovered in the codebase and database.
+
+For every module, provide:
+
+- Module name.
+- Description.
+- Current availability.
+- Enable/Disable toggle.
+- Dependencies.
+- Last updated details.
+- Optional public visibility configuration.
+
+### Module disabling behaviour
+
+When a module is disabled:
+
+- Its public-facing functionality must become unavailable.
+- Associated navigation links must be hidden.
+- Related homepage sections must not display misleading empty content.
+- Relevant public routes must respect the disabled state.
+- Public APIs must enforce the module's availability.
+- Existing content, records, files and transactions must remain preserved.
+- Administrative management and historical records should remain accessible to authorized personnel where appropriate.
+
+When enabled again:
+
+- Restore public availability.
+- Restore the relevant navigation and page sections.
+- Reconnect to the existing backend and database services.
+- Restore normal operation without requiring manual reconstruction.
+
+Do not confuse disabling public access with deleting or shutting down the underlying module.
+
+---
+
+## 6. DISTINGUISH MODULE AVAILABILITY FROM PAGE VISIBILITY
+
+This distinction is essential.
+
+Implement separate controls for:
+
+### A. Module availability
+
+Determines whether a complete application module or feature is operational.
+
+Example:
+
+Disabling the Church Store module must disable its public shopping functionality and applicable customer operations.
+
+### B. Public page visibility
+
+Determines whether a specific public website page is accessible.
+
+Example:
+
+The Church Store module may remain enabled for administration, while the public Store page is temporarily disabled.
+
+### C. Public feature visibility
+
+Determines whether an individual public-facing section or feature appears.
+
+Example:
+
+An administrator may disable the homepage Events section without disabling the entire Events module or Events page.
+
+These three controls must not overwrite or silently change one another.
+
+### Effective availability rule
+
+The application must calculate whether a public feature can be accessed by checking all relevant conditions.
+
+For example:
+
+- The module must be enabled.
+- The page must be enabled.
+- The feature must be enabled where applicable.
+- Any required dependency must be available.
+- Global maintenance or Coming Soon restrictions must be respected.
+
+A page must not become publicly accessible simply because its individual toggle is enabled when its parent module is disabled.
+
+Similarly, enabling a page must not automatically reactivate a module that an administrator intentionally disabled.
+
+---
+
+## 7. ADMINISTRATOR AND SUPER ADMINISTRATOR ACCESS CONTROL
+
+Integrate all new controls into the existing backend-enforced RBAC system.
+
+### Suggested permissions
+
+- `module_management.view`
+- `module_management.update`
+- `module_management.bulk_enable`
+- `module_management.bulk_disable`
+- `public_pages.view`
+- `public_pages.update`
+- `public_pages.bulk_enable`
+- `public_pages.bulk_disable`
+- `public_features.update`
+- `module_dependencies.view`
+
+Adapt the names to the application's existing permission conventions.
+
+### Role behaviour
+
+**Super Administrator**
+
+- Can access the complete management interface.
+- Can manage all eligible modules and public pages.
+- Can execute global enable/disable actions.
+- Can inspect dependency information.
+- Can review activity and configuration history.
+
+**Authorized Administrator**
+
+- Can access only the settings and operations explicitly assigned through RBAC.
+- Can enable or disable permitted modules and pages.
+- Can execute bulk actions only when specifically authorized.
+
+**Other Authenticated Users**
+
+- Cannot change module or page availability without the relevant permission.
+- Must not gain access simply because they are authenticated.
+
+All permission checks must be enforced by the backend.
+
+Hiding buttons in the frontend is not sufficient.
+
+---
+
+## 8. DEPENDENCY MANAGEMENT AND SAFE MODULE ACTIVATION
+
+Build a proper dependency registry.
+
+Some public pages depend on modules, services or other features.
+
+Examples:
+
+- Product Details depends on the Church Store module.
+- Checkout depends on the Store and configured checkout/payment services.
+- Public event registrations depend on Events and Registration services.
+- Public membership registration depends on Membership and Authentication services.
+- Community Hub depends on its required Community services.
+- Weekly Programme depends on the Programme module and its content services.
+
+Inspect actual dependencies rather than assuming these examples represent the complete architecture.
+
+### Dependency behaviour
+
+When an administrator tries to disable a module that other features depend on:
+
+- Display a clear warning.
+- Identify the affected pages and features.
+- Explain the consequences.
+- Provide a confirmation process.
+- Prevent unsafe operations where critical dependencies require protection.
+- Where safe, offer an informed option to disable dependent public features together.
+
+When enabling a module:
+
+- Verify required dependencies.
+- Identify missing configuration.
+- Do not activate a module that cannot operate correctly because of missing mandatory services.
+- Display clear instructions for resolving configuration problems.
+
+Do not silently cascade changes to unrelated modules.
+
+Provide a dependency summary before applying operations that affect multiple features.
+
+---
+
+## 9. PUBLIC WEBSITE NAVIGATION AND ROUTE INTEGRATION
+
+Ensure that the new management system is connected to the entire public website.
+
+When a page is disabled:
+
+- Remove its navigation link from the main header.
+- Remove its footer navigation link where applicable.
+- Remove or hide related quick-access links.
+- Remove relevant homepage navigation shortcuts.
+- Prevent internal components from generating links to unavailable pages.
+- Ensure breadcrumbs and cross-page links do not expose unavailable destinations.
+
+When a page is enabled:
+
+- Restore the relevant navigation links.
+- Ensure the page is reachable through its correct route.
+- Restore appropriate homepage and footer links where configured.
+
+### Direct URL protection
+
+Do not rely only on hiding navigation links.
+
+Visitors who manually enter a disabled page URL must not be able to access the disabled public page.
+
+Implement centralized route-level availability enforcement using the application's actual routing architecture and backend API protections where applicable.
+
+Avoid duplicating availability checks independently across every page component.
+
+---
+
+## 10. GLOBAL FEATURE AND SECTION MANAGEMENT
+
+Where appropriate, extend the feature-management system to cover individual public website sections.
+
+Examples:
+
+- Homepage hero section.
+- Upcoming events section.
+- Latest sermons section.
+- Latest devotions section.
+- Featured products.
+- Church announcements.
+- Advertisement banners.
+- Testimonials.
+- Social media links.
+- Gallery preview.
+- Contact information sections.
+- Other existing homepage or shared website sections.
+
+Allow authorized administrators to enable or disable these features individually.
+
+Do not require disabling an entire page when the administrator only wants to hide one section.
+
+Preserve section content and configuration when disabled.
+
+Where the existing Appearance Management system already controls visual sections, integrate the visibility control with it rather than creating conflicting settings.
+
+---
+
+## 11. GLOBAL ACTIVATION CONTROLS FOR MODULES
+
+Provide separate bulk actions for eligible public-facing modules:
+
+- **Enable All Eligible Public Modules**
+- **Disable All Eligible Public Modules**
+
+These must be separate from the public-page bulk actions.
+
+The administrator must understand exactly what each action affects.
+
+Before executing:
+
+- Display the number of affected modules.
+- Identify protected modules or excluded modules.
+- Explain dependency implications.
+- Require confirmation.
+
+Never include critical backend infrastructure or essential administrative recovery services in a public module bulk-disable operation.
+
+Where module activation requires external configuration, do not mark the module operational until its required configuration has been validated.
+
+Provide an accurate result summary.
+
+---
+
+## 12. GLOBAL STATE, DATABASE AND CONFIGURATION MANAGEMENT
+
+Use one authoritative backend configuration system for:
+
+- Module availability.
+- Public page availability.
+- Public feature visibility.
+- Dependency relationships.
+- Bulk-operation history.
+- Configuration timestamps.
+- Administrator attribution.
+
+Requirements:
+
+- Persist settings in the actual database.
+- Use safe migrations.
+- Preserve existing module configurations.
+- Support reliable configuration retrieval.
+- Avoid duplicate settings for the same feature.
+- Enforce uniqueness and valid relationships.
+- Handle concurrent updates safely.
+- Support configuration caching and invalidation.
+
+Do not use localStorage as the authoritative storage for global module or page availability.
+
+Client-side caching may be used for performance, but the backend must remain the source of truth.
+
+---
+
+## 13. IMMEDIATE PUBLIC WEBSITE UPDATES
+
+After an authorized administrator changes a setting, public availability and navigation should update promptly.
+
+Use the existing application state-management and cache-invalidation architecture.
+
+Where appropriate, use:
+
+- Shared configuration state.
+- API cache invalidation.
+- Server-sent events.
+- WebSockets.
+- Controlled polling.
+
+Avoid unnecessary full-page reloads.
+
+Ensure that users with already-open browser sessions cannot continue accessing a newly disabled page through stale client-side state.
+
+Recheck authoritative availability on protected routes and relevant backend requests.
+
+When a page is re-enabled, ensure previously unavailable content becomes accessible again without requiring manual cache clearing.
+
+---
+
+## 14. MAINTENANCE MODE AND COMING SOON COMPATIBILITY
+
+Integrate the new system with the existing Maintenance Mode and Coming Soon functionality.
+
+Maintain clear distinctions:
+
+- Maintenance Mode: global public access restriction.
+- Coming Soon Mode: controlled public launch presentation.
+- Module Management: operational module availability.
+- Public Page Management: individual public route availability.
+- Public Feature Management: individual section visibility.
+
+These settings must not overwrite one another.
+
+Define and implement a clear precedence model.
+
+For example, a page should not become publicly available simply because its page toggle is enabled when Maintenance Mode is active.
+
+Ensure that authorized administrators retain access to the dashboard and recovery controls.
+
+Do not let bulk page activation silently disable Maintenance Mode or Coming Soon Mode.
+
+---
+
+## 15. ACTIVITY LOGGING AND ADMINISTRATOR CONFIRMATIONS
+
+Record important changes in the existing System Activity Centre or audit-log system.
+
+Capture:
+
+- Administrator identity.
+- Action performed.
+- Module or page affected.
+- Previous status.
+- New status.
+- Timestamp.
+- Bulk operation identifier where applicable.
+- Result.
+- Relevant failure information.
+
+Provide confirmation dialogs for:
+
+- Disabling a page.
+- Disabling a module.
+- Bulk enabling.
+- Bulk disabling.
+- Actions with dependency effects.
+
+For potentially disruptive operations, use clear warning messages.
+
+Avoid unnecessary confirmation prompts for harmless navigation or viewing operations.
+
+Do not log passwords, credentials or other sensitive information.
+
+---
+
+## 16. RESPONSIVE AND PROFESSIONAL ADMIN DASHBOARD DESIGN
+
+The new management interface must work across:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Use the existing dashboard design system.
+
+Requirements:
+
+- Clear status indicators.
+- Simple toggle switches.
+- Searchable page and module lists.
+- Filter by enabled/disabled status.
+- Group related pages and modules.
+- Clear bulk-action buttons.
+- Responsive tables or cards.
+- Readable descriptions.
+- Proper loading states.
+- Empty states.
+- Error handling.
+- Confirmation dialogs.
+- Breadcrumb navigation where appropriate.
+
+Avoid making the administrator scroll through an unnecessarily long list.
+
+Use collapsible categories and searchable controls.
+
+Ensure that toggle switches are accessible and that their actual status is clearly communicated through text, not colour alone.
+
+---
+
+## 17. TESTING AND ACCEPTANCE CRITERIA
+
+Test the implementation against actual public routes, backend services and dashboard permissions.
+
+### Individual page management
+
+- An authorized administrator can disable an individual page.
+- The page disappears from relevant navigation.
+- Direct URL access is blocked or handled correctly.
+- Existing page content remains intact.
+- Re-enabling restores normal public access.
+
+### Bulk public-page management
+
+- Enable All activates all eligible pages.
+- Disable All disables all eligible pages.
+- Protected routes remain available.
+- Dependency warnings are accurate.
+- Operations do not partially corrupt configuration.
+- Results are correctly reported.
+
+### Module management
+
+- Individual module toggles work.
+- Disabled modules stop their public functionality.
+- Existing data remains preserved.
+- Dependent features are handled safely.
+- Re-enabling restores normal operation.
+
+### RBAC
+
+- Super administrators can perform authorized operations.
+- Administrators can only perform assigned operations.
+- Unauthorized users cannot bypass permissions through direct API requests.
+- Bulk actions require their own appropriate permission.
+
+### Navigation and routing
+
+- Header navigation reflects current availability.
+- Footer navigation reflects current availability.
+- Homepage shortcuts reflect current availability.
+- Disabled direct routes cannot be accessed.
+- Re-enabled routes work correctly.
+
+### Global configuration
+
+- Settings persist after restart.
+- Updates propagate to active public sessions.
+- Cache invalidation works correctly.
+- Concurrent changes are handled safely.
+- Maintenance and Coming Soon behaviour remain correct.
+
+### Responsive testing
+
+Test the dashboard management interface on representative desktop, tablet and mobile screen sizes.
+
+Run the existing automated test suite and add relevant integration and authorization tests.
+
+---
+
+## 18. FINAL IMPLEMENTATION RULES
+
+Do not:
+
+- Build a second disconnected Module Management system.
+- Hardcode page availability inside individual frontend components.
+- Depend on frontend hiding as the only access restriction.
+- Delete page content when disabling a page.
+- Disable backend services unnecessarily.
+- Break the admin dashboard or recovery routes.
+- Treat page visibility and module availability as the same setting.
+- Allow bulk actions to bypass RBAC.
+- Automatically activate modules with missing mandatory dependencies.
+- Allow stale browser state to bypass newly applied restrictions.
+- Claim the feature works without testing actual routes and backend APIs.
+
+Implement the complete feature in the existing application.
+
+Preserve all current module data, page content, settings and existing functionality.
+
+---
+
+## 19. REQUIRED COMPLETION REPORT
+
+After implementation, provide:
+
+1. Existing Module Management architecture inspected.
+2. Public pages discovered and registered.
+3. Modules discovered and registered.
+4. Individual page toggle results.
+5. Individual module toggle results.
+6. Enable All and Disable All public-page results.
+7. Enable All and Disable All module results.
+8. Dependency registry and handling.
+9. Header, footer and homepage navigation integration.
+10. Direct-route availability enforcement.
+11. RBAC permissions implemented.
+12. Maintenance and Coming Soon compatibility.
+13. Database and API changes.
+14. Activity logging results.
+15. Desktop, tablet and mobile testing.
+16. Automated test results.
+17. Remaining issues or dependencies.
+
+Classify each requirement as:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+Provide a final release recommendation:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+### FINAL DIRECTIVE
+
+Deliver a centralized, fully functional Public Website Page & Module Management Control Centre.
+
+The authorized administrator must be able to enable or disable any eligible public page individually using a simple toggle, manage public-facing modules independently, and use separate global controls to enable or disable all eligible pages or modules at once.
+
+Every change must be persisted, backend-enforced, RBAC-protected, dependency-aware, auditable and reflected consistently across the entire public website.
+
+**The objective is to give authorized church administrators simple, reliable control over public website availability without requiring code changes, damaging existing data or disrupting the backend application. Do not recommend production release until the actual controls, routes, dependencies, permissions and bulk operations have been tested successfully.**

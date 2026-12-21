@@ -1,0 +1,518 @@
+# MASTER IMPLEMENTATION PROMPT: Centralized Social Media Icon Management, Custom Icon Uploads & Website-Wide Integration
+
+## 1. OBJECTIVE
+
+Professionally enhance the social media icons and links throughout the entire Grace Gospel Church App.
+
+Currently, the public website may display social media links as text, such as:
+
+- Facebook Page
+- YouTube Channel
+- Instagram
+
+I do not want these displayed as ordinary text links where social media icons are more appropriate.
+
+I want professional, recognizable, clickable social media icons displayed in the footer and every other relevant location throughout the public website, including the Contact Us page.
+
+All social media platforms, URLs, visibility, icon appearance and uploaded custom icon images must be manageable directly from the admin dashboard.
+
+The solution must be centralized, responsive, secure, easy to maintain and fully integrated with the existing application.
+
+Do not create separate hardcoded social media configurations for different pages.
+
+---
+
+## 2. PUBLIC WEBSITE: PROFESSIONAL SOCIAL MEDIA ICON DISPLAY
+
+Replace ordinary social media text links with recognizable social media icons.
+
+At minimum, support:
+
+- Facebook.
+- YouTube.
+- Instagram.
+
+Also provide the flexibility to add other platforms when needed, including:
+
+- TikTok.
+- X.
+- LinkedIn.
+- WhatsApp.
+- Telegram.
+- Pinterest.
+- Other custom social media or communication platforms.
+
+### Footer requirements
+
+In the public website footer:
+
+- Display social media icons instead of ordinary platform-name text links.
+- Use recognizable platform-specific icons from the existing Lucide/icon library or another approved icon source.
+- Display the icons in a clean, professional horizontal layout where space permits.
+- Maintain consistent icon dimensions, spacing and alignment.
+- Make every enabled icon clickable.
+- Link each icon to its actual configured destination.
+- Open external social media destinations in a new tab where appropriate.
+- Use secure external-link attributes such as `rel="noopener noreferrer"` when opening new tabs.
+- Provide accessible labels and descriptive tooltips.
+- Add appropriate hover, focus and active interaction states.
+- Ensure icons remain visually clear across all seven website themes and light/dark modes.
+
+Do not display empty, broken or unconfigured social media icons.
+
+Do not show placeholder social media links.
+
+### Visual requirements
+
+The icons should be professionally presented with:
+
+- Appropriate platform brand styling where compatible with the active theme.
+- Consistent sizing.
+- Balanced spacing.
+- Subtle hover effects.
+- Accessible colour contrast.
+- Proper alignment with surrounding footer content.
+
+Avoid unnecessarily large icons, excessive animations or decorative effects that reduce usability.
+
+---
+
+## 3. CENTRALIZED SOCIAL MEDIA MANAGEMENT IN THE ADMIN DASHBOARD
+
+Create or enhance a dedicated section within the existing dashboard.
+
+Suggested navigation:
+
+**Dashboard → Site Settings → Social Media Management**
+
+If an existing Social Media Settings or Website Settings section already exists, enhance and reuse it rather than creating a duplicate.
+
+Administrators must be able to manage all social media platforms from one centralized location.
+
+### Required administrator functionality
+
+For each social media platform, provide:
+
+1. Platform name.
+2. Platform identifier/type.
+3. Destination URL.
+4. Enable/Disable toggle.
+5. Visibility settings.
+6. Display order.
+7. Icon selection.
+8. Custom icon image option.
+9. Save/update action.
+10. Preview functionality.
+11. Delete/remove action where appropriate.
+
+Administrators must be able to:
+
+- Add a new social media platform.
+- Edit an existing platform.
+- Change its destination URL.
+- Enable or disable its display.
+- Reorder icons.
+- Replace its icon.
+- Upload a custom icon.
+- Select an icon from the application media library.
+- Preview changes before publishing.
+- Remove an obsolete social media entry.
+
+All changes must persist in the actual database and propagate to the public website.
+
+Do not use hardcoded frontend arrays as the authoritative source of social media settings.
+
+---
+
+## 4. ICON MANAGEMENT: THREE SUPPORTED OPTIONS
+
+Each social media entry must support the following icon-management options.
+
+### Option A: Built-in platform icon
+
+Provide recognizable built-in icons for supported social media platforms.
+
+Where an appropriate official or approved platform icon is available through the existing icon system, use it.
+
+### Option B: Upload custom icon from computer
+
+Allow an authorized administrator to upload an icon image directly from their computer.
+
+Supported formats should include appropriate image formats such as:
+
+- PNG.
+- SVG, only with secure sanitization and validation.
+- WebP.
+- JPEG where appropriate.
+
+Requirements:
+
+- Validate file type and content on the backend.
+- Apply configurable file-size limits.
+- Validate image dimensions.
+- Optimize uploaded images where appropriate.
+- Generate safe filenames.
+- Prevent executable or malicious uploads.
+- Preview the uploaded image before saving.
+- Allow replacing and removing uploaded icons.
+- Store the image using the application's established secure media-storage system.
+
+Do not accept an SVG merely because its filename ends in `.svg`. Validate and sanitize SVG content to prevent embedded scripts and unsafe external references.
+
+### Option C: Select from the existing application Media Library
+
+Allow administrators to browse and select an existing image from the Church App's media library.
+
+Requirements:
+
+- Reuse the existing media library.
+- Provide image previews and selection.
+- Allow searching or filtering media where supported.
+- Save the selected media reference rather than duplicating the original image unnecessarily.
+- Display the selected image in the social media preview.
+- Respect media access permissions and deletion rules.
+
+If an administrator selects an image that is later deleted or becomes unavailable, handle the missing image gracefully and provide a clear indication in dashboard settings.
+
+### Icon configuration behaviour
+
+For each social media platform, the administrator must be able to choose between:
+
+- Built-in icon.
+- Upload from computer.
+- Select from media library.
+
+Only one active icon source should be used for each entry at a time.
+
+Switching icon sources must not accidentally delete previously uploaded media unless the administrator explicitly removes it.
+
+---
+
+## 5. CONTACT US PAGE AND COMPLETE WEBSITE-WIDE AUDIT
+
+Do not limit this implementation to the footer.
+
+Inspect the entire existing application for social media links, icons and related references.
+
+Check at minimum:
+
+- Public website footer.
+- Contact Us page.
+- Public website header, if social media links are present.
+- About Us page.
+- Any contact information section.
+- Member-facing public pages.
+- Other shared website components.
+- Dashboard previews or settings interfaces where social media links are displayed.
+
+### Contact Us page
+
+If the Contact Us page currently displays social media links as ordinary text, replace them with the same professionally managed social media icons.
+
+Ensure:
+
+- The icons link to the correct configured destinations.
+- The icons reflect the same centralized settings used by the footer.
+- Disabled platforms do not appear.
+- Custom uploaded icons render correctly.
+- The layout is responsive.
+- Existing contact information and inquiry forms remain intact.
+
+If social media icons appear in multiple locations, they must all use the same authoritative configuration.
+
+Do not allow one page to show outdated links while another displays updated links.
+
+### Global integration
+
+Create or reuse a shared social media component that can be used consistently throughout the website.
+
+For example, use an existing shared component architecture or introduce a reusable `SocialMediaLinks` component if one does not already exist.
+
+The component must receive its configuration from the centralized application settings/service.
+
+Avoid duplicating icon rendering and link configuration logic across pages.
+
+---
+
+## 6. LIVE PREVIEW AND PUBLISHING
+
+Provide a professional preview experience inside the admin dashboard.
+
+Administrators should be able to preview:
+
+- Built-in platform icons.
+- Uploaded custom icons.
+- Media-library images.
+- Actual destination links.
+- Enabled and disabled states.
+- Icon ordering.
+- Different supported display layouts where applicable.
+
+Changes should not unintentionally break the live public website.
+
+Where the existing application supports draft and published settings, preserve that workflow.
+
+Provide clear actions for:
+
+- Save Draft.
+- Preview.
+- Publish Changes.
+- Cancel Changes.
+
+If the application uses immediate publishing instead, retain its established behaviour while clearly communicating when a change becomes publicly visible.
+
+After publishing, updated social media icons and links should propagate to all relevant public website locations without requiring an administrator to edit individual pages.
+
+Use suitable cache invalidation or configuration refresh mechanisms to prevent stale social media information.
+
+---
+
+## 7. SOCIAL MEDIA URL VALIDATION AND LINK SECURITY
+
+Implement proper destination URL validation.
+
+Requirements:
+
+- Accept valid HTTPS social media URLs.
+- Support legitimate platform-specific URL formats.
+- Validate that the URL is appropriate for the selected platform.
+- Prevent dangerous schemes such as `javascript:` and `data:`.
+- Reject malformed URLs.
+- Prevent unsafe redirect behaviour.
+- Normalize URLs where appropriate.
+- Ensure external links use secure browser attributes.
+- Do not automatically convert invalid URLs into active links.
+
+Allow custom URLs for custom platforms while applying the same security validation.
+
+Display understandable validation messages to administrators.
+
+Do not silently save invalid links.
+
+---
+
+## 8. DATABASE, BACKEND AND API INTEGRATION
+
+Inspect the existing database and settings architecture before implementing.
+
+Use the application's established persistence patterns.
+
+Create or extend the appropriate database structures to support:
+
+- Social media platform records.
+- Platform identifiers.
+- Destination URLs.
+- Enabled/disabled status.
+- Display order.
+- Icon source type.
+- Built-in icon identifier.
+- Uploaded media reference.
+- Created/updated timestamps.
+- Administrator who made the change where appropriate.
+
+### Backend requirements
+
+- Create or reuse secure social media management endpoints.
+- Enforce backend RBAC.
+- Validate all submitted fields.
+- Enforce uniqueness rules where appropriate.
+- Support safe updates and deletions.
+- Prevent unauthorized changes.
+- Return only the configuration needed by the public website.
+- Avoid exposing internal media-storage paths or sensitive system information.
+- Maintain reliable database relationships.
+
+Public users should only receive enabled and publicly visible social media entries.
+
+Administrators with the appropriate permission should be able to manage all entries.
+
+Do not rely on frontend-only permission checks.
+
+---
+
+## 9. RBAC AND ADMINISTRATOR SECURITY
+
+Integrate the feature into the existing role-based access-control system.
+
+Suggested permissions:
+
+- `social_media.view`
+- `social_media.create`
+- `social_media.update`
+- `social_media.delete`
+- `social_media.publish`
+- `social_media.manage_icons`
+
+Only authorized administrators should be able to manage social media configuration.
+
+Ensure:
+
+- Users without the required permission cannot modify social media settings through direct API calls.
+- Unauthorized users cannot upload or replace social media icon images.
+- Media-library selection respects existing media permissions.
+- Administrative changes are recorded in the existing System Activity Centre or audit log where appropriate.
+
+Do not grant permissions simply because a user can access another dashboard module.
+
+---
+
+## 10. RESPONSIVE DESIGN AND THEME COMPATIBILITY
+
+Ensure social media icons display correctly on:
+
+### Desktop
+
+- Professional horizontal footer layout.
+- Consistent icon sizes and spacing.
+- Correct alignment with footer content.
+- No overlap or clipping.
+
+### Tablet
+
+- Adapt spacing and positioning.
+- Maintain visual balance.
+- Prevent wrapping that makes the icons difficult to identify.
+
+### Mobile
+
+- Use touch-friendly clickable targets.
+- Prevent icons from being too small.
+- Allow natural wrapping when necessary.
+- Maintain readable spacing.
+- Avoid horizontal overflow.
+- Ensure icons remain accessible and usable.
+
+Test all seven existing public website themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Ensure compatibility with light and dark modes.
+
+Use centralized theme tokens where appropriate and preserve each theme's visual identity.
+
+---
+
+## 11. PERFORMANCE AND RELIABILITY
+
+Implement efficiently.
+
+- Avoid unnecessary repeated configuration API requests.
+- Reuse shared configuration state or suitable caching.
+- Optimize uploaded icon images.
+- Avoid loading oversized images for small icons.
+- Use appropriate lazy loading where beneficial.
+- Prevent broken image layouts.
+- Handle missing media gracefully.
+- Avoid unnecessary frontend re-renders.
+- Ensure social media settings remain available during normal application usage.
+- Handle API and network failures with appropriate fallback behaviour.
+
+A social media configuration failure must not prevent the rest of the footer or Contact Us page from rendering.
+
+---
+
+## 12. TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete feature in the actual application.
+
+### Public website
+
+- Footer displays icons rather than ordinary platform-name text links.
+- Each icon opens its correct configured destination.
+- Disabled platforms do not appear.
+- Contact Us page uses the same configuration.
+- All other existing social media locations are updated.
+- No duplicate or outdated links remain.
+- External links open securely.
+- Custom icons render correctly.
+
+### Dashboard
+
+- Administrator can add a platform.
+- Administrator can update its URL.
+- Administrator can enable and disable it.
+- Administrator can reorder entries.
+- Administrator can select built-in icons.
+- Administrator can upload images from a computer.
+- Administrator can select images from the media library.
+- Administrator can preview changes.
+- Administrator can publish changes.
+- Changes appear consistently across all relevant public pages.
+
+### Security
+
+- Invalid URLs are rejected.
+- Malicious uploads are rejected.
+- Unauthorized users cannot modify settings.
+- Unauthorized media access is prevented.
+- Backend RBAC is enforced.
+- Audit records are created where appropriate.
+
+### Responsive and theme testing
+
+Test desktop, tablet and mobile layouts.
+
+Test all seven themes and light/dark modes where supported.
+
+Run the existing automated tests and add relevant tests for the new functionality.
+
+---
+
+## 13. FINAL IMPLEMENTATION RULES
+
+Do not:
+
+- Leave Facebook, YouTube or Instagram as ordinary text links when icon presentation is intended.
+- Hardcode social media URLs in individual page components.
+- Create duplicate social media settings systems.
+- Use fake or broken platform icons.
+- Use placeholder destination URLs.
+- Build a separate media library.
+- Store uploaded image files in insecure public locations.
+- Allow untrusted SVG content to execute.
+- Bypass backend RBAC.
+- Break existing footer, Contact Us page or website layouts.
+- Claim completion based only on a successful visual preview.
+
+Implement the complete feature directly in the existing application.
+
+Preserve existing social media destinations during migration wherever they are valid. Do not silently discard configured links.
+
+---
+
+## 14. REQUIRED COMPLETION REPORT
+
+After implementation, provide a report containing:
+
+1. Dashboard social media management location.
+2. Supported social media platforms.
+3. Built-in icon functionality.
+4. Computer upload functionality.
+5. Media-library integration.
+6. Database and API changes.
+7. RBAC permissions implemented.
+8. Footer integration results.
+9. Contact Us page integration results.
+10. Other website locations updated.
+11. Theme and responsive test results.
+12. Security and URL validation results.
+13. Automated test results.
+14. Any remaining issues.
+
+Classify each acceptance criterion as **PASS, PARTIAL, FAIL or BLOCKED**.
+
+### FINAL DIRECTIVE
+
+The final implementation must provide one centralized, administrator-managed social media configuration system for the entire Grace Gospel Church App.
+
+Administrators must be able to add, edit, disable, reorder and update social media platforms, select built-in icons, upload custom icons directly from their computers or select images from the existing media library.
+
+The public footer, Contact Us page and every other relevant website location must display the same current, clickable and professionally styled social media icons.
+
+Deliver a genuinely functional, secure, responsive and maintainable implementation. Do not declare the feature production-ready until the actual dashboard workflows, backend persistence, permissions, uploads, links and public website integrations have been tested successfully.
