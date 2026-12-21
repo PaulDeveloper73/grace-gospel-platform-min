@@ -1,0 +1,648 @@
+# MASTER IMPLEMENTATION PROMPT: PERSONAL NOTES & SECURE IN-APP NOTES SHARING SYSTEM — CHURCHOS
+
+Act as a senior full-stack software architect, security engineer, database engineer and UI/UX specialist. Inspect the existing ChurchOS codebase and implement a complete, professional, production-ready **Personal Notes & Secure Sharing Module** that allows every authorized system user to create and manage personal notes privately and selectively share them with other registered users within the application.
+
+This must be a fully functional, database-backed feature integrated into the existing ChurchOS architecture, authentication, RBAC, notification centre, user management, dashboard navigation and audit system.
+
+Do not merely create a frontend interface or demonstration. Implement the complete feature, including backend APIs, database persistence, authorization, notifications, sharing workflows, validation, tests and responsive user experience.
+
+## 1. Core functionality
+
+Every authenticated user should have access to a personal Notes feature.
+
+Each user must be able to:
+
+- Create personal notes for private record-keeping.
+- Write, edit, save, archive, restore and permanently delete their own notes.
+- Organize notes using categories, folders, tags and labels.
+- Search, filter and sort notes.
+- Keep notes private by default.
+- Share selected notes with specific registered users when necessary.
+- Update an already shared note and notify its recipients that the owner has made changes.
+- Stop sharing a note with a recipient at any time.
+- View who has access to each shared note.
+- See when a shared note was last updated.
+- Track sharing and update history.
+
+The feature should work independently for each authenticated user. Users must never automatically access another user's private notes.
+
+## 2. Notes dashboard and navigation
+
+Add a professionally designed **My Notes** section to the authenticated user interface.
+
+Integrate it into the appropriate dashboard navigation structure without unnecessarily increasing sidebar length. Use existing grouped/collapsible navigation conventions.
+
+The Notes interface should include:
+
+**Overview cards:**
+- Total Notes
+- Private Notes
+- Shared Notes
+- Notes Shared With Me
+- Archived Notes
+
+**Main navigation or tabs:**
+- All Notes
+- My Private Notes
+- Shared by Me
+- Shared With Me
+- Archived
+- Recently Updated
+
+Display the appropriate information based on the authenticated user's ownership and sharing permissions.
+
+Include:
+- Search input.
+- Category and tag filters.
+- Sort by date created, last updated and title.
+- Grid/list display where appropriate.
+- Clear empty states.
+- Loading skeletons.
+- Pagination or efficient incremental loading for large collections.
+
+## 3. Create and edit notes
+
+Provide a professional note editor with:
+
+- Note title.
+- Rich-text content editor.
+- Support for headings, paragraphs, bold, italic, underline, bullet lists, numbered lists, hyperlinks and quotations.
+- Categories and tags.
+- Optional attachments if supported by the existing file-management architecture.
+- Save Draft.
+- Save Changes.
+- Archive.
+- Delete.
+
+Implement automatic saving where technically appropriate, with clear indicators such as:
+- Saving...
+- Saved
+- Unsaved Changes
+- Unable to Save — Retry
+
+Prevent accidental loss of content when a user navigates away, refreshes the page or experiences a temporary network interruption.
+
+Use debounced autosaving or another reliable approach. Ensure that concurrent save operations cannot overwrite newer content with stale data.
+
+Provide a clean, distraction-free writing experience with responsive editing controls.
+
+## 4. Privacy and ownership rules
+
+Privacy must be the default behaviour.
+
+Implement the following rules:
+
+1. A newly created note is private by default.
+2. Only its owner can read, edit, archive or delete it.
+3. Other users cannot discover private notes through search, global search, APIs, dashboard lists or direct URL access.
+4. Sharing must require an explicit action by the owner.
+5. Only the note owner can manage its recipients and sharing permissions.
+6. A recipient must not be able to modify the original note.
+7. A recipient must not be able to share the note with additional users unless the owner explicitly grants such a capability.
+8. Revoking access must immediately prevent future access through both the interface and backend.
+9. Deleted, archived or revoked notes must follow clearly defined access rules.
+10. Never expose note contents in notification previews, logs, audit records, URLs or unauthorized API responses.
+
+Do not rely on frontend visibility controls alone. Enforce ownership and authorization at the backend/API/database access layer.
+
+## 5. Secure note-sharing workflow
+
+Implement a professional **Share Note** workflow.
+
+When the owner selects Share, display a searchable user-selection interface that retrieves registered and eligible users from the existing ChurchOS user directory.
+
+Allow the owner to:
+
+- Search users by name, username, email or Member Code where applicable.
+- Select one or multiple recipients.
+- Review selected recipients before sharing.
+- Add an optional personal message.
+- Choose recipient permissions.
+
+Support at least these permissions:
+
+**A. Can View**
+- Recipient can read the shared note.
+- Recipient cannot modify the original note.
+- Recipient cannot manage sharing permissions.
+
+**B. Can Comment (optional if supported)**
+- Recipient can read and add comments.
+- Recipient cannot modify the original note.
+- Owner can manage or disable comments.
+
+Do not grant Edit Original or Reshare permissions by default.
+
+Display a clear confirmation before sharing.
+
+After successful sharing:
+- Persist the sharing relationship in the database.
+- Make the note available under the recipient's Shared With Me section.
+- Send an in-app notification to each recipient.
+- Show the owner a successful sharing confirmation.
+- Record the sharing event in the audit system.
+
+Prevent duplicate active sharing relationships for the same note and recipient.
+
+## 6. Notifications and update alerts
+
+Integrate with the existing ChurchOS notification centre.
+
+Notifications must be sent reliably and only after the corresponding database operation succeeds.
+
+### A. Initial sharing notification
+
+When a user shares a note with another user, send an in-app notification.
+
+Example:
+
+**New Note Shared With You**
+
+Paul Developer has shared a note with you.
+
+Title: [Note Title]
+
+Message: You have been granted permission to view this note.
+
+Action: Open Shared Note.
+
+The notification should:
+- Identify the note owner.
+- Display the note title.
+- Indicate the permission granted.
+- Include a secure link to the shared note.
+- Record the notification timestamp.
+- Support read/unread status.
+- Allow the recipient to open the note directly after authorization.
+
+### B. Updated shared note notification
+
+This is a critical requirement.
+
+Whenever the owner edits and successfully saves an already shared note, notify all users who currently have active access to that note.
+
+Example:
+
+**Shared Note Updated**
+
+Paul Developer updated a note previously shared with you.
+
+Title: [Note Title]
+
+Last Updated: [Date and Time]
+
+Message: The owner has made changes to this shared note. Open it to view the latest version.
+
+Action: View Updated Note.
+
+Requirements:
+
+- Notify every active recipient when the original shared note is updated.
+- Do not notify recipients whose access has been revoked.
+- Do not notify the owner about their own update.
+- Do not send repeated notifications for the same successful save operation.
+- Do not send notifications for autosave operations that did not change the actual content.
+- Use content/version comparison to identify meaningful changes.
+- If the owner edits multiple times, each successfully committed meaningful update should generate an appropriate notification.
+- Include an updated timestamp and version reference.
+- Never include the full private note content in the notification.
+- Handle notification delivery failures through retries without duplicating notifications.
+
+Where possible, process notifications asynchronously through the existing job queue or notification infrastructure.
+
+### C. Sharing revoked notification
+
+When an owner removes a recipient's access, optionally notify that recipient that access has been removed.
+
+Example:
+
+**Note Access Updated**
+
+The owner has changed the sharing permissions for a note you previously accessed.
+
+If access has been revoked, remove the note from the recipient's active Shared With Me list and prevent further access.
+
+Do not expose the note content in this notification.
+
+### D. Notification centre integration
+
+Ensure notifications:
+- Appear in the existing notification centre.
+- Update unread notification counts.
+- Support marking individual notifications as read.
+- Support marking all notifications as read.
+- Navigate to the correct note when clicked.
+- Respect the user's notification preferences where applicable.
+- Are persisted in the database.
+- Have appropriate retention and cleanup rules.
+
+## 7. Manage shared notes and recipients
+
+Under the owner's Shared by Me section, provide a sharing-management interface.
+
+For every shared note, display:
+
+- Note title.
+- Date created.
+- Last updated.
+- Number of active recipients.
+- Recipient names.
+- Recipient permissions.
+- Sharing status.
+
+Allow the owner to:
+
+- Add additional recipients.
+- Remove individual recipients.
+- Change recipient permissions.
+- View sharing history.
+- Re-share a note with a previously removed recipient.
+- Stop sharing with everyone.
+- Open and edit the original note.
+
+Require confirmation before removing access or stopping all sharing.
+
+When access is revoked:
+- Update the sharing record.
+- Immediately block subsequent requests by that recipient.
+- Remove access from active recipient interfaces.
+- Ensure previously received notifications cannot be used to bypass authorization.
+- Preserve historical audit records.
+
+## 8. Shared With Me experience
+
+Create a dedicated Shared With Me section for recipients.
+
+Display:
+- Note title.
+- Owner's name.
+- Date shared.
+- Last updated.
+- Permission level.
+- Last notification received.
+- Read/unread update indicator where applicable.
+
+Recipients should be able to:
+- Open and read notes shared with them.
+- Search and filter their shared notes.
+- View the latest saved version.
+- See the owner and permission details.
+- Mark updates as viewed where supported.
+
+Recipients must not be able to edit the original note or change its sharing configuration.
+
+If commenting is implemented, keep comments separate from the original note content and apply the configured permission rules.
+
+## 9. Version history and change tracking
+
+Implement version history for shared notes.
+
+Whenever a meaningful update is successfully committed:
+- Increment the note version.
+- Store the new content version or a suitable immutable revision record.
+- Record the editor, timestamp and change metadata.
+- Preserve previous versions according to the application's retention policy.
+
+Provide the owner with a Version History interface showing:
+- Version number.
+- Date and time.
+- Updated by.
+- Change summary where available.
+- Option to view previous versions.
+
+Do not allow a recipient to alter the owner's version history.
+
+If restoring a previous version is supported, treat restoration as a new version and notify all currently active recipients.
+
+Use optimistic concurrency control or equivalent safeguards to prevent one browser session from silently overwriting another user's newer changes.
+
+## 10. Database and backend architecture
+
+Inspect the existing database technology and conventions before implementation.
+
+Design normalized, indexed and migration-managed database structures for at least:
+
+**notes**
+- id
+- owner_user_id
+- title
+- content
+- category_id, where applicable
+- current_version
+- visibility
+- created_at
+- updated_at
+- archived_at
+- deleted_at, if soft deletion is supported
+
+**note_shares**
+- id
+- note_id
+- owner_user_id
+- recipient_user_id
+- permission
+- status
+- shared_at
+- updated_at
+- revoked_at
+
+**note_versions**
+- id
+- note_id
+- version_number
+- title
+- content or immutable revision reference
+- changed_by
+- change_summary, where supported
+- created_at
+
+**note_comments**, if commenting is implemented.
+
+Use the existing notification database structure rather than creating a duplicate notification system.
+
+Add appropriate:
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Transaction boundaries.
+- Ownership validation.
+- Referential integrity.
+- Safe migrations.
+- Efficient pagination queries.
+
+Use database transactions for sharing, revocation and version creation where multiple records must change together.
+
+Ensure the system handles simultaneous requests safely.
+
+## 11. Backend APIs and authorization
+
+Implement all required API endpoints using the existing application architecture.
+
+The backend must support:
+- Creating notes.
+- Listing owned notes.
+- Retrieving private notes.
+- Updating notes.
+- Archiving and restoring notes.
+- Deleting notes.
+- Sharing notes.
+- Listing recipients.
+- Updating recipient permissions.
+- Revoking access.
+- Listing notes shared with the authenticated user.
+- Retrieving authorized shared notes.
+- Retrieving version history.
+- Restoring previous versions if implemented.
+- Managing comments if implemented.
+
+Every endpoint must validate:
+- Authenticated identity.
+- Note ownership.
+- Active sharing status.
+- Recipient identity.
+- Permission level.
+- Input validity.
+- Resource availability.
+
+Never trust a user ID, owner ID or permission value supplied by the frontend without server-side verification.
+
+A recipient must never access a note by changing an ID in the URL or API request.
+
+Return appropriate HTTP status codes and safe error messages.
+
+Apply rate limiting to sensitive operations such as sharing, commenting and repeated access attempts.
+
+## 12. RBAC and dashboard integration
+
+Integrate the Notes module with existing ChurchOS RBAC.
+
+Requirements:
+
+- Every eligible authenticated user can manage their own notes.
+- Users cannot access other people's notes through administrative privileges unless a separately authorized, explicitly defined administrative workflow exists.
+- Global administrators must not automatically gain access to private note content merely because they have administrative roles.
+- Any exceptional access must be explicitly authorized, justified and audited.
+- Module-level permissions must not override note ownership and recipient-level sharing permissions.
+- A recipient's access must remain restricted to the permissions granted by the owner.
+
+Ensure navigation and action buttons respect existing RBAC conventions without compromising backend authorization.
+
+## 13. Search, organization and usability
+
+Provide efficient note organization.
+
+Include:
+- Search by title and content for notes the user is authorized to access.
+- Categories.
+- Custom tags.
+- Sorting.
+- Filtering by ownership, sharing status and date.
+- Recently updated.
+- Archived notes.
+- Clear search and filter controls.
+
+Search must never return unauthorized note titles, snippets, metadata or content.
+
+For shared notes, ensure recipients can search only notes to which they currently have access.
+
+## 14. Security, privacy and data protection
+
+Apply professional security practices.
+
+- Enforce server-side ownership and access checks.
+- Prevent IDOR vulnerabilities.
+- Sanitize rich-text content and safely render permitted formatting.
+- Prevent stored and reflected XSS.
+- Apply CSRF protection where required by the authentication architecture.
+- Use existing secure authentication/session management.
+- Validate uploads and attachments if supported.
+- Restrict attachment access to authorized users.
+- Protect against unauthorized API enumeration.
+- Do not expose sensitive note content in application logs.
+- Avoid placing note content in URLs.
+- Apply suitable data retention and deletion rules.
+- Record security-relevant sharing and access events.
+- Ensure access revocation takes effect immediately.
+- Avoid leaking private note content through global search, analytics, exports or notification previews.
+
+Do not create a backdoor for administrators or support personnel to read personal notes.
+
+## 15. User experience and responsive design
+
+Follow the existing ChurchOS design system, global theme engine and appearance settings.
+
+The Notes feature must work consistently across:
+- Desktop.
+- Tablets.
+- Mobile phones.
+
+Support:
+- Light and dark themes.
+- Existing global brand colours.
+- Existing typography and icon conventions.
+- Responsive note editor.
+- Accessible dialogs and confirmation prompts.
+- Keyboard navigation.
+- Screen-reader labels.
+- Clear validation messages.
+- Loading, success, error and empty states.
+
+Use professional layouts, not oversized cards or unnecessary decorative elements.
+
+All modals must remain within the viewport, with scrollable content and accessible controls.
+
+Provide clear confirmation before destructive actions.
+
+## 16. Audit trail and accountability
+
+Integrate with the existing System Activity Centre and Security Audit Log.
+
+Record relevant events:
+- Note created.
+- Note updated.
+- Note archived.
+- Note restored.
+- Note deleted.
+- Note shared.
+- Recipient added.
+- Recipient permission changed.
+- Access revoked.
+- Shared note accessed, where appropriate.
+- Previous version restored.
+- Failed unauthorized access attempt.
+
+Audit records should include:
+- Actor user ID.
+- Action.
+- Note reference.
+- Relevant recipient reference.
+- Timestamp.
+- Outcome.
+- Safe metadata.
+
+Never store the complete note content in audit logs.
+
+Only authorized personnel should access audit records. Administrative audit access must not imply permission to read private note contents.
+
+## 17. Performance and reliability
+
+Ensure the feature performs efficiently at scale.
+
+- Use indexed queries.
+- Implement pagination.
+- Avoid unnecessary repeated API calls.
+- Use debounced search and autosave.
+- Avoid loading all notes and note contents at once.
+- Optimize notification delivery.
+- Implement reliable notification retries.
+- Prevent duplicate notifications through idempotency controls.
+- Use efficient caching only where it cannot expose stale or revoked access.
+- Revalidate authorization on every protected request.
+
+If a notification fails after a note update succeeds, do not roll back the successfully saved note. Queue the notification for retry and record delivery status.
+
+## 18. Automated testing and acceptance criteria
+
+Create and run automated tests covering the complete feature.
+
+**Private notes**
+- User A can create, edit and delete their own note.
+- User B cannot access User A's private note.
+- Direct API and URL access are blocked.
+- Unauthorized search results do not expose note metadata.
+
+**Sharing**
+- User A can share a note with User B.
+- User B receives an in-app notification.
+- User B can open the note.
+- User B cannot edit the original.
+- User B cannot share the note with User C without authorization.
+- Duplicate sharing is prevented.
+
+**Updates**
+- User A edits a shared note.
+- The note version increments.
+- All active recipients receive an update notification.
+- Revoked recipients receive no new update notifications.
+- Unchanged autosaves do not generate unnecessary notifications.
+- Failed notification delivery is retried without duplication.
+
+**Revocation**
+- User A revokes User B's access.
+- User B immediately loses access.
+- Old notification links cannot bypass revocation.
+- User B cannot retrieve the note through a direct API request.
+
+**Data integrity**
+- Concurrent updates do not silently overwrite newer versions.
+- Version history remains consistent.
+- Sharing and revocation transactions preserve database integrity.
+
+**Security**
+- Test IDOR, privilege escalation, XSS, unauthorized access, invalid recipient IDs and permission manipulation.
+- Verify administrators cannot read private notes by default.
+
+**Interface**
+- Verify desktop, tablet and mobile layouts.
+- Test light and dark themes.
+- Test editor, autosave, dialogs, notifications, search, filters and empty states.
+
+Do not claim a test passed unless it was actually executed and the result verified.
+
+## 19. Implementation rules
+
+Before making changes:
+
+1. Inspect the existing repository structure.
+2. Identify the frontend and backend architecture.
+3. Inspect authentication and user-management implementation.
+4. Inspect RBAC and permission enforcement.
+5. Inspect the notification centre and notification delivery infrastructure.
+6. Inspect the System Activity Centre and audit logging.
+7. Inspect existing database models, migrations and naming conventions.
+8. Identify reusable UI components and global design tokens.
+
+Then implement the feature using the established conventions.
+
+Do not:
+- Rebuild the entire application.
+- Introduce an unnecessary second notification system.
+- Duplicate user accounts or authentication.
+- Use localStorage as the authoritative notes database.
+- Create mock sharing functionality.
+- Expose private note contents to unauthorized users.
+- Replace existing working functionality.
+- Hardcode permissions or recipient lists.
+- Leave placeholder buttons or nonfunctional actions.
+- Claim completion without testing.
+
+Preserve all existing ChurchOS data and functionality.
+
+## 20. Final delivery and production-readiness report
+
+After implementation, provide a detailed report containing:
+
+1. Files and components created or modified.
+2. Database migrations and schema changes.
+3. Backend APIs implemented.
+4. RBAC and security controls implemented.
+5. Notification workflows implemented.
+6. Version history and audit functionality.
+7. Responsive UI implementation.
+8. Automated tests executed and their actual results.
+9. Known limitations and unresolved issues.
+10. Deployment and migration instructions.
+
+Provide a final acceptance matrix using:
+
+- PASS — Implemented and verified.
+- PARTIAL — Implemented with remaining limitations.
+- FAIL — Not working or failed verification.
+- BLOCKED — Cannot be verified due to an external dependency.
+- NOT APPLICABLE — Not relevant to the existing architecture.
+
+Do not mark an item PASS merely because its interface exists.
+
+**GO-LIVE REQUIREMENT:** Recommend GO only when the complete private-notes, sharing, update-notification, revocation, authorization, database-integrity and security workflows have been implemented and verified. Any unresolved critical or high-severity privacy, authorization or data-integrity issue must result in NO-GO.
+
+The final outcome must be a seamless, secure, reliable and professional Personal Notes & Secure Sharing System in ChurchOS, allowing every user to maintain private personal records while selectively sharing information with other users and automatically notifying recipients whenever a meaningful update is made by the note owner.
