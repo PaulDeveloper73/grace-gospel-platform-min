@@ -1,0 +1,768 @@
+# MASTER IMPLEMENTATION PROMPT: Church App Online Store – Secure Payment Gateway Integration, Admin Configuration, Checkout & Production Go-Live Readiness
+
+## 1. PROJECT OBJECTIVE
+
+Conduct a comprehensive audit, enhancement and production implementation of the **entire online store payment system** in the existing Grace Gospel Church App.
+
+The objective is to ensure that customers can purchase physical and digital church products, complete payments securely, receive accurate order confirmations and access their purchases without payment errors, duplicate charges, fraudulent transactions or inconsistent order records.
+
+The payment system must be:
+
+- Secure and production-grade.
+- Fast and reliable.
+- Easy for administrators to configure from the dashboard.
+- Ready for real transactions after the required credentials and provider onboarding are completed.
+- Integrated with the existing store, orders, inventory, digital downloads, notifications and accounting modules.
+- Flexible enough to support Stripe as the preferred default gateway and other supported payment providers.
+
+**Important:** Do not merely create payment settings screens or simulate successful transactions. Implement and verify the complete payment lifecycle using actual provider integrations and backend verification.
+
+Inspect the existing application architecture, database, store, checkout, authentication, RBAC, accounting, order management and payment-related code before modifying anything. Preserve working functionality and existing customer/order data.
+
+---
+
+## 2. COMPLETE PAYMENT GATEWAY MANAGEMENT FROM THE ADMIN DASHBOARD
+
+Create or enhance a centralized **Payment Gateway Settings** section inside the existing dashboard.
+
+The administrator must be able to configure and manage payment providers without editing source code, manually modifying environment files or requesting developer intervention for routine configuration.
+
+Suggested dashboard navigation:
+
+**Dashboard → Store Management → Payment Settings**
+
+Alternatively, use the existing Settings or Integrations section if that is more consistent with the current application architecture.
+
+### The payment settings interface must provide:
+
+1. Available payment providers.
+2. Default payment gateway selection.
+3. Enable/disable individual gateways.
+4. Test Mode and Live Mode.
+5. Credential configuration.
+6. Connection and configuration validation.
+7. Webhook configuration and verification status.
+8. Payment test functionality.
+9. Transaction currency compatibility information.
+10. Gateway health and integration status.
+11. Payment logs and error diagnostics.
+12. Save, validate and activate controls.
+
+Use a clean, professional configuration interface with clear instructions and sensible defaults.
+
+The administrator should be able to complete the normal gateway setup through a guided process rather than navigating complicated technical settings.
+
+---
+
+## 3. STRIPE AS THE DEFAULT PAYMENT GATEWAY
+
+Integrate **Stripe** as the preferred default online payment provider.
+
+Use the official Stripe-supported integration and recommended payment flow for the existing application architecture.
+
+Do not create a fake Stripe integration or use a simulated payment response.
+
+### Stripe configuration
+
+Provide dashboard fields for:
+
+- Publishable Key.
+- Secret Key.
+- Webhook Signing Secret.
+- Test Mode / Live Mode.
+- Gateway Enabled / Disabled.
+- Default Gateway designation.
+- Supported payment methods, where available.
+- Applicable currency configuration.
+- Optional payment description or statement descriptor where supported.
+
+### Security requirements
+
+- Secret keys must only be stored and used securely on the backend.
+- Never expose secret keys or webhook secrets to frontend code.
+- Never place secret keys in publicly accessible configuration files.
+- Never store secret keys in localStorage, sessionStorage or browser-visible application state.
+- Mask sensitive credentials when displaying saved settings.
+- Do not return existing secret values through ordinary settings API responses.
+- Use secure server-side encryption or the application's established secrets-management system for credentials at rest.
+- Restrict credential viewing, updating and replacement to explicitly authorized administrators.
+- Do not log credentials, full card numbers, security codes or sensitive payment data.
+
+### Important Stripe availability check
+
+Before activating live payments, verify that the actual merchant/business account is eligible to accept Stripe payments in its registered country.
+
+Verify:
+
+- Business-country availability.
+- Account verification requirements.
+- Supported settlement currencies.
+- Payout bank-account requirements.
+- Payment method availability.
+- Live API access.
+- Any restrictions affecting the church's intended operations.
+
+Do not assume that a Stripe account can accept live payments merely because API keys have been entered.
+
+If Stripe is not available for the registered merchant country, clearly explain the limitation and allow an eligible alternative gateway to be configured without rebuilding the store.
+
+---
+
+## 4. SUPPORT ADDITIONAL PAYMENT PROVIDERS
+
+Design a flexible payment-provider architecture so that the application is not permanently dependent on one gateway.
+
+Stripe should be the default preferred provider, but administrators should be able to configure other supported payment providers.
+
+Consider providers relevant to the application's operating market and customer base, such as:
+
+- Flutterwave.
+- Pesapal.
+- Other officially supported regional or international payment gateways.
+- Additional providers supported by the application's architecture.
+
+Do not integrate providers through invented APIs or unofficial endpoints.
+
+Each provider must use its official documentation, secure backend integration and verified webhook mechanisms.
+
+### Gateway configuration experience
+
+For each provider, offer:
+
+- Enable / Disable.
+- Test Mode / Live Mode.
+- Required credentials.
+- Configuration validation.
+- Connection testing.
+- Supported currencies.
+- Available payment methods.
+- Webhook status.
+- Clear setup instructions.
+- Save and activate controls.
+
+Where possible, use a guided configuration flow:
+
+**Step 1:** Select payment provider.
+
+**Step 2:** Enter the required credentials.
+
+**Step 3:** Validate the configuration.
+
+**Step 4:** Configure and verify the webhook.
+
+**Step 5:** Run a test transaction or provider-approved test.
+
+**Step 6:** Activate the gateway.
+
+Keep the process simple enough for an authorized administrator to complete without editing application code.
+
+Do not require every gateway to be configured before the store can operate. The administrator must be able to activate only the providers that the church actually supports.
+
+---
+
+## 5. DEFAULT PAYMENT GATEWAY AND MULTIPLE PAYMENT OPTIONS
+
+Implement a centralized gateway selection mechanism.
+
+The administrator must be able to:
+
+- Select Stripe as the default gateway.
+- Enable additional gateways.
+- Disable a gateway temporarily.
+- Change the default gateway.
+- Control which available payment methods customers see at checkout.
+
+### Customer checkout behaviour
+
+When a customer reaches checkout:
+
+1. Retrieve the active payment options from the backend.
+2. Display only properly configured and enabled payment methods.
+3. Identify the default gateway appropriately.
+4. Allow the customer to select another enabled gateway if multiple options are available.
+5. Create the payment using the selected provider.
+6. Verify the result through the trusted backend payment flow.
+7. Complete the order only after authoritative payment confirmation.
+
+Never display an enabled payment option that is not actually configured and operational.
+
+Changing the default gateway must not alter existing transactions or incorrectly reassign previously created orders.
+
+If a gateway becomes unavailable, provide a clear customer-facing message and allow selection of another eligible gateway where appropriate.
+
+---
+
+## 6. COMPLETE ONLINE STORE CHECKOUT INTEGRATION
+
+Audit and integrate the payment process with the entire existing online store.
+
+The system supports or is intended to support:
+
+- Physical church products.
+- Books.
+- CDs and other media.
+- T-shirts and merchandise.
+- Digital books and downloadable resources.
+- Free resources available to authenticated users.
+- Other products configured by administrators.
+
+Ensure that the checkout process handles these product types correctly.
+
+### Checkout requirements
+
+- Accurate product information.
+- Product quantities.
+- Price calculations.
+- Applicable discounts and coupons.
+- Shipping or pickup options where applicable.
+- Delivery zones and fees where configured.
+- Customer information.
+- Order summary.
+- Operating currency.
+- Payment gateway selection.
+- Payment processing.
+- Order confirmation.
+
+Calculate authoritative totals on the backend.
+
+Never trust prices, discounts, delivery charges, taxes, quantities or payment amounts supplied by the browser.
+
+The backend must retrieve the actual product prices and validate the complete order before creating a payment request.
+
+Prevent:
+
+- Negative quantities.
+- Invalid product IDs.
+- Manipulated prices.
+- Unauthorized discounts.
+- Invalid coupon applications.
+- Duplicate checkout submissions.
+- Invalid delivery zones.
+- Payment amount manipulation.
+
+Use the application's centralized currency settings and ensure that the selected gateway actually supports the currency being charged.
+
+Do not silently convert currencies or charge in a different currency without clearly communicating the actual charge to the customer.
+
+---
+
+## 7. SECURE PAYMENT LIFECYCLE AND ORDER PROCESSING
+
+Implement a reliable end-to-end payment lifecycle.
+
+### Required payment lifecycle
+
+1. Customer reviews the cart.
+2. Customer submits checkout.
+3. Backend validates customer, products, prices, stock, discounts and delivery details.
+4. Backend creates a pending order or checkout record.
+5. Backend creates a payment request with the selected gateway.
+6. Customer completes payment through the provider's approved payment interface.
+7. Provider processes the transaction.
+8. Backend receives the provider's webhook or performs the required authoritative verification.
+9. Backend verifies the payment amount, currency, transaction reference, merchant account and order association.
+10. Backend updates the payment record.
+11. Backend transitions the order to the appropriate status.
+12. Customer receives an accurate confirmation.
+13. Inventory, accounting and digital-access workflows are updated appropriately.
+
+### Important rules
+
+- A frontend success redirect must never be treated as proof of payment.
+- A customer returning to the website must not automatically mark an order as paid.
+- Payment confirmation must be based on authenticated provider verification.
+- Validate webhook signatures.
+- Use idempotency to prevent duplicate processing.
+- Reject replayed or invalid payment events.
+- Match provider references to the correct internal order.
+- Verify amount and currency against the original order.
+- Handle asynchronous payment methods correctly.
+- Preserve transaction history.
+- Maintain reliable audit records.
+
+A payment must not be considered successful merely because the payment initiation request was successful.
+
+---
+
+## 8. WEBHOOK MANAGEMENT AND PAYMENT VERIFICATION
+
+Implement secure provider webhook handling for every integrated gateway.
+
+### Requirements
+
+- Dedicated backend webhook endpoints.
+- Provider signature verification.
+- Raw request-body handling where required by the provider.
+- Event authenticity checks.
+- Event ID deduplication.
+- Idempotent payment processing.
+- Secure event persistence.
+- Retry-safe processing.
+- Appropriate HTTP responses.
+- Failure logging without exposing secrets.
+- Monitoring of failed or delayed webhook events.
+
+The administrator should be able to view the webhook configuration and verification status from the dashboard.
+
+Where a provider requires the administrator to register a webhook URL in its merchant dashboard, display the exact application-generated URL and the required events.
+
+Never invent a webhook URL without using the application's actual configured production domain.
+
+### Reconciliation
+
+Provide a secure way to identify:
+
+- Payments confirmed by the gateway but not reflected in the store.
+- Pending payments that have not completed.
+- Failed transactions.
+- Expired payment sessions.
+- Duplicate webhook events.
+- Orders with inconsistent payment states.
+
+Provide an authorized reconciliation workflow that checks the actual gateway transaction status before correcting records.
+
+Do not allow an administrator to mark an unverified payment as successful through an ordinary manual status update.
+
+---
+
+## 9. PAYMENT STATUS AND ORDER STATUS MANAGEMENT
+
+Use clear, consistent payment statuses.
+
+Suggested payment statuses:
+
+- Pending.
+- Processing.
+- Requires Action.
+- Successful.
+- Failed.
+- Cancelled.
+- Expired.
+- Refunded.
+- Partially Refunded.
+- Disputed, where supported.
+
+Suggested order statuses:
+
+- Pending Payment.
+- Payment Processing.
+- Paid.
+- Processing.
+- Ready for Pickup.
+- Shipped / Dispatched.
+- Completed.
+- Cancelled.
+- Refunded.
+
+Keep payment status and fulfilment status separate.
+
+A paid order must not automatically be marked delivered or completed unless the fulfilment workflow supports that transition.
+
+Define valid status transitions and enforce them through backend services.
+
+Maintain timestamps, transaction references, status history and audit events.
+
+---
+
+## 10. DIGITAL BOOKS AND DOWNLOAD SECURITY
+
+Because the store supports digital books and other downloadable products, implement secure digital fulfilment.
+
+### Requirements
+
+- Grant digital access only after verified successful payment or an explicitly authorized free-product entitlement.
+- Associate each purchase with the correct customer and order.
+- Use secure download authorization.
+- Avoid exposing permanent unrestricted storage URLs.
+- Use signed, short-lived download URLs or an equivalent secure delivery mechanism.
+- Enforce ownership and access permissions on every download request.
+- Support download limits or expiration policies where configured.
+- Prevent users from accessing other customers' purchases by manipulating order IDs or product IDs.
+- Preserve download access for eligible completed purchases according to the store's configured policy.
+- Revoke or suspend access where a valid refund, chargeback or administrative policy requires it.
+
+For free resources, respect the existing requirement that certain resources are available only to signed-in users.
+
+Do not expose paid digital files through public static directories or predictable file paths.
+
+---
+
+## 11. REFUNDS, CANCELLATIONS AND DISPUTES
+
+Implement refund support according to each provider's official capabilities.
+
+Authorized administrators should be able to:
+
+- View payment details.
+- Review the associated order.
+- Initiate a full refund where supported.
+- Initiate a partial refund where supported.
+- View refund history.
+- View refund status.
+- Record internal refund reasons.
+- Track disputes or chargebacks where the provider supplies them.
+
+Requirements:
+
+- Verify refund permissions through backend RBAC.
+- Confirm refund actions before execution.
+- Send refund requests to the actual payment provider.
+- Do not mark a payment refunded before the provider confirms the refund.
+- Prevent duplicate refunds.
+- Update order and accounting records consistently.
+- Preserve the original payment transaction.
+- Maintain an immutable or appropriately protected audit history.
+
+Never implement a fake refund button that only changes the order status.
+
+---
+
+## 12. PAYMENT SETTINGS: EASY ADMINISTRATOR EXPERIENCE
+
+The administrator should not need to understand source code, API implementation details or server configuration to complete normal payment gateway setup.
+
+Design the payment settings page with:
+
+### A. Gateway overview
+
+Display cards or rows for each available provider, showing:
+
+- Provider name and logo/icon where available.
+- Enabled/Disabled status.
+- Test/Live mode.
+- Default gateway indicator.
+- Configuration status.
+- Webhook status.
+- Last validation result.
+
+### B. Gateway setup
+
+Provide a simple guided configuration screen with clearly labelled credential fields and contextual instructions.
+
+### C. Configuration actions
+
+- Save Configuration.
+- Validate Credentials.
+- Test Connection.
+- Configure Webhook.
+- Set as Default.
+- Enable Gateway.
+- Disable Gateway.
+- View Integration Status.
+
+### D. Safe credential management
+
+- Mask saved secrets.
+- Allow authorized administrators to replace secrets.
+- Never expose previously stored secret values in API responses.
+- Clearly indicate when required credentials are missing.
+- Warn before changing an active live configuration.
+- Maintain configuration version history where appropriate.
+
+### E. Admin permissions
+
+Introduce or reuse granular permissions such as:
+
+- `payment.view`
+- `payment.configure`
+- `payment.manage_gateways`
+- `payment.test`
+- `payment.view_transactions`
+- `payment.reconcile`
+- `payment.refund`
+- `payment.manage_webhooks`
+
+Only authorized roles should perform these operations.
+
+Viewing transaction information must not automatically grant permission to modify gateway credentials or issue refunds.
+
+---
+
+## 13. PAYMENT TRANSACTIONS AND ACCOUNTING INTEGRATION
+
+Integrate online payments with the existing Accounting & Financial Management module.
+
+Every verified successful payment must be recorded accurately.
+
+Requirements:
+
+- Preserve original transaction references.
+- Record actual charged amount.
+- Record transaction currency.
+- Record payment provider.
+- Record provider fees where available.
+- Record net settlement information where available.
+- Associate the payment with the correct order.
+- Prevent duplicate accounting entries.
+- Preserve historical transaction values.
+- Support refund and reversal records.
+- Provide payment reconciliation reports.
+
+Do not treat the customer's gross payment amount as the church's net bank settlement amount where provider fees apply.
+
+Do not silently overwrite historical transaction currency if the system's operating currency changes.
+
+Ensure that online store payments are distinguishable from donations, offerings or other church financial transactions unless the existing accounting architecture intentionally groups them with appropriate classifications.
+
+---
+
+## 14. CUSTOMER COMMUNICATION AND RECEIPTS
+
+After verified payment confirmation, provide accurate customer notifications.
+
+### Customer-facing notifications
+
+Where configured, send:
+
+- Order confirmation.
+- Payment confirmation.
+- Receipt or transaction summary.
+- Digital product access instructions.
+- Physical product fulfilment updates.
+- Refund confirmation.
+- Payment failure or pending-payment guidance where appropriate.
+
+### Administrator notifications
+
+Notify authorized staff of relevant events, such as:
+
+- New paid orders.
+- Payment failures requiring attention.
+- Refund requests.
+- Disputed payments.
+- Webhook failures.
+- Reconciliation exceptions.
+
+Requirements:
+
+- Use the existing notification and email infrastructure.
+- Queue emails asynchronously.
+- Implement retry handling.
+- Prevent duplicate notifications.
+- Never send a successful payment receipt before authoritative confirmation.
+- Avoid including sensitive payment credentials or card information in emails.
+- Respect notification preferences and communication consent where applicable.
+
+---
+
+## 15. PERFORMANCE, RELIABILITY AND CUSTOMER EXPERIENCE
+
+Make the checkout process fast and reliable without compromising security.
+
+Implement:
+
+- Efficient backend payment requests.
+- Proper database indexing.
+- Reusable gateway service abstractions.
+- Appropriate API timeouts.
+- Retry handling for safe operations.
+- Idempotency for payment creation and webhook processing.
+- Background processing for non-critical tasks.
+- Efficient cart and order calculations.
+- Clear loading and processing states.
+- Protection against multiple submissions.
+- Graceful handling of network interruptions.
+- Reliable recovery after a customer closes or refreshes the browser.
+
+Never automatically retry a payment creation request in a way that could charge the customer twice.
+
+The checkout interface must work professionally on desktop, tablet and mobile.
+
+Show customers clear information when a payment is pending, requires additional action, fails or succeeds.
+
+Do not leave customers on an indefinite loading screen.
+
+---
+
+## 16. PRODUCTION ENVIRONMENT AND LIVE CONFIGURATION
+
+Prepare the payment integration for deployment to the real production environment.
+
+Inspect the existing hosting and deployment configuration.
+
+Separate development, staging and production credentials.
+
+### Production requirements
+
+- Production API keys stored securely.
+- Test keys never used in live mode.
+- Live keys never exposed to frontend code.
+- Correct production application URL.
+- HTTPS enforced.
+- Production webhook URLs registered and verified.
+- Secure cookie and session configuration.
+- Correct CORS configuration.
+- Appropriate rate limiting.
+- Database backup and recovery readiness.
+- Payment logs and monitoring.
+- Secure error handling.
+- No test transactions presented as real purchases.
+- No test credentials committed to source control.
+
+Provide a clear deployment checklist that identifies the exact credentials and external merchant-account actions still required.
+
+Do not claim that live payments are active unless actual production credentials, merchant eligibility, webhook delivery and a legitimate live verification have been established.
+
+---
+
+## 17. AUTOMATED TESTING AND REAL PAYMENT TESTING
+
+Perform thorough testing using each provider's official sandbox or test environment.
+
+### Stripe testing
+
+Where the merchant account and integration support Stripe:
+
+- Test successful payment.
+- Test declined payment.
+- Test authentication-required payment.
+- Test cancelled checkout.
+- Test delayed or asynchronous payment where applicable.
+- Test duplicate submissions.
+- Test invalid webhook signatures.
+- Test duplicate webhook events.
+- Test incorrect amounts and currencies.
+- Test refund processing.
+- Test order and digital-access synchronization.
+
+Use only official provider test credentials and payment test instruments.
+
+Never use real customer cards or perform unauthorized live test charges.
+
+### Additional gateway testing
+
+Run equivalent provider-specific tests for every enabled gateway.
+
+### Store integration testing
+
+Verify:
+
+- Physical product checkout.
+- Digital book checkout.
+- Multiple-item orders.
+- Free signed-in resources.
+- Coupons.
+- Delivery and pickup options.
+- Inventory changes.
+- Payment failure recovery.
+- Customer order history.
+- Receipts.
+- Refunds.
+- Accounting entries.
+- Customer notifications.
+
+### Security testing
+
+Test:
+
+- IDOR and unauthorized order access.
+- Price manipulation.
+- Currency manipulation.
+- Payment reference substitution.
+- Webhook spoofing.
+- Replay attacks.
+- Duplicate payment processing.
+- Unauthorized refund attempts.
+- Credential leakage.
+- Session expiration.
+- RBAC enforcement.
+
+Automate tests wherever practical and run the actual application test suite.
+
+---
+
+## 18. FINAL ACCEPTANCE CRITERIA
+
+The payment system must satisfy the following before receiving a production release recommendation.
+
+| Area | Acceptance requirement |
+|---|---|
+| Stripe | Official integration and secure configuration |
+| Alternative gateways | Proper provider architecture and verified integrations |
+| Admin settings | Easy dashboard configuration |
+| Credentials | Secure storage and no frontend exposure |
+| Checkout | Accurate backend-calculated totals |
+| Payment verification | Authoritative provider verification |
+| Webhooks | Signature validation and idempotency |
+| Orders | Correct payment and fulfilment status |
+| Digital books | Secure purchase-based download access |
+| Refunds | Actual provider-backed refund processing |
+| Accounting | Accurate transaction and reconciliation records |
+| Notifications | Correct, deduplicated confirmations |
+| RBAC | Backend-enforced granular permissions |
+| Performance | Responsive and reliable checkout |
+| Responsive UI | Desktop, tablet and mobile |
+| Testing | Provider sandbox and automated test coverage |
+| Deployment | Documented live configuration and verified readiness |
+
+---
+
+## 19. IMPLEMENTATION RULES
+
+Do not:
+
+- Build fake payment functionality.
+- Simulate successful transactions.
+- Hardcode payment credentials.
+- Expose secret keys to frontend code.
+- Trust frontend success redirects.
+- Mark orders paid without verified payment.
+- Allow administrators to bypass transaction verification.
+- Grant digital downloads before payment confirmation.
+- Change historical transaction values.
+- Introduce duplicate payment systems.
+- Break the existing store, coupons, delivery zones, inventory, accounting or order management.
+- Claim that all gateways are live when their credentials or merchant accounts are not configured.
+
+Implement the actual functionality in the existing application.
+
+Reuse the current database, authentication, RBAC, notification, accounting and store architecture wherever appropriate. Introduce migrations safely and preserve existing data.
+
+---
+
+## 20. FINAL PRODUCTION READINESS REPORT
+
+After implementation, provide a detailed report covering:
+
+1. Existing payment implementation audited.
+2. Payment architecture implemented.
+3. Stripe integration status.
+4. Alternative gateways integrated and their status.
+5. Dashboard payment configuration functionality.
+6. Credential storage and security.
+7. Webhook configuration and verification.
+8. Checkout and order-processing tests.
+9. Digital book access security.
+10. Refund and dispute workflows.
+11. Accounting integration.
+12. Customer notifications and receipts.
+13. Performance and responsive tests.
+14. Security findings and resolved vulnerabilities.
+15. Automated test results.
+16. Remaining merchant onboarding or deployment requirements.
+17. Exact steps administrators must follow to activate live payments.
+
+Classify every requirement as:
+
+- **PASS** – Implemented and verified.
+- **PARTIAL** – Implemented but not fully verified.
+- **FAIL** – Not implemented or failed testing.
+- **BLOCKED** – Requires external credentials, provider approval, merchant onboarding or infrastructure access.
+
+Provide a final release recommendation:
+
+- **GO** – All required live-payment controls have been verified.
+- **CONDITIONAL GO** – The implementation is ready, but specific external configuration or verification remains.
+- **NO-GO** – Critical payment, security, transaction-integrity or order-processing issues remain.
+
+### FINAL DIRECTIVE
+
+Implement the complete online store payment system as a secure, maintainable and production-grade payment solution.
+
+Stripe must be the preferred default gateway wherever the actual merchant account is eligible and the required configuration is available. Other supported providers must be manageable through the dashboard without source-code changes.
+
+The administrator must be able to configure, validate, test and activate payment gateways through a simple guided interface.
+
+Customers must be able to purchase church books, digital resources and physical products through a fast, trustworthy and reliable checkout experience.
+
+**The final result must be an operational payment system, not just a payment settings interface. No unresolved critical or high-severity payment-security issues may remain before recommending production release.**
