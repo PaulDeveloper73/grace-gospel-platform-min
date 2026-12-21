@@ -1,0 +1,860 @@
+# ULTIMATE CHURCH APP ENHANCEMENT & PRODUCTION READINESS IMPLEMENTATION PROMPT
+
+**Objective:** Professionally fix, integrate, enhance and complete the entire Church Management System so that every existing module and workflow is fully functional, consistent, secure, responsive and production-ready.
+
+This is an implementation task, not merely a design review. Inspect the existing codebase, database schema, APIs, authentication, authorization, frontend components, settings, integrations and all application routes before making changes.
+
+Implement the requirements below across the entire application. Preserve existing records, working functionality, configurations, uploaded media and business logic. Do not remove existing features or rebuild working modules unnecessarily.
+
+---
+
+## 1. Membership Forms — One Unified Source of Truth
+
+There is currently an inconsistency between the membership application form accessible through the login/public membership area and the **Add New Member** modal opened directly from the administration dashboard.
+
+For example, the public membership form includes the field **Member Area of Interest**, but the dashboard Add New Member modal does not display it. Other membership fields may also be missing.
+
+### Required implementation
+
+1. Perform a complete comparison of:
+   - Public membership registration/application form.
+   - Dashboard → Members → Add New Member modal.
+   - Dashboard → Members → Edit Member modal.
+   - Member profile and Member Account Portal.
+   - Membership application review and approval workflows.
+   - Any other location where membership records are created or edited.
+
+2. Establish one authoritative membership field definition and reusable form configuration.
+
+3. Ensure every relevant field appears consistently across all applicable forms, including:
+   - Personal information.
+   - Contact information.
+   - Address and location.
+   - Gender and date of birth, where applicable.
+   - Marital status, where applicable.
+   - Emergency contact information.
+   - Membership status.
+   - Member Area of Interest.
+   - Ministry or department preferences.
+   - Membership application information.
+   - Any additional fields already supported by the existing system.
+
+4. Do not assume the examples above represent every existing field. Discover and preserve all actual membership fields in the database and existing public form.
+
+5. Ensure Add, Edit, View, Register, Approve and Update workflows use the same authoritative field definitions.
+
+6. Support appropriate validation, required-field indicators, conditional fields, clear validation messages and duplicate-record protection.
+
+7. Preserve existing member data during schema changes. Use safe database migrations and backward-compatible updates.
+
+8. Ensure the dashboard modal displays every applicable field professionally, with proper grouping, spacing, responsive behaviour and scrolling.
+
+9. When an existing member is edited, previously saved information must automatically populate the appropriate fields.
+
+**Acceptance criteria:** A member created from the public membership form or dashboard must have consistent field coverage, validation and stored information. No field should disappear simply because a different interface was used.
+
+---
+
+## 2. Automatic Member Code Generation and Centralized Settings
+
+Enhance the **Member Code** field under:
+
+Dashboard → Members → Add Members & Applications
+
+I want to manage the Member Code generation format through the central Site Settings.
+
+Example format:
+
+`GCG-2026-0001`
+
+### Centralized configuration
+
+Create or enhance the appropriate membership settings section with:
+
+- Enable or disable automatic Member Code generation, subject to a secure and sensible default.
+- Configurable prefix, e.g. `GCG`.
+- Year format.
+- Numeric sequence length, e.g. four digits.
+- Configurable separator, where appropriate.
+- Preview of the generated Member Code format.
+- Current sequence information.
+- Authorized administrative controls for configuration changes.
+
+### Automatic generation requirements
+
+1. Generate each Member Code automatically when a member record is successfully created or assigned an approved membership identity, according to the existing membership lifecycle.
+
+2. The default format should be:
+
+   `GCG-YYYY-0001`
+
+3. Generate subsequent codes automatically:
+
+   - GCG-2026-0001
+   - GCG-2026-0002
+   - GCG-2026-0003
+
+4. The prefix and configured format must never be unexpectedly replaced or modified when another member is added.
+
+5. The generated code must be assigned to exactly one member and remain unique throughout the system.
+
+6. Enforce uniqueness at database level, not only in frontend validation.
+
+7. Implement safe atomic sequence generation using database transactions, appropriate locking or an equivalent concurrency-safe mechanism. Simultaneous registrations must never receive the same code.
+
+8. Prevent unauthorized manual modification of generated Member Codes.
+
+9. If an existing Member Code needs correction, provide a controlled administrative process with authorization, validation and audit logging.
+
+10. Once assigned, the Member Code must remain stable when the member's name, contact details, ministry or profile information changes.
+
+11. Do not regenerate a Member Code simply because a member profile is edited.
+
+12. Define safe handling for year transitions, sequence resets, failed registrations, deleted records and existing members.
+
+13. Never reuse previously issued codes, including codes belonging to deleted or archived members.
+
+14. Existing members without codes should be handled through a controlled, duplicate-safe backfill process.
+
+15. Display Member Code consistently wherever appropriate:
+    - Membership tables.
+    - Member profiles.
+    - Member Account Portal.
+    - Membership applications.
+    - Reports.
+    - Exports.
+    - Printed membership records.
+
+**Important:** The backend must remain the authoritative generator. Frontend previews must never be treated as actual assigned codes.
+
+---
+
+## 3. Dashboard-Wide Breadcrumb Navigation
+
+Implement a professional breadcrumb navigation system throughout the entire administration dashboard.
+
+The purpose is to help administrators and authorized users understand where they are and navigate back to parent sections quickly.
+
+### Requirements
+
+1. Audit every dashboard route and identify pages where breadcrumbs are appropriate.
+
+2. Add consistent breadcrumbs to:
+   - Dashboard landing pages.
+   - Membership management.
+   - Member profiles and editing pages.
+   - Ministries and departments.
+   - Events and programmes.
+   - Accounting and financial reports.
+   - Church store and orders.
+   - Community management.
+   - Media and gallery management.
+   - Advertisements and announcements.
+   - Website and appearance settings.
+   - Security and activity logs.
+   - Reports and analytics.
+   - Documents and legal management.
+   - Other nested modules and administrative routes.
+
+3. Example:
+
+   `Dashboard > Membership > Members > Add New Member`
+
+   `Dashboard > Accounting > Financial Reports > Income Statement`
+
+   `Dashboard > Settings > Security Audit Log`
+
+4. Ensure breadcrumbs dynamically reflect the actual route and navigation hierarchy.
+
+5. Parent breadcrumb items should navigate to their appropriate parent routes when the user has permission to access them.
+
+6. The current page should be clearly identifiable and should not behave like a parent navigation link.
+
+7. For dashboard modals such as **Add New Member**, ensure the modal retains clear context through an appropriate title, contextual navigation or equivalent visual hierarchy. Do not add unnecessary breadcrumbs inside every modal.
+
+8. Ensure breadcrumbs work on desktop, tablet and mobile without overflowing or disrupting the layout.
+
+9. Respect RBAC. Breadcrumbs must never expose inaccessible pages or become a way to bypass authorization.
+
+10. Maintain consistent styling across all dashboard themes and light/dark modes.
+
+---
+
+## 4. Professional Image and Thumbnail Management Across the Entire Application
+
+Perform a comprehensive audit of every table, listing, card, profile, modal and detail view that displays records containing uploaded images.
+
+Currently, some places display image URLs or links instead of actual images.
+
+This must be corrected system-wide.
+
+### Requirements
+
+Where an image exists, display the actual image preview rather than exposing its URL as ordinary text.
+
+Examples include:
+
+- Leadership team photographs.
+- Pastors and church leaders.
+- Member profile pictures.
+- Ministry and department images.
+- Event images.
+- Product images.
+- Gallery images.
+- Advertisements.
+- Media thumbnails.
+- User avatars.
+- Other image-bearing records.
+
+### Table presentation
+
+1. Display appropriately sized image thumbnails in table rows.
+2. Use professionally rounded corners, subtle borders and consistent image dimensions.
+3. Use appropriate `object-fit` behaviour to avoid distorted images.
+4. Display a professional placeholder when no image has been uploaded.
+5. Maintain consistent alignment between thumbnails and record information.
+6. Do not display raw image URLs where an image preview is expected.
+
+### View and Edit interfaces
+
+1. Every applicable View modal must display the actual image.
+2. Every applicable Edit modal must show the current uploaded image.
+3. Allow authorized users to replace an image.
+4. Provide an image preview before saving changes.
+5. Support appropriate image validation, file size limits, permitted formats and secure upload handling.
+6. Ensure updated images appear consistently across the entire application.
+7. Handle missing files, invalid image paths and deleted uploads gracefully.
+8. Do not break existing records or uploaded media references.
+
+### Image interaction
+
+Where useful, provide a controlled image preview or lightbox with appropriate accessibility and responsive behaviour.
+
+**Acceptance criteria:** If a leadership record has a photograph, the administrator must see that photograph in the leadership table, View modal and Edit modal. The same principle must apply to every other relevant image-bearing module.
+
+---
+
+## 5. Centralized Announcement and Advertisement Email Notifications
+
+Enhance the existing announcement, advertisement, subscriber and membership communication workflows.
+
+Whenever the church publishes a new announcement or advertisement, eligible subscribers and church members with registered email addresses should receive an email notification in addition to the existing in-app and public website visibility.
+
+### Notification audiences
+
+Support appropriately configurable audiences, including:
+
+- Church members.
+- Website subscribers.
+- Both members and subscribers.
+- Other authorized audience segments already supported by the system.
+
+### Publication workflow
+
+When an authorized administrator publishes an announcement or advertisement:
+
+1. Save the publication successfully.
+2. Make it available through its intended public website or in-app placement.
+3. Identify the eligible notification recipients.
+4. Queue the relevant email notifications.
+5. Process delivery asynchronously.
+6. Record delivery outcomes.
+7. Provide administrators with an appropriate delivery summary.
+
+Do not send email notifications for unpublished drafts, failed publications or records that have not met their scheduled publication conditions.
+
+### Respect subscription preferences and consent
+
+This requirement is especially important.
+
+1. Honour each recipient's subscription status and communication preferences.
+2. Do not email unsubscribed users.
+3. Respect category-specific subscriptions and communication consent where supported.
+4. Provide a clear unsubscribe mechanism in applicable marketing and announcement emails.
+5. Maintain and enforce suppression lists.
+6. Do not re-subscribe users automatically.
+7. Do not treat a church membership record as permission to ignore a user's explicit unsubscribe preference.
+8. Separate necessary service communications from optional promotional communications.
+9. Apply applicable email consent and privacy requirements.
+10. Ensure unsubscribed recipients remain excluded from future optional announcement and advertisement campaigns.
+
+### Synchronization and delivery
+
+- Keep public website publication, in-app notifications and email notifications synchronized.
+- Use a reliable background queue or equivalent delivery mechanism.
+- Prevent duplicate email delivery for the same publication and recipient.
+- Support retries for temporary delivery failures.
+- Track pending, sent, delivered, bounced and failed states where the email provider supports them.
+- Store appropriate timestamps and failure information.
+- Avoid exposing recipient email addresses to other recipients.
+- Support batch processing for large audiences.
+- Prevent slow email operations from blocking publication.
+
+### Administrative controls
+
+Provide appropriate settings for:
+
+- Enabling or disabling announcement email notifications.
+- Enabling or disabling advertisement email notifications.
+- Selecting eligible audiences.
+- Managing email templates.
+- Previewing notification emails.
+- Viewing delivery summaries.
+- Reviewing failures and retrying eligible messages.
+- Managing unsubscribe and suppression records.
+
+Use the existing email provider and configuration where available. Do not introduce fake delivery success or hardcoded credentials.
+
+---
+
+## 6. Floating Action Icons — Correct Tooltip Hover Behaviour
+
+On the public website, the floating action icons currently display tooltips when the mouse moves near the surrounding area, even when the pointer is not directly over an icon.
+
+This is distracting, especially when visitors are reading nearby text.
+
+### Required correction
+
+1. Tooltips must only appear when the pointer is directly over the actual icon's interactive area.
+2. Remove oversized hover containers or surrounding invisible hit areas that trigger tooltips prematurely.
+3. Ensure the tooltip is triggered by the individual icon's own interaction boundary.
+4. Preserve accessible keyboard focus behaviour.
+5. On mobile and touch devices, avoid unwanted persistent tooltips.
+6. Ensure tooltips do not obstruct nearby text or other controls.
+7. Maintain appropriate positioning, animation, contrast and readability.
+8. Test all floating action icons individually across public website pages and responsive breakpoints.
+
+Do not remove the floating action feature or reduce its functionality.
+
+---
+
+## 7. Floating Action Icons — Add Custom Image Upload and Resizing
+
+Under:
+
+Dashboard → Settings → Floating Action Icons
+
+Enhance the existing feature without deleting or replacing any existing functionality, icons, configurations or records.
+
+Add an additional option that allows authorized administrators to upload a custom icon image directly from their computer.
+
+### Required controls
+
+For each floating action icon, support:
+
+- Existing icon selection.
+- Custom image upload.
+- Image preview.
+- Replace uploaded image.
+- Remove custom image and restore the existing icon option.
+- Enable/disable visibility.
+- Existing action destination and configuration.
+- Existing ordering and positioning controls.
+- Custom size or scale configuration.
+
+### Image sizing
+
+Provide a professional size adjustment control with:
+
+- Width configuration.
+- Height or aspect-ratio-aware scaling where appropriate.
+- A configurable maximum width.
+- Sensible minimum and maximum dimensions.
+- A live preview showing the actual floating icon size.
+- Preservation of image proportions.
+- Responsive sizing across desktop, tablet and mobile.
+
+Ensure the maximum width is enforced by both frontend and backend validation.
+
+Do not allow custom images to create oversized floating controls, obstruct website content or interfere with accessibility.
+
+### Upload security
+
+- Validate MIME type and actual file content.
+- Restrict permitted image formats.
+- Enforce file-size and dimension limits.
+- Generate safe filenames.
+- Prevent executable file uploads.
+- Store files using the application's existing secure media infrastructure.
+- Validate upload and deletion permissions through backend RBAC.
+- Handle upload failures without corrupting existing icon configurations.
+
+Existing floating icons must continue working exactly as before unless an administrator intentionally changes their configuration.
+
+---
+
+## 8. Security Audit Log — Printing, Filtering and Exporting
+
+Enhance:
+
+Dashboard → Settings → Security Audit Log
+
+Add professional reporting, filtering, printing and export functionality.
+
+### Filtering
+
+Support useful filters such as:
+
+- Custom start date.
+- Custom end date.
+- User or administrator.
+- Action type.
+- Module.
+- Event category.
+- Severity or status, where supported.
+- Search by relevant record, user or event details.
+
+Include:
+
+- Apply filters.
+- Clear filters.
+- Search.
+- Pagination.
+- Sorting.
+- Accurate result counts.
+
+Ensure date filters handle timezone boundaries correctly.
+
+### Printing
+
+Provide a professional Print Audit Log feature.
+
+The print output should include:
+
+- Church name and branding.
+- Report title.
+- Selected date range.
+- Applied filters.
+- Generation date.
+- Prepared-by information, where authorized.
+- Properly formatted audit records.
+- Page numbers.
+- Professional headers and footers.
+
+Use readable table spacing, sensible column widths and repeated table headers across pages.
+
+Avoid clipping, overlapping or splitting important information unnecessarily.
+
+### Exporting
+
+Provide suitable export options such as:
+
+- CSV.
+- PDF, if the existing application supports a reliable PDF generation workflow.
+- Other existing supported formats where appropriate.
+
+Export only records the current user is authorized to view.
+
+Do not expose sensitive audit metadata to unauthorized users.
+
+### Integrity and security
+
+1. Audit log records must remain protected from unauthorized editing or deletion.
+2. Export and print actions should themselves be audited where appropriate.
+3. Apply backend authorization to every filtering, viewing and export request.
+4. Ensure pagination and exports return accurate filtered results.
+5. Preserve historical records and timestamps.
+
+---
+
+## 9. Accounting Module — Make It Understandable to Non-Accountants
+
+Enhance the entire Accounting and Financial Management module so that a church administrator without formal accounting knowledge can understand and use it confidently.
+
+Do not remove advanced accounting functionality or weaken financial controls.
+
+### User experience
+
+Provide clear labels and plain-language explanations for accounting terminology.
+
+For example:
+
+| Accounting terminology | Clear explanation |
+|---|---|
+| Income | Money received by the church |
+| Expenses | Money spent by the church |
+| Assets | Things the church owns or controls |
+| Liabilities | Amounts the church owes |
+| Receivables | Money expected from others |
+| Payables | Money the church needs to pay |
+| General Ledger | Complete financial transaction record |
+| Journal Entry | A recorded accounting adjustment |
+| Reconciliation | Checking that financial records match actual balances |
+| Trial Balance | A check that accounting debits and credits balance |
+
+Use appropriate explanations and contextual help rather than overwhelming users with technical terminology.
+
+### Dashboard improvements
+
+Present useful summaries, including:
+
+- Total income.
+- Total expenses.
+- Available balance.
+- Outstanding receivables.
+- Outstanding payables.
+- Budget versus actual spending.
+- Recent financial transactions.
+- Giving and donations summaries.
+- Income and expense trends.
+
+Clearly explain what each figure represents and which reporting period it covers.
+
+### Transaction workflows
+
+Improve the usability of:
+
+- Recording income.
+- Recording expenses.
+- Tithes and offerings.
+- Donations.
+- Church projects and fundraising.
+- Budget management.
+- Accounts and financial categories.
+- Payment tracking.
+- Receipts.
+- Financial approvals.
+- Bank or payment reconciliation.
+- Financial reports.
+
+Provide clear step-by-step workflows, appropriate validation, confirmation messages and helpful explanations.
+
+### Financial reports
+
+Create professionally styled, readable reports for:
+
+- Income and expenditure.
+- Cash flow.
+- Budget versus actual.
+- Giving and donations.
+- Expense analysis.
+- Outstanding payments.
+- Financial summaries.
+- Other existing accounting reports.
+
+Each report must clearly show:
+
+- Reporting period.
+- Currency.
+- Opening and closing balances where relevant.
+- Income totals.
+- Expense totals.
+- Net balance or surplus/deficit where applicable.
+- Relevant comparisons.
+- Supporting transaction details.
+
+Use appropriate charts, summary cards and tables without sacrificing accuracy.
+
+### Financial integrity
+
+Maintain proper accounting principles, double-entry integrity where implemented, approval workflows, transaction references, immutable financial history where required and complete audit trails.
+
+Never silently modify historical financial transactions when system settings change.
+
+Preserve the application's authoritative operating currency configuration and the original currency of historical transactions.
+
+### Reporting design
+
+Reports must be professional, readable, print-friendly and suitable for presentation to church leadership, finance committees and auditors.
+
+Support appropriate filtering, sorting, date selection, printing and exporting according to the user's permissions.
+
+---
+
+## 10. Global Dashboard Search — RBAC-Aware Search for Every Authorized User
+
+Introduce a professional global search capability throughout the administration dashboard.
+
+The purpose is to allow authorized users to find relevant pages, records, features and information quickly without navigating through lengthy sidebars.
+
+### Search experience
+
+Provide a well-designed search interface accessible consistently throughout the dashboard.
+
+Support:
+
+- Search by module name.
+- Search by page name.
+- Search by feature or setting.
+- Search by relevant record information.
+- Search by member name or Member Code, where authorized.
+- Search by event, programme or other records.
+- Other searchable content supported by the application.
+
+### Search result presentation
+
+Display useful results with:
+
+- Relevant title.
+- Module or category.
+- Short description.
+- Record context where appropriate.
+- Appropriate navigation destination.
+
+Support keyboard navigation, clear search results, loading indicators, empty states and helpful error messages.
+
+Provide sensible suggestions and recent searches where appropriate.
+
+### Mandatory RBAC enforcement
+
+This is a critical requirement.
+
+Search must respect the application's actual backend authorization system.
+
+1. Users must only discover pages, modules, records and information they are authorized to access.
+2. Do not simply hide unauthorized results using frontend filtering.
+3. Enforce permissions on the backend search API and every result retrieval endpoint.
+4. Respect role assignments, individual permissions and module-level access controls.
+5. If an administrator changes a user's permissions, subsequent searches must immediately reflect the new authorization state.
+6. Revoke previously granted access without requiring users to retain stale search results.
+7. Do not expose sensitive record names, personal information, financial information or restricted content in unauthorized search results.
+8. Search result navigation must revalidate authorization.
+9. Ensure disabled modules and inaccessible features are excluded.
+10. Apply appropriate rate limiting, input validation and protection against unauthorized enumeration.
+
+### Performance
+
+Use efficient indexed search where appropriate.
+
+Avoid loading the entire database into the browser.
+
+Implement pagination, sensible result limits, debouncing, caching with permission-aware invalidation and appropriate query optimization.
+
+Search should remain fast as the application grows.
+
+---
+
+## 11. Full Application Production Readiness — Mandatory System-Wide Audit
+
+After implementing all the above requirements, perform a comprehensive audit of the entire application.
+
+Do not limit testing to the modules mentioned in this prompt.
+
+Inspect every existing module, page, route, modal, form, API, database operation, integration and background process.
+
+### A. Functional completeness
+
+Verify that every existing module performs its advertised function.
+
+Check:
+
+- Create.
+- View.
+- Edit.
+- Delete.
+- Search.
+- Filter.
+- Sorting.
+- Pagination.
+- Printing.
+- Exporting.
+- Uploading.
+- Downloading.
+- Notifications.
+- Approvals.
+- Status transitions.
+- Authentication.
+- Session handling.
+- Settings persistence.
+
+No decorative controls, fake buttons, placeholder workflows or frontend-only implementations should be treated as completed functionality.
+
+### B. Security and RBAC
+
+Verify:
+
+- Backend authorization on all protected endpoints.
+- Role and permission enforcement.
+- Secure authentication and session management.
+- Password and credential protection.
+- Input validation and output encoding.
+- CSRF protection where applicable.
+- XSS protection.
+- SQL injection protection.
+- Secure file uploads.
+- Rate limiting.
+- Sensitive data protection.
+- Audit logging.
+- Access revocation.
+- Administrative privilege protection.
+
+Do not claim absolute security. Identify and resolve critical and high-risk findings before release.
+
+### C. Database integrity
+
+Verify:
+
+- Correct relationships.
+- Foreign-key constraints.
+- Unique constraints.
+- Transaction integrity.
+- Safe migrations.
+- Duplicate prevention.
+- Atomic sequence generation.
+- Referential integrity.
+- Data consistency across modules.
+- Backup and recovery readiness.
+
+Never delete or overwrite existing production data as a shortcut to passing tests.
+
+### D. User interface and accessibility
+
+Test the entire system on:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Verify:
+
+- Responsive layouts.
+- No horizontal overflow.
+- No clipped modals.
+- Proper scrolling.
+- Readable tables.
+- Consistent form layouts.
+- Image rendering.
+- Breadcrumb navigation.
+- Light and dark themes.
+- Consistent brand styling.
+- Keyboard accessibility.
+- Clear error, success and confirmation messages.
+- Loading, empty and failure states.
+
+### E. Performance and reliability
+
+Verify:
+
+- Efficient database queries.
+- Fast route loading.
+- Optimized images.
+- Proper lazy loading.
+- Efficient pagination.
+- No unnecessary repeated API calls.
+- Appropriate caching and invalidation.
+- Reliable background jobs.
+- Reliable email delivery.
+- Proper error handling.
+- No unresolved console errors.
+- No broken routes.
+- No failed critical API requests.
+
+### F. Regression testing
+
+Ensure new changes do not break existing functionality.
+
+Test the full user journey across relevant roles:
+
+- Anonymous visitor.
+- Registered church member.
+- Website subscriber.
+- General authenticated user.
+- Ministry leader.
+- Finance user.
+- Administrator.
+- Super administrator.
+
+Use the actual roles and permissions configured in the application.
+
+### G. Automated testing
+
+Create or update appropriate tests for:
+
+- Membership field consistency.
+- Member Code uniqueness and concurrency.
+- Membership form validation.
+- Breadcrumb navigation.
+- Image upload and rendering.
+- Announcement and advertisement notifications.
+- Unsubscribe enforcement.
+- Floating icon tooltip boundaries.
+- Custom floating icon uploads and resizing.
+- Security audit filtering and exports.
+- Accounting calculations and reports.
+- Global search authorization.
+- Permission changes and access revocation.
+- Existing module regression.
+
+Run available unit, integration, end-to-end, build, lint and type-check commands.
+
+Do not report tests as passed unless they were actually executed and their results verified.
+
+---
+
+## 12. Implementation Rules
+
+Follow these rules throughout the implementation:
+
+1. Inspect the existing project before changing code.
+2. Reuse existing architecture, components, APIs, services and database conventions wherever appropriate.
+3. Do not introduce unnecessary dependencies.
+4. Do not replace working features with mockups or placeholders.
+5. Do not remove existing functionality under Floating Action Icons or any other module.
+6. Do not duplicate membership field definitions across multiple forms.
+7. Keep business logic on the backend where security and data integrity require it.
+8. Use real database persistence.
+9. Validate all important operations on both frontend and backend.
+10. Use database migrations for schema changes.
+11. Preserve existing user accounts, memberships, uploaded files, financial records and system settings.
+12. Respect all existing RBAC assignments.
+13. Maintain consistent design across all public and administrative interfaces.
+14. Ensure all new controls are fully functional.
+15. Handle errors gracefully and provide understandable user feedback.
+16. Avoid breaking existing URLs and integrations.
+17. Update relevant technical documentation and configuration examples.
+18. Never expose credentials, API keys, tokens or secrets in source code or logs.
+
+---
+
+## 13. Final Verification and Delivery Report
+
+When implementation is complete, provide a detailed evidence-based report.
+
+Use the following status classifications:
+
+- **PASS:** Implemented and successfully tested.
+- **PARTIAL:** Implemented but has outstanding limitations.
+- **FAIL:** Not working or failed testing.
+- **BLOCKED:** Cannot be completed because of an identified external dependency or constraint.
+- **NOT APPLICABLE:** Does not apply to the existing architecture.
+
+Provide a report covering:
+
+| Area | Required evidence |
+|---|---|
+| Membership forms | Field-by-field consistency verification |
+| Member Code | Settings, uniqueness, concurrency and persistence tests |
+| Breadcrumbs | Dashboard route coverage |
+| Images | Table, View and Edit rendering tests |
+| Email notifications | Publication, delivery and unsubscribe tests |
+| Floating tooltips | Actual hover-boundary tests |
+| Custom floating icons | Upload, resize and persistence tests |
+| Security Audit Log | Filtering, printing and export tests |
+| Accounting | Calculation, workflow and report verification |
+| Global search | RBAC and permission-revocation tests |
+| Full application | Build, security, performance and regression results |
+
+Also provide:
+
+- Files and components changed.
+- Database migrations created.
+- APIs and services added or modified.
+- Existing issues discovered.
+- Issues fixed.
+- Remaining limitations.
+- Test commands executed and actual results.
+- Security findings and remediation status.
+- Any external configuration required, such as email provider credentials.
+- Production deployment requirements.
+
+### Final release decision
+
+Provide one explicit release assessment:
+
+- **GO:** All release-critical requirements have been implemented and verified, with no unresolved critical or high-risk blockers.
+- **CONDITIONAL GO:** Only clearly documented, acceptable non-critical limitations remain.
+- **NO-GO:** Critical functionality, security, data integrity or production dependencies remain unresolved.
+
+Do not declare the application 100% production-ready merely because the interface looks complete or the build succeeds.
+
+**Final objective:** Deliver a unified, secure, reliable, user-friendly and fully functional Church Management System in which membership data is consistent, every member has a reliable unique identity, navigation is intuitive, images render correctly, communication respects user preferences, accounting is understandable, search respects RBAC, and every existing module is genuinely ready for real-world church operations.

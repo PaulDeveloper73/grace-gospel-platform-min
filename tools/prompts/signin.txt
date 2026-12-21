@@ -1,0 +1,725 @@
+# ULTIMATE AUTHENTICATION, MEMBER REGISTRATION & PASSWORD RECOVERY SECURITY ENHANCEMENT
+
+Act as a senior cybersecurity engineer, authentication architect, full-stack developer, database security specialist, and QA automation engineer.
+
+Perform a comprehensive audit, enhancement, and implementation of the entire authentication and registration system in the existing Grace Gospel Church App.
+
+**OBJECTIVE:** Deliver a genuinely production-ready authentication experience that is secure, reliable, fast, responsive, and easy to use across desktop, tablet, and mobile devices.
+
+This is a real implementation task. Do not merely redesign the login pages or add frontend validation. Ensure every authentication and registration workflow is correctly connected to the backend, database, email delivery service, authorization system, and session management.
+
+Preserve the existing application architecture, working functionality, user accounts, membership records, roles, permissions, and integrations.
+
+## 1. Complete Authentication System Audit
+
+Inspect every existing authentication and registration entry point throughout the application, including:
+
+- Public website Sign In.
+- Public website Sign Up.
+- Member Account Portal.
+- Church Membership Registration.
+- Dashboard login.
+- Forgot Password.
+- Password Reset.
+- Email Verification.
+- Google Sign-In.
+- Google Sign-Up.
+- Member account activation.
+- Any other registration or authentication form available in the application.
+
+Identify duplicated authentication logic, broken routes, inconsistent validation, missing backend checks, insecure token handling, and registration flows that do not save data correctly.
+
+Establish one consistent authentication architecture while preserving the different registration requirements of members, administrators, and other user categories.
+
+## 2. Professional Sign-In Experience
+
+Implement a modern, professional sign-in experience.
+
+Required functionality:
+
+- Email or supported username and password login.
+- Google Sign-In where configured.
+- Show/hide password.
+- Forgot Password link.
+- Sign-up link where registration is permitted.
+- Clear validation messages.
+- Loading indicator during authentication.
+- Prevent accidental repeated submissions.
+- Remember Me only if implemented with secure session persistence.
+- Responsive layout.
+- Accessible labels and keyboard navigation.
+- Clear feedback for successful and unsuccessful attempts.
+
+### Security requirements
+
+- Verify credentials on the backend.
+- Use a modern password hashing algorithm such as Argon2id or an appropriately configured bcrypt implementation.
+- Never store plain-text passwords.
+- Apply rate limiting to login attempts.
+- Detect and mitigate credential stuffing and brute-force attacks.
+- Use progressive throttling and temporary account protection without allowing attackers to permanently lock out legitimate users.
+- Avoid revealing whether a particular email address has an account.
+- Protect authentication endpoints against automated abuse.
+- Use secure session creation and invalidation.
+- Prevent session fixation.
+- Rotate session identifiers after successful authentication and privilege changes.
+- Apply secure cookie settings where cookie-based sessions are used.
+- Protect state-changing requests against CSRF where applicable.
+
+Do not rely on frontend restrictions for security.
+
+## 3. Professional Sign-Up & Registration
+
+Make every registration workflow functional and consistent.
+
+Support the existing registration categories, including:
+
+- General user registration.
+- Church member registration.
+- Any additional registration types already supported by the application.
+
+### A. Registration workflow
+
+The registration process must:
+
+1. Display the correct registration form.
+2. Validate required information.
+3. Validate email and telephone formats.
+4. Enforce password requirements.
+5. Check for duplicate accounts and duplicate member records.
+6. Submit data securely to the backend.
+7. Persist the account and related registration information correctly.
+8. Initiate email verification where required.
+9. Display the next required step.
+10. Prevent duplicate submissions.
+11. Handle failed requests without losing correctly entered information.
+
+### B. Membership registration integration
+
+Ensure the public Member Account Portal and dashboard member registration workflows use the established shared membership field definitions.
+
+Do not create duplicate or disconnected member accounts.
+
+Maintain proper relationships between:
+
+- User account.
+- Church member profile.
+- Membership application.
+- Verification status.
+- Approval status.
+- Assigned role.
+- Membership status.
+
+A new registration must not automatically receive administrator privileges.
+
+### C. Account activation
+
+Implement the existing approval and verification requirements correctly.
+
+Use clear account states, as applicable:
+
+- PENDING_VERIFICATION.
+- PENDING_APPROVAL.
+- ACTIVE.
+- REJECTED.
+- SUSPENDED.
+- DISABLED.
+
+Do not allow unverified, suspended, or disabled accounts to access protected resources.
+
+Where church administrator approval is required, successful email verification must not automatically bypass that approval.
+
+## 4. Forgot Password — Complete Functional Workflow
+
+Repair and fully implement the Forgot Password feature.
+
+The workflow must operate from the actual login page and must be connected to the backend and email service.
+
+### Step 1: Request password reset
+
+The user enters their registered email address.
+
+The system must:
+
+- Validate the email format.
+- Apply rate limits.
+- Check the account securely.
+- Generate a cryptographically secure, unpredictable verification code or token.
+- Associate it with the intended account and password-reset purpose.
+- Store only a secure hash of the verification code/token where appropriate.
+- Store the issue time and expiry time.
+- Invalidate or supersede previous active reset challenges according to the defined policy.
+- Send the verification code to the registered email address.
+- Record the request safely for auditing and abuse detection.
+
+Use a generic response such as:
+
+"If an account exists for this email address, password reset instructions will be sent."
+
+Do not reveal whether an email address is registered.
+
+### Step 2: Verification code delivery
+
+Send the actual verification code using the application's configured email provider.
+
+The email should include:
+
+- Grace Gospel Church branding.
+- Clear password-reset instructions.
+- Verification code.
+- Expiry duration.
+- Security warning not to share the code.
+- Instructions to ignore the email if the request was not initiated by the recipient.
+
+Never log the plaintext verification code or expose it through API responses.
+
+### Step 3: Verification countdown timer
+
+Implement a clear, accurate countdown timer on the password-reset interface.
+
+Recommended initial verification-code validity: **10 minutes**, configurable through secure backend settings.
+
+Display a countdown such as:
+
+`Code expires in 09:59`
+
+The timer must:
+
+- Begin from the server-issued expiry time.
+- Continue accurately even if the user refreshes the page.
+- Recover the correct remaining time after reopening the reset flow, where the challenge remains valid.
+- Display an expired state when the server-confirmed expiry time is reached.
+- Never rely exclusively on the browser clock.
+- Avoid resetting the countdown simply because the user refreshes the page.
+
+The backend must always determine whether a verification code is valid.
+
+### Step 4: Code expiration
+
+When the code expires:
+
+- Reject it on the backend.
+- Prevent its use for password changes.
+- Display a clear expiration message.
+- Disable the expired verification attempt.
+- Offer a Resend Verification Code action when the resend cooldown allows it.
+
+An expired code must never remain usable simply because the frontend countdown has not updated.
+
+### Step 5: Resend verification code
+
+Implement a professional resend process.
+
+Recommended initial policy:
+
+- Code validity: 10 minutes.
+- Resend cooldown: 60 seconds.
+- Maximum resend attempts: configurable, initially 5 per reset session.
+- Additional per-account, per-IP, and system-wide abuse controls.
+
+Display a countdown such as:
+
+`Resend available in 00:59`
+
+While the cooldown is active:
+
+- Disable the resend action.
+- Show the remaining time.
+- Prevent repeated clicks and automated requests.
+
+When the cooldown expires:
+
+- Enable Resend Code.
+- Generate a new cryptographically secure code.
+- Invalidate the previous code immediately.
+- Persist the new challenge securely.
+- Send the new code.
+- Restart the expiration and resend countdowns based on server timestamps.
+
+Do not allow multiple simultaneously valid codes for the same password-reset challenge.
+
+Apply stricter rate limits where abuse is detected.
+
+If email delivery fails, report the failure appropriately without exposing account existence or sensitive details.
+
+### Step 6: Verify the code
+
+When the user submits the verification code:
+
+- Validate the challenge on the backend.
+- Verify its purpose.
+- Verify its account association.
+- Verify its expiry.
+- Verify that it has not already been consumed.
+- Verify the allowed attempt count.
+- Apply constant-time comparison where appropriate.
+- Reject invalid, expired, superseded, or already-used codes.
+- Prevent brute-force code guessing.
+- Return a short-lived, single-use password-reset authorization only after successful verification.
+
+Do not expose a permanent password-reset capability merely because the frontend displayed a successful verification message.
+
+## 5. Secure Password Reset
+
+After successful code verification, display the new password form.
+
+Required fields:
+
+- New Password.
+- Confirm New Password.
+
+Include:
+
+- Show/hide password controls.
+- Password strength guidance.
+- Password mismatch validation.
+- Clear password policy.
+- Loading indicator.
+- Success/error notifications.
+
+### Password requirements
+
+Enforce a strong, documented password policy.
+
+Prefer long passphrases and allow at least 64 characters where technically supported.
+
+Require a minimum length of at least 12 characters for new passwords unless the existing security policy is stronger.
+
+Block commonly compromised passwords and obvious weak choices.
+
+Do not impose arbitrary composition rules that encourage predictable passwords.
+
+Never trim, silently modify, or truncate passwords.
+
+### Backend reset operation
+
+The backend must:
+
+1. Validate the short-lived reset authorization.
+2. Verify that it has not expired or been consumed.
+3. Validate the new password.
+4. Hash the new password using the configured secure password-hashing algorithm.
+5. Update the password transactionally.
+6. Consume the reset authorization.
+7. Invalidate outstanding password-reset challenges.
+8. Invalidate existing sessions and refresh tokens according to the account security policy.
+9. Record a security audit event without storing secrets.
+10. Send a password-change confirmation email.
+
+Do not sign the user in automatically unless a separately reviewed, secure policy explicitly supports it.
+
+After a successful reset, redirect the user to the normal sign-in page with a clear confirmation message.
+
+## 6. Email Verification for New Registrations
+
+Implement or repair email verification wherever required.
+
+A newly registered user should receive a verification email containing a secure verification link or code.
+
+Use a separate verification purpose from password-reset challenges.
+
+Requirements:
+
+- Cryptographically secure verification token.
+- Hashed token storage.
+- Server-side expiry.
+- Single-use verification.
+- Resend cooldown.
+- Resend attempt limits.
+- Rate limiting.
+- Duplicate account protection.
+- Secure verification endpoint.
+- Clear success and expired states.
+- Secure account activation handling.
+
+Suggested initial verification validity: 24 hours, configurable by an authorized administrator.
+
+Do not reuse password-reset codes for email verification.
+
+Do not allow verification to bypass membership approval or account suspension.
+
+## 7. Centralized Authentication Security Architecture
+
+Review the entire authentication system and implement consistent backend enforcement.
+
+Every authentication-related endpoint must enforce:
+
+- Input validation.
+- Authentication where required.
+- Authorization where required.
+- Rate limiting.
+- Secure error handling.
+- Audit logging.
+- Appropriate request-size limits.
+- Protection against replay attacks.
+- Secure token lifecycle management.
+
+Protect against common threats, including:
+
+- Brute-force attacks.
+- Credential stuffing.
+- Account enumeration.
+- Password-reset abuse.
+- Verification-code guessing.
+- Token replay.
+- Session hijacking.
+- Session fixation.
+- CSRF.
+- XSS.
+- SQL injection.
+- NoSQL injection where applicable.
+- IDOR.
+- Privilege escalation.
+- Open redirects.
+- Malicious file uploads.
+- Automated bot registrations.
+- Email flooding.
+- Insecure direct API access.
+- Weak account recovery procedures.
+
+Use HTTPS in production, secure cookies, appropriate security headers, strict CORS configuration, secure secrets management, and current dependency versions.
+
+Do not claim complete immunity from hacking. Implement layered defenses, test them, and document residual risks.
+
+## 8. Secure Session & Device Management
+
+Review session handling across the entire application.
+
+Implement or verify:
+
+- Secure session identifiers.
+- HttpOnly cookies where applicable.
+- Secure cookie flag in production.
+- Appropriate SameSite policy.
+- Session rotation.
+- Idle timeout.
+- Absolute session lifetime.
+- Server-side session invalidation.
+- Refresh-token rotation and reuse detection if refresh tokens are used.
+- Logout invalidation.
+- Password-change session invalidation.
+- Account suspension enforcement.
+- Role/permission change handling.
+- Secure authentication state restoration after refresh.
+
+Where supported, provide a user-facing active-session or device management page showing non-sensitive session information.
+
+Allow authorized users to revoke their other sessions.
+
+Do not expose session tokens or authentication secrets in the interface.
+
+## 9. Centralized Email Delivery & Verification Management
+
+Inspect the existing email delivery configuration.
+
+Ensure all authentication emails use the application's central email service.
+
+Support:
+
+- Registration verification.
+- Password-reset codes.
+- Password-change confirmation.
+- Important account security notifications.
+
+Implement reliable email delivery using the configured SMTP or email provider.
+
+Include:
+
+- Delivery status tracking.
+- Retry policies.
+- Exponential backoff.
+- Idempotency.
+- Failed delivery handling.
+- Safe logging.
+- Email templates.
+- Clear operational diagnostics.
+
+Never claim an email was sent merely because the frontend displayed a success message.
+
+Where possible, distinguish accepted by provider, delivered, bounced, and failed states.
+
+Ensure sensitive codes and tokens are excluded from application logs, error monitoring, analytics, and activity reports.
+
+## 10. Authentication UX, Speed & Accessibility
+
+Make all sign-in, sign-up, member registration, verification, and password-reset screens professional and consistent.
+
+Optimize for:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+- Different screen sizes and orientations.
+- Slow or unstable internet connections.
+
+Requirements:
+
+- Fast page loading.
+- Lightweight authentication pages.
+- Minimal unnecessary requests.
+- Responsive forms.
+- Clear progress indicators.
+- Accessible controls.
+- Keyboard navigation.
+- Appropriate focus management.
+- Helpful validation.
+- Clear expired-code messages.
+- Clear resend countdown.
+- Prevented duplicate submissions.
+- Preserved form information after recoverable errors.
+- No blank authentication pages.
+- No endless loading indicators.
+
+Use secure caching policies. Never publicly cache private account pages, verification responses, password-reset pages, or authenticated API responses.
+
+## 11. RBAC & Registration Security
+
+Verify that authentication and registration cannot bypass the existing centralized authorization system.
+
+Use the correct default roles for each registration category.
+
+Ensure:
+
+- Public users cannot access administrative routes.
+- New members receive only the intended default role.
+- Users cannot modify their own role or permissions.
+- Suspended accounts cannot authenticate into protected areas.
+- Disabled accounts cannot use password-reset workflows to reactivate themselves.
+- Membership approval requirements remain enforced.
+- Google authentication preserves existing roles and approval requirements.
+- Password reset does not change account permissions.
+
+Protect every backend route and API independently of frontend visibility.
+
+## 12. Security Monitoring & Audit Trail
+
+Integrate authentication events with the existing Global System Activity Centre or security audit subsystem.
+
+Record appropriate events, including:
+
+- Successful sign-in.
+- Failed sign-in.
+- Registration initiated.
+- Registration completed.
+- Email verification requested.
+- Email verified.
+- Password-reset requested.
+- Verification code resent.
+- Invalid verification attempt.
+- Expired verification attempt.
+- Password successfully reset.
+- Password-change notification.
+- Session revoked.
+- Suspicious authentication activity.
+- Account locked or restricted.
+
+Record relevant timestamps, outcomes, and safe contextual metadata.
+
+Do not record plaintext passwords, verification codes, tokens, session identifiers, or unnecessary personal information.
+
+Protect security logs against unauthorized modification and deletion.
+
+## 13. Required Database & Backend Implementation
+
+Inspect the existing database before adding tables or changing schemas.
+
+Reuse existing authentication and user tables wherever possible.
+
+Create appropriate tables or fields only where needed for:
+
+- Verification challenges.
+- Password-reset challenges.
+- Email verification.
+- Resend cooldowns.
+- Attempt counters.
+- Challenge expiration.
+- Challenge consumption.
+- Session/device management.
+- Security audit events.
+- Email delivery tracking.
+
+Use appropriate indexes, foreign keys, uniqueness constraints, and transactions.
+
+Use UTC timestamps for backend persistence and convert them to the user's configured timezone for display.
+
+Ensure expired challenges are cleaned up safely without deleting required audit history.
+
+Do not store verification codes or reset tokens in plaintext.
+
+Do not break existing user accounts or require unnecessary mass password resets.
+
+## 14. Mandatory End-to-End Security & Functional Testing
+
+Test the actual complete workflows, not just individual pages.
+
+### Sign-in tests
+
+- Valid credentials.
+- Incorrect password.
+- Unknown email.
+- Suspended account.
+- Disabled account.
+- Unverified account.
+- Rate-limited attempts.
+- Session expiration.
+- Logout.
+- Unauthorized protected-route access.
+
+### Registration tests
+
+- Successful public registration.
+- Successful member registration.
+- Duplicate email.
+- Duplicate member record.
+- Invalid information.
+- Missing required fields.
+- Invalid email.
+- Invalid password.
+- Verification email delivery.
+- Expired verification.
+- Resend verification.
+- Pending membership approval.
+- Unauthorized role escalation.
+
+### Password-reset tests
+
+- Existing account reset request.
+- Unknown account reset request.
+- Valid code.
+- Incorrect code.
+- Expired code.
+- Resent code.
+- Previous code after resend.
+- Repeated resend requests.
+- Cooldown enforcement.
+- Maximum attempt enforcement.
+- Code replay.
+- Reset authorization expiration.
+- Password mismatch.
+- Weak password.
+- Successful password reset.
+- Reuse of consumed reset authorization.
+- Old session invalidation.
+- Password-change notification.
+- Email provider failure.
+
+### Security tests
+
+- Brute-force simulation.
+- Account enumeration.
+- Token replay.
+- CSRF where applicable.
+- XSS.
+- SQL injection.
+- IDOR.
+- Privilege escalation.
+- Session fixation.
+- Open redirect.
+- Rate-limit bypass.
+- Direct API access.
+- Cross-account verification-code misuse.
+
+### Cross-device tests
+
+Test the workflows on:
+
+- Desktop browsers.
+- Mobile browsers.
+- Tablet browsers.
+- Refresh during countdown.
+- Browser close and reopen.
+- Network interruption.
+- Slow email delivery.
+- Multiple browser tabs.
+
+Verify that the server remains the final authority for every authentication decision.
+
+## 15. Production Configuration & Deployment Readiness
+
+Review the production environment.
+
+Verify:
+
+- HTTPS.
+- Correct production domain.
+- Secure environment variables.
+- Database connection security.
+- SMTP/email provider configuration.
+- Google OAuth configuration where applicable.
+- Correct callback URLs.
+- CORS origins.
+- Secure cookie settings.
+- Rate-limiting configuration.
+- Production logging.
+- Monitoring and error reporting.
+- Database backups.
+- Migration safety.
+- Secret rotation procedures.
+
+Never place secrets in source code, public repositories, frontend bundles, or error messages.
+
+Identify any configuration that requires manual action by the application administrator.
+
+Do not invent credentials or report external integrations as operational without verifying them.
+
+## 16. Final Production Readiness Report
+
+After implementing the work, provide a clear report containing:
+
+1. Authentication defects identified.
+2. Root causes.
+3. Features implemented.
+4. Database changes.
+5. Backend changes.
+6. Frontend changes.
+7. Email configuration status.
+8. Google authentication status.
+9. Security protections implemented.
+10. Automated tests executed.
+11. Actual test results.
+12. Remaining external configuration requirements.
+13. Known limitations.
+14. Deployment instructions.
+
+Use the following status values:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Provide an overall release recommendation:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not approve production deployment if critical authentication, account recovery, registration, session security, authorization, or data-integrity defects remain.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+- Forgot Password must work from request through email delivery, code verification, password update, and confirmation.
+- Verification codes must expire according to server-side timestamps.
+- Expired codes must be rejected.
+- Resend must generate a new code and invalidate the previous one.
+- Resend cooldowns and attempt limits must be enforced by the backend.
+- Countdown timers must remain accurate after refresh.
+- Sign-In, Sign-Up, member registration, and all other registration entry points must work correctly.
+- Google authentication must be verified independently.
+- All accounts must retain their correct roles, approval requirements, and permissions.
+- All authentication workflows must work across supported devices.
+- All sensitive operations must be protected by backend security controls.
+- All user-facing actions must be connected to real backend functionality.
+- No fake success messages, simulated email delivery, placeholder verification, or frontend-only security.
+- No existing user records or membership information may be lost.
+- No critical security or authentication issue may be hidden or ignored.
+
+**Implement, test, repair, and verify the complete system before declaring it ready for production.**
+
+
+Important: The 10-minute reset-code validity and 60-second resend cooldown are recommended starting values. Keep them configurable, but enforce the actual expiry, attempt limits and resend restrictions on the server—not just through the countdown displayed in the browser.

@@ -1,0 +1,728 @@
+# GRACE GOSPEL CHURCH APP — GLOBAL BRAND COLOUR CONSISTENCY, INSTANT THEME PROPAGATION & COMPLETE WEBSITE THEME PREVIEW FIX
+
+## ROLE
+
+Act as a principal frontend architect, senior full-stack engineer, design-system specialist, UI/UX engineer, and application performance engineer.
+
+Your task is to comprehensively inspect, fix, and enhance the existing Grace Gospel Church App's Appearance & Design Management system.
+
+The objective is to establish one reliable, centralized branding and theme system that ensures the currently configured and published church branding colours are consistently reflected throughout the entire application, including all public website pages, dashboard routes, buttons, modals, forms, navigation, cards, and other interface components.
+
+Additionally, the existing individual theme preview is broken: clicking Preview displays a blank area, although activating the theme successfully changes the live website.
+
+**You must fix the actual root cause of the preview failure and deliver a fully functional, complete website preview that allows administrators to inspect an entire theme before activating it.**
+
+This is an implementation task, not a design recommendation. Inspect the existing codebase, implement the fixes, and verify them.
+
+---
+NB: changing a draft theme must update only the preview, while publishing must update the actual application branding for everyone. This prevents administrators from accidentally changing the live website simply by exploring different themes.
+---
+# 1. CENTRALIZED BRAND COLOUR MANAGEMENT
+
+Inspect the existing:
+
+Dashboard → Settings → Appearance & Design Management
+
+Establish a single authoritative source for the church's active branding configuration.
+
+The currently published branding configuration must determine the colours used throughout the application.
+
+Ensure the active configuration is applied consistently to:
+
+- Public website.
+- All public website routes.
+- Dashboard.
+- All dashboard routes.
+- Member Account Portal.
+- Authentication and registration pages.
+- User profile pages.
+- Community Hub.
+- Accounting and Financial Management.
+- Church Store.
+- Events and registrations.
+- Pastoral Prayer Queue.
+- Documents and certifications.
+- Reports and printing interfaces where applicable.
+- All other existing modules.
+
+Do not allow individual pages to continue using unrelated hardcoded brand colours where they should inherit the configured church branding.
+
+## Centralized colour tokens
+
+Create or improve a reusable design-token system using the existing application architecture.
+
+Support appropriate tokens for:
+
+- Primary brand colour.
+- Secondary brand colour.
+- Accent colour.
+- Primary button background.
+- Primary button hover.
+- Secondary button background.
+- Links.
+- Active navigation.
+- Sidebar background.
+- Sidebar text.
+- Sidebar active item.
+- Header background.
+- Header text.
+- Page background.
+- Card background.
+- Border colours.
+- Modal background.
+- Form focus states.
+- Input borders.
+- Badges and status indicators.
+- Floating action buttons.
+- Notifications.
+- Footer.
+- Light mode.
+- Dark mode.
+
+Where appropriate, derive compatible shades and contrast variants from the configured brand colours rather than introducing unrelated colour values.
+
+Preserve meaningful status colours such as success, warning, danger, and informational states. Do not override semantic status indicators with the primary church branding.
+
+---
+
+# 2. INSTANT BRAND COLOUR PROPAGATION
+
+This is a mandatory requirement.
+
+Whenever an authorized administrator updates and successfully saves or publishes the church branding colours, the new configuration must be reflected immediately throughout the application.
+
+Expected behaviour:
+
+1. Administrator opens Appearance & Design Management.
+2. Administrator changes a branding colour.
+3. The interface displays an accurate preview of the change.
+4. Administrator saves or publishes the configuration.
+5. The backend validates and persists the new configuration.
+6. The application updates its active theme configuration.
+7. All relevant public and dashboard components receive the new colours.
+8. Other authenticated users receive the updated branding without needing to manually change settings or clear their browser cache.
+
+The application must not require a full manual refresh for users to see successfully published branding changes, wherever the existing architecture supports live configuration updates.
+
+Implement an appropriate configuration propagation mechanism, such as:
+
+- Centralized theme state.
+- Root-level CSS custom properties.
+- Theme configuration versioning.
+- Cache invalidation.
+- Application-wide state synchronization.
+- Server-sent events, WebSockets, or controlled polling where appropriate.
+
+Do not introduce unnecessary real-time infrastructure if a simpler reliable mechanism already exists.
+
+### Important distinction
+
+- Draft changes must remain previews until explicitly published.
+- Published changes must become the authoritative active branding.
+- Cancelled or discarded changes must not modify live branding.
+- Failed publication must preserve the last valid published configuration.
+
+Never expose unsaved draft branding to ordinary users.
+
+---
+
+# 3. APPLY BRANDING CONSISTENTLY TO ALL BUTTONS AND INTERACTIVE COMPONENTS
+
+Inspect every existing page, route, and reusable component.
+
+Ensure the active church branding is consistently reflected in:
+
+### Buttons
+
+- Primary buttons.
+- Secondary buttons.
+- Outline buttons.
+- Text buttons.
+- Icon buttons.
+- Floating action buttons.
+- Submit buttons.
+- Confirmation buttons.
+- Authentication buttons.
+- Dashboard action buttons.
+- Store and checkout buttons.
+
+### Interactive components
+
+- Links.
+- Navigation items.
+- Sidebar active states.
+- Dropdowns.
+- Select controls.
+- Tabs.
+- Pagination.
+- Search fields.
+- Checkboxes.
+- Radio buttons.
+- Switches.
+- Sliders.
+- Tooltips.
+- Notifications.
+- Badges.
+- Cards.
+- Modal headers.
+- Modal footers.
+- Form focus indicators.
+
+Ensure hover, focus, active, disabled, loading, and selected states remain visually consistent.
+
+Do not simply recolour every component with the primary colour. Use the appropriate primary, secondary, neutral, and semantic tokens to maintain professional visual hierarchy.
+
+---
+
+# 4. GLOBAL PUBLIC WEBSITE ROUTE CONSISTENCY
+
+Audit every public-facing route.
+
+Verify that the active church branding is consistently reflected across:
+
+- Homepage.
+- About Us.
+- Church history.
+- Leadership.
+- Ministries.
+- Weekly Church Programme.
+- Events.
+- Sermons.
+- Devotions.
+- Media.
+- Gallery.
+- Contact.
+- Giving.
+- Church Store.
+- Member Account Portal.
+- Registration.
+- Login.
+- Password recovery.
+- All other public pages.
+
+The header, navigation, buttons, cards, footer, page backgrounds, headings, links, and interactive elements must follow the active theme.
+
+Do not allow individual routes to display outdated branding because of separate CSS files, hardcoded colours, stale configuration, or isolated theme state.
+
+---
+
+# 5. GLOBAL DASHBOARD ROUTE CONSISTENCY
+
+Perform the same audit across every dashboard route.
+
+Ensure consistent branding across:
+
+- Dashboard overview.
+- Church management.
+- Membership.
+- Ministries.
+- Events.
+- Media.
+- Community.
+- Pastoral Prayer Queue.
+- Communication.
+- Advertising.
+- Accounting.
+- Online Store.
+- User management.
+- System settings.
+- Appearance management.
+- Reports.
+- System Activity Centre.
+- All other administrative routes.
+
+Verify the dashboard sidebar, header, cards, tables, filters, forms, modals, dropdowns, notifications, and action buttons.
+
+The branding must remain consistent when:
+
+- Navigating between dashboard routes.
+- Expanding or collapsing the sidebar.
+- Opening modals.
+- Opening dropdown menus.
+- Changing light/dark mode.
+- Refreshing the browser.
+- Signing out and signing in.
+- Switching between authorized user accounts.
+
+All routes must consume the same authoritative published branding configuration.
+
+---
+
+# 6. FIX THE BLANK INDIVIDUAL THEME PREVIEW — CRITICAL PRIORITY
+
+Current defect:
+
+Under:
+
+Dashboard → Settings → Appearance & Design Management → 7 Distinct Public Website Themes & Theme-Aware Customizer
+
+When an administrator clicks Preview for an individual theme, the preview display area is blank.
+
+However, activating the theme successfully changes the live public website.
+
+This indicates that the activation workflow and preview workflow may be using different rendering paths or configuration-loading mechanisms.
+
+**Do not work around this by activating the theme just to display its preview.**
+
+Identify and correct the actual preview failure.
+
+Investigate:
+
+- Preview route configuration.
+- Theme identifiers.
+- Theme component registration.
+- Theme-to-component mapping.
+- Preview state initialization.
+- Theme configuration retrieval.
+- Missing or invalid preview data.
+- Route guards.
+- Authentication and preview permissions.
+- Component mounting.
+- CSS isolation.
+- Missing theme assets.
+- Asset paths.
+- Image loading.
+- CSS custom properties.
+- JavaScript exceptions.
+- Runtime errors.
+- Incorrect iframe configuration.
+- Content Security Policy restrictions.
+- Incorrect cross-origin behaviour.
+- Stale cached theme data.
+- Preview component lifecycle.
+- Missing React keys or invalid rendering conditions where applicable.
+- Differences between activation and preview rendering.
+
+Inspect the browser console, network requests, application logs, and relevant source code.
+
+Fix the root cause rather than hiding the error or displaying a static placeholder.
+
+---
+
+# 7. COMPLETE WEBSITE PREVIEW BEFORE ACTIVATION
+
+The administrator must be able to preview the entire selected public website theme before activating it.
+
+A small theme thumbnail or isolated homepage screenshot is insufficient.
+
+Implement a professional full-site theme preview workspace.
+
+### Preview display area
+
+Provide a large, responsive preview area that displays the actual public website using the selected theme.
+
+The preview should show:
+
+- Complete website header.
+- Church logo and branding.
+- Navigation.
+- Homepage hero.
+- Homepage sections.
+- Church introduction.
+- Leadership sections.
+- Ministries.
+- Service times.
+- Events.
+- Media.
+- Announcements.
+- Footer.
+- Other applicable public website sections.
+
+The preview must use the application's real public website components and representative CMS content.
+
+Do not create a separate fake website or hardcoded mockup that differs from the actual live website.
+
+### Full website navigation inside preview
+
+Where practical, allow the administrator to navigate between the website's actual public pages within the preview environment.
+
+Support previewing:
+
+- Homepage.
+- About Us.
+- Ministries.
+- Events.
+- Weekly Church Programme.
+- Sermons.
+- Gallery.
+- Contact.
+- Giving.
+- Store.
+- Other supported public pages.
+
+The preview must render each page using the selected draft theme.
+
+Ensure navigation remains inside the preview environment rather than unexpectedly navigating away from the theme customizer.
+
+### Preview device controls
+
+Provide:
+
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+
+Allow the administrator to switch between the different viewport sizes instantly.
+
+Ensure the preview accurately represents the selected device layout.
+
+### Preview appearance controls
+
+Where supported, allow previewing:
+
+- Light mode.
+- Dark mode.
+- Selected theme branding colours.
+- Theme-specific typography.
+- Theme-specific backgrounds.
+- Header and footer layouts.
+- Buttons and interactive components.
+
+Do not modify the user's actual application zoom preference when changing preview dimensions.
+
+---
+
+# 8. PREVIEW ISOLATION — NEVER CHANGE THE LIVE WEBSITE
+
+The preview must be completely separated from the active production theme.
+
+Expected workflow:
+
+1. Administrator opens the theme manager.
+2. Administrator selects one of the seven saved themes.
+3. Administrator clicks Preview.
+4. The complete public website renders using that selected theme.
+5. Administrator navigates between pages and device layouts.
+6. Administrator can close the preview without changing the live website.
+7. Administrator can customize the selected draft theme.
+8. Administrator can preview the updated draft again.
+9. Administrator explicitly chooses Activate/Publish.
+10. The backend validates and publishes the selected theme.
+11. The public website adopts the newly published theme.
+
+Until the authorized publishing action succeeds, all ordinary visitors must continue seeing the existing active theme.
+
+Ensure draft previews do not:
+
+- Modify the active theme ID.
+- Overwrite live branding.
+- Change public website configuration.
+- Change other users' appearance preferences.
+- Publish draft content.
+- Modify production CMS records.
+
+Use a secure, isolated preview context.
+
+---
+
+# 9. VERIFY ALL SEVEN THEMES INDEPENDENTLY
+
+Test the actual implementation of all seven existing themes.
+
+1. Grace Classic — existing default theme.
+2. Grace Royal — royal purple/violet with gold accents and photographic presentation.
+3. Grace Elegance — ivory, burgundy and gold editorial presentation.
+4. Grace Modern — contemporary white/grey and navy/blue presentation.
+5. Grace Worship — indigo, midnight, violet and gold worship presentation.
+6. Grace Nature — cream, green and sage presentation.
+7. Grace Heritage — navy, burgundy and antique gold traditional presentation.
+
+For each theme verify:
+
+- Theme card displays correctly.
+- Theme identifier is valid.
+- Theme configuration loads.
+- Preview opens successfully.
+- Full homepage renders.
+- Internal pages render.
+- Images and assets load.
+- Navigation works.
+- Buttons use the correct theme colours.
+- Modals use the correct theme styling.
+- Footer renders correctly.
+- Mobile preview works.
+- Tablet preview works.
+- Desktop preview works.
+- Draft customization works.
+- Preview updates after draft changes.
+- Closing preview preserves the live website.
+- Activation works only after authorization.
+- Rollback works where supported.
+
+Do not mark all seven themes as verified after testing only one.
+
+---
+
+# 10. THEME-AWARE CUSTOMIZATION & CONTROL VISIBILITY
+
+Ensure the theme customizer is genuinely theme-aware.
+
+When an administrator selects a theme:
+
+- Display only controls supported by that theme.
+- Show the correct theme-specific settings.
+- Load that theme's saved configuration.
+- Preserve independent settings for all seven themes.
+- Apply customization changes to the selected draft only.
+- Update the preview immediately.
+- Do not modify other themes.
+- Do not modify the active theme until publication succeeds.
+
+Use a centralized theme configuration registry where appropriate.
+
+Avoid duplicate or conflicting theme configuration sources.
+
+---
+
+# 11. CACHE INVALIDATION & MULTI-USER BRANDING SYNCHRONIZATION
+
+Ensure all users see the latest published branding configuration.
+
+Investigate:
+
+- Browser caching.
+- CDN caching where applicable.
+- Server-side caching.
+- Client-side theme caches.
+- Persistent application state.
+- Local storage.
+- Stale API responses.
+- Route-level cached components.
+- Static CSS values.
+
+Implement a reliable theme version or configuration revision.
+
+After successful publication:
+
+- Update the authoritative configuration.
+- Invalidate or refresh affected caches.
+- Notify active application sessions or refresh their theme state through an appropriate mechanism.
+- Ensure newly loaded pages use the latest version.
+- Ensure users do not continue seeing an outdated colour configuration.
+
+Do not clear all application caches indiscriminately if targeted invalidation is possible.
+
+Do not allow one user's private display preferences to override the church's published branding.
+
+---
+
+# 12. LIGHT MODE, DARK MODE & ACCESSIBILITY
+
+Ensure all published branding configurations work correctly in both light and dark modes.
+
+Verify:
+
+- Text contrast.
+- Button contrast.
+- Link visibility.
+- Active navigation.
+- Form focus states.
+- Disabled controls.
+- Status indicators.
+- Modal visibility.
+- Card borders.
+- Sidebar readability.
+
+Maintain appropriate contrast and accessible interaction states.
+
+Use WCAG 2.2 AA as the target where applicable.
+
+Do not introduce colour combinations that make important text or buttons unreadable.
+
+---
+
+# 13. PERFORMANCE & LOADING OPTIMIZATION
+
+The global branding system must not slow down the application.
+
+Ensure:
+
+- Theme configuration is loaded efficiently.
+- Shared theme state is reused.
+- No unnecessary API requests occur on every component render.
+- Theme changes do not cause full-page reloads.
+- CSS variables update efficiently.
+- Theme previews load on demand.
+- Preview assets are optimized.
+- Unnecessary component remounting is avoided.
+- Event listeners are cleaned up.
+- Stale preview instances are disposed of correctly.
+- Failed preview requests display useful recovery messages.
+
+Use appropriate loading skeletons or progress indicators while the preview loads.
+
+Never leave the preview area blank without explaining the actual loading or error state.
+
+---
+
+# 14. SECURITY & RBAC
+
+Ensure only appropriately authorized users can:
+
+- View appearance settings.
+- Edit branding colours.
+- Customize themes.
+- Open protected draft previews.
+- Save drafts.
+- Publish themes.
+- Roll back themes.
+- Reset theme configuration.
+
+Enforce permissions on the backend, not only by hiding frontend controls.
+
+Prevent unauthorized users from changing global church branding through direct API calls.
+
+Ensure preview access cannot expose private member records, confidential administrative data, unpublished sensitive documents, or other protected information.
+
+Validate all theme configuration values.
+
+Do not allow arbitrary executable JavaScript, unsafe HTML, or unrestricted CSS injection through the appearance editor.
+
+Maintain complete activity records for important theme operations.
+
+---
+
+# 15. DATABASE & CONFIGURATION INTEGRITY
+
+Inspect the existing theme and appearance data model.
+
+Ensure:
+
+- Each of the seven themes has independent saved configuration.
+- One valid published theme is authoritative at a time.
+- Draft configurations remain separate.
+- Publishing is transactional where appropriate.
+- Failed publication preserves the last valid active theme.
+- Theme changes are versioned.
+- Rollback is supported where implemented.
+- Configuration changes are audited.
+- No unrelated theme configuration is overwritten.
+
+Preserve existing production settings and historical activity records.
+
+Use safe migrations if database changes are necessary.
+
+---
+
+# 16. COMPREHENSIVE TESTING & ACCEPTANCE CRITERIA
+
+Perform actual end-to-end tests.
+
+### Branding consistency tests
+
+1. Change the primary branding colour.
+2. Save the draft.
+3. Confirm only the preview changes.
+4. Publish the change.
+5. Confirm all public routes use the new branding.
+6. Confirm all dashboard routes use the new branding.
+7. Open buttons, forms, dropdowns and modals.
+8. Confirm the new colours are applied.
+9. Open another authenticated user session.
+10. Confirm that session receives the published branding.
+11. Refresh the browser.
+12. Confirm the correct branding persists.
+
+### Theme preview tests
+
+For each of the seven themes:
+
+1. Select the theme.
+2. Click Preview.
+3. Confirm the preview does not remain blank.
+4. Confirm the full homepage renders.
+5. Navigate between internal public pages.
+6. Switch desktop, tablet and mobile preview.
+7. Switch light and dark modes.
+8. Confirm the selected theme's colours are correct.
+9. Change a draft setting.
+10. Confirm the preview updates.
+11. Close the preview.
+12. Confirm the live website remains unchanged.
+13. Activate the theme in a controlled test environment.
+14. Confirm the live website adopts the selected theme.
+15. Verify rollback where supported.
+
+### Regression tests
+
+Verify that changes do not break:
+
+- Authentication.
+- Member registration.
+- Dashboard navigation.
+- RBAC.
+- Sidebar collapsed/expanded states.
+- Global application zoom.
+- Modals.
+- Forms.
+- Reports.
+- Community Hub.
+- Accounting.
+- Church Store.
+- Payments.
+- Notifications.
+- Existing website content.
+
+Test desktop, tablet, and mobile.
+
+Check browser console, network failures, application logs, and production builds.
+
+---
+
+# 17. FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide a detailed report containing:
+
+1. Root cause of branding inconsistencies.
+2. Root cause of blank theme previews.
+3. Theme architecture inspected.
+4. Components and routes updated.
+5. Centralized colour tokens implemented.
+6. Branding propagation mechanism.
+7. Cache invalidation strategy.
+8. Preview rendering architecture.
+9. Full website preview capabilities.
+10. All seven theme verification results.
+11. Backend and database changes.
+12. Security and RBAC verification.
+13. Performance improvements.
+14. Responsive testing results.
+15. Automated test results.
+16. Remaining limitations.
+
+For every item, report PASS, PARTIAL, FAIL, BLOCKED, or NOT APPLICABLE.
+
+Do not claim a preview works without actually opening and testing it.
+
+Do not claim branding consistency without checking the real public and dashboard routes.
+
+---
+
+# NON-NEGOTIABLE FINAL EXPECTATION
+
+Deliver a centralized, reliable and professionally consistent appearance system.
+
+**BRANDING REQUIREMENT:**
+
+The currently published church branding colours must be the authoritative colours used throughout every supported public page, dashboard route, button, modal, form, navigation element, and interface component.
+
+When an authorized administrator successfully publishes a branding update, every user must receive the updated branding automatically and consistently.
+
+**THEME PREVIEW REQUIREMENT:**
+
+The Preview action for each of the seven themes must open a fully functional preview of the actual public website, including its homepage, internal pages, navigation, content, header, footer, buttons, and responsive layouts.
+
+The administrator must be able to inspect the entire selected theme before activating it.
+
+Previewing must never activate or modify the live theme.
+
+**IMPLEMENTATION REQUIREMENT:**
+
+Do not merely adjust CSS on the homepage or fix one dashboard route.
+
+Inspect and correct the shared architecture, theme configuration, component styling, preview renderer, state synchronization, caching, and backend persistence.
+
+Implement the fixes, test every theme independently, verify all relevant routes, and provide an evidence-based completion report.
+
+The final result must be consistent, fast-loading, secure, responsive, maintainable, and genuinely ready for production use.
+

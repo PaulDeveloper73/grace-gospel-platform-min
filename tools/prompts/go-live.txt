@@ -1,0 +1,852 @@
+# ULTIMATE CHURCH APP ENHANCEMENT, FUNCTIONAL VERIFICATION & PRODUCTION-READY RELEASE PROMPT
+
+Act as a senior full-stack software architect, UI/UX engineer, database engineer, cybersecurity specialist, QA automation engineer, and DevOps engineer.
+
+Your task is to comprehensively inspect, enhance, repair, test, and finalize the existing Grace Gospel Church App to achieve a genuinely production-ready state.
+
+**This is an implementation task, not a design-only exercise.** Work directly within the existing repository, preserving the current architecture, working features, existing data, authentication, database relationships, integrations, and established design system.
+
+Do not unnecessarily rebuild existing modules or introduce duplicate functionality. First understand the actual codebase, then implement the improvements systematically.
+
+## 1. Pastoral Prayer Queue — Advanced Filtering, Printing & Export
+
+Enhance the existing Dashboard → Pastoral Prayer Queue module.
+
+Every authenticated user with the appropriate permissions must be able to access and print prayer requests according to their authorized access scope.
+
+### A. Professional filtering
+
+Implement a comprehensive filtering toolbar with:
+
+- Custom start and end dates.
+- Today, yesterday, last 7 days, last 30 days, this month, last month, and custom period.
+- Individual member/requester search.
+- Prayer request reference number.
+- Request category/type, if supported.
+- Request status, such as pending, assigned, prayed for, completed, archived, or the existing supported statuses.
+- Assigned pastor or prayer team member, where applicable.
+- Privacy/visibility classification.
+- Keyword search across permitted request fields.
+- Clear filters and reset options.
+
+Filters must work together and retrieve real database records.
+
+### B. Printing options
+
+Provide professionally designed printing actions:
+
+1. Print all records the current user is authorized to access.
+2. Print records within a selected date period.
+3. Print requests submitted by a specific member.
+4. Print a selected request individually.
+5. Print multiple selected requests.
+6. Print records matching the currently applied filters.
+
+Include a clear print preview before printing.
+
+The print layout must contain:
+
+- Grace Gospel Church branding and logo.
+- Report title: Pastoral Prayer Requests.
+- Selected reporting period.
+- Applied filters.
+- Generation date and time.
+- Reference number.
+- Requester's permitted display details.
+- Request submission date.
+- Relevant request details.
+- Status and assignment details where authorized.
+- Professional table layout, spacing, page numbers, and repeated table headers.
+
+Provide PDF and CSV/Excel export where supported by the existing application.
+
+### C. Privacy and authorization
+
+Prayer requests may contain sensitive personal information.
+
+Enforce permissions on the backend for viewing, searching, printing, exporting, and downloading records.
+
+Do not expose private prayer requests to users who are not authorized to see them.
+
+Respect anonymous requests, confidential requests, restricted pastoral notes, and any existing privacy settings.
+
+Never allow a user to bypass record-level access restrictions by changing URL parameters, API requests, selected IDs, or export filters.
+
+## 2. Dashboard User Avatar, Profile Access & Picture Management
+
+Enhance the authenticated user's dashboard header.
+
+### A. Avatar visibility
+
+When a user has uploaded a profile picture, display it as their actual avatar in the dashboard header.
+
+When no picture exists, display a professional fallback using the user's initials or default avatar.
+
+The avatar must load reliably across desktop, tablet, and mobile devices.
+
+### B. Avatar interaction
+
+When the user clicks their avatar, display a professional profile menu containing:
+
+- View My Profile.
+- Edit My Profile.
+- Manage Profile Picture.
+- Account Settings, where applicable.
+- Change Password, where supported.
+- Sign Out.
+
+The profile menu must be accessible, responsive, and consistent with the existing dashboard design.
+
+### C. Profile picture management
+
+Implement a complete profile picture workflow:
+
+1. Select a new image.
+2. Preview the selected image before saving.
+3. Display an appropriate cropping and positioning interface if supported.
+4. Allow the user to reposition and resize the crop.
+5. Show the final avatar preview.
+6. Save or cancel.
+7. Upload securely and persist the image reference in the database.
+8. Update the dashboard avatar immediately after successful saving.
+
+Support common image formats such as JPEG, PNG, and WebP.
+
+Enforce server-side file type validation, size limits, secure filenames, safe image processing, and authorization.
+
+Prevent executable uploads, path traversal, unsafe SVG handling, and unauthorized access to private files.
+
+Do not show a success message until the backend confirms the upload and database update.
+
+### D. Profile management
+
+Allow users to update permitted profile information through a professionally designed profile page.
+
+Use existing account fields and permissions. Prevent users from modifying protected fields such as roles, permissions, account status, verification status, or administrative privileges.
+
+Add validation, unsaved-change warnings, loading states, success messages, and meaningful error handling.
+
+## 3. User-Controlled Dashboard Sidebar Font Size
+
+Introduce a user-specific sidebar typography preference.
+
+Allow each authorized dashboard user to increase or decrease sidebar font size without affecting other users.
+
+### Requirements
+
+- Provide an appropriate setting under the user's dashboard preferences or profile settings.
+- Offer a practical range of font sizes, such as Small, Default, and Large, with accessible limits.
+- Apply the setting consistently to sidebar navigation labels and relevant sidebar text.
+- Maintain readable icons, alignment, spacing, tooltips, active states, and category headings.
+- Ensure the setting works in both expanded and collapsed sidebar modes.
+- Maintain usability on desktop, tablet, and mobile.
+- Persist each user's preference securely and restore it on subsequent logins.
+- Provide a reset-to-default option.
+
+Do not allow typography customization to break sidebar responsiveness or overflow navigation elements.
+
+Keep this preference separate from the global Appearance & Design Management settings.
+
+## 4. Unified Membership Registration & Dashboard Member Management
+
+The public Member Account Portal currently contains a comprehensive church membership registration form.
+
+Ensure the dashboard's Add New Member functionality uses the same authoritative membership field definitions.
+
+**Do not create two different membership registration systems.**
+
+### A. Audit the existing public registration form
+
+Inspect every field currently available under:
+
+Public Website → Member Account Portal → Church Membership Registration.
+
+Identify:
+
+- Required fields.
+- Optional fields.
+- Personal information.
+- Contact information.
+- Address and location.
+- Family and marital information, where collected.
+- Emergency contact information.
+- Church membership information.
+- Ministry and department preferences.
+- Baptism and spiritual information, where collected.
+- Membership history.
+- Supporting documents, where applicable.
+- Consent and declarations.
+- Existing custom fields.
+
+Do not arbitrarily remove existing fields or lose submitted information.
+
+Review each field for relevance, necessity, validation, privacy, and usability.
+
+### B. Dashboard Add New Member
+
+Enhance the dashboard's Add New Member form so that authorized staff can capture the same relevant information collected through the public registration form.
+
+Organize the form into professional sections, for example:
+
+1. Personal Information.
+2. Contact Information.
+3. Address & Location.
+4. Family Information.
+5. Emergency Contact.
+6. Church Membership Information.
+7. Spiritual Background, where applicable.
+8. Ministries & Departments.
+9. Supporting Documents.
+10. Consent & Declarations.
+11. Administrative Notes and Membership Status.
+
+Use conditional fields where necessary.
+
+For example, only display additional information when a relevant answer requires it.
+
+### C. Shared field architecture
+
+Create or improve a shared membership field definition and validation system.
+
+The public registration form and dashboard member form must use the same authoritative definitions, validation rules, and field requirements.
+
+If the application supports administrator-managed custom fields, ensure those fields are also consistently available in both registration workflows.
+
+Changes to field configuration must not silently corrupt existing records.
+
+### D. Registration consistency
+
+Ensure that members registered through the public portal and members added through the dashboard are saved into the same membership database structure.
+
+Prevent duplicate registrations using appropriate duplicate checks.
+
+Support existing workflows such as:
+
+- Pending registration.
+- Under review.
+- Approved.
+- Rejected.
+- Active membership.
+- Inactive or archived membership.
+
+Preserve existing approval and verification requirements.
+
+Do not automatically grant administrative privileges to newly registered members.
+
+### E. Form usability
+
+Implement:
+
+- Clear field labels.
+- Helpful descriptions.
+- Required-field indicators.
+- Conditional validation.
+- Proper date and telephone validation.
+- Country selection where appropriate.
+- Accessible controls.
+- Section-level validation.
+- Save Draft if supported.
+- Confirmation before submission.
+- Clear success and error messages.
+- Protection against accidental duplicate submissions.
+
+Make the form responsive and usable for staff working on desktop, tablet, and mobile.
+
+## 5. Advanced Member Records Filtering, Printing & Export
+
+Enhance Dashboard → Members / Membership Management.
+
+Authorized users must be able to print individual member records, selected records, filtered records, or all records within their authorized scope.
+
+### A. Member filtering
+
+Provide:
+
+- Member name.
+- Member ID or membership reference.
+- Email address.
+- Telephone number.
+- Registration date.
+- Custom registration date range.
+- Membership status.
+- Approval status.
+- Gender, only where collected and permitted.
+- Ministry or department.
+- Membership category.
+- Location or district, where collected.
+- Verification status.
+- Keyword search.
+
+Allow filters to be combined and reset.
+
+Ensure server-side pagination, sorting, filtering, and search for large datasets.
+
+### B. Printing options
+
+Provide the following actions:
+
+1. Print all authorized member records.
+2. Print members registered during a selected period.
+3. Print records matching current filters.
+4. Print selected members.
+5. Print an individual member's complete permitted profile.
+6. Print a professional membership directory with selected columns.
+7. Print a membership summary report.
+
+### C. Individual member profile print
+
+Design a professional member profile document containing:
+
+- Church logo and branding.
+- Member's profile picture, where appropriate and permitted.
+- Full name.
+- Membership reference.
+- Contact information.
+- Address information.
+- Membership details.
+- Ministry and department.
+- Registration date.
+- Current membership status.
+- Other relevant fields the printing user is authorized to access.
+
+Clearly distinguish a member profile from an official church membership certificate.
+
+Never expose sensitive administrative notes or restricted personal information in ordinary directory exports.
+
+### D. Professional print layout
+
+All member reports must support:
+
+- A4 print layout.
+- Grace Gospel Church header and footer.
+- Report title.
+- Applied filters.
+- Reporting period.
+- Generated date.
+- Page numbering.
+- Repeated table headers.
+- Appropriate column widths.
+- Text wrapping.
+- Consistent table padding.
+- Proper alignment.
+- Clean page breaks.
+- Long-name and long-text handling.
+
+Ensure print previews accurately represent the final output.
+
+Provide PDF and CSV/Excel export where supported.
+
+Enforce backend authorization for every export and individual record print operation.
+
+## 6. Global Module Enable/Disable Management — Verify Actual Functionality
+
+Audit Dashboard → Settings → Global Modules & System Configuration.
+
+Verify that authenticated users with the appropriate permissions can enable or disable supported modules as required.
+
+Do not assume that a visible toggle means the module is actually controlled by the system.
+
+### Verify the complete lifecycle
+
+When a module is disabled:
+
+- Hide or disable its public entry points as configured.
+- Remove or disable its dashboard navigation for unauthorized users.
+- Prevent access to its protected frontend routes.
+- Prevent direct backend API access.
+- Prevent unauthorized scheduled operations and background jobs where applicable.
+- Preserve existing database records.
+- Preserve historical financial and transaction records.
+- Display a clear unavailable message where appropriate.
+- Avoid breaking dependent modules.
+
+When a module is enabled:
+
+- Restore its authorized public and dashboard interfaces.
+- Restore permitted routes and actions.
+- Restore supported background functionality.
+- Confirm its dependencies are available.
+- Confirm its configuration is valid.
+
+### Module dependency management
+
+Implement dependency warnings and safeguards.
+
+For example, disabling a core authentication, database, authorization, audit, or payment-verification component must not be treated as an ordinary module toggle.
+
+Never allow module availability settings to override RBAC.
+
+Keep these concepts independent:
+
+1. Global module availability.
+2. Individual user permissions.
+3. Public visibility.
+4. Maintenance Mode.
+5. Coming Soon Mode.
+
+Verify persistence after page refresh, logout/login, and server restart where applicable.
+
+Test every supported module's enable/disable lifecycle.
+
+## 7. Google Sign-In & Registration — Complete Pending Production Configuration
+
+Perform a complete audit of the Google authentication integration.
+
+I want Google Sign-In and Google Sign-Up to be fully functional for users, not merely displayed as buttons.
+
+First identify precisely what is pending, missing, misconfigured, or failing.
+
+### A. Google authentication audit
+
+Verify:
+
+- Google Identity Services or the appropriate supported OIDC integration.
+- Google OAuth client configuration.
+- Client ID.
+- Authorized JavaScript origins.
+- Authorized redirect URIs, if used by the selected flow.
+- Backend token verification.
+- Issuer validation.
+- Audience validation.
+- Token expiry validation.
+- Verified email handling.
+- State, nonce, and CSRF protections appropriate to the selected flow.
+- Secure callback handling.
+- Session creation and invalidation.
+- Error handling.
+- Account linking and unlinking.
+- Existing account conflict handling.
+
+Never trust a Google profile or token simply because it came from the frontend.
+
+### B. Sign-In
+
+A returning Google-authenticated user must be able to:
+
+1. Select Continue with Google.
+2. Authenticate through Google's official interface.
+3. Have their identity verified by the backend.
+4. Resolve the correct existing account.
+5. Receive the application's secure authenticated session.
+6. Be redirected to the correct authorized destination.
+
+Preserve existing account roles, permissions, approval requirements, and account status.
+
+### C. Sign-Up
+
+A new user must be able to:
+
+1. Select Sign Up with Google.
+2. Complete Google's authentication.
+3. Have the identity verified by the backend.
+4. Create an account if no matching identity exists.
+5. Complete any additional church registration requirements.
+6. Receive the appropriate default public/member role.
+7. Follow any required email verification or administrator approval workflow.
+
+Do not grant elevated roles through Google registration.
+
+### D. Account linking
+
+Use Google's stable provider subject identifier (`sub`) to identify Google accounts.
+
+Avoid duplicate accounts and insecure email-only account linking.
+
+When an existing email matches a Google identity, follow a secure account-linking or verification workflow.
+
+### E. Identify pending external configuration
+
+If Google Cloud Console configuration, authorized domains, OAuth consent configuration, production redirect URIs, or environment variables are still required, provide an exact actionable checklist.
+
+Do not invent credentials or claim external configuration is complete when it has not been verified.
+
+Never expose client secrets, access tokens, refresh tokens, or sensitive authentication details in frontend code or logs.
+
+### F. Required authentication tests
+
+Test:
+
+- Existing Google user sign-in.
+- New Google user registration.
+- Existing email conflict.
+- Invalid token.
+- Expired token.
+- Unverified email.
+- Disabled account.
+- Pending approval.
+- Session expiration.
+- Logout.
+- Account linking.
+- Permission preservation.
+- Mobile authentication.
+- Production-domain callback configuration.
+
+Provide an honest status: PASS, PARTIAL, FAIL, or BLOCKED.
+
+## 8. Fix the Seven Public Website Themes — Blank Theme Preview
+
+This is a high-priority visual and functional defect.
+
+Under:
+
+Dashboard → Settings → Site Settings → 7 Distinct Public Website Themes & Theme-Aware Customizer
+
+The individual theme previews are currently loading blank pages.
+
+**Fix the underlying issue. Do not simply replace the blank preview with a static screenshot or generic placeholder.**
+
+The objective is to allow administrators to preview the entire public website using any of the seven available themes before activating that theme.
+
+### A. Seven existing themes
+
+Preserve the seven established theme identities:
+
+1. Grace Classic — existing default theme.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Do not delete, rename, or merge the themes.
+
+### B. Diagnose the blank preview
+
+Investigate the actual preview implementation.
+
+Check:
+
+- Theme component imports.
+- Dynamic component resolution.
+- Theme registry configuration.
+- Route resolution.
+- Preview-specific routes.
+- Theme configuration loading.
+- CSS and theme stylesheet imports.
+- CSS variable initialization.
+- Component rendering errors.
+- React rendering and lifecycle errors, if applicable.
+- Data dependencies.
+- Authentication and preview authorization.
+- Content loading.
+- API failures.
+- Missing default configuration.
+- Preview token or state handling.
+- Asset and image loading.
+- Browser console errors.
+- Server errors.
+- Build and production-only differences.
+
+Identify and fix the actual root cause.
+
+Add proper error boundaries and meaningful diagnostic logging without exposing sensitive information.
+
+### C. Full website preview before activation
+
+When an administrator selects any theme and clicks Preview, render a complete, interactive preview of the public website using that selected theme.
+
+The preview must include, as applicable:
+
+- Public homepage.
+- Header and navigation.
+- Church logo.
+- Hero section.
+- Welcome/introduction.
+- About Us.
+- Pastor/leadership sections.
+- Service times.
+- Ministries.
+- Events and programmes.
+- Sermons and media.
+- Gallery.
+- Community features where publicly visible.
+- Donations/Giving.
+- Store, where enabled.
+- Contact page.
+- Footer.
+- Public floating action icons.
+- Mobile navigation.
+
+The preview must use the selected theme's actual components, layout, colours, typography, backgrounds, and styling.
+
+Use real published church content where appropriate, with safe preview data only where required.
+
+### D. Preview must not activate the theme
+
+The preview must be completely isolated from the live public website.
+
+For example:
+
+- Grace Classic remains active.
+- Administrator selects Grace Royal.
+- Administrator opens Preview.
+- The entire public website renders using Grace Royal.
+- Administrator navigates between preview pages.
+- Administrator can inspect desktop, tablet, and mobile layouts.
+- Administrator can close the preview without changing the active theme.
+
+Only an explicit authorized Publish/Activate action may change the live theme.
+
+Do not change live theme configuration during preview.
+
+### E. Preview controls
+
+Provide:
+
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Light mode preview.
+- Dark mode preview, where supported.
+- Homepage preview.
+- Internal page navigation.
+- Refresh preview.
+- Exit preview.
+- Preview loading indicators.
+- Meaningful error states.
+- Clear indication of the theme currently being previewed.
+
+Ensure the preview is usable and navigable rather than showing only a small static theme card.
+
+### F. Theme-specific configuration
+
+Ensure each theme retains its own independent settings.
+
+An administrator must be able to customize and preview a theme without modifying another theme's configuration.
+
+Only display customization controls supported by the selected theme.
+
+### G. Activation and rollback
+
+Before activating a theme:
+
+- Show a confirmation dialog.
+- Identify the selected theme.
+- Explain that it will replace the currently active public presentation.
+- Require the correct permission.
+- Save the activation through the backend.
+- Record the change in the Global System Activity Centre.
+
+Provide safe rollback to the previously active theme or another saved theme.
+
+Maintain one active public theme at a time.
+
+### H. Theme preview acceptance tests
+
+For each of the seven themes:
+
+1. Open the theme management page.
+2. Select the theme.
+3. Click Preview.
+4. Confirm that the complete homepage renders.
+5. Navigate to internal pages.
+6. Test desktop, tablet, and mobile.
+7. Test light/dark mode where supported.
+8. Confirm the active live theme remains unchanged.
+9. Exit preview.
+10. Confirm no unintended database or configuration changes occurred.
+
+A theme that displays a blank page or only a placeholder must be marked FAIL.
+
+## 9. Complete Application Responsiveness & Performance
+
+Perform a full application performance and responsive-design audit.
+
+Test the public website and every dashboard module on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phones.
+
+### Performance
+
+Inspect and optimize:
+
+- Initial application loading.
+- JavaScript bundle size.
+- Code splitting and lazy loading.
+- Route-level loading.
+- Database query performance.
+- API response times.
+- Repeated requests.
+- N+1 database queries.
+- Image optimization.
+- Asset caching.
+- Pagination.
+- Search performance.
+- Dashboard charts.
+- Background jobs.
+- Large tables.
+- Theme preview loading.
+
+Use appropriate skeletons, loading indicators, caching, and error boundaries.
+
+Avoid loading every dashboard module and every record unnecessarily.
+
+Do not sacrifice data correctness, security, or accessibility for speed.
+
+Measure performance rather than merely claiming it is fast.
+
+## 10. Complete RBAC & User Access Verification
+
+Verify the entire authorization system.
+
+Every module, page, action, button, API, record, report, upload, download, print, and export operation must respect backend-enforced permissions.
+
+Test the system using different user roles.
+
+Verify:
+
+- Authorized users can perform assigned actions.
+- Unauthorized users cannot access restricted functionality.
+- Hidden frontend controls cannot be bypassed through direct API requests.
+- Users cannot access other users' restricted records.
+- Module toggles do not grant permissions.
+- Theme previews require the appropriate permission.
+- Theme publishing requires the appropriate permission.
+- Member management requires the appropriate permission.
+- Prayer request printing and exporting require the appropriate permission.
+- Profile updates are limited to the authenticated user's permitted fields.
+
+Use deny-by-default authorization and resource-level access checks.
+
+## 11. Full Database, API & Data Integrity Audit
+
+Inspect every affected database table, relationship, migration, API, service, and frontend workflow.
+
+Ensure:
+
+- Profile pictures are correctly linked to accounts.
+- Membership records are stored consistently.
+- Public and dashboard registration workflows share the same field definitions.
+- Prayer request filtering returns correct results.
+- Member filtering returns correct results.
+- Print and export operations use actual authorized database records.
+- Sidebar preferences persist per user.
+- Module availability settings persist.
+- Theme drafts and active theme settings remain separate.
+- Google account identities are stored securely.
+- Historical data remains intact.
+
+Use appropriate database transactions, indexes, constraints, validation, and migrations.
+
+Do not delete existing production data or silently rewrite historical records.
+
+## 12. Comprehensive Testing & Production Release Verification
+
+After implementation, test the actual application end to end.
+
+### Required functional tests
+
+- Pastoral Prayer Queue filters.
+- Individual and bulk prayer request printing.
+- Date-based prayer request reports.
+- Member profile avatar display.
+- Profile picture upload and preview.
+- Profile picture update persistence.
+- User profile editing.
+- Sidebar font-size preferences.
+- Public member registration.
+- Dashboard member registration.
+- Shared membership field validation.
+- Duplicate member prevention.
+- Member filtering.
+- Individual member printing.
+- Selected member printing.
+- Date-based member reports.
+- PDF/CSV/Excel exports where supported.
+- Module enable/disable lifecycle.
+- RBAC enforcement.
+- Google Sign-In.
+- Google Sign-Up.
+- Google account conflict handling.
+- All seven complete theme previews.
+- Theme preview isolation.
+- Theme activation and rollback.
+- Desktop, tablet, and mobile responsiveness.
+
+### Required technical tests
+
+- Unit tests.
+- Integration tests.
+- API authorization tests.
+- Database integrity tests.
+- End-to-end tests.
+- Authentication tests.
+- Regression tests.
+- Security tests.
+- Build verification.
+- Production configuration verification.
+
+Do not report a feature as passing merely because its page opens.
+
+A test must verify the actual user action, backend response, database result, and expected interface outcome.
+
+## 13. Production Readiness Scorecard
+
+At completion, produce a clear implementation and verification report.
+
+Use this scorecard:
+
+| Area | Weight |
+|---|---:|
+| Core application functionality | 15 |
+| Authentication and Google integration | 10 |
+| RBAC and access control | 12 |
+| Security and privacy | 15 |
+| Database and data integrity | 10 |
+| Membership and pastoral workflows | 8 |
+| Theme management and previews | 8 |
+| UI/UX and responsiveness | 7 |
+| Performance and scalability | 7 |
+| Testing and regression coverage | 5 |
+| Deployment and operational readiness | 3 |
+| **Total** | **100** |
+
+For each area, report:
+
+- Score.
+- PASS / PARTIAL / FAIL / BLOCKED / NOT APPLICABLE.
+- What was inspected.
+- What was implemented.
+- What was tested.
+- Evidence of the result.
+- Remaining issues.
+- Required action.
+
+### Release decision
+
+Return one of:
+
+- **GO** — all critical functionality, security, authentication, data integrity, and release requirements have passed.
+- **CONDITIONAL GO** — only clearly identified non-critical issues remain, with documented mitigations.
+- **NO-GO** — critical defects, unresolved security vulnerabilities, broken authentication, data-integrity problems, or essential functionality remain.
+
+A high numerical score must never override a critical release blocker.
+
+Do not claim the application is 100% secure or production-ready without evidence.
+
+## FINAL IMPLEMENTATION INSTRUCTIONS
+
+1. Inspect the existing application before changing code.
+2. Identify the actual root causes of the broken theme previews and any other reported defects.
+3. Create a prioritized implementation plan.
+4. Implement the features directly in the existing codebase.
+5. Reuse existing components, APIs, services, database tables, and design patterns wherever appropriate.
+6. Create only necessary migrations and preserve existing records.
+7. Ensure frontend and backend workflows are fully connected.
+8. Do not use mock data, fake buttons, placeholder print actions, simulated authentication, or local-only settings as substitutes for real production functionality.
+9. Ensure meaningful success/error notifications and confirmation dialogs.
+10. Verify all changes through actual tests.
+11. Fix errors introduced during implementation.
+12. Update documentation and required environment configuration instructions.
+13. Report external dependencies that require administrator action, especially Google Cloud configuration.
+14. Do not leave critical issues hidden behind statements such as 'completed successfully'.
+
+**FINAL EXPECTATION:** Deliver a fully integrated, responsive, secure, maintainable, fast-loading Grace Gospel Church App with functional pastoral prayer management, professional member registration and records management, user profile controls, sidebar customization, genuine module availability management, working Google authentication, and fully functional previews for all seven public website themes.
+
+The live public website must remain stable during previews and draft customization. All changes must be persisted, permission-controlled, tested, and supported by evidence before recommending production deployment.
+
+Important release condition: Do not approve going live while Google authentication remains unverified, any of the seven theme previews still renders blank, member records can bypass authorization, or printing/export exposes confidential records. These are functional and security requirements, not cosmetic improvements.

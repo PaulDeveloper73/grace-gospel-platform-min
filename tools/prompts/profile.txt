@@ -1,0 +1,301 @@
+# GLOBAL MODAL & DIALOG POSITIONING, RESPONSIVENESS AND CONTENT VISIBILITY FIX
+
+Act as a senior frontend engineer, UI/UX specialist, and responsive application architect.
+
+Inspect and professionally fix the modal/dialog issues throughout the existing Grace Gospel Church App, starting with the user avatar dropdown actions.
+
+**The current problem:** When a user clicks an option under the dashboard avatar dropdown, such as View My Profile, Edit My Profile, Manage Profile Picture, or Change Password, the modal opens incorrectly positioned. Some content is truncated, and the modal is not properly centered within the visible application interface.
+
+This must be corrected systematically across the entire application, not just for the four avatar actions.
+
+## 1. Fix Avatar Dropdown Action Modals
+
+Inspect and repair the following dashboard avatar menu actions:
+
+- View My Profile.
+- Edit My Profile.
+- Manage Profile Picture.
+- Change Password.
+
+Each action must open its corresponding functional interface in a professionally positioned modal or dialog.
+
+### Required behaviour
+
+1. Position the modal horizontally and vertically in the visible viewport.
+2. Ensure the complete modal is visible without clipping.
+3. Account for the dashboard header, sidebar, viewport boundaries, and mobile browser interface.
+4. Use appropriate maximum width and height constraints.
+5. Keep the modal responsive across desktop, laptop, tablet, and mobile.
+6. Ensure the modal remains correctly positioned when the browser is resized.
+7. Ensure the modal does not appear partially outside the viewport.
+8. Ensure its content is never hidden behind the dashboard header, sidebar, footer, or other interface elements.
+9. Allow scrolling inside the modal content when necessary.
+10. Keep modal headers and action footers accessible where appropriate.
+
+Do not simply apply arbitrary margins or fixed pixel positioning. Fix the actual layout and positioning problem.
+
+## 2. Establish a Centralized Global Modal System
+
+Inspect all existing modals and dialogs throughout the application.
+
+Create or improve a shared modal/dialog component and consistent positioning system so that all modules follow the same professional behaviour.
+
+Apply the system to existing dialogs, including:
+
+- User profile.
+- Edit profile.
+- Profile picture upload.
+- Change password.
+- Add/edit members.
+- Add/edit events.
+- Add/edit ministries.
+- Pastoral Prayer Queue.
+- Accounting and financial management.
+- Church Store.
+- Orders and payments.
+- Theme customization and previews.
+- System settings.
+- Confirmation dialogs.
+- Document management.
+- Community Hub.
+- Notifications and other existing modules.
+
+Do not unnecessarily replace working module-specific functionality. Standardize the shared modal layout while preserving each modal's existing purpose, fields, actions, and business logic.
+
+## 3. Professional Modal Positioning
+
+Implement a reliable modal positioning strategy.
+
+### Desktop and laptop
+
+- Horizontally and vertically center the dialog in the visible viewport.
+- Use an appropriate maximum width for the content.
+- Prevent the modal from extending beyond viewport boundaries.
+- Maintain balanced spacing around the dialog.
+- Avoid unnecessary oversized empty spaces.
+
+### Tablet
+
+- Maintain proper centering.
+- Adapt modal width to the available screen space.
+- Ensure forms, tables, and action buttons remain accessible.
+- Avoid content overlapping or extending beyond the viewport.
+
+### Mobile
+
+- Use a responsive modal layout that fits the available screen width.
+- Respect safe-area insets.
+- Prevent horizontal scrolling.
+- Allow vertical scrolling within the dialog.
+- Ensure close and action buttons remain reachable.
+- Where appropriate, use a full-height or near-full-height mobile dialog.
+- Keep important form fields visible and usable when the mobile keyboard opens.
+
+Use responsive CSS rather than device-specific hardcoded positioning.
+
+## 4. Fix Truncated and Hidden Modal Content
+
+Audit all modal content for:
+
+- Text cut off at the edges.
+- Form fields extending outside the dialog.
+- Buttons being hidden.
+- Missing labels.
+- Tables overflowing.
+- Dropdown menus being clipped.
+- Images extending beyond their containers.
+- Long content being inaccessible.
+- Incorrect height calculations.
+- Nested scrollbars.
+- Modal footers disappearing.
+- Headers overlapping the content.
+- Content hidden behind fixed or sticky elements.
+
+Implement appropriate:
+
+- `min-width: 0` and flexible sizing where needed.
+- `max-width` constraints.
+- `max-height` constraints.
+- Proper `box-sizing`.
+- Responsive grid and flex layouts.
+- Text wrapping.
+- Table overflow handling.
+- Image containment.
+- Internal scrolling.
+- Header and footer layout management.
+
+Do not shrink text excessively or hide important information to make a modal fit.
+
+The user must be able to access every relevant field, message, and action.
+
+## 5. Standard Modal Structure
+
+Where appropriate, standardize dialogs using this structure:
+
+**Modal Header**
+- Clear title.
+- Optional description.
+- Close button.
+- Consistent alignment.
+
+**Modal Body**
+- Complete content.
+- Proper section spacing.
+- Responsive form layout.
+- Internal scrolling when necessary.
+
+**Modal Footer**
+- Primary action.
+- Secondary action.
+- Cancel or close action.
+- Clear button alignment.
+- Persistent accessibility when the body is scrollable.
+
+Keep headers and footers visible when appropriate, without allowing them to cover the modal body.
+
+Avoid introducing unnecessary nested scroll containers.
+
+## 6. Overlay, Layering and Interaction Fixes
+
+Correct modal stacking and overlay behaviour.
+
+Ensure:
+
+- A modal appears above the dashboard and other interface elements.
+- The backdrop covers the intended application viewport.
+- The modal is not hidden behind the sidebar, header, dropdowns, or floating action buttons.
+- Nested dialogs use controlled stacking.
+- Dropdown menus inside modals are not clipped by overflow containers.
+- Background interaction is disabled while a blocking modal is open.
+- Background scrolling is properly locked and restored.
+- Closing one modal does not accidentally close unrelated dialogs.
+- Clicking inside the modal does not trigger backdrop dismissal.
+- Escape closes dismissible dialogs.
+- Focus moves into the dialog when opened.
+- Focus returns to the initiating control when closed.
+- Keyboard users can navigate all dialog controls.
+- Screen readers receive appropriate dialog semantics.
+
+Use a centralized overlay and z-index strategy rather than scattered arbitrary z-index values.
+
+## 7. Avatar Modal-Specific Requirements
+
+Verify the complete functionality of each avatar action after fixing its layout.
+
+### View My Profile
+
+Display the authenticated user's permitted profile information in a clean, complete, readable layout.
+
+### Edit My Profile
+
+Ensure all permitted profile fields are visible, editable, validated, and properly saved.
+
+### Manage Profile Picture
+
+Ensure the image selection, upload, crop, positioning, preview, cancel, and save controls are accessible without clipping.
+
+### Change Password
+
+Ensure all password fields, visibility controls, password guidance, validation messages, and submission buttons are accessible.
+
+Do not alter the underlying authentication or profile security rules while correcting modal positioning.
+
+## 8. Modal Height, Scrolling and Browser Behaviour
+
+Ensure modal sizing responds correctly to actual viewport dimensions.
+
+Requirements:
+
+- Calculate available viewport height correctly.
+- Support short desktop screens.
+- Support small mobile screens.
+- Support browser zoom.
+- Support responsive orientation changes.
+- Handle mobile virtual keyboard appearance.
+- Prevent background content from scrolling unexpectedly.
+- Preserve the user's position inside long modal content where appropriate.
+- Ensure modal actions remain accessible.
+
+Do not assume every user's screen has the same height or width.
+
+## 9. Performance and Reusability
+
+Implement the fix centrally wherever the existing architecture permits.
+
+- Avoid duplicating modal CSS.
+- Avoid unnecessary component remounting.
+- Avoid layout shifts when dialogs open.
+- Avoid expensive resize handling.
+- Clean up event listeners and observers.
+- Preserve existing form state where appropriate.
+- Avoid introducing new dependencies unless genuinely necessary.
+- Ensure the modal system works with the application's existing theme and light/dark mode.
+
+The solution must remain compatible with the existing dashboard navigation, sidebar collapsed/expanded states, and all seven public website themes where applicable to shared dialogs.
+
+## 10. Comprehensive Modal Audit & Testing
+
+Inspect every existing modal and dialog in the application.
+
+Test each important modal on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Narrow viewport.
+- Short viewport.
+- Light mode.
+- Dark mode.
+- Browser zoom.
+
+Test the following scenarios:
+
+1. Open and close the modal.
+2. Resize the browser while it is open.
+3. Scroll long modal content.
+4. Open dropdowns inside the modal.
+5. Submit forms.
+6. Display validation errors.
+7. Display success and error notifications.
+8. Open confirmation dialogs.
+9. Test keyboard navigation.
+10. Test the mobile keyboard.
+11. Test nested dialog behaviour where supported.
+12. Verify that no content is clipped or inaccessible.
+
+Use actual application workflows and real data where appropriate.
+
+Do not report success simply because the modal opens.
+
+## 11. Acceptance Criteria
+
+The implementation is accepted only when:
+
+- Avatar dropdown actions open correctly.
+- Every avatar modal is properly centered.
+- No modal content is truncated or inaccessible.
+- Long content scrolls correctly inside the dialog.
+- Headers and footers remain usable.
+- Dialogs work across desktop, tablet, and mobile.
+- No modal is hidden behind dashboard interface elements.
+- Dropdowns inside dialogs render correctly.
+- Background scrolling and keyboard interactions work correctly.
+- Other application modals follow the same global standard.
+- Existing functionality, validation, permissions, and database operations remain intact.
+- No new console errors or build failures are introduced.
+
+## FINAL INSTRUCTION
+
+First inspect the existing modal implementation and identify the root cause of the positioning and clipping problems.
+
+Then implement a reusable global modal-layout correction and apply it systematically throughout the application.
+
+Do not fix only the avatar dropdown and leave other modules with the same defect.
+
+After implementation, provide a report identifying the affected components, root causes, files changed, responsive tests performed, and any remaining issues.
+
+**Expected result:** Every modal and dialog throughout the Grace Gospel Church App must open in a professionally centered, responsive, accessible layout, with all content and actions clearly visible and usable on every supported device.
+
+
+The key requirement is a centralized modal fix, so the same positioning and content-clipping defects do not keep appearing in different dashboard modules.

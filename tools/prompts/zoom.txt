@@ -1,0 +1,422 @@
+# GLOBAL APPLICATION ZOOM, FONT-SIZE ACCESSIBILITY & AUTOMATIC PREFERENCE PERSISTENCE
+
+Act as a senior frontend architect, UI/UX engineer, accessibility specialist, and full-stack developer.
+
+Enhance the existing Grace Gospel Church App by implementing a centralized, user-friendly Global Application Zoom & Font-Size Control.
+
+**Primary objective:** Allow every user to increase or decrease the overall application text size and interface scale instantly, with their preference automatically saved and restored every time they revisit the application.
+
+The user must NOT have to adjust the zoom repeatedly whenever they refresh, close, reopen, or sign back into the application.
+
+This is a real implementation task. Do not create decorative controls or settings that do not affect the actual application.
+
+## 1. Global Zoom Controls
+
+Introduce professional, easily accessible zoom controls.
+
+Provide three primary actions:
+
+- **A−** Reduce application text and interface size.
+- **Default / Reset** Restore the standard application scale.
+- **A+** Increase application text and interface size.
+
+Optionally display the current percentage.
+
+Recommended settings:
+
+- Default: 100%.
+- Minimum: 75%.
+- Maximum: 150%.
+- Adjustment interval: 5%.
+
+The user must be able to adjust the scale with one click, without navigating through complicated settings.
+
+## 2. Automatic Save & Restore — Mandatory
+
+This is one of the most important requirements.
+
+**The application must automatically remember each user's last selected zoom preference and restore it whenever they use the application again.**
+
+No manual Save button should be required.
+
+### A. Automatic saving
+
+Whenever a user changes the zoom level:
+
+1. Apply the new scale immediately.
+2. Update the displayed percentage.
+3. Automatically save the preference.
+4. Associate the preference with the correct authenticated user.
+5. Confirm successful persistence in the background.
+6. Avoid unnecessary full-page reloads or interruptions.
+
+Use a suitable debounced or otherwise efficient persistence strategy to avoid sending excessive API requests when the user clicks A+ or A− repeatedly.
+
+Do not lose the final selected value when the user navigates away shortly after making a change.
+
+### B. Automatic restoration on the next visit
+
+Whenever a user opens or reloads the application:
+
+1. Identify the authenticated user.
+2. Retrieve their previously saved zoom preference.
+3. Apply that preference automatically.
+4. Display the correct percentage in the zoom controls.
+5. Maintain the preference while navigating between pages and modules.
+
+For example:
+
+- User opens the application for the first time: default is 100%.
+- User increases the zoom to 125%.
+- The application automatically saves 125%.
+- User closes the browser.
+- User returns the next day and signs in.
+- The application automatically retrieves and applies 125%.
+
+The user should not have to click A+ repeatedly or open settings to restore the preference.
+
+### C. Immediate restoration without visible flickering
+
+Optimize application startup so that the saved zoom preference is applied as early as reasonably possible.
+
+Where appropriate:
+
+- Use a locally cached copy of the last confirmed preference for immediate initial rendering.
+- Retrieve the authoritative preference from the backend after authentication.
+- Reconcile the local and server values safely.
+- Avoid displaying the application at 100% temporarily before switching to the user's saved preference.
+- Avoid unnecessary layout shifts or flashing.
+
+The authenticated user's backend preference must remain authoritative.
+
+### D. Per-user preference isolation
+
+Each authenticated user must have an independent preference.
+
+For example:
+
+- User A: 125%.
+- User B: 90%.
+- User C: 110%.
+
+When different users access the application on the same device, each must receive their own saved preference after authentication.
+
+Never allow one user's zoom setting to overwrite another user's account preference.
+
+### E. Anonymous visitor preferences
+
+For visitors who have not signed in, persist their selected zoom preference locally using an appropriate browser storage mechanism.
+
+When an anonymous visitor later signs in:
+
+- Retrieve their existing account preference if one exists.
+- Apply the account preference as the authoritative value.
+- Otherwise, optionally offer to retain the visitor's current preference according to a clearly defined migration policy.
+
+Do not let anonymous local preferences silently overwrite an established account preference.
+
+### F. Automatic reset behaviour
+
+When a user clicks Reset:
+
+- Immediately restore 100%.
+- Automatically save 100% as their new preference.
+- Restore 100% on subsequent visits.
+
+Resetting must not merely change the current page temporarily.
+
+## 3. Accessible Placement
+
+Provide a convenient accessibility control.
+
+Consider:
+
+- Public website header or accessibility menu.
+- Member Account Portal.
+- Dashboard header.
+- User profile preferences.
+- Compact accessibility floating control where appropriate.
+
+Avoid unnecessary duplication.
+
+The control must remain accessible when:
+
+- Sidebar is expanded.
+- Sidebar is collapsed.
+- Mobile navigation is open.
+- A modal is displayed.
+- The user navigates between application pages.
+
+A change made in one section must apply consistently across all supported sections.
+
+## 4. True Global Application Scaling
+
+Implement centralized application-wide scaling.
+
+The setting must affect the entire application, not just one text element or dashboard page.
+
+Cover:
+
+- Headings and body text.
+- Navigation labels.
+- Sidebar labels and menus.
+- Buttons and form controls.
+- Inputs, textareas and select controls.
+- Tables and table headers.
+- Cards and dashboard statistics.
+- Charts and chart labels.
+- Modals and dialogs.
+- Notifications and tooltips.
+- Pagination.
+- Reports and print previews where appropriate.
+- Public website content.
+- Member Account Portal.
+- Authentication pages.
+- Church Store and checkout.
+- Community Hub.
+- Accounting and financial management.
+- All other existing modules.
+
+Do not scale only the dashboard while leaving the public website or member portal unchanged.
+
+## 5. Correct Technical Implementation
+
+Inspect the existing styling architecture and implement a centralized solution compatible with the current framework and design system.
+
+Prefer CSS custom properties, design tokens, or an equivalent centralized typography and spacing system.
+
+Requirements:
+
+- Use a root-level scale variable or equivalent centralized mechanism.
+- Prefer proportional typography scaling.
+- Use component-level responsive adjustments where necessary.
+- Avoid indiscriminate CSS transforms.
+- Avoid double scaling through simultaneous browser zoom and application scaling.
+- Preserve typography hierarchy.
+- Keep icons, logos and images correctly proportioned.
+- Prevent fixed-position elements, sticky headers, sidebars and modals from breaking.
+
+## 6. Fast & Reliable Interaction
+
+The controls must respond immediately.
+
+Implement:
+
+- Instant visual updates.
+- No full-page reload.
+- No unnecessary API calls per click.
+- Debounced persistence where appropriate.
+- Reliable final-value persistence.
+- Safe handling of concurrent preference updates.
+- Meaningful saving/error feedback only when necessary.
+- Retry handling for temporary network failures.
+
+If saving fails:
+
+- Keep the currently selected scale active.
+- Retain the pending preference locally.
+- Retry persistence safely.
+- Do not falsely report that the server has saved the value.
+- Reconcile the preference when connectivity returns.
+
+The application must not unexpectedly revert to 100% simply because a preference-saving request temporarily failed.
+
+## 7. Responsive Layout & Overflow Protection
+
+Test at:
+
+75%, 80%, 90%, 100%, 110%, 125%, 140%, and 150%.
+
+Verify:
+
+- Sidebar labels remain readable.
+- Collapsed navigation remains usable.
+- Header content does not overlap.
+- Buttons do not clip labels.
+- Forms remain accessible.
+- Tables handle larger text.
+- Cards expand appropriately.
+- Modals remain centered.
+- Modal content is not truncated.
+- Dropdowns remain visible.
+- Long text wraps correctly.
+- Pagination remains accessible.
+- Mobile navigation remains usable.
+- No unintended horizontal scrolling occurs.
+
+Do not solve scaling problems by hiding important information or making text excessively small.
+
+## 8. Keyboard & Accessibility Support
+
+Provide:
+
+- Accessible labels.
+- Keyboard navigation.
+- Visible focus states.
+- Proper button semantics.
+- Screen-reader-friendly scale announcements.
+- Sufficient contrast.
+- Touch-friendly controls.
+
+Respect browser accessibility settings and avoid overriding them unnecessarily.
+
+## 9. Light/Dark Mode & Seven Theme Compatibility
+
+Ensure compatibility with:
+
+- Light mode.
+- Dark mode.
+- Grace Classic.
+- Grace Royal.
+- Grace Elegance.
+- Grace Modern.
+- Grace Worship.
+- Grace Nature.
+- Grace Heritage.
+
+Changing zoom must not modify theme colours, logos, backgrounds, or theme-specific settings.
+
+Draft theme previews should respect the preview scale where appropriate without unexpectedly changing the user's saved live application preference.
+
+## 10. Printing & Export
+
+Normal application zoom must not unexpectedly distort printed documents.
+
+Maintain professional print typography, page layouts, tables, spacing, headers, footers and page numbering.
+
+Use separate print typography rules where appropriate.
+
+## 11. Dashboard Accessibility Preferences
+
+Provide a dedicated settings area, for example:
+
+Dashboard → My Profile → Accessibility & Display Preferences.
+
+Display:
+
+- Current application scale.
+- Increase.
+- Decrease.
+- Reset to default.
+- Current saved preference status.
+
+**Do not require the user to click Save.** Every adjustment must be saved automatically.
+
+The quick-access zoom control must remain available without opening profile settings.
+
+## 12. Secure Backend Persistence
+
+For authenticated users, persist the preference against their user account.
+
+Use an appropriate database field or existing user-preferences structure.
+
+Requirements:
+
+- Secure authenticated API.
+- Validate allowed scale values.
+- Prevent users from updating other users' preferences.
+- Apply account-specific authorization.
+- Use the server as the authoritative source.
+- Do not accept arbitrary CSS or executable values.
+- Avoid unnecessary database writes.
+
+Do not use local storage as the only persistence mechanism for authenticated users.
+
+## 13. Mandatory End-to-End Tests
+
+Verify the complete automatic save-and-restore lifecycle.
+
+### Test A: First-time user
+
+1. Sign in.
+2. Confirm default zoom is 100%.
+3. Increase to 120%.
+4. Confirm the interface changes immediately.
+5. Confirm the preference is automatically persisted.
+6. Refresh the browser.
+7. Confirm 120% is restored.
+
+### Test B: Browser restart
+
+1. Set zoom to 135%.
+2. Close the browser.
+3. Reopen the application.
+4. Sign in again.
+5. Confirm 135% is restored automatically.
+
+### Test C: Different user accounts
+
+1. User A selects 125%.
+2. User B selects 90%.
+3. Sign out User B.
+4. Sign in as User A.
+5. Confirm 125% is restored.
+6. Sign in as User B.
+7. Confirm 90% is restored.
+
+### Test D: Navigation
+
+1. Set zoom to 115%.
+2. Navigate across dashboard modules.
+3. Open the Member Account Portal.
+4. Visit the public website.
+5. Open and close modals.
+6. Confirm the scale remains consistent.
+
+### Test E: Reset
+
+1. Set zoom to 140%.
+2. Click Reset.
+3. Confirm 100% is applied immediately.
+4. Refresh.
+5. Confirm 100% remains saved and restored.
+
+### Test F: Network failure
+
+1. Change the zoom.
+2. Simulate temporary network disconnection.
+3. Confirm the selected scale remains active.
+4. Restore connectivity.
+5. Confirm the pending preference is persisted.
+6. Reload and verify restoration.
+
+Also test mobile, tablet, desktop, light mode, dark mode, sidebar states, and all seven themes.
+
+## 14. Production Readiness Report
+
+After implementation, report:
+
+- Components and styles updated.
+- Preference storage architecture.
+- Backend/API changes.
+- Database changes.
+- Automatic saving behaviour.
+- Startup restoration behaviour.
+- Anonymous visitor handling.
+- Multi-user isolation results.
+- Network failure handling.
+- Responsive testing results.
+- Accessibility checks.
+- Remaining limitations.
+
+Use PASS, PARTIAL, FAIL, BLOCKED, and NOT APPLICABLE.
+
+Do not claim completion if only the zoom controls have been added without verifying automatic saving and restoration.
+
+## FINAL NON-NEGOTIABLE EXPECTATION
+
+The application must automatically save every user's preferred zoom level and retrieve it whenever that user returns.
+
+**The user sets their preferred zoom once, and the application remembers it.**
+
+- No repeated manual zoom adjustment.
+- No manual Save button.
+- No resetting to 100% on every refresh.
+- No loss of preference after logout or browser restart.
+- No sharing preferences between different user accounts.
+- No broken layouts at supported zoom levels.
+
+Deliver a centralized, fast, reliable, secure, accessible and fully tested global zoom system that makes the entire Grace Gospel Church App easier and more comfortable to use.
+
+
+The key behaviour is now explicit: set once → auto-save → close the app → return later → automatically restore the same zoom level.

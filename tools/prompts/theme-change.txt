@@ -1,0 +1,779 @@
+# ULTIMATE GLOBAL THEME ENGINE — INSTANT, CONSISTENT THEME PROPAGATION ACROSS THE ENTIRE CHURCH APP
+
+## Objective
+
+Enhance and finalize the existing **Appearance & Design Management** system to establish one centralized, authoritative theme configuration that controls the visual appearance of the entire Grace Gospel Church App.
+
+Whenever an authorized administrator changes and publishes a theme or updates its design settings, the changes must propagate automatically and consistently across:
+
+1. Every public website page.
+2. Every public page hero section.
+3. All page backgrounds and content sections.
+4. All buttons and interactive controls.
+5. All cards and containers.
+6. All modals, dialogs and popups.
+7. All forms and input fields.
+8. All tables and data presentation components.
+9. All navigation elements.
+10. Every administration dashboard route.
+11. Every dashboard module and submodule.
+12. The Member Account Portal.
+13. Authentication and registration pages.
+14. All other application interfaces.
+
+**The goal is to eliminate inconsistent, hardcoded styling and make the entire application follow the currently published design system automatically and immediately.**
+
+This is an implementation task. Inspect the existing codebase and Appearance Management architecture, identify the root causes of inconsistent theme propagation, and implement the complete solution without unnecessarily rebuilding working features.
+
+---
+
+# 1. Establish One Centralized Theme Configuration
+
+Create or enhance a single authoritative theme configuration service.
+
+All application interfaces must obtain their design tokens from this centralized source rather than independently defining their own colours and component styles.
+
+The centralized configuration must manage:
+
+### A. Brand colours
+
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+- Supporting colours.
+- Link colours.
+- Button colours.
+- Navigation colours.
+- Active and selected states.
+- Border colours.
+- Surface colours.
+- Background colours.
+- Text colours.
+- Heading colours.
+
+### B. Background configuration
+
+Provide consistent background tokens for:
+
+- Main application background.
+- Public page backgrounds.
+- Hero sections.
+- Content sections.
+- Alternate sections.
+- Cards.
+- Dashboard content areas.
+- Modals.
+- Dropdowns.
+- Side panels.
+- Forms.
+- Tables.
+- Navigation bars.
+- Footers.
+- Floating action elements.
+
+### C. Component configuration
+
+Centralize the appearance of:
+
+- Primary buttons.
+- Secondary buttons.
+- Outline buttons.
+- Text buttons.
+- Icon buttons.
+- Destructive buttons.
+- Cards.
+- Modals.
+- Dialogs.
+- Form fields.
+- Select controls.
+- Checkboxes.
+- Radio buttons.
+- Tabs.
+- Badges.
+- Alerts.
+- Notifications.
+- Tables.
+- Pagination.
+- Dropdowns.
+- Tooltips.
+- Breadcrumbs.
+- Sidebar navigation.
+- Header navigation.
+
+### D. Typography and layout
+
+Manage:
+
+- Font families.
+- Heading sizes.
+- Body text sizes.
+- Font weights.
+- Line heights.
+- Text colours.
+- Border radius.
+- Border thickness.
+- Shadows.
+- Spacing.
+- Container widths.
+- Component heights.
+
+Ensure the theme configuration is extensible and compatible with all existing application components.
+
+---
+
+# 2. Automatic Theme Propagation Across Every Public Website Page
+
+This is a critical requirement.
+
+When an administrator publishes a theme, every public website page must automatically adopt the new theme.
+
+Do not update only the homepage.
+
+Inspect every public route and remove isolated, hardcoded design values that prevent global theme inheritance.
+
+### Hero sections
+
+Every page hero section must automatically follow the active theme.
+
+This includes:
+
+- Hero background colours.
+- Gradient backgrounds.
+- Heading colours.
+- Subtitle colours.
+- Breadcrumb colours.
+- Overlay colours.
+- Decorative elements.
+- CTA button styling.
+- Supporting text.
+- Borders and visual accents.
+
+Where the active theme uses photography, preserve the page's configured hero image while applying the theme's appropriate overlay, typography, contrast and supporting design tokens.
+
+Where a theme specifies a coloured or gradient hero, ensure the relevant page sections inherit that presentation consistently.
+
+Do not replace page-specific content or images unnecessarily.
+
+### Public content sections
+
+Ensure all page sections follow the active theme:
+
+- Section backgrounds.
+- Alternate background patterns.
+- Section headings.
+- Paragraph text.
+- Links.
+- Cards.
+- Images and image containers.
+- Borders.
+- Dividers.
+- Icon backgrounds.
+- CTA areas.
+- Statistics.
+- Testimonial sections.
+- Event sections.
+- Ministry sections.
+- Leadership sections.
+- Media sections.
+- Footer sections.
+
+Do not leave individual pages displaying colours from a previously active theme.
+
+### Public navigation
+
+Update automatically:
+
+- Header background.
+- Logo presentation where configured.
+- Navigation links.
+- Active menu items.
+- Dropdown backgrounds.
+- Dropdown text.
+- Mobile menu.
+- Hover states.
+- Focus states.
+- Footer navigation.
+- Contact information presentation.
+
+Ensure the complete phone number remains visible and usable at all responsive breakpoints.
+
+---
+
+# 3. Global Buttons and Interactive Controls
+
+Every button throughout the application must follow the currently active design configuration.
+
+This includes public website buttons and dashboard buttons.
+
+Standardize:
+
+- Primary buttons.
+- Secondary buttons.
+- Outline buttons.
+- Text buttons.
+- Icon buttons.
+- Submit buttons.
+- Save buttons.
+- Cancel buttons.
+- Delete buttons.
+- Confirmation buttons.
+- Pagination buttons.
+- Modal action buttons.
+- Table action buttons.
+- Floating action buttons.
+
+Ensure consistent:
+
+- Background colours.
+- Text colours.
+- Border colours.
+- Border radius.
+- Height and padding.
+- Typography.
+- Icon alignment.
+- Hover states.
+- Active states.
+- Focus indicators.
+- Disabled states.
+- Loading states.
+- Transitions.
+
+Preserve semantic status colours for success, warning, error and informational actions. A global brand colour change must not make destructive actions appear safe or success indicators appear erroneous.
+
+Do not break existing button actions or functionality while standardizing their appearance.
+
+---
+
+# 4. Global Modal, Dialog and Popup Theme Synchronization
+
+This is especially important.
+
+Every modal and dialog across the public website, Member Account Portal and administration dashboard must automatically inherit the current theme.
+
+Audit every existing modal, including:
+
+- Add New Member.
+- Edit Member.
+- View Member.
+- Add and Edit Leadership.
+- Ministry management.
+- Event management.
+- Product management.
+- Accounting forms.
+- Confirmation dialogs.
+- Delete confirmations.
+- Image previews.
+- Profile management.
+- Authentication dialogs.
+- Settings dialogs.
+- Reporting dialogs.
+- Any other existing modal.
+
+### Modal theme properties
+
+Synchronize:
+
+1. Modal background.
+2. Modal header background.
+3. Modal title colour.
+4. Modal body background.
+5. Modal footer background.
+6. Border colours.
+7. Input field appearance.
+8. Labels and descriptions.
+9. Buttons.
+10. Close icons.
+11. Shadows.
+12. Overlay background.
+13. Tabs and internal navigation.
+14. Validation messages.
+15. Scrollbar presentation.
+
+Ensure modals look like part of the active application theme rather than retaining old hardcoded colours.
+
+### Modal behaviour
+
+Preserve:
+
+- Correct centering.
+- Responsive sizing.
+- Internal scrolling.
+- Keyboard accessibility.
+- Focus management.
+- Escape handling where appropriate.
+- Mobile safe-area support.
+- Proper z-index.
+- No clipped content.
+- No overlapping elements.
+
+Changing the theme must never break modal positioning, functionality or accessibility.
+
+---
+
+# 5. Complete Dashboard-Wide Theme Synchronization
+
+Every dashboard route must use the same active design configuration.
+
+Do not limit the implementation to the dashboard homepage.
+
+Audit all routes and modules, including:
+
+- Dashboard overview.
+- Membership.
+- Users and roles.
+- Ministries.
+- Events.
+- Programmes.
+- Community Hub.
+- Sermons and media.
+- Gallery.
+- Advertisements.
+- Announcements.
+- Subscribers.
+- Accounting.
+- Church store.
+- Orders.
+- Documents.
+- Certifications.
+- Reports.
+- Analytics.
+- Contact management.
+- Help and support.
+- Security Audit Log.
+- Settings.
+- Appearance Management.
+- All nested module routes.
+
+### Dashboard components
+
+Synchronize:
+
+- Main dashboard background.
+- Sidebar background.
+- Sidebar text.
+- Active sidebar items.
+- Collapsible sidebar groups.
+- Header/topbar.
+- Breadcrumbs.
+- Dashboard cards.
+- Statistics cards.
+- Charts.
+- Tables.
+- Search interface.
+- Filters.
+- Forms.
+- Modals.
+- Notifications.
+- Dropdowns.
+- Tabs.
+- Pagination.
+- Tooltips.
+- Empty states.
+- Loading skeletons.
+- Error states.
+- Footer areas.
+
+Ensure every component adopts the same theme tokens automatically.
+
+No dashboard route should display a different or outdated theme because it was developed independently.
+
+---
+
+# 6. Establish a Reusable Global Design System
+
+Do not solve this problem by manually changing CSS on every page.
+
+Establish reusable design tokens, component variants and shared styling utilities.
+
+Depending on the existing architecture, use a suitable combination of:
+
+- Centralized theme configuration.
+- CSS custom properties.
+- Theme context/provider.
+- Shared component library.
+- Design tokens.
+- Reusable layout components.
+- Theme-aware utility classes.
+- Centralized style variants.
+
+Example conceptual tokens:
+
+```css
+:root {
+  --color-primary: ...;
+  --color-secondary: ...;
+  --color-accent: ...;
+
+  --color-page-background: ...;
+  --color-section-background: ...;
+  --color-card-background: ...;
+  --color-modal-background: ...;
+
+  --color-text-primary: ...;
+  --color-text-secondary: ...;
+
+  --color-border: ...;
+
+  --button-primary-background: ...;
+  --button-primary-text: ...;
+
+  --modal-overlay-background: ...;
+
+  --radius-card: ...;
+  --radius-modal: ...;
+  --radius-button: ...;
+}
+```
+
+This is an architectural illustration, not a requirement to use these exact token names.
+
+Adapt the implementation to the existing framework and styling system.
+
+**Mandatory:** Avoid introducing new hardcoded colour values into components when a centralized theme token should be used.
+
+Preserve semantic colours and special-purpose visual treatments.
+
+---
+
+# 7. Seven Public Website Themes Must Remain Distinct
+
+Preserve the existing seven themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Each theme must retain its own distinctive visual identity, not merely change the primary colour.
+
+Each theme must define a complete design configuration covering:
+
+- Brand colours.
+- Hero presentation.
+- Background system.
+- Section presentation.
+- Typography.
+- Buttons.
+- Cards.
+- Modals.
+- Navigation.
+- Footer.
+- Form controls.
+- Component variants.
+- Responsive behaviour.
+
+The dashboard's global design system should consume the appropriate centralized active appearance configuration while preserving the dashboard's intended professional usability.
+
+Do not force every dashboard surface to adopt decorative public website layouts. Share the design tokens and component standards while allowing appropriate public and administrative presentation variants.
+
+---
+
+# 8. Interactive Draft Preview and Theme Publishing
+
+Enhance the existing Appearance Management module.
+
+When an administrator selects another theme or changes theme settings:
+
+1. Load the selected theme configuration.
+2. Apply the changes to a complete preview environment.
+3. Show the actual website presentation.
+4. Preview multiple public page types.
+5. Preview hero sections.
+6. Preview buttons and interactive components.
+7. Preview cards and content sections.
+8. Preview modals and forms.
+9. Preview desktop, tablet and mobile layouts.
+10. Allow navigation between preview pages where supported.
+
+### Draft isolation
+
+Changes made during preview must not affect the live public website or active dashboard theme until the authorized administrator publishes them.
+
+### Publishing
+
+When the administrator publishes the selected theme:
+
+- Save the authoritative configuration.
+- Update the active theme reference.
+- Increment the theme configuration version.
+- Propagate the new theme throughout the application.
+- Invalidate stale theme caches.
+- Notify active application sessions.
+- Update public pages and dashboard routes without requiring manual page-by-page changes.
+- Preserve the previous theme configuration for rollback where supported.
+
+### Rollback
+
+Provide a safe rollback mechanism to a previous valid theme configuration.
+
+Do not allow incomplete or invalid draft configurations to overwrite the active theme.
+
+---
+
+# 9. Instant Theme Synchronization Across Active Sessions
+
+A published theme change must propagate as quickly as practically possible.
+
+Implement a reliable synchronization strategy appropriate to the current architecture.
+
+Possible mechanisms include:
+
+- Shared application state.
+- Theme context/provider updates.
+- Server-sent events.
+- WebSockets.
+- Efficient configuration polling.
+- Version-based cache invalidation.
+
+Choose the simplest reliable solution compatible with the existing infrastructure.
+
+### Required behaviour
+
+When an administrator publishes a new theme:
+
+- The publishing session updates immediately.
+- Other active sessions receive the new theme.
+- Public website pages update.
+- Dashboard routes update.
+- Member portal pages update.
+- Open application views update without unnecessary full-page reloads.
+- Newly opened pages use the latest published configuration.
+
+If a browser is offline, ensure it safely recovers the latest configuration when connectivity returns.
+
+Do not allow stale cached theme settings to overwrite the latest published configuration.
+
+### Configuration versioning
+
+Use a version number or equivalent reliable mechanism to identify the current published theme configuration.
+
+Ensure:
+
+- Older versions cannot overwrite newer versions.
+- Concurrent updates are handled safely.
+- Failed publication does not leave the application in a partially updated state.
+- Cache invalidation is reliable.
+- Rollback creates a valid new configuration version rather than corrupting history.
+
+---
+
+# 10. Light and Dark Mode Compatibility
+
+Ensure all global theme tokens support light and dark modes.
+
+Verify:
+
+- Hero sections.
+- Page backgrounds.
+- Content sections.
+- Buttons.
+- Modals.
+- Cards.
+- Forms.
+- Tables.
+- Navigation.
+- Charts.
+- Notifications.
+- Text contrast.
+- Borders.
+- Focus indicators.
+
+A change to the active brand theme must not break light/dark mode.
+
+Ensure users' appearance preferences continue working according to the existing settings and preference policies.
+
+---
+
+# 11. Theme Consistency and Hardcoded Style Audit
+
+Perform a comprehensive source-code audit.
+
+Identify:
+
+- Hardcoded colours.
+- Hardcoded backgrounds.
+- Hardcoded gradients.
+- Fixed button colours.
+- Independent modal themes.
+- Route-specific styling overrides.
+- Inline colour declarations.
+- Legacy theme classes.
+- Components not consuming the theme provider.
+- Stale cached configurations.
+- Inconsistent component variants.
+
+Replace inappropriate hardcoded styling with shared theme tokens.
+
+However:
+
+- Preserve meaningful illustrations and image assets.
+- Preserve intentional page-specific imagery.
+- Preserve semantic success, warning and error colours.
+- Preserve intentional component variants.
+- Do not remove necessary contrast or accessibility treatments.
+- Do not blindly replace every colour in the application.
+
+The goal is centralized consistency, not visual uniformity that destroys useful design distinctions.
+
+---
+
+# 12. Performance, Security and Reliability
+
+The global theme engine must be efficient and secure.
+
+Verify:
+
+- Theme settings are validated on the backend.
+- Only authorized administrators can publish themes.
+- Draft and published configurations are separated.
+- Theme data cannot inject executable scripts or unsafe styles.
+- Invalid theme values are rejected.
+- Configuration changes are audited.
+- Theme updates do not expose private application data.
+- Theme configuration loading is efficient.
+- Caching is version-aware.
+- No unnecessary API calls occur.
+- No major rendering flicker occurs.
+- No full-page reload is required for ordinary theme changes.
+- Failed synchronization recovers safely.
+
+Do not allow theme customization to introduce arbitrary unsafe CSS or JavaScript execution.
+
+---
+
+# 13. Complete Theme Verification Matrix
+
+Test all seven themes across all relevant application surfaces.
+
+| Application area | Required verification |
+|---|---|
+| Public homepage | Backgrounds, hero, buttons, sections |
+| About Us | Hero, content sections, cards |
+| Leadership | Images, cards, buttons |
+| Ministries | Backgrounds, cards, actions |
+| Events | Hero, listings, forms |
+| Sermons and media | Cards, media containers |
+| Gallery | Images, preview dialogs |
+| Contact | Forms, map, buttons |
+| Public authentication | Inputs, backgrounds, buttons |
+| Member portal | All relevant components |
+| Dashboard overview | Background, cards, charts |
+| Membership | Tables, forms, modals |
+| Accounting | Forms, tables, reports |
+| Community Hub | Cards, forms, interactions |
+| Church store | Product cards, cart, checkout |
+| Security Audit Log | Filters, tables, export dialogs |
+| Settings | Configuration forms and dialogs |
+| All other routes | Full design-token inheritance |
+
+For each area, test:
+
+- All seven themes.
+- Light mode.
+- Dark mode.
+- Desktop.
+- Tablet.
+- Mobile.
+
+Also verify that the theme remains consistent after:
+
+- Page refresh.
+- Direct route navigation.
+- Login.
+- Logout.
+- Session restoration.
+- Browser restart.
+- Publishing a new theme.
+- Changing an individual theme setting.
+- Rolling back to a previous configuration.
+
+---
+
+# 14. Automated Tests and Acceptance Criteria
+
+Create or update automated tests to verify the complete theme lifecycle.
+
+Required tests include:
+
+1. Theme selection.
+2. Draft configuration updates.
+3. Interactive preview rendering.
+4. Theme publishing.
+5. Theme configuration persistence.
+6. Global token propagation.
+7. Public route synchronization.
+8. Dashboard route synchronization.
+9. Modal theme synchronization.
+10. Button variant synchronization.
+11. Light/dark compatibility.
+12. Active session synchronization.
+13. Cache invalidation.
+14. Concurrent publication handling.
+15. Theme rollback.
+16. RBAC restrictions.
+17. Invalid configuration rejection.
+18. Responsive layout verification.
+19. Accessibility and contrast checks.
+20. Regression tests for existing application functionality.
+
+### Final acceptance criteria
+
+The task is complete only when:
+
+- There is one authoritative published theme configuration.
+- All applicable components consume centralized theme tokens.
+- Every public website page follows the active theme.
+- Every dashboard route follows the centralized design system.
+- Every applicable modal and dialog updates automatically.
+- All buttons and controls remain visually consistent.
+- Hero sections adapt to the active theme.
+- Page backgrounds and section backgrounds update correctly.
+- All seven themes retain their individual identities.
+- Draft previews do not affect live configurations.
+- Published themes propagate across active sessions.
+- Changes persist after refreshing or reopening the application.
+- Light/dark modes remain functional.
+- No significant hardcoded legacy theme styles remain.
+- RBAC and theme publishing security remain enforced.
+- All relevant tests pass.
+
+---
+
+# 15. Final Implementation Report
+
+After completing the work, provide an evidence-based report containing:
+
+1. Existing theme architecture discovered.
+2. Root causes of inconsistent styling.
+3. Centralized theme architecture implemented.
+4. Design tokens created or updated.
+5. Components migrated to the global design system.
+6. Public routes verified.
+7. Dashboard routes verified.
+8. Modal and dialog coverage.
+9. Button and interactive component coverage.
+10. Seven-theme verification results.
+11. Light/dark verification results.
+12. Active-session synchronization results.
+13. Performance findings.
+14. Security findings.
+15. Files and components modified.
+16. Tests executed and actual results.
+17. Remaining defects or external blockers.
+
+Use PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE for each requirement.
+
+Do not report an untested route as passing.
+
+## Final release requirement
+
+The implementation must not be declared complete simply because changing the primary colour updates a few components.
+
+**The entire application's design system must consistently inherit and respond to the published theme configuration.**
+
+The final objective is an intelligent, centralized, maintainable and instantly synchronized theme engine where one authorized theme publication automatically updates every applicable public page, hero section, background, button, modal, dashboard route, form, table and interactive component throughout the Grace Gospel Church App.
+
+Implement the actual solution, test it across the complete application and provide evidence of successful verification.

@@ -1,0 +1,70 @@
+## Public Website Header — Prevent Phone Number Truncation
+
+**Objective:** Fix the phone number displayed in the top information bar of the public website header so that it is never truncated, clipped, hidden behind other elements or replaced with an ellipsis at any screen size.
+
+### 1. Full Phone Number Visibility
+
+1. Inspect the existing public header and identify the source of the displayed church phone number.
+2. Ensure the complete configured phone number is always displayed.
+3. Never truncate the phone number using:
+   - Text ellipsis.
+   - `text-overflow: ellipsis`.
+   - Fixed-width containers that cut off digits.
+   - Overflow clipping.
+   - Unnecessary `max-width` restrictions.
+   - Responsive rules that hide part of the number.
+4. Preserve the complete international dialing code and all configured digits.
+5. Do not hardcode a replacement number. Use the existing centralized church contact settings as the authoritative source.
+
+### 2. Responsive Header Layout
+
+Ensure the header intelligently adapts across desktop, tablet and mobile screens.
+
+- Give the phone number priority over the location text.
+- Allow the location text to truncate, wrap or collapse when space is limited.
+- Allow the top information bar to wrap into additional lines when necessary.
+- Adjust spacing, alignment and gaps dynamically.
+- Prevent the phone number from overlapping the logo, navigation, social icons or other header elements.
+- Ensure the header does not introduce unwanted horizontal scrolling.
+- Do not solve the problem by shrinking the phone number until it becomes difficult to read.
+- Preserve the existing branding and professional header appearance.
+
+### 3. Make the Phone Number Directly Usable
+
+Make the displayed phone number an accessible clickable telephone link using the correct `tel:` destination.
+
+Provide appropriate interaction so visitors can:
+
+- Click or tap to call directly.
+- Copy the complete phone number conveniently.
+- Access the number using keyboard navigation.
+- Identify the control clearly through accessible labels and suitable hover/focus states.
+
+The visible number must remain complete, readable and consistent with the configured contact information.
+
+### 4. Test Every Header Variant
+
+Verify the phone number in:
+
+- Desktop header.
+- Tablet header.
+- Mobile header.
+- Every active public website theme.
+- Light and dark modes.
+- Different configured phone number lengths.
+- Different international dialing formats.
+
+Test narrow mobile viewport widths and long phone numbers specifically.
+
+### 5. Acceptance Criteria
+
+- The full phone number is always visible.
+- No digits are clipped or hidden.
+- The location is allowed to truncate when necessary.
+- The phone number remains clickable and copyable.
+- No overlapping header elements.
+- No horizontal page overflow.
+- Existing header navigation and functionality remain intact.
+- No hardcoded phone number or duplicate contact configuration is introduced.
+
+**Implementation requirement:** Fix the underlying responsive layout and flex/grid sizing behaviour rather than applying a temporary CSS workaround. Run responsive tests and verify the actual rendered header at desktop, tablet and mobile breakpoints before declaring the issue resolved.

@@ -1,0 +1,1244 @@
+# GRACE GOSPEL CHURCH APP — ULTIMATE COMPLETE SYSTEM-WIDE PRODUCTION READINESS, SECURITY, PERFORMANCE & QUALITY ASSURANCE AUDIT
+
+## ROLE & RESPONSIBILITY
+
+Act as a principal software architect, senior full-stack engineer, cybersecurity specialist, database architect, performance engineer, UI/UX specialist, DevOps engineer, and professional QA automation engineer.
+
+Your assignment is to conduct a comprehensive, systematic, module-by-module audit of the entire existing Grace Gospel Church App.
+
+Your objective is to bring the application to a genuinely production-ready standard through comprehensive inspection, implementation, optimization, security hardening, functional verification, and regression testing.
+
+**This is not a design review or a report-only exercise. You must inspect the actual codebase, identify problems, implement necessary corrections, and verify the results.**
+
+The final application must be reliable, secure, responsive, fast-loading, scalable, maintainable, and ready for real church operations and public users.
+
+Do not simply claim that the application is production-ready. Every conclusion must be supported by actual implementation and test evidence.
+
+---
+#My additional recommendation:
+
+Run this audit in two controlled stages systematicallya dn professionally:
+1. Discovery and audit: Build the complete module inventory, inspect dependencies, identify vulnerabilities and generate the prioritized defect register.
+2. Implementation and verification: Fix the issues systematically, test each module, perform regression testing, and produce the final release assessment.
+This approach reduces the risk of fixing one module while accidentally breaking another. Most importantly, insist on an evidence-based GO decision rather than accepting a claim that the application is 100% production-ready without verification.
+---
+
+# PHASE 1: COMPLETE APPLICATION DISCOVERY & ARCHITECTURE AUDIT
+
+Before changing anything, inspect the entire repository and understand the actual application architecture.
+
+Identify:
+
+- Frontend framework and architecture.
+- Backend framework and architecture.
+- Database engine and schema.
+- Database relationships and constraints.
+- API architecture.
+- Authentication and authorization implementation.
+- User and membership data models.
+- File and media storage.
+- Email delivery infrastructure.
+- Payment integrations.
+- Google authentication integration.
+- Notification system.
+- Background jobs and scheduled tasks.
+- Global settings and configuration.
+- Theme and appearance architecture.
+- Deployment and hosting configuration.
+- Environment variables and secrets management.
+- Existing tests and automation.
+- Logging and monitoring.
+- External service dependencies.
+
+Inspect the actual source code, not just the README or visible user interface.
+
+Identify all routes, pages, components, services, controllers, APIs, database tables, scheduled jobs, background processes, and external integrations.
+
+### Mandatory discovery requirement
+
+Create a complete inventory of every existing application module and feature.
+
+Do not limit the audit to the modules explicitly listed in this prompt.
+
+Discover and include:
+
+- Every existing module.
+- Every submenu.
+- Every public page.
+- Every dashboard page.
+- Every user workflow.
+- Every administrative operation.
+- Every background process.
+- Every integration.
+- Every data export and reporting workflow.
+- Every configuration and settings page.
+
+No existing feature should be silently omitted.
+
+Preserve existing working functionality and production data.
+
+Do not unnecessarily rebuild the application or replace its established architecture.
+
+---
+
+# PHASE 2: MODULE-BY-MODULE FUNCTIONAL AUDIT
+
+Audit each module independently.
+
+For every module, verify the following:
+
+1. Does the module load correctly?
+2. Does its interface render without errors?
+3. Are all buttons functional?
+4. Are all forms functional?
+5. Are validation rules correct?
+6. Are dropdowns, filters and search functional?
+7. Does the frontend communicate with the correct backend?
+8. Are records actually persisted in the database?
+9. Can records be retrieved accurately?
+10. Do edit and update operations work?
+11. Do deletion, archiving and restoration work where supported?
+12. Are confirmations and notifications correct?
+13. Are permissions enforced?
+14. Are reports and exports accurate?
+15. Is the interface responsive?
+16. Is loading performance acceptable?
+17. Are failures handled properly?
+18. Are audit records created where required?
+19. Are there broken dependencies?
+20. Does the module work after refresh, logout/login, and server restart where applicable?
+
+A module must not receive PASS simply because its page opens.
+
+Verify its actual business workflows, backend operations, database results, permissions, and user experience.
+
+## A. PUBLIC WEBSITE & CONTENT MANAGEMENT
+
+Audit:
+
+- Homepage.
+- Header and navigation.
+- Footer.
+- About Us.
+- Church leadership and pastoral information.
+- Church history.
+- Ministries and departments.
+- Church service times.
+- Weekly Church Programme.
+- Events and programmes.
+- Sermons.
+- Devotions.
+- Media and live streaming.
+- TikTok and YouTube live integrations.
+- Gallery and image viewing.
+- Contact page.
+- Church location and Google Map.
+- Giving and donations.
+- Church Store.
+- Advertising and promotional placements.
+- Announcements and banners.
+- Floating action icons.
+- Public forms.
+- Search and navigation.
+- SEO and social sharing.
+
+Verify that content is dynamically retrieved from the correct database or CMS source.
+
+Ensure published content is displayed correctly and unpublished content remains protected.
+
+## B. SEVEN DISTINCT PUBLIC WEBSITE THEMES
+
+Verify all seven existing themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Audit each theme independently.
+
+Verify:
+
+- Full homepage rendering.
+- Internal page rendering.
+- Navigation.
+- Header and footer.
+- Theme-specific layouts.
+- Typography.
+- Colours.
+- Backgrounds.
+- Images.
+- Light/dark compatibility where supported.
+- Desktop responsiveness.
+- Tablet responsiveness.
+- Mobile responsiveness.
+- Theme-specific customization.
+- Draft configuration.
+- Interactive preview.
+- Theme activation.
+- Theme rollback.
+
+Fix all blank previews, broken assets, rendering errors, missing components, and inconsistent theme configurations.
+
+Ensure administrators can preview the complete public website using a selected theme without changing the live active theme.
+
+Only an authorized publishing action may activate a theme.
+
+Maintain one active public theme while preserving all other saved themes and their independent configurations.
+
+## C. AUTHENTICATION & ACCOUNT MANAGEMENT
+
+Audit:
+
+- Sign In.
+- Sign Up.
+- Google Sign-In.
+- Google Sign-Up.
+- Forgot Password.
+- Password Reset.
+- Email Verification.
+- Verification Code Resend.
+- Expiring verification codes.
+- User sessions.
+- Logout.
+- Account activation.
+- Account suspension.
+- Password change.
+- User profile.
+- Profile picture upload.
+- Avatar dropdown.
+- Member account management.
+- Account recovery.
+
+Verify real backend authentication and authorization.
+
+Test password hashing, token lifecycle, session invalidation, rate limiting, account enumeration protection, secure cookies, CSRF protection where applicable, and verification expiry.
+
+Ensure Google authentication uses proper server-side identity verification and identify any remaining external Google Cloud configuration requirements.
+
+Verify that registration does not grant unauthorized roles or bypass membership approval.
+
+## D. MEMBERSHIP MANAGEMENT
+
+Audit:
+
+- Public Member Account Portal.
+- Church membership registration.
+- Dashboard Add New Member.
+- Membership applications.
+- Member profiles.
+- Member records.
+- Membership approval.
+- Member status.
+- Ministries and departments.
+- Membership categories.
+- Supporting documents.
+- Member search.
+- Filters.
+- Bulk actions.
+- Individual member records.
+- Printing.
+- PDF/Excel/CSV exports.
+- Member account linking.
+
+Verify that public and dashboard registration use consistent authoritative field definitions.
+
+Prevent duplicate accounts and inconsistent member records.
+
+Protect private member information.
+
+Ensure individual, selected, filtered, and bulk member printing works correctly.
+
+## E. PASTORAL PRAYER QUEUE
+
+Audit:
+
+- Prayer request submission.
+- Anonymous submissions.
+- Authenticated submissions.
+- Request categories.
+- Prayer request assignment.
+- Status management.
+- Confidentiality.
+- Pastoral notes.
+- Search and filtering.
+- Date-based reports.
+- Individual printing.
+- Selected printing.
+- Filtered printing.
+- Bulk printing.
+- Exporting.
+- Notifications.
+- Assignment permissions.
+
+Ensure confidential prayer requests cannot be exposed through unauthorized pages, APIs, reports, exports, or direct record access.
+
+## F. COMMUNITY HUB
+
+Audit:
+
+- Community feed.
+- Discussions.
+- Posts.
+- Comments.
+- Replies.
+- Reactions.
+- Categories.
+- Search.
+- User profiles.
+- Attachments.
+- Notifications.
+- Live chat.
+- Moderation.
+- Reporting.
+- Blocking or restricting users where supported.
+- Administrative controls.
+
+Verify actual database persistence, real-time or reliable update behaviour, privacy, content moderation, and access control.
+
+Ensure the floating Live Chat action connects to the existing Community Hub rather than creating an unnecessary disconnected messaging system.
+
+## G. EVENTS, PROGRAMMES & REGISTRATIONS
+
+Audit:
+
+- Event creation.
+- Editing.
+- Publishing.
+- Cancellation.
+- Recurring events.
+- Event visibility.
+- Registration forms.
+- Capacity management.
+- Attendee records.
+- Attendance tracking.
+- Registration references.
+- Email notifications.
+- Search and filters.
+- Reports.
+- Printing.
+- Exports.
+- Website subscribers.
+
+Ensure registrations are saved correctly and remain accessible to authorized staff.
+
+Verify subscriber consent, verification, unsubscribe, and suppression handling.
+
+## H. ACCOUNTING & FINANCIAL MANAGEMENT
+
+Audit every accounting feature, including:
+
+- Financial dashboard.
+- Income.
+- Receipts.
+- Donations.
+- Tithes.
+- Offerings.
+- Expenses.
+- Funds.
+- Accounts.
+- Transfers.
+- Budgets.
+- Approvals.
+- Suppliers.
+- Reconciliation.
+- Chart of Accounts.
+- Financial reports.
+- Analytics.
+- Attachments.
+- Financial settings.
+- Audit history.
+
+Verify financial calculations, transaction accuracy, balanced journal entries where double-entry accounting is implemented, authorization, approval workflows, and historical data integrity.
+
+Never allow unauthorized financial edits or deletions.
+
+Ensure transactions are protected against duplicate submissions and inconsistent concurrent updates.
+
+Verify that reports reconcile with actual transaction records.
+
+## I. CHURCH STORE & E-COMMERCE
+
+Audit:
+
+- Product management.
+- Categories.
+- Physical products.
+- Digital products.
+- Free resources.
+- Product availability.
+- Inventory.
+- Shopping cart.
+- Checkout.
+- Customer accounts.
+- Orders.
+- Payments.
+- Cash and pay-on-delivery options.
+- Configured online payment gateways.
+- Coupons.
+- Pickup and delivery zones.
+- Order fulfilment.
+- Digital entitlements.
+- Secure downloads.
+- Order history.
+- Customer notifications.
+- Store reports.
+
+Verify actual payment status using trusted backend verification or gateway webhooks.
+
+Never treat a frontend success message or unverified redirect as proof of payment.
+
+Ensure digital downloads are accessible only to entitled users.
+
+Verify stock handling, order consistency, historical transaction accuracy, and refund workflows where supported.
+
+## J. COMMUNICATION & NOTIFICATIONS
+
+Audit:
+
+- Church email configuration.
+- Contact forms.
+- Inquiries.
+- Email notifications.
+- Email replies.
+- Email retries.
+- Announcements.
+- Banners.
+- Subscriber management.
+- User notifications.
+- Admin notifications.
+- Delivery status.
+- Notification preferences.
+
+Ensure notification messages are triggered only by actual backend events.
+
+Prevent duplicate notifications and handle email delivery failures appropriately.
+
+## K. DOCUMENTS, CERTIFICATIONS & LEGAL MANAGEMENT
+
+Audit:
+
+- Church documents.
+- Certifications.
+- Document categories.
+- Uploads.
+- Previews.
+- Downloads.
+- Versioning.
+- Publishing.
+- Archiving.
+- Privacy Policy.
+- Terms of Use.
+- Acceptance records.
+- Legal document history.
+
+Ensure sensitive documents are protected by backend permissions and secure file access.
+
+Verify file validation, safe storage, download authorization, and historical version preservation.
+
+## L. SYSTEM SETTINGS & ADMINISTRATION
+
+Audit:
+
+- User management.
+- Roles.
+- Permissions.
+- Global Module Management.
+- Appearance Management.
+- Theme Management.
+- Currency Management.
+- Maintenance Mode.
+- Coming Soon Mode.
+- Contact settings.
+- Google Map settings.
+- Floating action icons.
+- Sidebar preferences.
+- Global System Activity Centre.
+- Security settings.
+- Email configuration.
+- System configuration.
+- Backup and recovery settings.
+
+Verify that all supported settings persist correctly and that changing one configuration does not unexpectedly affect unrelated modules.
+
+---
+
+# PHASE 3: COMPLETE RBAC & ZERO-TRUST AUTHORIZATION AUDIT
+
+Treat authorization as a critical application-wide requirement.
+
+Verify every role, permission, resource, and action.
+
+Inspect:
+
+- Navigation permissions.
+- Page access.
+- API access.
+- CRUD permissions.
+- Search permissions.
+- Record-level access.
+- Printing permissions.
+- Export permissions.
+- Upload permissions.
+- Download permissions.
+- Financial approvals.
+- Configuration permissions.
+- Module management permissions.
+- Theme publishing permissions.
+- Security administration permissions.
+
+### Mandatory security principles
+
+- Deny by default.
+- Enforce authorization on the backend.
+- Validate permissions on every protected operation.
+- Check ownership and resource scope.
+- Prevent IDOR.
+- Prevent privilege escalation.
+- Prevent mass assignment.
+- Prevent unauthorized role modification.
+- Prevent direct API access bypass.
+- Prevent users from accessing another user's private records.
+- Apply least privilege.
+- Audit sensitive administrative actions.
+
+Test with multiple real application roles.
+
+Hiding a button is not authorization.
+
+Global module availability must remain independent of individual user permissions.
+
+---
+
+# PHASE 4: COMPLETE CYBERSECURITY AUDIT
+
+Perform a systematic security assessment of the frontend, backend, APIs, database, integrations, deployment configuration, and file storage.
+
+Use current OWASP application security guidance and appropriate secure engineering practices.
+
+Inspect and test:
+
+### Authentication and account security
+
+- Password hashing.
+- Session security.
+- Token expiry.
+- Refresh-token rotation where applicable.
+- Account recovery.
+- Verification codes.
+- Rate limiting.
+- Brute-force protection.
+- Credential stuffing protection.
+- MFA support for privileged accounts where appropriate.
+
+### Application security
+
+- SQL injection.
+- XSS.
+- CSRF.
+- IDOR.
+- SSRF where applicable.
+- Open redirects.
+- Path traversal.
+- Unsafe deserialization.
+- File upload vulnerabilities.
+- Mass assignment.
+- Privilege escalation.
+- API abuse.
+- Input validation.
+- Output encoding.
+- Security headers.
+- CORS.
+- CSP.
+- HTTPS enforcement.
+
+### Data protection
+
+- Secure environment variables.
+- Secret management.
+- Database access restrictions.
+- Encryption in transit.
+- Appropriate encryption at rest.
+- Secure backups.
+- Sensitive data exposure.
+- Data retention.
+- Personal information protection.
+- Secure audit logging.
+
+### Payment and external integrations
+
+- Payment verification.
+- Webhook signatures.
+- Replay protection.
+- Idempotency.
+- OAuth validation.
+- Email provider security.
+- External API credentials.
+- Integration failure handling.
+
+Do not claim absolute immunity from hackers.
+
+Identify vulnerabilities, assess severity, implement mitigations, and document residual risks.
+
+Do not perform destructive penetration tests against production systems.
+
+---
+
+# PHASE 5: DATABASE & DATA INTEGRITY AUDIT
+
+Inspect the complete database architecture.
+
+Verify:
+
+- Schema consistency.
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Required indexes.
+- Referential integrity.
+- Transaction boundaries.
+- Database migrations.
+- Query correctness.
+- Connection handling.
+- Data validation.
+- Concurrency handling.
+- Duplicate prevention.
+- Soft deletion.
+- Historical data preservation.
+- Backup and restoration.
+
+Inspect queries for:
+
+- N+1 problems.
+- Unnecessary joins.
+- Full table scans.
+- Missing indexes.
+- Inefficient filtering.
+- Unbounded data retrieval.
+- Slow report generation.
+
+Use appropriate pagination and indexing.
+
+Do not delete production records to make tests pass.
+
+Use test databases or isolated test data.
+
+Ensure database changes have safe migrations and rollback procedures.
+
+---
+
+# PHASE 6: GLOBAL PERFORMANCE & LOADING OPTIMIZATION
+
+Optimize the entire application for fast and reliable use.
+
+Inspect:
+
+### Frontend performance
+
+- Initial loading time.
+- JavaScript bundle size.
+- CSS bundle size.
+- Code splitting.
+- Lazy loading.
+- Route loading.
+- Image optimization.
+- Font loading.
+- Component rendering.
+- Unnecessary state updates.
+- Memory leaks.
+- Repeated requests.
+- Large tables.
+- Dashboard charts.
+- Modal loading.
+
+### Backend performance
+
+- API response times.
+- Database query times.
+- Connection pooling where applicable.
+- Caching.
+- Background jobs.
+- Email queues.
+- Report generation.
+- File processing.
+- External API latency.
+
+### User experience
+
+- Loading indicators.
+- Skeleton screens.
+- Error states.
+- Retry mechanisms.
+- Empty states.
+- Pagination.
+- Search responsiveness.
+- Form submission feedback.
+- Network interruption handling.
+
+Measure actual performance.
+
+Use appropriate Core Web Vitals and backend response-time measurements.
+
+Set practical performance budgets based on the existing hosting environment.
+
+Do not sacrifice security, correctness, or accessibility to improve speed.
+
+---
+
+# PHASE 7: GLOBAL UI/UX, RESPONSIVENESS & ACCESSIBILITY
+
+Audit every public and dashboard interface.
+
+Test:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+- Narrow screens.
+- Short screens.
+- Portrait orientation.
+- Landscape orientation.
+- Browser zoom.
+
+Verify:
+
+- No horizontal overflow.
+- No clipped content.
+- No broken layouts.
+- No overlapping buttons.
+- No inaccessible dropdowns.
+- No incorrectly positioned modals.
+- No truncated forms.
+- No unreadable tables.
+- No broken navigation.
+- No missing mobile controls.
+
+### Global modal system
+
+Ensure every modal:
+
+- Is correctly centered.
+- Fits the available viewport.
+- Has accessible scrolling.
+- Displays complete content.
+- Has usable headers and footers.
+- Supports keyboard navigation.
+- Handles nested dialogs appropriately.
+
+### Global application zoom
+
+Verify that:
+
+- Zoom controls work throughout the app.
+- Each user's preference is saved automatically.
+- Preferences are restored on subsequent visits.
+- Different users have independent settings.
+- All supported pages respond correctly to scaling.
+
+### Sidebar
+
+Verify:
+
+- Expanded and collapsed modes.
+- Icon-only navigation.
+- Tooltips.
+- Independent collapsible groups.
+- Saved user preferences.
+- Sidebar font-size customization.
+- RBAC-controlled navigation.
+
+### Accessibility
+
+Check keyboard navigation, focus visibility, labels, contrast, screen-reader semantics, touch target sizing, and reasonable text resizing.
+
+Use WCAG 2.2 AA as the target accessibility standard where applicable.
+
+---
+
+# PHASE 8: THEME, APPEARANCE & CONFIGURATION INTEGRITY
+
+Audit the entire Appearance & Design Management system.
+
+Verify:
+
+- Brand colours.
+- Typography.
+- Light/dark mode.
+- Seven public themes.
+- Theme-specific settings.
+- Interactive draft previews.
+- Floating buttons.
+- General buttons.
+- Background images.
+- Logo handling.
+- Header and footer settings.
+- Sidebar appearance.
+- Modal styling.
+- Responsive previews.
+- Theme activation.
+- Theme rollback.
+
+Ensure draft previews never modify live settings.
+
+Ensure the active theme remains stable unless an authorized publish action succeeds.
+
+Preserve the last valid published configuration if a draft or activation fails.
+
+---
+
+# PHASE 9: GLOBAL SETTINGS & SYSTEM RELIABILITY
+
+Verify all global configuration workflows.
+
+### Module Management
+
+Confirm every supported module can be enabled or disabled by appropriately authorized users.
+
+Test the actual frontend and backend effect.
+
+Preserve existing data and prevent dependent modules from breaking.
+
+### Currency Management
+
+Verify the configured system operating currency, transaction precision, historical currency preservation, and payment gateway compatibility.
+
+Do not silently reinterpret historical financial records.
+
+### Maintenance & Coming Soon
+
+Verify the two modes operate independently, with secure administrative bypass and correct public behaviour.
+
+### Global Activity Centre
+
+Verify meaningful system events are recorded with the correct actor, action, timestamp, outcome, and relevant context.
+
+Protect audit records from unauthorized alteration.
+
+### Background jobs
+
+Verify schedulers, recurring tasks, cleanup jobs, notifications, email retries, coupon expiry, and scheduled publishing.
+
+Ensure jobs are idempotent and do not process the same operation incorrectly multiple times.
+
+---
+
+# PHASE 10: FILE UPLOADS, MEDIA & STORAGE SECURITY
+
+Audit all file handling.
+
+Verify:
+
+- File type validation.
+- File size limits.
+- Safe filenames.
+- Image processing.
+- Secure storage.
+- Upload permissions.
+- Download permissions.
+- Private document access.
+- Virus/malware scanning where supported.
+- Path traversal prevention.
+- File deletion and retention.
+- Backup coverage.
+
+Test profile pictures, church images, gallery media, member documents, expense attachments, product files, and other supported uploads.
+
+Do not trust frontend MIME types or filenames.
+
+---
+
+# PHASE 11: API & INTEGRATION AUDIT
+
+Create a complete inventory of backend endpoints and external integrations.
+
+For each endpoint verify:
+
+- Correct HTTP method.
+- Input validation.
+- Authentication.
+- Authorization.
+- Ownership checks.
+- Correct status codes.
+- Error handling.
+- Pagination.
+- Rate limits.
+- Idempotency where required.
+- Logging.
+- Response consistency.
+- Performance.
+
+Test failure scenarios involving:
+
+- Database disconnection.
+- Email provider outage.
+- Payment gateway failure.
+- Google authentication failure.
+- Network interruption.
+- Invalid payloads.
+- Expired sessions.
+- External API timeouts.
+
+The application must fail safely and provide understandable messages without exposing internal secrets or stack traces.
+
+---
+
+# PHASE 12: SEO, PUBLIC WEBSITE & DISCOVERABILITY
+
+Verify:
+
+- Page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- XML sitemap.
+- Robots.txt.
+- Structured data where appropriate.
+- Image alt text.
+- Clean URLs.
+- Internal links.
+- Broken links.
+- Public page accessibility.
+- Search-engine indexing controls.
+
+Ensure private dashboard and member account pages are not accidentally indexed.
+
+Ensure published church content has correct public metadata.
+
+---
+
+# PHASE 13: LOGGING, MONITORING, BACKUP & DISASTER RECOVERY
+
+Verify the application has appropriate operational monitoring.
+
+Inspect:
+
+- Application errors.
+- Backend exceptions.
+- Failed API requests.
+- Authentication failures.
+- Security events.
+- Database errors.
+- Email delivery failures.
+- Payment failures.
+- Background job failures.
+- Performance metrics.
+
+Ensure logs do not expose passwords, verification codes, access tokens, session identifiers, or sensitive personal information.
+
+### Backup and recovery
+
+Verify:
+
+- Database backups.
+- Uploaded file backups.
+- Configuration backups.
+- Backup retention.
+- Backup access restrictions.
+- Restore procedures.
+- Disaster recovery documentation.
+
+Where possible, perform an isolated restoration test.
+
+A backup must not be considered reliable merely because a backup job reports success.
+
+---
+
+# PHASE 14: COMPREHENSIVE AUTOMATED & MANUAL TESTING
+
+Build or improve an appropriate test strategy.
+
+Use the existing framework and tooling.
+
+Implement:
+
+### Unit tests
+
+Test business logic, utilities, validation, authorization helpers, calculations, and services.
+
+### Integration tests
+
+Test APIs, database operations, authentication, email workflows, payments, and external integrations.
+
+### End-to-end tests
+
+Test complete workflows as real users would experience them.
+
+### Security tests
+
+Test authentication, authorization, common web vulnerabilities, input handling, file access, and sensitive operations.
+
+### Regression tests
+
+Verify existing working features remain functional after modifications.
+
+### Cross-device tests
+
+Verify responsive behaviour across supported devices and screen sizes.
+
+### Build and deployment tests
+
+Run:
+
+- Production build.
+- Type checking where applicable.
+- Linting.
+- Dependency checks.
+- Database migration checks.
+- Test suites.
+- Production configuration checks.
+
+Fix errors introduced during implementation.
+
+Do not suppress failing tests, ignore warnings, or weaken security controls simply to obtain a successful build.
+
+---
+
+# PHASE 15: IMPLEMENTATION PRIORITY & DEFECT MANAGEMENT
+
+Create a prioritized defect register.
+
+Classify every discovered issue as:
+
+- CRITICAL — exploitable vulnerability, data loss, unauthorized access, broken core authentication, or serious financial/data-integrity failure.
+- HIGH — major functionality broken, serious privacy issue, or important workflow unavailable.
+- MEDIUM — significant usability, performance, or functional defect.
+- LOW — minor visual, consistency, or non-critical improvement.
+
+For every defect record:
+
+- Module.
+- Description.
+- Root cause.
+- Severity.
+- Affected users.
+- Required fix.
+- Implementation status.
+- Test evidence.
+- Remaining risk.
+
+Prioritize remediation:
+
+1. Critical security and data-integrity defects.
+2. Authentication and authorization.
+3. Payment and financial correctness.
+4. Core registration and member workflows.
+5. Broken module functionality.
+6. Privacy and file access.
+7. Performance.
+8. UI/UX and accessibility.
+9. Non-critical refinements.
+
+Do not spend time polishing visual details while critical security or data-integrity defects remain unresolved.
+
+---
+
+# PHASE 16: MODULE-BY-MODULE PRODUCTION READINESS SCORECARD
+
+Create an individual audit scorecard for EVERY discovered module.
+
+Use the following assessment:
+
+| Assessment area | Weight |
+|---|---:|
+| Functional completeness | 20 |
+| Security and RBAC | 20 |
+| Database and data integrity | 15 |
+| Performance and loading | 15 |
+| UI/UX and responsiveness | 10 |
+| Error handling and reliability | 10 |
+| Testing and documentation | 10 |
+| **Total** | **100** |
+
+For each module provide:
+
+- Module name.
+- Purpose.
+- Routes and components inspected.
+- Backend APIs inspected.
+- Database structures inspected.
+- Functional test results.
+- Security test results.
+- Performance observations.
+- Responsive test results.
+- Defects identified.
+- Fixes implemented.
+- Outstanding issues.
+- Final score.
+- Final status.
+
+Use these statuses:
+
+- PASS — verified and meets requirements.
+- PARTIAL — functional but has outstanding issues.
+- FAIL — important functionality or quality requirement is broken.
+- BLOCKED — cannot be verified due to missing dependency or external configuration.
+- NOT APPLICABLE — requirement genuinely does not apply.
+
+Do not assign PASS without evidence.
+
+A module's score must not hide a critical security vulnerability.
+
+---
+
+# PHASE 17: OVERALL APPLICATION PRODUCTION READINESS SCORECARD
+
+Provide an additional whole-application scorecard.
+
+| Area | Weight |
+|---|---:|
+| Core functionality and module completeness | 15 |
+| Authentication and account security | 10 |
+| RBAC and authorization | 12 |
+| Cybersecurity and privacy | 15 |
+| Database and data integrity | 10 |
+| Financial and payment reliability | 8 |
+| Performance and scalability | 8 |
+| UI/UX and accessibility | 7 |
+| Testing and regression coverage | 7 |
+| Monitoring, backup and recovery | 4 |
+| Deployment and operational readiness | 4 |
+| **Total** | **100** |
+
+Provide the evidence supporting every score.
+
+A high numerical score cannot override a critical blocker.
+
+---
+
+# PHASE 18: FINAL LIVE DEPLOYMENT DECISION
+
+After completing the entire audit and implementing the required fixes, provide one of these recommendations:
+
+## GO
+
+Use only when:
+
+- All critical functionality works.
+- No unresolved critical or high-risk security vulnerabilities remain.
+- Authentication and authorization are verified.
+- Data integrity is protected.
+- Financial and payment workflows are verified.
+- Essential modules pass.
+- Production configuration is valid.
+- Required tests pass.
+- Backup and recovery arrangements are verified.
+- No critical release blockers remain.
+
+## CONDITIONAL GO
+
+Use only when:
+
+- Critical and high-risk blockers are resolved.
+- Remaining issues are non-critical.
+- Risks are clearly documented.
+- Mitigations and ownership are defined.
+- Remaining external configuration requirements are understood.
+
+## NO-GO
+
+Use when:
+
+- Critical security vulnerabilities remain.
+- Authentication is broken.
+- Unauthorized access is possible.
+- Important data can be lost or corrupted.
+- Financial calculations or payment verification are unreliable.
+- Essential modules are broken.
+- Production configuration is incomplete.
+- Required deployment checks fail.
+
+Never recommend GO merely because the application builds successfully.
+
+---
+
+# PHASE 19: FINAL IMPLEMENTATION REPORT
+
+At the end, deliver a comprehensive professional report containing:
+
+1. Executive summary.
+2. Architecture discovered.
+3. Complete module inventory.
+4. Module-by-module audit results.
+5. Critical and high-priority defects.
+6. Root causes.
+7. Fixes implemented.
+8. Security findings.
+9. Database findings.
+10. Performance findings.
+11. Responsive and accessibility findings.
+12. Authentication and registration findings.
+13. Payment and accounting findings.
+14. Integration findings.
+15. Testing results.
+16. Deployment configuration.
+17. Remaining external dependencies.
+18. Outstanding risks.
+19. Individual module scorecards.
+20. Overall application score.
+21. Final GO / CONDITIONAL GO / NO-GO recommendation.
+
+List the actual files, components, APIs, and database changes where appropriate.
+
+Clearly distinguish:
+
+- Implemented and tested.
+- Implemented but not fully verified.
+- Not implemented.
+- Blocked by external configuration.
+- Requires manual administrator action.
+
+Do not fabricate test results, security certifications, performance measurements, or successful external integrations.
+
+---
+
+# NON-NEGOTIABLE IMPLEMENTATION RULES
+
+1. Inspect before changing.
+2. Audit every discovered module individually.
+3. Inspect both frontend and backend.
+4. Verify actual database operations.
+5. Enforce backend authorization everywhere.
+6. Preserve existing production data.
+7. Avoid unnecessary architecture changes.
+8. Do not replace real functionality with mock data.
+9. Do not leave fake buttons or placeholder workflows.
+10. Do not hide broken functionality.
+11. Do not suppress test failures.
+12. Do not hardcode sensitive credentials.
+13. Do not expose private member or financial information.
+14. Do not claim absolute security.
+15. Do not declare a module complete without evidence.
+16. Test the application after every major change.
+17. Perform a full regression audit after implementation.
+18. Document all remaining risks and external dependencies.
+
+# FINAL EXPECTATION
+
+Deliver a fully audited, professionally engineered, secure, fast-loading, reliable, responsive, and maintainable Grace Gospel Church App.
+
+Every existing module must be inspected, tested, optimized, and verified independently.
+
+Every user-facing workflow must function correctly.
+
+Every backend operation must enforce the correct permissions.
+
+Every important record must be stored and retrieved accurately.
+
+Every financial operation must maintain data integrity.
+
+Every integration must be verified or clearly identified as externally blocked.
+
+Every page must remain usable across supported devices.
+
+Every critical issue must be resolved before recommending deployment.
+
+**Do not stop after producing an audit report. Implement the necessary fixes, run the tests, verify the outcomes, and produce the final evidence-based production readiness assessment.**
+
+The ultimate goal is a church management application that can confidently serve real churches, pastors, administrators, members, visitors, and customers in live production.
+
