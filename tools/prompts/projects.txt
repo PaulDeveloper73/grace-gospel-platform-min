@@ -1,0 +1,568 @@
+# Implement a Dynamic Church Community Projects Management System Under About Us
+
+Act as a senior full-stack software engineer, system architect, UI/UX designer and database engineer.
+
+Implement a complete, professional and production-grade **Projects** section under the existing public website's **About Us** navigation.
+
+This section will showcase the community projects that the church has undertaken, is currently managing, or plans to undertake in the future.
+
+The system must allow authorized authenticated church users to create, update, manage, publish and archive projects at any time through the administration dashboard without requiring a developer to modify the code.
+
+The implementation must be flexible, data-driven, responsive, secure and fully integrated with the existing Church Management Application.
+
+Do not create a static page with hardcoded project information. Build a complete, database-backed project management feature with a professional public presentation and administrative management interface.
+
+## 1. Public Website — About Us → Projects
+
+Add a new **Projects** page under the existing About Us navigation.
+
+Requirements:
+
+- Add Projects to the About Us dropdown/navigation.
+- Use the existing routing and navigation architecture.
+- Ensure the Projects page follows the currently active public website theme.
+- Use the existing centralized church branding, logo, colours, typography and appearance tokens.
+- Make the page visually attractive, professional and appropriate for a church community.
+- Support desktop, tablet and mobile devices.
+- Ensure the page loads actual published project records from the backend.
+
+### Projects page introduction
+
+Provide a professionally designed introductory section with configurable content, such as:
+
+- Page heading: Our Community Projects.
+- Introductory description explaining the church's commitment to community development, outreach, welfare and transformation.
+- Optional introductory image or banner.
+- Optional call-to-action.
+
+The introduction must be manageable through the dashboard rather than permanently hardcoded.
+
+## 2. Flexible Project Management
+
+Create a complete Project Management feature in the administration dashboard.
+
+Authorized authenticated users should be able to add new projects whenever needed, edit existing projects, update their progress, publish them, unpublish them, archive them and manage their associated resources.
+
+Do not restrict the application to a fixed number of projects or predefined project types.
+
+### Project information fields
+
+Each project should support the following configurable information:
+
+**Basic information**
+- Project title.
+- URL-friendly slug.
+- Short description.
+- Full project description.
+- Project category.
+- Project location.
+- Project leader or responsible person.
+- Project status.
+- Start date.
+- Expected completion date.
+- Actual completion date, where applicable.
+
+**Project classification**
+
+Support statuses such as:
+
+- Upcoming.
+- Planned.
+- Ongoing.
+- Completed.
+- On Hold.
+- Archived.
+
+Allow administrators to configure appropriate categories, for example:
+
+- Community Outreach.
+- Education and Scholarships.
+- Health and Medical Outreach.
+- Church Development.
+- Youth Empowerment.
+- Women's Empowerment.
+- Children and Family Support.
+- Evangelism and Missions.
+- Poverty Alleviation.
+- Infrastructure Development.
+- Other.
+
+Categories should be manageable through the dashboard.
+
+Do not force every project to use every field. Allow optional fields and project-specific information.
+
+## 3. Flexible Project Details and Additional Information
+
+Different projects require different information.
+
+Build a flexible project details system that allows authorized users to add and manage additional information depending on the project.
+
+Support configurable content sections such as:
+
+- Project overview.
+- Background and purpose.
+- Objectives.
+- Activities.
+- Beneficiaries.
+- Community impact.
+- Project milestones.
+- Progress updates.
+- Challenges.
+- Achievements.
+- Expected outcomes.
+- Additional information.
+
+Allow users to create, edit, remove and reorder these sections.
+
+Use an appropriate rich-text editor with safe content sanitization.
+
+Do not force every project into an identical content structure.
+
+A user should be able to create a simple project with only a title, description and image, or a detailed project with multiple sections, documents, galleries and contact information.
+
+## 4. Project Image Gallery and Carousel
+
+Every project should support multiple images.
+
+Provide a professional image-management interface where authorized users can:
+
+- Upload multiple project images.
+- Upload images at different times.
+- Preview uploaded images.
+- Set a featured image.
+- Reorder images.
+- Add captions and optional descriptions.
+- Replace images.
+- Remove images.
+- Select the image used as the project thumbnail.
+- Configure the gallery presentation.
+
+### Public presentation
+
+Where multiple images are available, display them in a professional image carousel or gallery.
+
+Requirements:
+
+- Smooth navigation.
+- Previous and next controls.
+- Responsive image sizing.
+- Correct image aspect ratios.
+- No image distortion.
+- Accessible controls.
+- Mobile swipe support where appropriate.
+- Optional image enlargement/lightbox.
+- Captions where provided.
+
+If only one image exists, display it professionally without unnecessary carousel controls.
+
+If no image exists, display an appropriate theme-compatible placeholder.
+
+Do not display raw image URLs.
+
+## 5. Project Documents and PDF Attachments
+
+Allow authorized users to attach project-specific documents.
+
+Supported resources should include:
+
+- PDF documents.
+- Project proposals.
+- Project reports.
+- Progress reports.
+- Impact reports.
+- Brochures.
+- Other supported document formats where appropriate.
+
+### Document management
+
+Users must be able to:
+
+- Upload a document.
+- Set its display title.
+- Add a short description.
+- Select its document category.
+- Replace an existing document.
+- Remove a document.
+- Reorder attached documents.
+- Set whether the document is publicly downloadable.
+- Preview supported documents where practical.
+
+### Public presentation
+
+Display available documents within the relevant project details page.
+
+Provide clear actions such as:
+
+- View Project Report.
+- Download Project Proposal.
+- View PDF.
+- Download Progress Report.
+
+Do not expose internal storage paths, server filesystem paths or unauthorized documents.
+
+Validate uploaded files using server-side file-type and size validation. Store files securely and enforce appropriate access permissions.
+
+## 6. External Links and Project Resources
+
+Allow project managers to attach multiple external links to individual projects.
+
+Examples:
+
+- Partner organisation website.
+- Project website.
+- Online registration form.
+- Donation or support page.
+- Project information page.
+- Relevant news or media coverage.
+- Other external resources.
+
+Each link should support:
+
+- Display title.
+- URL.
+- Short description.
+- Optional icon or resource category.
+- Display order.
+- Enabled/disabled state.
+
+Validate URLs and prevent unsafe protocols.
+
+External links should open appropriately and must not expose sensitive information.
+
+## 7. Project-Specific Contact Information
+
+Each project should optionally have its own contact details, separate from the church's general contact information.
+
+Allow authorized users to configure:
+
+- Contact person's name.
+- Project coordinator or leader.
+- Telephone number.
+- WhatsApp number.
+- Email address.
+- Office or project location.
+- Additional contact instructions.
+
+Where appropriate, automatically provide functional:
+
+- Call links.
+- WhatsApp links.
+- Email links.
+- Location links.
+
+Do not force users to enter contact information for every project.
+
+If no project-specific contact is configured, use the church's general contact details only where appropriate and clearly distinguish them from a project coordinator's contact information.
+
+## 8. Project Progress and Updates
+
+Allow authorized project managers to publish ongoing updates.
+
+Each update may contain:
+
+- Update title.
+- Description.
+- Update date.
+- Progress status.
+- Optional images.
+- Optional PDF report.
+- Additional relevant resources.
+
+Display project updates chronologically, with the newest first by default.
+
+Allow project managers to edit or remove updates according to their permissions.
+
+Maintain a record of meaningful project changes for accountability.
+
+Do not invent financial contributions, beneficiary counts, completion percentages or impact statistics. Only display figures entered and verified by authorized users.
+
+## 9. Project Public Details Page
+
+Every published project should have its own shareable public URL.
+
+Example:
+
+`/about/projects/community-outreach-programme`
+
+The project details page should dynamically display:
+
+- Project title.
+- Featured image.
+- Project gallery.
+- Project status.
+- Category.
+- Location.
+- Project description.
+- Additional content sections.
+- Progress updates.
+- Attached documents.
+- External links.
+- Project-specific contact details.
+- Relevant dates.
+- Other available project information.
+
+Only display sections for which data exists.
+
+Do not leave empty headings, broken links or blank content areas.
+
+Include appropriate navigation back to the main Projects page.
+
+Ensure project pages have suitable SEO titles, descriptions, canonical URLs and social sharing metadata.
+
+## 10. Administration Dashboard — Project Management Interface
+
+Create a professional Project Management interface consistent with the existing dashboard.
+
+Include:
+
+### Project listing
+
+Display projects in a searchable, filterable and sortable table.
+
+Include useful columns such as:
+
+- Featured image.
+- Project title.
+- Category.
+- Location.
+- Status.
+- Responsible person.
+- Start date.
+- Last updated.
+- Publication status.
+- Actions.
+
+Provide:
+
+- Search.
+- Status filters.
+- Category filters.
+- Date filters.
+- Pagination.
+- Sorting.
+- View.
+- Edit.
+- Publish/unpublish.
+- Archive.
+- Delete where authorized.
+
+Use actual project data from the backend.
+
+### Add Project
+
+Provide a clear Add New Project action.
+
+The form should be professional and easy to use, with logically grouped sections for basic information, project content, media, documents, links, contact information and publication settings.
+
+Allow users to save incomplete projects as drafts.
+
+Do not require optional fields to be completed unnecessarily.
+
+### Edit Project
+
+When a user clicks Edit:
+
+- Load the correct project.
+- Scroll to the actual editing form or target section.
+- Clearly indicate which project is being edited.
+- Preserve existing project data.
+- Display existing images and attachments.
+- Allow selective updates without losing unrelated information.
+- Provide clear Save, Cancel and Preview actions.
+
+### Preview
+
+Allow authorized users to preview a project before publication.
+
+Draft previews must remain private and must not become publicly accessible through ordinary public routes.
+
+## 11. Responsible Users and Role-Based Access Control
+
+The feature must support multiple authorized users managing church projects.
+
+Integrate with the application's existing authentication and RBAC system.
+
+Support permissions such as:
+
+- View Projects.
+- Create Projects.
+- Edit Own Projects.
+- Edit All Projects.
+- Manage Project Images.
+- Manage Project Documents.
+- Manage Project Links.
+- Manage Project Contacts.
+- Publish Projects.
+- Unpublish Projects.
+- Archive Projects.
+- Delete Projects.
+- Manage Project Categories.
+
+Where appropriate, allow project responsibility to be assigned to an authenticated user.
+
+A project manager should be able to manage assigned projects without automatically receiving unrestricted access to every other dashboard module.
+
+Enforce all permissions on the backend, not only through hidden frontend buttons.
+
+Prevent unauthorized users from changing project records through direct API requests.
+
+Record important changes in the Global System Activity Centre.
+
+## 12. Database and Backend Architecture
+
+Inspect the existing database and backend architecture before implementation.
+
+Design appropriate persistent database structures for:
+
+- Projects.
+- Project categories.
+- Project content sections.
+- Project images.
+- Project documents.
+- Project external links.
+- Project contacts.
+- Project updates.
+- Project responsibilities and assignments.
+- Publication and archive status.
+- Relevant audit history.
+
+Use appropriate foreign keys, indexes, validation and relationships.
+
+Preserve existing application data.
+
+Do not store important project records only in localStorage or IndexedDB.
+
+The backend database must remain authoritative.
+
+Use secure API endpoints and appropriate validation.
+
+Implement:
+
+- Pagination.
+- Search and filtering.
+- Safe file uploads.
+- Proper authorization.
+- Error handling.
+- Consistent response formats.
+- Appropriate transaction handling.
+
+Follow the application's existing database conventions and PostgreSQL migration-readiness requirements.
+
+## 13. Public Visibility and Publication Controls
+
+Support independent project publication management.
+
+Project statuses and publication status must be separate concepts.
+
+For example:
+
+- A project can be Upcoming but published.
+- A project can be Ongoing but saved as a draft.
+- A completed project can remain publicly available.
+- An archived project can be hidden from the normal public listing.
+
+Only published and publicly visible projects should appear on the public website.
+
+Draft and private projects must not leak through search, public APIs, direct URLs or image/document endpoints.
+
+Allow authorized administrators to control whether archived projects remain accessible through an archive section.
+
+## 14. Theme, Branding and Responsive Integration
+
+Integrate Projects with the existing centralized theme and Branding & Imagery system.
+
+The public Projects page and all project detail pages must automatically use:
+
+- Currently saved and published theme.
+- Current church logo and wordmark.
+- Current brand colours.
+- Current typography.
+- Current geometry tokens.
+- Existing appearance settings.
+
+Ensure the project dashboard follows the dashboard's centralized theme configuration.
+
+Do not introduce independent hardcoded purple or other theme colours.
+
+Support all seven existing public themes, light/dark modes and desktop, tablet and mobile layouts.
+
+Ensure project cards, galleries, forms, document lists, status labels and contact actions remain visually consistent.
+
+## 15. Performance, Accessibility and Reliability
+
+- Lazy-load project gallery images.
+- Optimize uploaded image sizes appropriately.
+- Use efficient database queries.
+- Paginate large project collections.
+- Prevent duplicate submissions.
+- Provide clear loading, empty, success and error states.
+- Validate all form inputs.
+- Protect against XSS and unsafe external links.
+- Maintain accessible image descriptions.
+- Support keyboard navigation.
+- Ensure readable contrast.
+- Avoid unnecessary full-page reloads.
+- Preserve unsaved changes appropriately.
+- Handle failed uploads and retry operations safely.
+
+Do not compromise the existing application performance.
+
+## 16. Testing and Acceptance Criteria
+
+Test the complete workflow using actual database records and authenticated accounts.
+
+- [ ] Projects appears under About Us.
+- [ ] Authorized users can add projects at any time.
+- [ ] Projects can be saved as drafts.
+- [ ] Projects can be edited and updated.
+- [ ] Project categories are manageable.
+- [ ] Different projects can have different information structures.
+- [ ] Multiple images can be uploaded.
+- [ ] Featured images work.
+- [ ] Project carousels work correctly.
+- [ ] PDF documents can be uploaded and accessed according to permissions.
+- [ ] External links work and are validated.
+- [ ] Project-specific contact details work.
+- [ ] Project updates can be published.
+- [ ] Project statuses work independently of publication status.
+- [ ] Only published projects appear publicly.
+- [ ] Public project detail URLs work.
+- [ ] Search and filters work.
+- [ ] Project responsibility assignments work.
+- [ ] Backend RBAC is enforced.
+- [ ] All changes persist in the database.
+- [ ] Audit logging works.
+- [ ] Theme and branding synchronization work.
+- [ ] Desktop, tablet and mobile layouts work.
+- [ ] No mock data or non-functional controls remain.
+
+## 17. Final Implementation Report
+
+Implement the complete feature directly in the existing application.
+
+Do not rebuild unrelated modules or introduce duplicate functionality.
+
+At completion, report:
+
+1. Public Projects page implementation.
+2. Dashboard Project Management implementation.
+3. Database tables and relationships introduced or updated.
+4. Backend APIs implemented.
+5. Image gallery and carousel functionality.
+6. PDF and document management functionality.
+7. External links and project-specific contact functionality.
+8. Project assignment and RBAC implementation.
+9. Publication and archive workflow.
+10. Files and components modified.
+11. Actual tests executed and results.
+12. Any remaining limitations.
+
+Classify each requirement as PASS, PARTIAL, FAIL or BLOCKED.
+
+Provide an honest release recommendation:
+
+- GO — All critical functionality is implemented and verified.
+- CONDITIONAL GO — Only documented non-critical limitations remain.
+- NO-GO — Critical functionality, security or data-integrity issues remain.
+
+**FINAL DIRECTIVE:** Build this as a complete, flexible and centrally managed Church Community Projects system. Authorized authenticated users must be able to add new projects whenever needed, provide as much or as little information as each project requires, upload image galleries and PDFs, attach external links, configure project-specific contact details and publish updates without developer intervention. All public information must be dynamically retrieved from the backend, securely managed through the dashboard and automatically reflect the church's current branding and active theme.

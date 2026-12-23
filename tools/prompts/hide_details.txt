@@ -1,0 +1,572 @@
+# MASTER PROMPT: APPLICATION-WIDE USER INTERFACE INFORMATION AUDIT, CLEANUP & PROFESSIONAL DATA PRESENTATION
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** Critical  
+**Scope:** Entire application — all modules, tables, detail views, modals, forms, dashboards, public pages and authenticated user interfaces.
+
+The key distinction is that internal IDs must be hidden from ordinary interfaces, not deleted from the database or removed from legitimate audit and administrative workflows.
+
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a comprehensive end-to-end audit of the entire application to ensure that users see only relevant, meaningful and actionable information appropriate to their role and the task they are performing.
+
+The application must not expose unnecessary backend information, internal database identifiers, technical implementation details, raw system values or information that provides no meaningful value to the intended user.
+
+The interface should communicate business information professionally, clearly and efficiently.
+
+**Example of the immediate issue requiring correction:**
+
+Under:
+
+- Leadership Team
+- Ministries & Teams
+
+When opening a single record after creation, the View Details modal displays an `ID` field.
+
+This internal database ID is unnecessary for ordinary users and must be hidden from the user-facing interface.
+
+Do not simply remove the ID from these two modals. Use this issue as the starting point for a comprehensive application-wide information audit.
+
+## 2. REMOVE UNNECESSARY INTERNAL DATABASE IDENTIFIERS
+
+Inspect all user-facing interfaces for unnecessary technical identifiers, including:
+
+- Internal database IDs.
+- UUIDs.
+- Raw record IDs.
+- Foreign-key values.
+- Internal relationship identifiers.
+- Technical reference IDs.
+- Internal sequence IDs.
+- Backend-generated implementation identifiers.
+- Raw database metadata.
+
+Examples of information that should normally not appear in ordinary View Details interfaces:
+
+`ID: 42`
+
+`id: 7f8a9b2c-...`
+
+`ministry_id: 12`
+
+`created_by_user_id: 5`
+
+`internal_reference: 83921`
+
+These values should remain available internally where required for backend operations, relationships, audit logs and system administration.
+
+However, they must not be unnecessarily displayed to authenticated users.
+
+### Important distinction
+
+Do not remove identifiers that have genuine business value.
+
+For example:
+
+- Member Code.
+- Product SKU.
+- Order Number.
+- Invoice Number.
+- Receipt Number.
+- Registration Number.
+- Certificate Number.
+- Payment Reference.
+
+These are meaningful business identifiers and should remain visible wherever appropriate.
+
+**The rule is simple: hide technical identifiers, preserve meaningful business identifiers.**
+
+## 3. AUDIT EVERY VIEW DETAILS MODAL
+
+Inspect every module's View Details modal and detail page.
+
+The Leadership Team and Ministries & Teams modals are the initial examples, not the complete scope.
+
+For every record type, determine which information is useful to the intended user.
+
+### Required improvements
+
+- Remove unnecessary internal ID fields.
+- Remove raw backend metadata.
+- Remove duplicated information.
+- Remove empty fields that provide no value.
+- Replace technical field names with readable labels.
+- Format dates and times professionally.
+- Display status using understandable labels and visual indicators.
+- Display related records using meaningful names rather than raw foreign-key values.
+- Display actual images and thumbnails rather than raw image URLs.
+- Present contact details in an accessible format.
+- Group related information into logical sections.
+- Maintain consistent spacing, alignment and typography.
+- Preserve essential record information.
+
+### Example: Leadership Team
+
+A professional View Details modal should display relevant information such as:
+
+- Member's name.
+- Profile photograph.
+- Leadership position.
+- Ministry or department.
+- Biography or description.
+- Contact details, where authorized.
+- Status.
+- Relevant appointment information.
+
+It should not unnecessarily display internal database IDs or raw backend references.
+
+### Example: Ministries & Teams
+
+A professional View Details modal should display:
+
+- Ministry or team name.
+- Description.
+- Leader's name.
+- Relevant members or assigned leaders, where authorized.
+- Contact information, where appropriate.
+- Status.
+- Creation or update information only when useful and permitted.
+
+It should not expose raw internal relationship IDs.
+
+## 4. AUDIT ALL TABLES AND DATA LISTINGS
+
+Perform a complete audit of every dashboard table and public-facing data listing.
+
+Review:
+
+- Column names.
+- Displayed values.
+- Data formatting.
+- Redundant columns.
+- Technical identifiers.
+- Empty columns.
+- Excessively long values.
+- Unnecessary metadata.
+- Action menus.
+- Responsive behaviour.
+
+### Requirements
+
+1. Hide unnecessary internal database ID columns.
+2. Retain meaningful business identifiers.
+3. Use readable column headings.
+4. Display related entity names instead of raw foreign keys.
+5. Format dates, currency, phone numbers and statuses appropriately.
+6. Use meaningful badges for statuses.
+7. Show relevant images where appropriate.
+8. Prevent text clipping and unnecessary horizontal scrolling.
+9. Preserve sorting, searching, filtering and pagination.
+10. Maintain consistent table presentation across modules.
+
+Do not remove useful information simply to make tables shorter.
+
+Prioritise the information users need to identify, understand and act on records.
+
+## 5. AUDIT ALL ADD, EDIT AND OTHER MODALS
+
+Inspect every modal across the application, including:
+
+- Add New.
+- Edit.
+- View Details.
+- Delete Confirmation.
+- Approval.
+- Registration.
+- Payment.
+- Checkout.
+- Profile Management.
+- Document Management.
+- Settings.
+- Permission Management.
+- Communication.
+- Event Management.
+- Membership.
+- Accounting.
+- Online Store.
+- Community Hub.
+- Prayer Management.
+- Leadership Team.
+- Ministries & Teams.
+
+### Add and Edit forms
+
+Display only fields relevant to the record being created or edited.
+
+Requirements:
+
+- Use professional human-readable labels.
+- Group related fields logically.
+- Avoid exposing internal database IDs.
+- Do not display backend-only fields as ordinary form inputs.
+- Provide helpful descriptions where necessary.
+- Clearly identify required and optional fields.
+- Use appropriate input types.
+- Preserve existing validation.
+- Maintain consistent field definitions across equivalent workflows.
+
+### Delete and confirmation dialogs
+
+Use meaningful confirmation messages that identify the actual record.
+
+For example:
+
+`Are you sure you want to delete the ministry "Youth Ministry"?`
+
+Do not expose raw database queries, internal IDs or technical implementation messages.
+
+### Error messages
+
+Replace raw backend errors and stack traces with understandable messages.
+
+Keep detailed diagnostic information in secure server-side logs, not in ordinary user-facing notifications.
+
+## 6. ROLE-BASED INFORMATION VISIBILITY
+
+Information visibility must follow the authenticated user's permissions and responsibilities.
+
+Implement this consistently across the entire application.
+
+### General authenticated users
+
+Show information they need to use the application, including:
+
+- Their own profile information.
+- Accessible church information.
+- Relevant programmes and events.
+- Authorized ministry information.
+- Their own registrations and activities.
+- Features assigned to their account.
+
+### Ministry and department leaders
+
+Show information necessary to manage their assigned ministries, including authorized membership, activities and responsibilities.
+
+### Pastors and church leadership
+
+Show information appropriate to their assigned leadership responsibilities.
+
+### Administrators
+
+Show administrative information necessary for their assigned modules and permissions.
+
+### Super administrators
+
+Retain appropriate system governance, maintenance and technical administration capabilities.
+
+### Critical security requirements
+
+- Backend RBAC remains authoritative.
+- Hiding a field in React is not a security control.
+- Enforce record-level permissions and field-level access where required.
+- Never expose sensitive information simply because a user can access the page.
+- Do not return unauthorized fields in APIs unnecessarily.
+- Prevent users from accessing hidden information by manipulating API requests.
+- Respect dynamically changed permissions.
+- Ensure exports and print views follow the same access rules.
+
+**Important:** This task must improve information presentation without weakening security or removing legitimate administrative capabilities.
+
+## 7. SEPARATE USER-FACING DATA FROM INTERNAL SYSTEM METADATA
+
+Establish a clear distinction between:
+
+### A. Business information
+
+Information users need to understand and perform their work.
+
+Examples:
+
+- Member Code.
+- Name.
+- Product SKU.
+- Product name.
+- Ministry name.
+- Event date.
+- Order number.
+- Payment status.
+- Appointment date.
+- Registration details.
+
+### B. Internal system metadata
+
+Information used by the backend, database or application infrastructure.
+
+Examples:
+
+- Internal IDs.
+- Foreign keys.
+- Raw JSON metadata.
+- Internal tokens.
+- Database references.
+- Technical flags.
+- Internal processing states.
+- Debugging information.
+- Raw API response properties.
+
+### Implementation requirements
+
+- Keep internal metadata in the database.
+- Keep internal metadata available to authorized backend operations.
+- Exclude unnecessary internal metadata from user-facing responses.
+- Use explicit API response serializers or appropriate data-transfer objects.
+- Avoid passing complete database records directly into UI components.
+- Introduce reusable presentation mappings where appropriate.
+- Maintain stable internal IDs for application relationships and actions.
+
+Do not break existing APIs or integrations unnecessarily. Implement safe, backward-compatible changes where required.
+
+## 8. APPLICATION-WIDE MODULE AUDIT
+
+Audit every module systematically, not just the two initially reported.
+
+Include at minimum:
+
+1. Public website.
+2. Leadership Team.
+3. Ministries & Teams.
+4. Membership Management.
+5. Member Portal.
+6. Events and Programmes.
+7. Weekly Church Programme.
+8. Sermons and Media.
+9. Gallery.
+10. Prayer Management.
+11. Community Hub.
+12. Community Chat.
+13. Online Store.
+14. Product Management.
+15. Orders and Checkout.
+16. Payments and Transactions.
+17. Accounting and Financial Management.
+18. Expenses and Income.
+19. Documents and Certificates.
+20. Legal Documents.
+21. Communications and Subscribers.
+22. Contact Inquiries.
+23. Notifications.
+24. User and Role Management.
+25. Permissions and RBAC.
+26. Site Settings.
+27. Appearance and Theme Studio.
+28. System Governance.
+29. Audit Logs.
+30. Reports and Analytics.
+31. Personal Notes.
+32. Help & Support.
+
+Also inspect any additional modules, routes, shared components and hidden or less frequently used interfaces discovered in the repository.
+
+Do not assume that the list above covers every feature.
+
+## 9. CREATE A CONSISTENT USER-FACING PRESENTATION STANDARD
+
+Standardise how records are displayed throughout the application.
+
+### View Details layout
+
+Where appropriate, use:
+
+- Clear record title.
+- Profile image or relevant thumbnail.
+- Primary information section.
+- Additional details section.
+- Related records section.
+- Status and relevant dates.
+- Contextual actions available to the user.
+
+Avoid displaying every database field simply because it exists.
+
+### Information hierarchy
+
+Prioritise:
+
+1. Information needed to identify the record.
+2. Information needed to understand the record.
+3. Information needed to take action.
+4. Additional information that provides genuine value.
+
+Hide internal implementation details unless a specific authorized administrative task requires them.
+
+### Professional consistency
+
+- Consistent labels.
+- Consistent typography.
+- Consistent spacing.
+- Consistent modal headers and footers.
+- Consistent status indicators.
+- Consistent date and currency formatting.
+- Consistent image presentation.
+- Consistent responsive layouts.
+- Existing active theme colours and design tokens.
+
+Preserve the existing theme engine and all seven themes. All updated components must remain theme-aware.
+
+## 10. PRINTING, EXPORTS AND REPORTS
+
+Audit all print and export interfaces.
+
+Ensure that:
+
+- Ordinary reports exclude unnecessary internal IDs.
+- CSV and Excel exports contain meaningful business columns.
+- PDF reports display human-readable information.
+- Printed View Details pages exclude technical metadata.
+- Authorized audit and technical exports retain the information required for legitimate administration.
+- Sensitive fields remain protected by RBAC.
+- Exported information matches the user's actual permissions.
+
+Do not globally remove IDs from legitimate system audit reports where they are necessary for traceability.
+
+## 11. SECURITY, PERFORMANCE AND API OPTIMISATION
+
+This work must improve both the user experience and the underlying application quality.
+
+### Security
+
+- Enforce backend RBAC.
+- Enforce record-level and field-level authorization.
+- Avoid exposing sensitive internal metadata.
+- Validate all user inputs.
+- Protect against IDOR.
+- Do not trust frontend visibility rules.
+- Keep diagnostic details in secure logs.
+- Ensure errors do not expose SQL statements, stack traces, tokens or secrets.
+
+### Performance
+
+- Avoid retrieving unnecessary fields.
+- Use appropriate API projections.
+- Avoid redundant API requests.
+- Avoid excessive component rendering.
+- Optimise detail-view data loading.
+- Preserve pagination and efficient database queries.
+- Avoid breaking existing caching and live-update mechanisms.
+
+### Data integrity
+
+- Preserve all database records.
+- Preserve internal primary keys.
+- Preserve foreign-key relationships.
+- Preserve historical records.
+- Do not modify business data merely to improve its presentation.
+- Maintain existing create, update, delete and approval workflows.
+
+## 12. SYSTEMATIC IMPLEMENTATION PROCESS
+
+Follow this implementation sequence:
+
+**Phase 1 — Discovery**
+
+Identify all modules, routes, tables, detail views, modals, forms, APIs, response serializers and reusable UI components.
+
+**Phase 2 — Information audit**
+
+For every interface, classify each displayed field as:
+
+- Essential business information.
+- Useful optional information.
+- Authorized administrative information.
+- Internal technical metadata.
+- Sensitive information requiring restricted access.
+- Redundant or duplicated information.
+
+**Phase 3 — Corrective implementation**
+
+Remove unnecessary technical fields, improve labels, correct relationships, standardise information hierarchy and enforce field-level visibility.
+
+**Phase 4 — Shared component improvements**
+
+Where possible, improve shared table, modal, detail-view and data-presentation components instead of applying inconsistent individual fixes.
+
+**Phase 5 — Backend and API improvements**
+
+Ensure API responses contain only the fields required and authorized for the relevant use case.
+
+**Phase 6 — Security verification**
+
+Test actual backend permissions and direct API access, not just frontend visibility.
+
+**Phase 7 — Regression testing**
+
+Verify that all modules continue functioning normally.
+
+Do not stop after producing an audit report. Implement the required corrections.
+
+## 13. NON-NEGOTIABLE PRESERVATION REQUIREMENTS
+
+- Do not delete internal database identifiers.
+- Do not break relationships between records.
+- Do not remove meaningful Member Codes or Product SKUs.
+- Do not remove necessary administrative information from authorized workflows.
+- Do not break search, filtering or sorting.
+- Do not break create, edit, view or delete operations.
+- Do not break printing, exports or reporting.
+- Do not weaken RBAC.
+- Do not hide important business information.
+- Do not replace real data with mock content.
+- Do not create duplicate components unnecessarily.
+- Do not introduce inconsistent field visibility between equivalent workflows.
+
+## 14. TESTING AND ACCEPTANCE CRITERIA
+
+Verify the following:
+
+1. Leadership Team View Details no longer displays unnecessary internal ID fields.
+2. Ministries & Teams View Details no longer displays unnecessary internal ID fields.
+3. All other module detail views have been audited and corrected.
+4. Tables no longer expose unnecessary technical identifiers.
+5. Add and Edit forms display only relevant fields.
+6. Related records display meaningful names rather than raw foreign keys.
+7. API responses do not unnecessarily expose internal or restricted fields.
+8. Users cannot retrieve unauthorized fields through direct API requests.
+9. Administrators retain the information required for their responsibilities.
+10. Search, filtering, sorting and pagination remain functional.
+11. Printing and exports follow appropriate visibility permissions.
+12. All modals remain responsive and theme-aware.
+13. No existing business relationships or records have been damaged.
+14. No critical or high-severity security or regression defects remain.
+
+Test using multiple accounts with different roles and permissions.
+
+## 15. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+- All modules audited.
+- Total tables reviewed.
+- Total modals and detail views reviewed.
+- Internal ID fields removed from user-facing interfaces.
+- Other unnecessary fields removed or corrected.
+- API response changes.
+- RBAC and field-level authorization improvements.
+- Performance improvements.
+- Files and components modified.
+- Regression test results.
+- Security test results.
+- Remaining exceptions and their justification.
+
+Use PASS, PARTIAL, FAIL or BLOCKED for each major area.
+
+### Release decision
+
+- **GO:** All required corrections and verification passed, with no unresolved critical or high-severity issues.
+- **CONDITIONAL GO:** Only documented non-critical issues remain.
+- **NO-GO:** Critical security, data-integrity or functionality problems remain, or essential verification has not been completed.
+
+---
+
+# FINAL EXPECTED RESULT
+
+The ChurchOS application must present information professionally and intelligently.
+
+When a user opens a record, they should immediately see the information that helps them understand that record and perform their responsibilities.
+
+They should not be distracted by internal database IDs, foreign keys, raw backend metadata, technical implementation values or irrelevant fields.
+
+**Keep technical information in the backend where it belongs. Present meaningful business information at the user interface where it adds value.**
+
+Apply this standard consistently across the entire application, from the public website to the dashboard, member portal, every module, every modal, every table, every API response and every report.
+
+Implement, test and verify the complete solution. Do not claim full production readiness without evidence of successful functionality, security, permissions, performance and regression testing.

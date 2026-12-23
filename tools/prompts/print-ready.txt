@@ -1,0 +1,165 @@
+# Fix Dynamic Church Logo & Label Contrast in Desktop and Tablet Headers
+
+Act as a senior frontend engineer, UI/UX specialist and design-system architect. Investigate and permanently fix the visibility issue affecting the **church logo and its accompanying text label** in the public website header on desktop and tablet devices.
+
+## 1. Identify the Exact Problem
+
+Currently, when an administrator activates a theme with a white or light-coloured header background, the text label displayed beside the church logo becomes invisible or difficult to read because its text colour is hardcoded to white.
+
+This must be corrected at the source.
+
+Inspect the shared header component, logo and wordmark component, theme registry, centralized design tokens, Appearance & Brand Tokens, Brand Colors & Geometry Tokens and all relevant CSS or Tailwind classes.
+
+Do not apply a temporary CSS override to one theme or one page.
+
+## 2. Implement Dynamic Header Text Colour
+
+The church name or label accompanying the logo must automatically adapt to the actual active header background.
+
+Expected behaviour:
+
+- White or light header background → use a clearly visible dark text colour.
+- Black or dark header background → use a clearly visible light text colour.
+- Coloured header background → select an appropriate high-contrast text colour.
+- Custom administrator-defined header background → automatically determine an accessible foreground colour.
+- When the active theme changes → update the logo label colour immediately.
+- When administrators customize and save header colours → update the label colour automatically.
+- When the application switches between supported appearance modes → maintain correct contrast.
+
+**Never hardcode the church logo label to white or black.**
+
+Use the centralized theme and branding configuration to determine the appropriate foreground colour.
+
+## 3. Use Proper Contrast Detection
+
+Implement a reliable contrast-management mechanism.
+
+Where appropriate:
+
+1. Retrieve the actual computed or resolved header background colour from the active theme configuration.
+2. Normalize supported colour formats, including HEX, RGB and RGBA.
+3. Account for transparency and layered backgrounds where applicable.
+4. Determine an appropriate foreground colour.
+5. Validate the resulting text/background contrast against WCAG 2.2 AA requirements, targeting at least 4.5:1 for normal-sized text and 3:1 for qualifying large text.
+6. Apply the resulting colour through a centralized CSS variable or theme token.
+
+Do not rely exclusively on a simplistic rule that treats every non-white colour as dark.
+
+If a header uses gradients, images or layered backgrounds, evaluate the actual rendered background and use an accessible, consistent text treatment. Where automatic detection cannot reliably determine contrast, use an explicitly configured accessible header foreground token.
+
+Avoid unnecessary text shadows or decorative effects as substitutes for adequate contrast.
+
+## 4. Preserve the Official Logo
+
+Do not unnecessarily modify the uploaded church logo image.
+
+The logo must:
+
+- Preserve its original proportions.
+- Remain sharp and properly sized.
+- Maintain its configured alignment.
+- Avoid distortion, clipping or unexpected background colours.
+- Work with the adjacent church name or wordmark.
+- Respect existing logo variations where configured.
+
+If the application already supports light and dark logo variants, use the appropriate configured variant based on the active header background. Do not invent or automatically recolour the original logo artwork.
+
+The dynamic foreground-colour adjustment should primarily apply to the accompanying text label.
+
+## 5. Desktop and Tablet Header Verification
+
+Specifically investigate and fix the desktop and tablet layouts where the issue currently occurs.
+
+Verify:
+
+- Logo remains clearly visible.
+- Church name or label remains clearly visible.
+- Logo and text alignment remain professional.
+- Appropriate spacing is maintained.
+- No overlap or clipping occurs.
+- Long church names remain readable.
+- Responsive header layouts remain consistent.
+- Header navigation and other controls retain their correct colours.
+
+Also check mobile layouts to ensure the fix does not introduce regressions.
+
+## 6. Integrate With All Seven Existing Themes
+
+Test the implementation with all existing themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Test both light and dark appearance modes and any administrator-customized header colours.
+
+Do not hardcode special cases for individual themes.
+
+The shared header must derive its text colour dynamically from the currently saved and published theme configuration.
+
+## 7. Synchronization and Persistence
+
+Integrate the fix with the existing centralized theme and IndexedDB synchronization architecture.
+
+When an administrator changes and publishes a theme or updates its header colours:
+
+- Retrieve the latest authoritative backend configuration.
+- Synchronize the published configuration with IndexedDB.
+- Update the centralized theme state.
+- Recalculate the header label foreground colour.
+- Update all relevant active header instances.
+- Prevent stale cached theme values from restoring an outdated text colour.
+
+The backend-published theme remains authoritative. IndexedDB is for local persistence and synchronization, not a competing source of truth.
+
+## 8. Code Quality and Accessibility
+
+- Use the existing shared header and theme-token architecture.
+- Avoid duplicated colour-detection logic across pages.
+- Avoid unnecessary dependencies.
+- Remove the inappropriate hardcoded white text class at its actual source.
+- Support keyboard navigation and visible focus states.
+- Maintain sufficient text contrast.
+- Prevent theme-switching flicker where possible.
+- Preserve existing functionality and branding settings.
+
+## 9. Testing and Acceptance Criteria
+
+- [ ] White header displays the church name in a clearly visible dark colour.
+- [ ] Light header displays readable dark text.
+- [ ] Dark header displays readable light text.
+- [ ] Custom coloured headers receive an accessible text colour.
+- [ ] Theme switching updates the label colour automatically.
+- [ ] Saved header colour changes update the label automatically.
+- [ ] Desktop layout works correctly.
+- [ ] Tablet layout works correctly.
+- [ ] Mobile layout has no regression.
+- [ ] All seven themes are verified.
+- [ ] Light and dark modes are verified.
+- [ ] Text contrast meets WCAG 2.2 AA requirements.
+- [ ] No inappropriate hardcoded white or black label colour remains.
+- [ ] Official logo artwork remains unchanged and correctly displayed.
+- [ ] IndexedDB and backend theme synchronization remain consistent.
+
+## 10. Implementation Report
+
+Implement the fix directly in the existing application.
+
+Report:
+
+1. Root cause of the invisible logo label.
+2. Shared components and files modified.
+3. Hardcoded colour references removed or corrected.
+4. Dynamic foreground-colour calculation implemented.
+5. Theme synchronization integration.
+6. Actual contrast-test results.
+7. Desktop, tablet and mobile test results.
+8. Any remaining limitations.
+
+Classify results as PASS, PARTIAL, FAIL or BLOCKED.
+
+**Final requirement:** The church name beside the logo must never become invisible because of a theme change. Its foreground colour must automatically adapt to the currently saved header background, maintaining professional contrast and readability across desktop, tablet and mobile without requiring administrators to manually change the label colour.

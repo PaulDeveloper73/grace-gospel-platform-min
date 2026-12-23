@@ -1,0 +1,755 @@
+# MASTER IMPLEMENTATION PROMPT: COMPLETE GLOBAL THEME PROPAGATION, DESIGN TOKEN STANDARDISATION & APPLICATION-WIDE VISUAL CONSISTENCY
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** Critical — Application-wide design system and theme engine  
+**Implementation target:** Fully integrated, responsive, production-ready theme architecture.
+
+Important implementation principle: The goal is not to make every component the same colour. It is to make every component automatically use the correct semantic colour from the active theme while preserving professional visual hierarchy and meaningful status colours.
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a comprehensive application-wide implementation to ensure that **every existing component, section, page, button, modal, form, table, card, navigation element, dashboard module and public website section automatically adopts the colours and design settings of the currently published theme.**
+
+When an administrator selects and publishes a theme through the existing Theme Studio, the entire application must immediately reflect that theme consistently.
+
+There must be no remaining sections that continue displaying hardcoded purple, dark backgrounds, amber text, old gradients or other legacy colours when another theme is active.
+
+The published theme must be the single authoritative source of visual styling across the application.
+
+**This is an implementation task, not an audit-only exercise. Inspect, correct, refactor, test and implement the actual application code.**
+
+## 2. PRESERVE AND BUILD UPON THE EXISTING THEME ARCHITECTURE
+
+The existing architecture has already been discovered:
+
+- `shared/publicThemes.ts` — seven-theme registry.
+- `server/publicThemesService.ts` — SQLite persistence.
+- `public_theme_configs`
+- `public_theme_state`
+- `public_theme_history`
+- `server/systemGovernanceRoutes.ts` — administration and public API routes.
+- `src/components/admin/AdminPublicThemesPanel.tsx` — Theme Studio.
+- `src/contexts/AppContext.tsx` — live theme synchronisation.
+- `/ws/community` — WebSocket and `public:sync` events.
+- BroadcastChannel and `visibilitychange` — cross-tab and visibility synchronisation.
+- `src/index.css` — global styling and theme rules.
+- `src/components/SharedComponents.tsx` — shared components.
+- `PublicLayout.tsx` — public website layout.
+
+Preserve this architecture and extend it correctly.
+
+Do not create another theme registry, another theme database, a parallel theme engine or duplicate configuration systems.
+
+Do not remove existing themes, theme customisations, historical configurations or administrator settings.
+
+Maintain backward compatibility with existing saved theme configurations.
+
+## 3. ELIMINATE ALL LEGACY HARDCODED COLOURS
+
+A previous investigation identified more than 3,190 legacy hardcoded purple and dark-surface Tailwind arbitrary utilities across the application.
+
+Examples include:
+
+```css
+bg-[#120d22]
+bg-[#19122e]
+text-[#4b1e87]
+bg-[#4b1e87]
+```
+
+These and similar hardcoded colour values must be systematically reviewed and replaced with the appropriate semantic theme tokens.
+
+### Required scope
+
+Search the entire source code, not just the public website.
+
+Include:
+
+- Public website pages.
+- All public hero sections.
+- Public header and topbar.
+- Public footer.
+- About Us and Contact pages.
+- Events and programmes.
+- Sermons and media.
+- Gallery.
+- Membership and registration forms.
+- Login and registration pages.
+- Member Portal.
+- All dashboard pages and modules.
+- Dashboard sidebar and header.
+- Dashboard buttons and action controls.
+- All modals and confirmation dialogs.
+- Tables and data grids.
+- Cards and statistics.
+- Accounting and financial management.
+- Online store and checkout.
+- Community Hub and chat.
+- Prayer management.
+- Document management.
+- Settings and administration.
+- Notifications and dropdown menus.
+- Empty states, loading states and error states.
+- All shared and reusable components.
+
+Search for hardcoded colour classes, inline styles, CSS variables, gradients, SVG fills, borders, shadows and component-level colour definitions.
+
+Do not simply replace every purple value with the primary theme colour. Map each element to the correct semantic token.
+
+For example:
+- Primary action buttons use the theme's primary action colour.
+- Secondary buttons use the appropriate secondary surface and border.
+- Destructive actions retain appropriate danger styling.
+- Success, warning, error and informational indicators retain semantic meaning.
+- Hero sections use their configured hero background and text colours.
+- Modal backgrounds and text use modal-specific tokens.
+- Sidebar backgrounds and navigation states use sidebar tokens.
+
+Preserve intentional semantic colours and third-party branding where appropriate.
+
+## 4. ESTABLISH ONE AUTHORITATIVE SEMANTIC DESIGN TOKEN SYSTEM
+
+Extend the existing theme configuration and token generation rather than introducing a competing system.
+
+Every theme must expose and correctly apply the following token families wherever relevant:
+
+### A. Global design tokens
+
+- `--color-primary`
+- `--color-primary-hover`
+- `--color-primary-active`
+- `--color-secondary`
+- `--color-accent`
+- `--color-background`
+- `--color-surface`
+- `--color-surface-elevated`
+- `--color-text`
+- `--color-text-muted`
+- `--color-heading`
+- `--color-border`
+- `--color-divider`
+- `--color-focus`
+- `--color-link`
+
+### B. Buttons and interactive controls
+
+- `--color-button-primary`
+- `--color-button-primary-hover`
+- `--color-button-primary-text`
+- `--color-button-secondary`
+- `--color-button-secondary-hover`
+- `--color-button-secondary-text`
+- `--color-button-disabled`
+- `--color-button-disabled-text`
+
+### C. Hero sections
+
+- `--color-hero-background`
+- `--color-hero-background-secondary`
+- `--color-hero-heading`
+- `--color-hero-text`
+- `--color-hero-accent`
+- `--color-hero-overlay`
+- `--color-hero-button`
+- `--color-hero-button-text`
+
+### D. Modal and dialog system
+
+- `--color-modal-background`
+- `--color-modal-header`
+- `--color-modal-footer`
+- `--color-modal-heading`
+- `--color-modal-text`
+- `--color-modal-border`
+- `--color-modal-overlay`
+- `--color-modal-close`
+- `--color-modal-input-background`
+
+### E. Forms and input controls
+
+- `--color-input-background`
+- `--color-input-text`
+- `--color-input-placeholder`
+- `--color-input-border`
+- `--color-input-focus`
+- `--color-input-disabled`
+
+### F. Header and topbar
+
+- `--color-header-background`
+- `--color-header-text`
+- `--color-header-border`
+- `--color-header-link`
+- `--color-header-link-hover`
+- `--color-topbar-background`
+- `--color-topbar-text`
+- `--color-topbar-link`
+
+### G. Footer
+
+- `--color-footer-background`
+- `--color-footer-surface`
+- `--color-footer-heading`
+- `--color-footer-text`
+- `--color-footer-link`
+- `--color-footer-link-hover`
+- `--color-footer-border`
+
+### H. Dashboard sidebar and navigation
+
+- `--color-sidebar-background`
+- `--color-sidebar-text`
+- `--color-sidebar-muted`
+- `--color-sidebar-hover`
+- `--color-sidebar-active`
+- `--color-sidebar-active-text`
+- `--color-sidebar-border`
+
+### I. Cards, tables and content surfaces
+
+- `--color-card-background`
+- `--color-card-border`
+- `--color-card-heading`
+- `--color-card-text`
+- `--color-table-background`
+- `--color-table-header`
+- `--color-table-row`
+- `--color-table-row-hover`
+- `--color-table-border`
+
+### J. Status and feedback
+
+- Success, warning, danger, information and neutral semantic tokens, including their backgrounds, text and borders.
+
+### K. Typography and dimensions
+
+- Theme-controlled typography tokens.
+- Heading and body font families.
+- Font weights and sizes.
+- Line heights.
+- `--radius-card`
+- `--radius-modal`
+- `--radius-button`
+- `--radius-input`
+- `--radius-panel`
+- Consistent shadow and elevation tokens.
+
+Generate these tokens from the active saved theme configuration and apply them centrally.
+
+Do not allow individual pages to maintain independent competing definitions of these global design values.
+
+Where a theme does not explicitly define an optional token, use a documented, accessible fallback derived from its existing configuration.
+
+## 5. AUTOMATIC THEME APPLICATION TO ALL BUTTONS
+
+Every button throughout the application must automatically adopt the active theme.
+
+This includes:
+
+- Primary buttons.
+- Secondary buttons.
+- Save and Update buttons.
+- Add New buttons.
+- Submit buttons.
+- Cancel buttons.
+- Edit and View buttons.
+- Modal action buttons.
+- Confirmation buttons.
+- Login and registration buttons.
+- Checkout and payment buttons.
+- Dashboard action buttons.
+- Pagination buttons.
+- Dropdown action buttons.
+- Icon buttons.
+- Floating action buttons.
+
+Requirements:
+
+1. Use reusable theme-aware button variants.
+2. Apply appropriate hover, focus, active and disabled states.
+3. Ensure button text remains readable against its background.
+4. Preserve destructive action semantics.
+5. Maintain existing button sizes and functional behaviour unless a correction is necessary.
+6. Do not force every button into the same colour; use appropriate primary, secondary, outline, ghost and danger variants.
+7. Ensure buttons inside modals and dropdowns also follow the theme.
+
+**No button should retain an unintended legacy hardcoded theme colour.**
+
+## 6. AUTOMATIC THEME APPLICATION TO ALL MODALS AND DIALOGS
+
+The existing modal architecture must be comprehensively theme-aware.
+
+Every modal across all modules must automatically adopt:
+
+- Active theme modal background.
+- Modal heading and body text.
+- Modal header and footer surfaces.
+- Borders and dividers.
+- Close button appearance.
+- Input backgrounds and borders.
+- Primary and secondary actions.
+- Overlay colour and opacity.
+- Appropriate modal shadows.
+- Theme-controlled border radius.
+
+Include:
+
+- Add and Edit modals.
+- View Details modals.
+- Delete confirmations.
+- Payment and checkout dialogs.
+- Profile dialogs.
+- Image upload and media selection dialogs.
+- Form submission dialogs.
+- Permission dialogs.
+- Settings dialogs.
+- Nested dialogs.
+- All reusable and module-specific dialogs.
+
+Use the existing central modal system wherever possible.
+
+Do not individually patch every modal with isolated CSS if a shared modal component or token system can solve the issue properly.
+
+Preserve modal positioning, responsiveness, accessibility, scrolling, focus handling, keyboard support and existing business logic.
+
+## 7. PUBLIC WEBSITE: COMPLETE THEME CONSISTENCY
+
+The entire public website must automatically reflect the active published theme.
+
+### A. Public header
+
+Apply the active theme to:
+
+- Header background.
+- Logo presentation area.
+- Navigation links.
+- Navigation hover and active states.
+- Dropdown menus.
+- Mobile navigation.
+- Account and authentication controls.
+- Header borders and separators.
+- Header buttons.
+- Sticky and scrolled header states.
+
+### B. Topbar
+
+Apply the active theme to:
+
+- Topbar background.
+- Phone and contact information.
+- Social media icons.
+- Service information links.
+- Help & Support.
+- Account controls.
+- Borders and hover states.
+
+Preserve existing visibility and responsive behaviour of individual topbar elements.
+
+### C. Every public hero section
+
+This is a critical requirement.
+
+Inspect every public route and every hero component.
+
+Ensure all hero sections use the active theme's configured:
+
+- Background colour or gradient.
+- Background image.
+- Image overlay.
+- Heading colour.
+- Description colour.
+- Accent colours.
+- Buttons.
+- Breadcrumbs.
+- Decorative elements.
+- Text contrast.
+
+Remove hardcoded royal-purple gradients and amber/purple text from shared components such as `PageHeader` and `ModuleDisabledNotice` wherever those colours conflict with the active theme.
+
+Every public page must have a visually coherent hero section consistent with its selected theme.
+
+Do not give every page an identical hero design. Preserve the intended layout and individual page identity while using the same authoritative theme tokens.
+
+### D. Public content sections
+
+Ensure the active theme is applied to:
+
+- Section backgrounds.
+- Headings and paragraphs.
+- Cards.
+- Image captions.
+- Links.
+- Lists.
+- Call-to-action sections.
+- Notices and announcements.
+- Forms.
+- Gallery overlays.
+- Event cards.
+- Media cards.
+- Testimonials.
+- Contact sections.
+- All content surfaces.
+
+### E. Public footer
+
+The footer must fully respect the active theme:
+
+- Footer background.
+- Footer headings.
+- Body text.
+- Links and hover states.
+- Social media icons.
+- Newsletter and subscription form.
+- Contact details.
+- Borders and separators.
+- Copyright information.
+- Footer buttons and decorative elements.
+
+Correct `PublicLayout.tsx` so it does not bypass saved `grace_classic` customisations or any other active theme configuration.
+
+## 8. DASHBOARD: COMPLETE THEME CONSISTENCY
+
+The dashboard must automatically adopt the current published theme throughout its interface.
+
+Include:
+
+- Dashboard outer background.
+- Main content background.
+- Sidebar background and navigation.
+- Header and toolbar.
+- Breadcrumbs.
+- Module headings.
+- Cards and statistic panels.
+- Tables and filters.
+- Forms and input controls.
+- Dropdowns and popovers.
+- Modals and confirmations.
+- Buttons and action menus.
+- Pagination.
+- Charts and data visualisations.
+- Empty, loading and error states.
+- Notification centre.
+- Profile and account menus.
+- All administrative modules.
+
+Maintain a professional administrative interface.
+
+Important: Public website themes and dashboard presentation must share the authoritative design tokens but do not need identical decorative layouts. Preserve a functional, clean dashboard design while applying the selected theme's colours, typography and visual identity.
+
+## 9. CORRECT THE EXISTING ROOT CAUSES
+
+Explicitly address all previously identified defects.
+
+### A. `src/contexts/AppContext.tsx`
+
+- Stop bypassing published `grace_classic` Theme Studio customisations.
+- Ensure every active theme uses its saved configuration.
+- Generate and apply the complete semantic token set.
+- Include all hero, modal, input, sidebar, header and footer tokens.
+- Apply dynamic radius and other configured design values.
+- Preserve live synchronisation through existing WebSocket, BroadcastChannel and visibilitychange mechanisms.
+
+### B. `src/index.css`
+
+- Remove the `:not([data-public-theme="grace_classic"])` restriction that prevents theme token rules from applying to Grace Classic.
+- Ensure typography, modal and button rules apply consistently to every theme.
+- Avoid duplicated or conflicting CSS definitions.
+- Ensure CSS specificity does not allow legacy rules to override the active theme.
+
+### C. `src/components/SharedComponents.tsx`
+
+- Remove unintended hardcoded royal-purple hero gradients.
+- Replace fixed amber and purple text colours with semantic theme tokens.
+- Make `PageHeader`, `ModuleDisabledNotice` and other shared components theme-aware.
+- Review every reusable component for hardcoded visual styles.
+
+### D. `PublicLayout.tsx`
+
+- Ensure the public shell, header, topbar and footer all use the published theme configuration.
+- Remove any logic bypassing customized Grace Classic values.
+- Ensure every public route uses the same authoritative theme state.
+
+### E. All other application components
+
+Perform a systematic codebase-wide refactor of all legacy hardcoded colours.
+
+Do not stop after fixing the known examples.
+
+## 10. ALL SEVEN THEMES MUST WORK INDEPENDENTLY
+
+Preserve and fully support all seven existing public themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Each theme must retain its own intended visual identity, colour configuration, typography, hero styling and customisations.
+
+When an administrator changes and publishes the active theme:
+
+- Every public page updates.
+- Every hero section updates.
+- Header and topbar update.
+- Footer updates.
+- All dashboard colours update.
+- Buttons update.
+- Modals update.
+- Forms update.
+- Tables and cards update.
+- All shared components update.
+
+Do not hardcode the Grace Royal purple identity into the global application.
+
+Do not force all seven themes to look identical.
+
+Preserve saved theme-specific customisations, including those made to Grace Classic.
+
+## 11. THEME PREVIEW, PUBLISHING AND LIVE SYNCHRONISATION
+
+The existing Theme Studio must remain the authoritative theme administration interface.
+
+### Draft preview
+
+- Preview the complete selected theme before publishing.
+- Draft changes must not affect the live website or other users.
+- Preview must cover representative public pages, hero sections, header, footer, buttons, modals and content sections.
+- Preview should use the same token-generation engine as the live application.
+
+### Publishing
+
+When an authorized administrator publishes a theme:
+
+1. Validate the complete configuration.
+2. Verify that the administrator has permission.
+3. Persist the new configuration transactionally.
+4. Enforce optimistic concurrency using `expectedVersion`.
+5. Reject stale updates with a clear conflict response.
+6. Increment the authoritative theme version.
+7. Publish the updated theme state.
+8. Invalidate relevant caches.
+9. Broadcast the update using the existing live synchronisation architecture.
+10. Apply the new tokens across all active application surfaces.
+
+Avoid unnecessary full-page reloads.
+
+### Rollback
+
+Correct `rollbackPublicTheme()` so restored configurations receive a monotonically increasing version.
+
+Never allow an old version number to become the new authoritative version.
+
+Ensure rollback triggers the same validation, persistence, cache invalidation and live synchronisation processes as normal publishing.
+
+## 12. LIGHT MODE AND DARK MODE
+
+All seven themes must work professionally with both light and dark modes.
+
+Requirements:
+
+- Correct text contrast.
+- Appropriate background and surface colours.
+- Readable buttons and inputs.
+- Correct modal appearance.
+- Consistent header and footer styling.
+- Accessible navigation states.
+- Proper chart and status indicator colours.
+
+Do not allow the active theme to break the user's light/dark preference.
+
+Respect existing user preferences and the current theme architecture.
+
+## 13. SECURITY AND THEME CONFIGURATION VALIDATION
+
+Strengthen `validateThemeDraftInput()`.
+
+The previous implementation only scanned three hero URL fields.
+
+Update validation to inspect the complete serialized theme configuration, including:
+
+- Hero images.
+- Background images.
+- Uploaded media references.
+- All configurable URL fields.
+- Colour values.
+- Gradients.
+- Typography values.
+- Radius and dimension values.
+- Other configurable presentation properties.
+
+Requirements:
+
+- Reject unsafe CSS and script injection.
+- Reject unsafe URL schemes.
+- Validate image references against supported upload or media-library policies.
+- Enforce reasonable length and value limits.
+- Prevent arbitrary executable CSS or JavaScript.
+- Validate both administrator submissions and persisted configurations before applying them.
+- Preserve legitimate existing customisations through safe migration or sanitisation.
+
+Only authorized administrators may publish theme changes.
+
+Do not weaken authentication or RBAC.
+
+## 14. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Verify all theme combinations across:
+
+- Mobile.
+- Tablet.
+- Desktop.
+- Large desktop.
+
+Ensure:
+
+- No clipped buttons or text.
+- No broken navigation.
+- No unreadable hero headings.
+- No overflowing modals.
+- No invisible dropdown content.
+- No inaccessible focus states.
+- No colour-only communication of important status.
+- WCAG AA contrast targets for normal text and interactive controls wherever applicable.
+
+Preserve existing responsive layouts and functionality.
+
+## 15. PERFORMANCE AND ARCHITECTURE QUALITY
+
+Implement the theme system efficiently.
+
+- Avoid recalculating the entire theme unnecessarily.
+- Avoid injecting duplicate style elements.
+- Avoid excessive component rerenders.
+- Use the existing context and shared state appropriately.
+- Prevent theme flashing during initial application loading.
+- Ensure the active theme loads correctly after browser refresh.
+- Keep public pages and dashboard synchronised.
+- Ensure theme changes propagate across multiple open tabs.
+- Preserve correct behaviour after temporary offline conditions and reconnection.
+- Do not introduce unnecessary dependencies.
+
+Use central reusable components and design tokens instead of scattered component-specific fixes.
+
+## 16. AUTOMATED TESTING AND COMPLETE VISUAL VERIFICATION
+
+Do not consider this task complete after merely changing CSS variables.
+
+Implement and execute meaningful tests.
+
+### Theme propagation matrix
+
+Test all seven themes across:
+
+| Application surface | Required verification |
+|---|---|
+| Public header | Background, links, buttons, hover |
+| Public topbar | Background, text, icons |
+| Public hero sections | Background, overlays, headings, actions |
+| Public content | Cards, sections, links, typography |
+| Public footer | Background, text, links, icons |
+| Dashboard header | Background, text, controls |
+| Dashboard sidebar | Background, navigation, active state |
+| Dashboard modules | Cards, tables, forms, headings |
+| Buttons | Primary, secondary, danger, hover, disabled |
+| Modals | Background, text, borders, actions |
+| Forms | Inputs, labels, focus, validation |
+| Dropdowns | Background, text, hover, focus |
+| Notifications | Semantic colours and readability |
+
+Also test:
+
+- All seven themes.
+- Light and dark modes.
+- Mobile, tablet and desktop.
+- Theme publishing.
+- Draft preview.
+- Rollback.
+- Browser refresh.
+- Multiple tabs.
+- Existing saved Grace Classic customisations.
+- Existing dashboard and public functionality.
+
+### Legacy colour audit
+
+Repeat a source-code search for hardcoded colour utilities and styles after refactoring.
+
+Produce a report showing:
+
+- Initial number of identified legacy colour occurrences, where reproducible.
+- Number reviewed.
+- Number replaced.
+- Number intentionally retained.
+- Reason for every retained exception.
+- Number of remaining unintended legacy colour occurrences.
+
+The target is zero unintended hardcoded theme-dependent colours in application-owned components.
+
+Do not report zero unless the actual source-code audit confirms it.
+
+## 17. NON-NEGOTIABLE PRESERVATION REQUIREMENTS
+
+During implementation:
+
+- Do not rebuild the application unnecessarily.
+- Do not remove any of the seven themes.
+- Do not delete existing Theme Studio configurations.
+- Do not overwrite saved customisations.
+- Do not break public pages or dashboard routes.
+- Do not remove module functionality.
+- Do not weaken RBAC.
+- Do not change business logic merely to solve styling issues.
+- Do not replace existing working components with static mockups.
+- Do not introduce hardcoded fallback colours that override the published theme.
+- Do not allow draft theme changes to leak into the live application.
+
+All existing application features must continue functioning normally.
+
+## 18. FINAL PRODUCTION READINESS REPORT
+
+After implementation, provide a detailed report containing:
+
+### A. Root-cause resolution
+Confirm how each previously discovered issue was corrected.
+
+### B. Files modified
+List all modified files and explain their changes.
+
+### C. Legacy colour audit
+Provide actual before-and-after results, including remaining intentional exceptions.
+
+### D. Theme propagation
+Confirm the results for all seven themes across public pages, dashboard, buttons, modals, forms, header, topbar, hero sections and footer.
+
+### E. Publishing and synchronisation
+Report preview, publishing, optimistic concurrency, rollback, versioning and live-update test results.
+
+### F. Security
+Report configuration validation, RBAC and unsafe CSS/URL rejection tests.
+
+### G. Regression testing
+Report automated test results, responsive checks, console errors, build results and any remaining defects.
+
+### H. Release decision
+
+Use one of these outcomes:
+
+- **GO:** All required functionality and verification passed, with no unresolved critical or high-severity issues.
+- **CONDITIONAL GO:** Only documented, non-critical issues remain with clear mitigation.
+- **NO-GO:** Critical or high-severity defects remain, or essential verification has not been completed.
+
+Do not claim that the system is fully production-ready merely because the build succeeds.
+
+---
+
+# FINAL ACCEPTANCE STANDARD
+
+The required end result is one unified, centrally managed theme system where the administrator changes the published theme once and the entire application automatically follows it.
+
+**No more isolated purple sections. No outdated hardcoded modal colours. No buttons retaining the previous theme. No public hero sections using unrelated gradients. No header or footer bypassing saved theme customisations. No dashboard modules displaying inconsistent colours.**
+
+Every public and administrative interface must look intentionally designed, visually consistent, professional and accessible under the active theme.
+
+Implement the changes directly in the existing codebase, run the necessary tests, verify the actual rendered application and report only results that have genuinely been achieved.

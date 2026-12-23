@@ -1,0 +1,197 @@
+# MASTER IMPLEMENTATION PROMPT: DYNAMIC ADMIN SIDEBAR BRANDING & SITE SETTINGS CONFIGURATION
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** High  
+**Scope:** Site Settings, Admin Sidebar, Dashboard Branding, Application Configuration and Database.
+
+This keeps the existing branding as the default while giving authorized administrators full control over the sidebar title.
+
+## 1. PRIMARY OBJECTIVE
+
+Currently, the top section of the admin dashboard sidebar displays:
+
+**GGC Admin**
+
+I want this text to be dynamically managed from the existing **Site Settings** module instead of being permanently hardcoded in the sidebar.
+
+Implement a professional configuration that allows an authorized administrator to change the displayed admin sidebar title whenever required.
+
+The default value must remain:
+
+**GGC Admin**
+
+However, administrators should be able to customize it to another appropriate name, for example:
+
+- Grace Gospel Church Admin
+- GGC Management Portal
+- Church Administration
+- ChurchOS Administration
+
+These are examples only. The administrator must be able to enter their preferred title.
+
+## 2. SITE SETTINGS CONFIGURATION
+
+Extend the existing Site Settings module with a clearly organized section:
+
+**Admin Dashboard Branding**
+
+Include the following configuration:
+
+### Admin Sidebar Title
+
+- Field label: Admin Sidebar Title.
+- Default value: `GGC Admin`.
+- Editable text input.
+- Helpful description: `This title appears at the top of the administration dashboard sidebar.`
+- Maximum length: 50 characters.
+- Trim unnecessary leading and trailing spaces.
+- Reject empty or whitespace-only values.
+- Display a live preview of the sidebar title.
+- Provide Save Changes and Reset to Default actions.
+
+### Default configuration
+
+<escape>GGC Admin</escape>
+
+The administrator should be able to update this value without editing source code or manually changing database records.
+
+## 3. LIVE APPLICATION-WIDE SIDEBAR UPDATE
+
+Once an authorized administrator saves a new title:
+
+1. Persist the configuration through the backend.
+2. Immediately update the admin sidebar title.
+3. Reflect the updated title across all dashboard routes.
+4. Ensure the updated value remains after refreshing the browser.
+5. Ensure the value is consistent across authenticated administrator sessions.
+6. Synchronize the update with other active dashboard sessions using the application's existing configuration synchronization mechanism where available.
+7. Avoid requiring a full page reload.
+
+Do not update only the current sidebar component while leaving other dashboard routes with the old title.
+
+There must be one authoritative configuration source.
+
+## 4. PROFESSIONAL SIDEBAR PRESENTATION
+
+Preserve the existing sidebar design and improve the branding area where necessary.
+
+Requirements:
+
+- Maintain the existing church logo or branding icon.
+- Display the configured title clearly.
+- Use professional typography and appropriate spacing.
+- Ensure the title does not overflow or break the sidebar layout.
+- Handle longer names gracefully using responsive sizing, wrapping or controlled truncation with an accessible way to identify the full title.
+- Ensure the title works in expanded and collapsed sidebar modes.
+- When the sidebar is collapsed to icon-only mode, preserve the existing icon-only behaviour and provide an appropriate tooltip or accessible label where necessary.
+- Maintain consistent alignment on desktop, tablet and mobile.
+- Ensure compatibility with all seven public themes and the dashboard's light/dark modes.
+
+Do not introduce a new sidebar layout unnecessarily.
+
+## 5. BACKEND, DATABASE AND CONFIGURATION INTEGRITY
+
+Inspect the existing Site Settings architecture before implementation.
+
+- Store the title in the existing centralized settings/configuration system.
+- Use the backend as the authoritative source.
+- Avoid hardcoding `GGC Admin` in individual sidebar components.
+- Provide a safe default when no custom value exists.
+- Validate and sanitize the value server-side.
+- Prevent unauthorized users from changing the setting.
+- Preserve the value across application restarts and deployments.
+- Ensure existing settings are not overwritten during migration.
+- Use the application's existing API, database and configuration conventions.
+
+Do not create unnecessary duplicate configuration records or competing sources of truth.
+
+## 6. PERMISSIONS AND AUDIT LOGGING
+
+- Only authorized administrators with the appropriate Site Settings permission can update the sidebar title.
+- Enforce permissions on the backend.
+- Record configuration changes in the existing System Activity Centre or audit logging system.
+- Record the responsible user, timestamp and relevant configuration change.
+- Do not expose sensitive configuration information.
+
+## 7. USER EXPERIENCE
+
+The configuration must be simple and intuitive.
+
+When an administrator opens Site Settings, they should easily find the Admin Dashboard Branding section.
+
+After changing the title:
+
+- The preview updates immediately as the administrator types.
+- Saving displays a clear success notification.
+- The live sidebar updates without a full page reload.
+- Validation errors are displayed clearly.
+- Reset to Default restores `GGC Admin`, with an appropriate confirmation if needed.
+- Unsaved changes are handled appropriately when navigating away.
+
+## 8. APPLICATION-WIDE AUDIT
+
+Search the entire application for hardcoded references to:
+
+`GGC Admin`
+
+Determine whether each occurrence is intended to represent the configurable admin sidebar title or a separate legitimate business reference.
+
+Replace only the references that should use the centralized configuration.
+
+Ensure the sidebar title is consistent across:
+
+- Main admin dashboard.
+- Nested dashboard routes.
+- All existing modules.
+- Expanded sidebar.
+- Collapsed sidebar.
+- Responsive dashboard navigation.
+- Any shared dashboard layout or navigation component.
+
+Do not blindly replace unrelated references in documentation, business data or other branding elements.
+
+## 9. TESTING AND ACCEPTANCE CRITERIA
+
+Verify the following:
+
+1. Fresh installation displays `GGC Admin` by default.
+2. Authorized administrator can update the title in Site Settings.
+3. Live preview reflects the entered value.
+4. Saving immediately updates the sidebar.
+5. Updated title persists after browser refresh.
+6. Updated title appears consistently across dashboard routes.
+7. Other active sessions receive the update where synchronization is supported.
+8. Long titles do not break the sidebar.
+9. Collapsed sidebar remains functional.
+10. Light/dark modes render correctly.
+11. Unauthorized users cannot update the configuration through the interface or direct API requests.
+12. Reset to Default restores `GGC Admin`.
+13. Existing Site Settings and sidebar functionality remain intact.
+
+## 10. FINAL IMPLEMENTATION REPORT
+
+After implementation, report:
+
+- Root cause of the hardcoded sidebar title.
+- Site Settings section added or extended.
+- Database/API changes made.
+- Components and files modified.
+- Confirmation of live updates and persistence.
+- RBAC and audit logging verification.
+- Responsive and theme compatibility results.
+- Build and regression test results.
+- Any remaining limitations.
+
+Use PASS, PARTIAL, FAIL or BLOCKED for each major requirement.
+
+**Release decision:** GO, CONDITIONAL GO or NO-GO.
+
+## FINAL INSTRUCTION
+
+Implement this directly in the existing Church App.
+
+The default admin sidebar title must remain **GGC Admin**, but it must become fully configurable through Site Settings.
+
+Do not leave the title hardcoded. Do not require a developer to modify source code whenever the church wants to change its administration portal name.
+
+Deliver a centralized, persistent, secure and professionally implemented configuration that updates the entire dashboard consistently.

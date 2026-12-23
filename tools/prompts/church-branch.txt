@@ -1,0 +1,836 @@
+# MASTER IMPLEMENTATION PROMPT: ABOUT US → CHURCH BRANCHES MANAGEMENT
+
+Act as a senior full-stack software architect, UI/UX designer, database engineer and application security specialist. Inspect the existing Church App repository and professionally implement a complete, flexible, secure and production-grade **Church Branches Management System** under the public website's **About Us → Church Branches** section.
+
+The feature must allow the church to display its different branches, each with its own identity, location, pastor(s), contacts, service information, images, links and other relevant details. Authorized administrators must be able to enable, disable and manage the feature directly from the dashboard without requiring code changes.
+
+**IMPORTANT:** Do not simply create a static page or frontend mockup. Implement the complete working feature, including dashboard management, backend APIs, database persistence, authorization, public presentation, validation, testing and integration with the existing application.
+
+---
+
+## 1. First Inspect the Existing Application
+
+Before implementation, inspect the actual repository and identify:
+
+- Existing public website navigation and About Us pages.
+- Existing dashboard layout, sidebar navigation and page-management system.
+- Existing Site Settings and Module Management architecture.
+- Existing authentication, roles and permissions.
+- Existing database schema, migration system, API conventions and file-upload services.
+- Existing church branding, seven public themes, theme tokens, light/dark modes and responsive components.
+- Existing Google Maps configuration or location integration.
+- Existing image and document management systems.
+- Existing notification, audit logging, printing and export functionality.
+
+Follow the established architecture and reuse existing shared components and services wherever appropriate.
+
+Do not introduce duplicate systems, unnecessary dependencies, duplicated settings or alternative data sources.
+
+Preserve all existing features, records, routes, configurations and working functionality.
+
+---
+
+## 2. Feature Enable/Disable Management
+
+Create a clear configuration area in the existing dashboard, preferably under the appropriate Site Settings, Public Page Management or About Us Management section.
+
+Add a setting:
+
+**Church Branches Feature**
+
+- Enable Church Branches.
+- Disable Church Branches.
+- Display status: Enabled / Disabled.
+- Preview the public page.
+- Manage Church Branches.
+- Save configuration.
+
+### Required behaviour
+
+When enabled:
+- Display Church Branches under About Us in the public website navigation.
+- Make the published branches accessible on the public website.
+- Allow authorized users to manage branch records from the dashboard.
+
+When disabled:
+- Hide the Church Branches navigation item from public visitors.
+- Prevent public access to branch listing and branch detail pages.
+- Display an appropriate not-found or unavailable response for direct public URLs.
+- Preserve all branch records, images, documents, settings and historical information.
+- Do not delete, archive or overwrite any branch data simply because the feature is disabled.
+
+Re-enabling the feature must restore the previously published branches without requiring administrators to recreate them.
+
+The feature toggle must be easy to find, quick to operate and securely saved in the backend.
+
+**Important distinction:** Disabling the overall Church Branches feature must not be confused with disabling an individual branch. These must be separate controls.
+
+---
+
+## 3. Dashboard: Church Branches Management
+
+Create a professional dashboard management page titled:
+
+**Church Branches Management**
+
+Provide a clean, responsive interface consistent with the existing dashboard.
+
+Include:
+
+- Total branches.
+- Published branches.
+- Draft branches.
+- Disabled branches.
+- Archived branches.
+- Add New Branch button.
+- Search by branch name, location or pastor.
+- Filters by publication status, operational status and region.
+- Sorting and pagination.
+- Refresh and clear-filter options where appropriate.
+
+Each branch should be displayed in a professional table or card layout with:
+
+- Branch image or logo thumbnail.
+- Branch name.
+- Location.
+- Lead pastor.
+- Contact information.
+- Operational status.
+- Publication status.
+- Last updated date.
+- Created by or responsible user, where authorized.
+- Actions: View, Edit, Publish/Unpublish, Enable/Disable, Archive and Delete.
+
+Use confirmation dialogs for destructive or important actions.
+
+Do not expose internal database IDs, UUIDs, raw foreign keys or technical metadata in ordinary branch-management screens.
+
+---
+
+## 4. Add New Branch: Flexible Branch Registration
+
+Create a well-organized Add New Branch form.
+
+The form must be flexible enough to support branches with different information requirements. Do not force administrators to fill every optional field before saving a branch.
+
+### A. Basic Branch Information
+
+Include:
+
+- Branch Name.
+- Branch Short Name or Abbreviation.
+- Branch Slug / Public URL.
+- Branch Description.
+- Short Introduction.
+- Branch Category or Type, if appropriate.
+- Featured Branch toggle.
+- Main/Headquarters Branch designation, where applicable.
+- Branch Operational Status.
+- Publication Status.
+
+Allow administrators to save incomplete records as drafts and complete them later.
+
+Generate a URL-friendly slug automatically, while allowing authorized users to edit it. Validate uniqueness and safely handle slug changes so existing links are not silently broken.
+
+### B. Branch Leadership and Pastors
+
+Allow one or multiple pastors or ministry leaders to be assigned to a branch.
+
+Each pastor profile should support:
+
+- Full Name.
+- Position or Title.
+- Profile Photograph.
+- Short Biography.
+- Email Address.
+- Phone Number.
+- WhatsApp Number.
+- Optional social or professional links.
+- Display Order.
+- Primary/Lead Pastor designation.
+
+Allow administrators to:
+
+- Add multiple pastors.
+- Edit pastor details.
+- Remove a pastor.
+- Reorder pastors.
+- Assign one lead pastor.
+- Display the correct leadership information on the public branch page.
+
+Do not assume every branch has multiple pastors. Support one pastor, multiple pastors or no pastor information where appropriate.
+
+Where the application already has an appropriate leadership or member directory, assess whether records can be securely linked instead of duplicating existing people. Do not expose private member information through public branch profiles.
+
+### C. Branch Location Information
+
+Support:
+
+- Country.
+- Region or District.
+- City or Town.
+- Physical Address.
+- Neighbourhood or Area.
+- Postal Address, if applicable.
+- Google Maps URL.
+- Google Maps Embed, where supported.
+- Latitude and Longitude, where available.
+- Directions URL.
+
+Make the location section flexible because branches may have different address formats.
+
+Provide a clear map preview in the dashboard when a valid map location or embed is available.
+
+Validate map URLs and embed content safely. Never allow arbitrary unsafe HTML or JavaScript through location fields.
+
+### D. Branch Contact Information
+
+Allow each branch to have its own contact details:
+
+- Primary Phone Number.
+- Alternative Phone Number.
+- WhatsApp Number.
+- Official Branch Email.
+- Additional Contact Person.
+- Contact Person's Position.
+- Contact Person's Phone.
+- Contact Person's Email.
+- Contact Instructions.
+
+Contact details must be optional and independently manageable.
+
+On the public website, use functional links:
+
+- Phone numbers: `tel:`
+- WhatsApp: appropriate WhatsApp link.
+- Emails: `mailto:`
+- Directions: validated map or directions link.
+
+Never display empty contact labels, broken links or placeholder contact information.
+
+### E. Weekly Services and Programmes
+
+Allow each branch to have its own service schedule.
+
+Support multiple service entries, including:
+
+- Service Name.
+- Day of the Week.
+- Start Time.
+- End Time.
+- Venue or Location Notes.
+- Short Description.
+- Optional Service Image.
+- Active/Inactive status.
+- Display Order.
+
+Examples could include Sunday Worship Service, Midweek Fellowship, Prayer Meeting and Youth Service.
+
+Do not hardcode service days or times. Each branch must have independently configurable schedules.
+
+Where suitable, reuse the existing Weekly Church Programme architecture without merging branch-specific schedules into the main church programme incorrectly.
+
+### F. Branch Images and Media
+
+Provide a professional media management section.
+
+Support:
+
+- Branch Featured Image.
+- Branch Logo, if available.
+- Multiple Gallery Images.
+- Pastor Profile Images.
+- Image Captions.
+- Image Alt Text.
+- Display Ordering.
+- Image Replacement and Removal.
+
+Requirements:
+
+- Upload images from a computer.
+- Reuse the existing Media Library where appropriate.
+- Preview images before publishing.
+- Show actual image thumbnails in dashboard tables and forms.
+- Support image replacement without breaking existing records.
+- Validate file types, file sizes and image dimensions.
+- Use secure upload handling and storage.
+- Optimize images and lazy-load public gallery images.
+- Display images responsively with appropriate object-fit behaviour.
+- Provide a professional gallery/carousel with image zoom where appropriate.
+
+Never display raw image URLs instead of actual images.
+
+### G. Branch Links and Online Presence
+
+Allow each branch to add multiple relevant external links.
+
+Examples:
+
+- Facebook.
+- YouTube.
+- TikTok.
+- Instagram.
+- Official Branch Website.
+- Online Giving.
+- Live Streaming.
+- Other custom links.
+
+Each link should support:
+
+- Link Title.
+- URL.
+- Link Category.
+- Optional Description.
+- Icon or appropriate platform identifier.
+- Enabled/Disabled status.
+- Display Order.
+
+Validate URLs and allow only safe protocols such as HTTPS where applicable.
+
+Open external links safely, using appropriate security attributes.
+
+### H. Additional Flexible Information
+
+Different branches may have different activities, ministries and information needs.
+
+Provide an optional, structured Additional Information section where administrators can add, edit, remove and reorder custom content blocks.
+
+Examples:
+
+- About This Branch.
+- Our Vision.
+- Our Mission.
+- Community Activities.
+- Ministries.
+- Outreach Programmes.
+- Special Announcements.
+- Branch History.
+- Accessibility Information.
+- Other relevant information.
+
+Allow administrators to choose appropriate section titles and enter formatted content using the application's existing secure rich-text editor.
+
+Do not force every branch to use the same additional sections.
+
+Prevent unsafe HTML, scripts, malicious links and stored XSS.
+
+---
+
+## 5. Branch Publication and Operational Status
+
+Keep operational status separate from publication status.
+
+### Operational status
+
+Support configurable statuses such as:
+
+- Active.
+- Temporarily Closed.
+- Relocating.
+- Upcoming.
+- Permanently Closed.
+
+### Publication status
+
+Support:
+
+- Draft.
+- Published.
+- Unpublished.
+- Archived.
+
+Required rules:
+
+- Only authorized users can publish or unpublish branches.
+- Only published and publicly available branches should appear on the public website.
+- An unpublished branch must not leak through public APIs, search results, direct routes or image/document endpoints.
+- Operationally closed branches may remain publicly visible with a clear status notice if the administrator chooses.
+- Upcoming branches can be displayed with an appropriate Upcoming label.
+- Archived branches should not appear in the normal public listing.
+- Preserve historical branch records and relationships.
+
+Provide confirmation before archiving or permanently deleting a branch.
+
+---
+
+## 6. Public Website: About Us → Church Branches
+
+Create a professional public Church Branches page consistent with the active church theme.
+
+The page should automatically retrieve the currently published branches from the backend.
+
+### A. Church Branches Landing Page
+
+Include:
+
+1. Professional page heading: **Our Church Branches**.
+2. A welcoming introduction.
+3. A brief explanation that the church has different locations serving their respective communities.
+4. Featured branches, where configured.
+5. Branch listing grid or responsive cards.
+6. Search or filtering when the number of branches makes it useful.
+7. Contact or visit action.
+8. Appropriate footer and church branding.
+
+Each branch card should display available information such as:
+
+- Branch image.
+- Branch name.
+- Location.
+- Lead pastor.
+- Brief description.
+- Service information.
+- Operational status.
+- View Branch Details link.
+
+Do not display empty fields or generic placeholders.
+
+### B. Individual Branch Detail Pages
+
+Each published branch should have its own professional public detail page.
+
+Use a clean, SEO-friendly route, for example:
+
+`/about/church-branches/branch-name`
+
+Display the available information in a well-organized layout:
+
+- Branch name and featured image.
+- Introduction and full description.
+- Location and address.
+- Map and directions.
+- Pastor(s) and leadership profiles.
+- Branch contacts.
+- Weekly service schedule.
+- Gallery and image carousel.
+- Social media and external links.
+- Additional information sections.
+- Appropriate Contact or Visit This Branch action.
+
+Only render sections containing valid, published information.
+
+Ensure each branch has a unique page title, meta description, canonical URL and appropriate social sharing metadata.
+
+### C. Public Navigation
+
+Add Church Branches under About Us.
+
+The navigation entry must:
+
+- Appear only when the feature is enabled.
+- Respect public page visibility settings.
+- Follow the active theme's navigation design.
+- Work on desktop, tablet and mobile.
+- Not create duplicate navigation entries.
+- Have a valid route and accessible mobile navigation behaviour.
+
+---
+
+## 7. Branch-Specific Contact and Enquiry Handling
+
+Where appropriate, provide a branch-specific enquiry option.
+
+Allow visitors to select or arrive from a particular branch and submit an enquiry.
+
+Capture:
+
+- Visitor Name.
+- Email.
+- Phone, where provided.
+- Selected Branch.
+- Enquiry Subject.
+- Message.
+- Submission Date.
+
+Requirements:
+
+- Store enquiries securely in the existing contact/enquiry management architecture.
+- Associate each enquiry with the correct branch.
+- Make branch information visible to authorized administrators.
+- Support branch-specific filtering in the dashboard.
+- Send email notifications to the appropriate configured recipients where the existing email system supports it.
+- Use the existing retry, queue and delivery tracking architecture.
+- Protect forms against spam, abuse and automated submissions.
+- Validate all inputs on the server.
+- Respect privacy and data-retention policies.
+
+Do not automatically send enquiries to a pastor's personal email unless an authorized administrator has configured that contact as an approved recipient.
+
+---
+
+## 8. Dashboard Editing Experience
+
+Make branch management easy for non-technical church administrators.
+
+The Add, Edit and View experiences must be consistent with the existing application.
+
+Requirements:
+
+- Professional form layout with clearly labelled sections.
+- Logical grouping of fields.
+- Responsive desktop, tablet and mobile layout.
+- Clear required/optional field indicators.
+- Helpful validation messages.
+- Save Draft.
+- Save Changes.
+- Publish.
+- Preview.
+- Cancel.
+- Confirmation before destructive actions.
+
+When an administrator clicks Edit from a branch table, automatically guide them to the actual editing form or modal.
+
+Do not leave the user focused on the Edit button while the form is displayed elsewhere above the table.
+
+Scroll the editing target into view, visibly identify the selected branch and focus the first meaningful field when appropriate.
+
+Preserve table filters, pagination and useful navigation context when the user returns from editing.
+
+Prevent accidental loss of unsaved changes.
+
+---
+
+## 9. Permissions and Role-Based Access Control
+
+Integrate the feature with the existing RBAC system.
+
+Create or reuse granular permissions such as:
+
+- View Church Branches Management.
+- View All Branches.
+- Create Branch.
+- Edit Own Branches.
+- Edit All Branches.
+- Manage Branch Pastors.
+- Manage Branch Contacts.
+- Manage Branch Locations.
+- Manage Branch Media.
+- Manage Branch Links.
+- Manage Branch Services.
+- Publish Branches.
+- Unpublish Branches.
+- Enable/Disable Individual Branches.
+- Archive Branches.
+- Delete Branches.
+- Manage Church Branches Feature Settings.
+
+Allow authorized administrators to assign branch responsibilities to authenticated users.
+
+Where the application supports assigned-record permissions, users should only manage branches within their assigned scope unless they have broader permissions.
+
+**Security requirement:** Enforce all permissions on the backend. Hiding dashboard buttons or sidebar entries is not sufficient.
+
+Protect:
+
+- API endpoints.
+- Database operations.
+- Image and document access.
+- Branch publication.
+- Feature configuration.
+- Exports and reports.
+- Branch enquiries.
+- Any real-time events associated with branch updates.
+
+Prevent unauthorized users from accessing unpublished or restricted branch information by guessing record IDs or URLs.
+
+---
+
+## 10. Database and Backend Architecture
+
+Implement a clean, normalized and maintainable data model following the application's existing database conventions.
+
+Assess the need for separate entities/tables for:
+
+- Church Branches.
+- Branch Pastors/Leadership.
+- Branch Contacts.
+- Branch Service Schedules.
+- Branch Images/Gallery.
+- Branch External Links.
+- Branch Additional Content Sections.
+- Branch Enquiries.
+- Branch Publication and Status History.
+- Branch Configuration.
+
+Use proper relationships, foreign keys, unique constraints, indexes and transactions.
+
+Requirements:
+
+- Backend-generated stable identifiers.
+- Unique branch slugs.
+- Consistent timestamps.
+- Created By and Updated By tracking.
+- Safe deletion or archival policies.
+- Referential integrity.
+- Pagination and filtering at the backend.
+- Server-side validation.
+- Prepared statements or the application's established safe database access layer.
+- Proper error handling.
+- Migration support.
+
+Do not store multiple unrelated records in an unstructured JSON field when a normalized relational structure is more appropriate.
+
+Avoid duplicating church-wide configuration for each branch. Branch-specific settings should only override central settings when explicitly intended.
+
+Preserve the existing database and historical data.
+
+---
+
+## 11. Centralized Church Branding and Theme Compatibility
+
+The Church Branches feature must work with the existing seven public website themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Requirements:
+
+- Use centralized theme tokens.
+- Respect the active public theme.
+- Support light and dark modes.
+- Use the current church logo, name and branding.
+- Avoid hardcoded theme colours.
+- Maintain accessible text contrast.
+- Ensure branch cards, images, buttons, maps, modals and detail pages match the active theme.
+- Support the existing global zoom preference.
+- Preserve consistent typography and spacing.
+- Do not allow branch pages to introduce a separate visual design system.
+
+Test all seven themes on the landing page and individual branch detail pages.
+
+---
+
+## 12. Printing and Exporting
+
+Where branch information is useful for church administration, support professional print and export functionality.
+
+Examples:
+
+- Branch directory.
+- Individual branch profile.
+- Branch contact directory.
+- Branch service schedules.
+- Branch leadership list.
+
+Printed reports should follow the application's centralized print branding and configuration.
+
+Include, where appropriate:
+
+- Church name and logo.
+- Report title.
+- Selected date or reporting period.
+- Generation date.
+- Page numbers.
+- Professional headers and footers.
+
+Ensure print output is readable in colour and black-and-white.
+
+Apply RBAC to reports and exports.
+
+Do not expose private pastor, contact or member information through unauthorized exports.
+
+---
+
+## 13. Audit Logging and System Activity
+
+Record important administrative actions in the existing Global System Activity Centre.
+
+Examples:
+
+- Church Branches feature enabled or disabled.
+- Branch created.
+- Branch updated.
+- Pastor added, edited or removed.
+- Branch contacts changed.
+- Branch published or unpublished.
+- Branch enabled or disabled.
+- Branch archived or deleted.
+- Branch media changed.
+- Branch configuration changed.
+
+Record:
+
+- Authenticated user.
+- Action.
+- Affected branch.
+- Timestamp.
+- Relevant change summary.
+- Outcome.
+
+Never log passwords, authentication tokens, private credentials or unnecessary sensitive personal information.
+
+Ensure audit records cannot be modified by ordinary administrators.
+
+---
+
+## 14. Performance, Accessibility and Security
+
+Implement the feature to meet professional production standards.
+
+### Performance
+
+- Use backend pagination.
+- Optimize image delivery.
+- Lazy-load non-critical media.
+- Avoid unnecessary API calls.
+- Cache public branch data appropriately.
+- Invalidate relevant caches after publishing or updating branches.
+- Avoid unnecessary full-page reloads.
+- Prevent duplicate requests and excessive rendering.
+
+### Accessibility
+
+- Semantic headings.
+- Accessible forms and labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible buttons and links.
+- Suitable image alt text.
+- Sufficient colour contrast.
+- Screen-reader-friendly status labels.
+
+### Security
+
+- Server-side validation and authorization.
+- Safe file upload and storage.
+- XSS protection.
+- CSRF protection where applicable.
+- Rate limiting on public enquiry endpoints.
+- Safe URL validation.
+- No secrets in frontend code.
+- No public access to unpublished records.
+- Protection against IDOR and privilege escalation.
+- Secure handling of maps and embedded content.
+
+---
+
+## 15. Testing and Acceptance Criteria
+
+Do not declare the implementation complete merely because the page renders.
+
+Perform actual tests using the application's existing testing framework and real backend/database operations.
+
+### Feature management tests
+
+- Enable Church Branches from the dashboard.
+- Verify public navigation appears.
+- Disable Church Branches.
+- Verify public navigation disappears.
+- Verify public branch routes are inaccessible while disabled.
+- Re-enable the feature.
+- Verify previously saved branches remain intact.
+
+### Branch management tests
+
+- Create a branch with minimal details.
+- Create another branch with complete details.
+- Save a branch as a draft.
+- Edit a branch.
+- Add and remove multiple pastors.
+- Add multiple contact details.
+- Add different weekly service schedules.
+- Upload and replace images.
+- Add and reorder external links.
+- Add additional information sections.
+- Publish and unpublish branches.
+- Enable and disable individual branches.
+- Archive and restore where supported.
+
+### Public website tests
+
+- Verify only eligible published branches appear.
+- Verify individual branch pages load correctly.
+- Verify pastor details and contact links.
+- Verify service schedules.
+- Verify maps and directions.
+- Verify image galleries and external links.
+- Verify SEO metadata.
+- Verify disabled feature behaviour.
+- Verify unpublished branch data cannot be accessed through direct URLs or APIs.
+
+### Security and RBAC tests
+
+Test using different real user roles and accounts.
+
+Verify that:
+
+- Unauthorized users cannot access management routes.
+- Users cannot perform unauthorized API operations.
+- Assigned users cannot edit branches outside their permitted scope.
+- Public users cannot access unpublished information.
+- Restricted files and branch enquiries remain protected.
+- Feature settings cannot be changed without permission.
+
+### Responsive and theme tests
+
+Test:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Test all seven public themes and both light and dark modes.
+
+Check for:
+
+- Broken layouts.
+- Horizontal overflow.
+- Clipped text.
+- Invisible buttons.
+- Unreadable text.
+- Broken images.
+- Inaccessible navigation.
+- Poor map presentation.
+
+---
+
+## 16. Final Implementation Report
+
+After implementation, provide a clear technical completion report.
+
+Include:
+
+1. Files created and modified.
+2. Database tables and migrations added or updated.
+3. Backend endpoints implemented.
+4. Dashboard pages and controls implemented.
+5. Public routes and components implemented.
+6. RBAC permissions added or reused.
+7. Feature enable/disable behaviour verified.
+8. Theme and responsive coverage.
+9. File-upload and security measures implemented.
+10. Tests executed and actual results.
+11. Any incomplete integrations or external configuration requirements.
+12. Any remaining issues and their severity.
+
+Classify each major requirement as:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+Provide an overall release assessment:
+
+- **GO:** Required functionality and security checks pass, with no unresolved critical or high-severity blockers.
+- **CONDITIONAL GO:** Only clearly identified non-critical issues or external configuration steps remain.
+- **NO-GO:** Critical functionality, data integrity, authorization or security requirements remain unresolved.
+
+Do not fabricate test results or claim that external integrations work without actually verifying them.
+
+---
+
+## FINAL IMPLEMENTATION INSTRUCTION
+
+Implement this feature directly within the existing Church App. Do not create a disconnected demo, duplicate CMS, separate website or mock dashboard.
+
+The finished system must allow an authorized administrator to enable Church Branches quickly, add and manage different branches flexibly, assign pastors and contacts, configure locations and services, upload images, attach relevant links and publish professional branch profiles to the public website.
+
+It must remain easy for church administrators to maintain as the church grows and adds new locations.
+
+**Prioritize a clean user experience, flexible data management, backend-enforced security, reliable persistence, consistent church branding and genuine production deployment readiness.**

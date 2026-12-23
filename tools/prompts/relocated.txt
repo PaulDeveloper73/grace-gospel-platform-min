@@ -1,0 +1,115 @@
+# IMPLEMENTATION PROMPT: RELOCATE DESIGN STUDIO & CODE TO ADMINISTRATION & SYSTEM
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** Normal  
+**Scope:** Admin Sidebar, Navigation Configuration, Module Management, RBAC and Dashboard Layout.
+
+## 1. OBJECTIVE
+
+Locate the existing **Design Studio & Code** module in the admin dashboard sidebar.
+
+Currently, it appears under another sidebar category. I want it professionally relocated to:
+
+**Administration & System → Design Studio & Code**
+
+This must be a navigation-category change only. Preserve the module's existing functionality, routes, components, database records, settings and integrations.
+
+## 2. SIDEBAR NAVIGATION UPDATE
+
+- Locate the authoritative sidebar navigation configuration.
+- Remove the existing Design Studio & Code menu entry from its current category.
+- Add the same menu entry under **Administration & System**.
+- Use the existing appropriate icon, or select a professional design/code-related Lucide icon if necessary.
+- Position it logically within the Administration & System category, alongside related system-management tools.
+- Preserve the existing menu label exactly: **Design Studio & Code**.
+- Ensure the entry appears only once in the sidebar.
+- Preserve the category's existing expand/collapse functionality.
+
+## 3. ROUTING AND FUNCTIONALITY
+
+The relocation must not break anything.
+
+- Preserve the existing route and URL.
+- Preserve all existing module components and functionality.
+- Preserve direct URL access for authorized users.
+- Ensure clicking the relocated menu item opens the existing Design Studio & Code module.
+- Preserve breadcrumbs and update their navigation hierarchy appropriately.
+- Ensure browser refresh and direct navigation continue working.
+- Do not create a duplicate module or new route unnecessarily.
+
+## 4. RBAC AND MODULE PERMISSIONS
+
+Preserve existing permissions and backend authorization.
+
+- Keep the current Design Studio & Code permissions.
+- Do not grant access to users who were previously unauthorized.
+- Do not remove permissions from authorized users.
+- Ensure sidebar visibility respects the existing RBAC configuration.
+- Verify that direct API and route access remain protected by backend authorization.
+- Ensure the module remains correctly represented in Module Management and role configuration.
+
+The change in sidebar category must not alter the module's security or availability.
+
+## 5. RESPONSIVE AND VISUAL REQUIREMENTS
+
+Verify the relocated item across:
+
+- Desktop.
+- Tablet.
+- Mobile.
+- Expanded sidebar.
+- Collapsed icon-only sidebar.
+
+Ensure correct indentation, spacing, icon alignment, tooltips and active navigation states.
+
+Maintain compatibility with all existing dashboard themes and light/dark modes.
+
+## 6. TESTING AND ACCEPTANCE CRITERIA
+
+Verify that:
+
+1. Design Studio & Code appears under Administration & System.
+2. It no longer appears under its previous category.
+3. It appears exactly once.
+4. Clicking it opens the correct existing module.
+5. Existing functionality remains operational.
+6. Existing permissions remain unchanged.
+7. Breadcrumbs display the correct hierarchy.
+8. Direct URL access works for authorized users.
+9. Unauthorized users remain restricted.
+10. Sidebar expand/collapse works correctly.
+11. All responsive layouts remain intact.
+12. No unrelated sidebar categories or menu items are affected.
+
+## 7. IMPLEMENTATION RULES
+
+- Inspect the existing navigation architecture before making changes.
+- Update the authoritative navigation configuration rather than creating frontend-only workarounds.
+- Avoid unnecessary database migrations.
+- Preserve all existing records, routes, module settings and permissions.
+- Do not duplicate the module.
+- Do not disable or rebuild the existing functionality.
+- Run relevant build and regression tests.
+
+## 8. COMPLETION REPORT
+
+Report:
+
+- Previous sidebar category.
+- New sidebar category.
+- Navigation configuration modified.
+- Confirmation that the original route is preserved.
+- RBAC verification.
+- Desktop, tablet and mobile test results.
+- Build and regression test results.
+
+Classify the result as PASS, PARTIAL, FAIL or BLOCKED.
+
+**Release decision:** GO, CONDITIONAL GO or NO-GO.
+
+**FINAL INSTRUCTION:** Implement the relocation directly in the existing application. The final sidebar hierarchy must be:
+
+Administration & System  
+└── Design Studio & Code
+
+Keep everything else working exactly as before, except for the requested navigation relocation.

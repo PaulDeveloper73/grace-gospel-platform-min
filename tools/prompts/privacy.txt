@@ -1,0 +1,462 @@
+# MASTER IMPLEMENTATION PROMPT: DYNAMIC PRIVACY POLICY & TERMS OF USE MANAGEMENT
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** High  
+**Scope:** Admin Dashboard, Site Settings, CMS, Public Website, Database, RBAC, Audit Logs and Legal Content Management.
+
+Important: The system should make legal content easy to manage, but publishing must remain an approval decision. Any new or materially changed legal commitments should be reviewed by the appropriate church leadership and qualified legal adviser before publication.
+
+## 1. PRIMARY OBJECTIVE
+
+Enhance the existing **Privacy Policy** and **Terms of Use** pages to make their entire content dynamically manageable from the admin dashboard.
+
+Currently, these pages should not depend on permanently hardcoded text or require a developer to edit source files whenever the church needs to update its legal information.
+
+I want authorized administrators to be able to manage the complete content of both pages professionally through a centralized dashboard interface.
+
+The system must support:
+
+- Creating and editing legal content.
+- Updating existing information.
+- Adding new sections and subsections.
+- Removing obsolete sections.
+- Reordering sections.
+- Editing headings and paragraphs.
+- Adding lists, links and contact information.
+- Previewing changes before publication.
+- Publishing changes to the public website.
+- Maintaining previous versions and revision history.
+- Restoring previously published versions.
+
+Both pages must remain professional, readable, responsive and accessible.
+
+## 2. ADMIN DASHBOARD MANAGEMENT INTERFACE
+
+Inspect the existing dashboard and locate the current Privacy Policy and Terms of Use management functionality.
+
+If no management interface exists, implement one under an appropriate existing administration section, such as:
+
+**Dashboard → Website Management → Legal Pages**
+
+Provide two independently manageable pages:
+
+1. Privacy Policy Management.
+2. Terms of Use Management.
+
+Each page must have its own content, editing interface, publishing status and revision history.
+
+Do not combine both documents into one editing form that risks accidentally overwriting the wrong content.
+
+## 3. COMPLETE CONTENT EDITING CAPABILITIES
+
+Implement a professional rich-text editor or structured content editor using the existing application architecture.
+
+The administrator must be able to manage the complete document.
+
+### A. Document information
+
+Allow administrators to configure:
+
+- Page title.
+- Page introduction.
+- Main document content.
+- Effective date.
+- Last updated date.
+- Optional version number.
+- Publication status.
+- Optional introductory notice.
+
+### B. Sections and subsections
+
+Allow administrators to:
+
+- Add a new section.
+- Edit an existing section.
+- Delete a section.
+- Change section headings.
+- Add subsections.
+- Edit subsection content.
+- Reorder sections.
+- Reorder subsections.
+- Duplicate a section where useful.
+- Move content between sections.
+- Restore accidentally deleted content when supported by revision history.
+
+### C. Rich-text formatting
+
+Support appropriate legal-document formatting:
+
+- H1, H2, H3 and H4 headings.
+- Paragraphs.
+- Bold and italic text.
+- Numbered lists.
+- Bullet lists.
+- Hyperlinks.
+- Email addresses.
+- Telephone numbers.
+- Horizontal dividers.
+- Blockquotes or highlighted legal notices where appropriate.
+- Tables where necessary.
+
+Ensure that the formatting remains consistent on the public website.
+
+### D. Contact and organizational information
+
+Where relevant, allow administrators to update:
+
+- Church or organization name.
+- Official contact email.
+- Telephone number.
+- Physical address.
+- Website address.
+- Privacy-related inquiry contact.
+- Data protection inquiry contact.
+
+Where the same information already exists in centralized Site Settings, reuse that authoritative information rather than creating unnecessary duplicate settings.
+
+## 4. PROFESSIONAL EDITING EXPERIENCE
+
+The editing interface must be intuitive and suitable for administrators who may not have technical knowledge.
+
+Implement:
+
+- Clear editing labels.
+- Structured content sections.
+- Inline editing or a dedicated editing workspace.
+- Save Draft.
+- Preview.
+- Publish Changes.
+- Discard Changes.
+- Restore Previous Version.
+- Clear success and error notifications.
+- Unsaved-changes warnings.
+- Loading and saving indicators.
+
+When an administrator clicks Edit:
+
+1. Open the correct document editor.
+2. Load the selected document's existing content.
+3. Automatically guide the user to the editing interface.
+4. Make the editing workspace clearly visible.
+5. Focus the appropriate editing area.
+6. Identify whether the administrator is editing Privacy Policy or Terms of Use.
+
+Do not leave the user focused on an Edit button while the actual editing interface opens somewhere else.
+
+## 5. DRAFT, PREVIEW AND PUBLISH WORKFLOW
+
+Implement a proper content publishing lifecycle.
+
+### Draft
+
+Administrators can make changes without affecting the currently published public page.
+
+Draft content must be saved securely and independently from the published version.
+
+### Preview
+
+Provide an accurate preview that displays the document as it will appear on the actual public website.
+
+The preview must include:
+
+- Actual page layout.
+- Document headings.
+- Paragraph formatting.
+- Lists and links.
+- Effective date.
+- Last updated date.
+- Responsive presentation.
+
+Previewing must never publish changes automatically.
+
+### Publish
+
+When an authorized administrator publishes a document:
+
+1. Validate the content.
+2. Confirm that the administrator intends to publish.
+3. Persist the published version.
+4. Update the corresponding public page.
+5. Invalidate relevant caches.
+6. Make the latest published content available without requiring a deployment.
+7. Update the last published or last updated information appropriately.
+8. Record the publication event in the audit log.
+
+Privacy Policy and Terms of Use must be published independently.
+
+A draft must never accidentally replace the published version.
+
+## 6. PUBLIC WEBSITE INTEGRATION
+
+Connect both public pages to the centralized legal content management system.
+
+The public website must dynamically display the latest published versions.
+
+### Privacy Policy
+
+The public Privacy Policy route must retrieve the published Privacy Policy content.
+
+### Terms of Use
+
+The public Terms of Use route must retrieve the published Terms of Use content.
+
+Requirements:
+
+- Preserve the existing public URLs and navigation links.
+- Do not break existing footer links.
+- Maintain the current branding and design system.
+- Use the active public website theme.
+- Ensure proper typography and spacing.
+- Support long documents without layout overflow.
+- Ensure links work correctly.
+- Display the effective date and last updated date where available.
+- Include appropriate loading, error and unavailable-content states.
+- Never expose unpublished drafts to anonymous visitors.
+- Do not expose admin editing controls on public pages.
+
+If content has not yet been published, display a professionally handled fallback rather than a blank page or raw technical error.
+
+## 7. VERSION HISTORY AND CONTENT RECOVERY
+
+Implement revision history for both legal documents.
+
+Every meaningful published change should create an immutable revision containing:
+
+- Document type.
+- Version number or revision identifier.
+- Previous content.
+- Updated content.
+- Administrator responsible.
+- Date and time.
+- Publication status.
+- Optional change summary.
+
+Allow authorized administrators to:
+
+- View previous revisions.
+- Compare revisions.
+- Inspect who made a change.
+- Restore an earlier revision.
+- Preview a restored revision before publishing it.
+
+Restoring an earlier version must create a new revision or publication event rather than silently deleting the existing history.
+
+Do not permanently overwrite historical published documents.
+
+## 8. LEGAL DOCUMENT CONTENT AND ACCURACY
+
+Do not invent legal commitments, privacy practices, data retention periods, third-party processors, payment arrangements or user rights.
+
+Preserve existing legal content during implementation.
+
+If the current documents are incomplete, identify missing areas and present them as clearly marked items requiring church management or qualified legal review.
+
+The editor should make it possible to manage relevant topics, including:
+
+### Privacy Policy topics
+
+- Information collected.
+- Information provided directly by users.
+- Membership and registration information.
+- Account and authentication information.
+- Event and programme registrations.
+- Prayer requests and communications.
+- Donations and payment information, where applicable.
+- Website usage and technical information.
+- How information is used.
+- Data sharing and third-party services.
+- Data security.
+- Data retention.
+- User privacy rights and requests.
+- Cookies and similar technologies, where applicable.
+- Children's privacy, where applicable.
+- Policy updates.
+- Contact information for privacy inquiries.
+
+### Terms of Use topics
+
+- Acceptance of terms.
+- Website and application usage.
+- Account registration and responsibilities.
+- Member responsibilities.
+- Acceptable use.
+- Community conduct.
+- User-generated content.
+- Intellectual property.
+- Church media and digital resources.
+- Online store and digital downloads, where applicable.
+- Payments, orders and refunds, where applicable.
+- External links and third-party services.
+- Service availability.
+- Account suspension or termination.
+- Changes to the terms.
+- Contact information.
+- Applicable governing law and jurisdiction, as determined by authorized church management and legal review.
+
+These are suggested content areas, not permission to invent policies. Only publish verified and approved organizational statements.
+
+## 9. SECURITY AND ROLE-BASED ACCESS CONTROL
+
+Implement strict backend-enforced permissions.
+
+Possible permission levels:
+
+- View Legal Pages.
+- Create Legal Drafts.
+- Edit Legal Pages.
+- Preview Legal Pages.
+- Publish Legal Pages.
+- Restore Previous Versions.
+- Manage Legal Page Settings.
+
+Only authorized administrators may modify or publish legal content.
+
+Important:
+
+- Enforce permissions on every relevant backend endpoint.
+- Do not rely on frontend-only button hiding.
+- Prevent unauthorized draft access.
+- Sanitize rich-text content.
+- Prevent stored XSS and malicious HTML/JavaScript.
+- Validate uploaded media and links if the editor supports them.
+- Protect publishing operations against CSRF where applicable.
+- Record important actions in the System Activity Centre.
+
+## 10. DATABASE AND BACKEND ARCHITECTURE
+
+Inspect the current database and CMS architecture before implementation.
+
+Use the existing persistence and service conventions.
+
+Create or extend a structured legal content management model that supports:
+
+- Separate Privacy Policy and Terms of Use documents.
+- Draft and published content.
+- Structured sections and ordering.
+- Revision history.
+- Publication metadata.
+- Author and editor attribution.
+- Audit history.
+
+Requirements:
+
+- Backend persistence.
+- Database integrity.
+- Safe migrations.
+- Transaction-safe publication.
+- Version consistency.
+- Secure content retrieval.
+- Efficient public-page loading.
+- Cache invalidation after publishing.
+- Compatibility with the existing database and planned PostgreSQL migration.
+
+Do not store the only copy of legal documents in frontend code, browser local storage or temporary component state.
+
+Do not destroy existing legal content during migration.
+
+## 11. DESIGN AND RESPONSIVE REQUIREMENTS
+
+Ensure the administration interface and public legal pages work professionally across:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Admin interface:
+
+- Professional content-management layout.
+- Clearly distinguish Privacy Policy from Terms of Use.
+- Responsive editing controls.
+- Usable rich-text editor.
+- Accessible buttons and labels.
+- No clipped modals or forms.
+- Clear breadcrumbs where appropriate.
+
+Public interface:
+
+- Consistent active theme.
+- Readable document width.
+- Comfortable typography and line spacing.
+- Proper heading hierarchy.
+- Mobile-friendly lists and tables.
+- Working links.
+- No horizontal overflow.
+- Compatible with light and dark modes.
+
+## 12. TESTING AND ACCEPTANCE CRITERIA
+
+Test actual end-to-end workflows.
+
+1. Open Privacy Policy Management.
+2. View existing published content.
+3. Edit a section.
+4. Add a new section.
+5. Reorder sections.
+6. Save as Draft.
+7. Verify the public page remains unchanged.
+8. Preview the draft.
+9. Publish the Privacy Policy.
+10. Verify the public page updates.
+11. Repeat the workflow independently for Terms of Use.
+12. Verify one document cannot accidentally overwrite the other.
+13. Restore an earlier revision.
+14. Verify revision history remains intact.
+15. Verify unauthorized users cannot edit or publish.
+16. Verify unpublished drafts are not publicly accessible.
+17. Test rich-text sanitization and malicious content handling.
+18. Test desktop, tablet and mobile layouts.
+19. Test browser refresh and application restart.
+20. Verify existing public URLs and footer links remain functional.
+
+Also verify performance, database integrity, accessibility and cache behaviour.
+
+## 13. FINAL ACCEPTANCE REQUIREMENTS
+
+The feature is complete only when:
+
+- Administrators can fully manage both legal documents through the dashboard.
+- Every meaningful document section can be edited.
+- Administrators can add, remove and reorder sections.
+- Drafts and published content are separate.
+- Preview accurately reflects the public page.
+- Publishing updates the public website dynamically.
+- Both documents have independent revision histories.
+- Previous versions can be restored safely.
+- Backend authorization is enforced.
+- Rich-text content is securely sanitized.
+- Existing legal content and public URLs are preserved.
+- All relevant tests pass without unresolved critical or high-severity defects.
+
+## 14. IMPLEMENTATION REPORT
+
+After implementation, provide:
+
+- Existing architecture inspected.
+- Root causes of any hardcoded legal content.
+- Admin routes and components updated.
+- Database changes and migrations.
+- Backend endpoints and authorization rules.
+- Editing and publishing workflow results.
+- Preview verification.
+- Public page integration results.
+- Revision and recovery test results.
+- Security and XSS test results.
+- Responsive testing results.
+- Build and regression test results.
+- Remaining limitations or legal-review requirements.
+
+Classify each requirement as PASS, PARTIAL, FAIL or BLOCKED.
+
+**Release assessment:** GO, CONDITIONAL GO or NO-GO.
+
+## FINAL INSTRUCTION
+
+Implement this directly in the existing ChurchOS application.
+
+The administrator must have complete, practical control over the Privacy Policy and Terms of Use content from the dashboard.
+
+No developer intervention should be required for ordinary legal content updates.
+
+Deliver a secure, structured, persistent and professional legal content management system, with accurate public publishing, draft previews, independent document management and recoverable revision history.
+
+Do not merely create an attractive interface. All editing, saving, previewing, publishing, restoring and authorization workflows must work with the real backend and database.

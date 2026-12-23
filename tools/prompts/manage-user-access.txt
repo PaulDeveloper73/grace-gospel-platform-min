@@ -1,0 +1,814 @@
+# MASTER IMPLEMENTATION PROMPT: COMPLETE APPLICATION-WIDE AUTHENTICATION, ROLE-BASED ACCESS CONTROL (RBAC) & AUTHORIZATION AUDIT
+
+**Project:** Grace Gospel Church App / ChurchOS  
+**Priority:** CRITICAL — SECURITY  
+**Scope:** Entire Application — Public Website, Admin Dashboard, Member Portal, All Modules, Pages, Routes, APIs, Database, Files, Background Jobs, Integrations and Administrative Operations.
+
+## 1. PRIMARY OBJECTIVE
+
+Perform a complete, systematic security audit and implementation of authentication, authorization and Role-Based Access Control (RBAC) across the entire Church App.
+
+The fundamental rule is:
+
+**Every authenticated user must only be able to access, view, create, edit, manage, approve, publish, delete, export or perform actions that they have explicitly been authorized or assigned to perform.**
+
+No user should automatically receive access to a module, page, record, function or administrative operation simply because:
+
+- They are logged in.
+- They know a URL.
+- They can see a menu item.
+- They manipulate frontend requests.
+- They modify a record ID.
+- They access an API endpoint directly.
+- They have a different role with unrelated permissions.
+
+Authorization must be enforced throughout the complete application, from the frontend to the backend and database access layer.
+
+Do not merely provide an audit report. Inspect the actual codebase, identify vulnerabilities, implement the necessary corrections and verify the results through real tests.
+
+## 2. FIRST: DISCOVER THE ENTIRE APPLICATION
+
+Before implementation, systematically identify every existing:
+
+- Application route.
+- Public page.
+- Dashboard page.
+- Member Portal page.
+- Administrative module.
+- Submodule.
+- Nested route.
+- Modal and drawer.
+- Create, Edit, View and Delete operation.
+- API endpoint.
+- Backend controller and service.
+- Database table and relationship.
+- File upload and download operation.
+- Export and print operation.
+- Background job and scheduled task.
+- Real-time WebSocket or chat operation.
+- External integration.
+- System configuration.
+- Sensitive administrative function.
+
+Create a complete application permission inventory.
+
+Do not assume that protecting the sidebar or main dashboard routes protects the entire application.
+
+Include all existing and newly discovered modules.
+
+## 3. CENTRALIZED RBAC ARCHITECTURE
+
+Implement or strengthen a centralized authorization system that serves as the single authoritative source for permissions.
+
+Every authorization decision must use the same consistent permission model.
+
+Support:
+
+### A. Users
+
+Each authenticated user must have an individual account and an identifiable authorization context.
+
+### B. Roles
+
+Support configurable roles appropriate to the church's organizational structure, for example:
+
+- Super Administrator.
+- Administrator.
+- Pastor.
+- Church Leader.
+- Ministry Leader.
+- Department Leader.
+- Finance Officer.
+- Store Manager.
+- Membership Officer.
+- Communications Officer.
+- Media Manager.
+- General Member.
+- Other custom roles.
+
+These are examples. Preserve existing roles and allow authorized administrators to configure additional roles.
+
+Do not assign permissions merely because a role name sounds powerful. Permissions must be explicitly defined.
+
+### C. Permissions
+
+Permissions must be granular and independently manageable.
+
+A role should be assignable permissions for specific modules, pages, records and operations.
+
+### D. User-specific permissions
+
+Where supported by the application's requirements, allow authorized administrators to grant or deny specific permissions for an individual user without unnecessarily changing every user assigned to the same role.
+
+Define clear precedence rules for role permissions, individual grants, explicit denials and organizational assignments.
+
+An explicit restriction must not be bypassed by an unrelated permission.
+
+## 4. GRANULAR PERMISSION MANAGEMENT
+
+Every module must support permissions appropriate to its actual functionality.
+
+At minimum, support the following permission actions where applicable:
+
+| Permission | Expected capability |
+|---|---|
+| View | View authorized module content |
+| Create | Create new records |
+| Edit | Modify existing records |
+| Delete | Delete records where permitted |
+| Manage | Access advanced module management |
+| Approve | Approve submitted operations |
+| Publish | Publish public-facing content |
+| Export | Export authorized information |
+| Print | Print authorized information |
+| Configure | Change module settings |
+| Assign | Assign users or responsibilities |
+| Restore | Restore archived or previous records |
+| View Reports | Access reports and analytics |
+| Manage Permissions | Configure module authorization |
+
+Do not automatically grant all these permissions to every role.
+
+Some modules require additional specific permissions, such as:
+
+- Refund Payments.
+- Manage Payment Gateways.
+- Manage Church Finances.
+- Approve Expenses.
+- Manage Users.
+- Assign Roles.
+- Publish Announcements.
+- Moderate Community Content.
+- Manage Legal Documents.
+- Manage Public Themes.
+- Manage System Configuration.
+- Manage Maintenance Mode.
+- Access Security Audit Logs.
+
+Identify the real actions in each module and define the appropriate permission granularity.
+
+## 5. COMPLETE MODULE-BY-MODULE AUTHORIZATION
+
+Audit and enforce RBAC across the entire application, including but not limited to the following.
+
+### A. Administration & System
+
+- Dashboard.
+- User Management.
+- Role & Permission Management.
+- Site Settings.
+- General Configuration.
+- Module Management.
+- Public Page Management.
+- Design Studio & Code.
+- Appearance & Theme Management.
+- Legal Page Management.
+- Security Audit Logs.
+- Global System Activity Centre.
+- Maintenance Mode.
+- Coming Soon Mode.
+- System Health and Diagnostics.
+- Backup and Recovery.
+- Integrations.
+- All other system administration functions.
+
+### B. Church Membership
+
+- Members.
+- Member Registration.
+- Member Profiles.
+- Member Portal.
+- Membership Applications.
+- Membership Status.
+- Member Area of Interest.
+- Ministry Assignments.
+- Member Records.
+- Member Communications.
+- Membership Reports.
+
+### C. Leadership, Ministries & Teams
+
+- Leadership Team.
+- Ministries & Teams.
+- Ministry Leaders.
+- Team Membership.
+- Assignments.
+- Leadership Records.
+- Ministry Reports.
+
+### D. Church Programmes and Events
+
+- Weekly Church Programme.
+- Events.
+- Event Registration.
+- Programme Management.
+- Attendance.
+- Schedule Management.
+- Special and Emergency Programmes.
+
+### E. Spiritual and Community Modules
+
+- Prayer Requests.
+- Prayer Queue.
+- Community Hub.
+- Community Posts.
+- Comments and Reactions.
+- Community Moderation.
+- Group Chat.
+- Private Messages.
+- Pinned Messages.
+- Presence and Online Status.
+- Personal Notes.
+- Shared Notes.
+
+### F. Media and Communications
+
+- Sermons.
+- Media Library.
+- Gallery.
+- YouTube and TikTok Content.
+- Advertisements.
+- Announcements.
+- Subscribers.
+- Contact Inquiries.
+- Email Communications.
+- Notifications.
+- Floating Action Icons.
+- Social Media Settings.
+
+### G. Church Online Store & Digital Resource Marketplace
+
+- Products.
+- Product Categories.
+- Product SKUs.
+- Digital Resources.
+- Orders.
+- Order Items.
+- Payments.
+- Refunds.
+- Coupons.
+- Delivery and Pickup Zones.
+- Downloads.
+- Store Settings.
+- Payment Gateway Configuration.
+- Sales Reports.
+
+### H. Accounting & Financial Management
+
+- Income.
+- Expenses.
+- Transactions.
+- Donations and Giving.
+- Invoices.
+- Receipts.
+- Financial Reports.
+- Budgets.
+- Financial Approvals.
+- Accounting Settings.
+- Currency Configuration.
+
+### I. Documents and Support
+
+- Documents.
+- Certifications.
+- Privacy Policy.
+- Terms of Use.
+- Help & Support.
+- Support Requests.
+- Document Downloads.
+- All other existing application modules.
+
+For every module, identify its real operations and enforce the appropriate permissions at every access point.
+
+## 6. BACKEND AUTHORIZATION IS MANDATORY
+
+This is the most important security requirement.
+
+Frontend permission checks are for user experience only. They are never the security boundary.
+
+Every protected backend endpoint must independently verify:
+
+1. The user is authenticated.
+2. The account is active and permitted to operate.
+3. The requested resource exists.
+4. The user has permission for the requested operation.
+5. The user is authorized to access that specific record.
+6. Any organizational, ownership or assignment restrictions are satisfied.
+7. Any additional approval or workflow requirements are satisfied.
+
+Never trust:
+
+- User IDs supplied by the frontend.
+- Role names supplied by the frontend.
+- Permission arrays supplied by the frontend.
+- Record ownership claims supplied by the frontend.
+- Hidden form fields.
+- Query parameters.
+- Client-side route protection.
+
+Obtain the authenticated user's identity and permissions from the verified server-side authentication context.
+
+Enforce authorization in controllers, services and data-access operations as appropriate.
+
+## 7. RECORD-LEVEL AUTHORIZATION AND ASSIGNMENTS
+
+Module-level access alone is not sufficient.
+
+A user may be authorized to access a module but not necessarily every record within it.
+
+Implement record-level access policies where the business workflow requires them.
+
+Examples:
+
+### Members
+
+- A membership officer may manage member records according to assigned permissions.
+- A general member may access their own authorized profile and personal information.
+- A member must not view or modify another member's private information without authorization.
+- Ministry leaders may access records relevant to their authorized ministry responsibilities, subject to approved policy.
+
+### Ministries & Teams
+
+- Authorized ministry leaders may manage their assigned ministry.
+- They must not automatically manage unrelated ministries.
+- Access to leadership information must follow assigned permissions.
+
+### Accounting
+
+- Finance officers may access financial information according to their permissions.
+- General members must not access internal financial records.
+- Expense approval and payment operations must follow designated approval permissions.
+
+### Prayer Requests
+
+- Only authorized users should access the prayer requests assigned or made available to them.
+- Private prayer requests must not become visible to all dashboard users.
+- Public or shared requests must follow the requester's approved visibility settings.
+
+### Community Chat
+
+- Group messages must follow group membership and moderation permissions.
+- Private conversations must remain accessible only to authorized participants.
+- Administrators must not automatically gain unrestricted access to private messages merely because they have an administrative role.
+
+### Personal Notes
+
+- Private notes must remain private to their owners.
+- Shared notes must follow the owner's explicit sharing permissions.
+- Revoked access must immediately stop working.
+
+### Store and Payments
+
+- Store managers may manage products and orders only according to their permissions.
+- Financial and payment gateway configuration must be separately protected.
+- Refunds and financial adjustments require explicit permissions.
+
+Implement a reusable authorization policy system rather than scattered, inconsistent checks.
+
+## 8. SIDEBAR, MENUS AND USER INTERFACE ACCESS CONTROL
+
+The interface must reflect the authenticated user's actual permissions.
+
+### Sidebar
+
+- Display only modules and pages the current user is authorized to access.
+- Hide inaccessible menu items.
+- Hide empty navigation categories where appropriate.
+- Preserve correct navigation grouping.
+- Display authorized nested routes only.
+- Ensure collapsed and expanded sidebars respect the same permissions.
+
+### Dashboard
+
+- Display only dashboard widgets and statistics the user is authorized to view.
+- Do not expose sensitive information through summary cards.
+- Do not display unauthorized financial, membership or administrative metrics.
+
+### Tables and record actions
+
+Show Edit, Delete, View, Approve, Export and other actions only when the current user is authorized to perform them.
+
+However, enforce every permission again on the backend.
+
+### Modals and forms
+
+- Prevent unauthorized access to protected modals.
+- Restrict sensitive form fields according to permissions.
+- Ensure users cannot modify restricted fields through manipulated requests.
+- Hide or disable unauthorized actions appropriately.
+
+### Global Search
+
+Search results must be filtered by the authenticated user's permissions.
+
+Do not reveal unauthorized record names, metadata, identifiers, snippets or counts.
+
+### Breadcrumbs
+
+Only display navigation paths the current user is permitted to access.
+
+## 9. ROUTE AND DIRECT URL PROTECTION
+
+Every protected page must be guarded.
+
+Test access through:
+
+- Sidebar navigation.
+- Direct URL entry.
+- Browser refresh.
+- Bookmarked URLs.
+- Browser Back and Forward.
+- Nested routes.
+- Query parameters.
+- Modified record IDs.
+- API requests outside the frontend.
+
+When an unauthorized user requests a protected page:
+
+- Prevent the protected content from rendering.
+- Show an appropriate Access Denied page or message.
+- Provide a safe navigation option.
+- Avoid exposing internal implementation details.
+- Preserve the user's current authentication state when access is denied.
+
+If the user is unauthenticated, redirect them through the existing secure authentication flow.
+
+Do not redirect every authorization failure to the login page. Distinguish unauthenticated access from authenticated but unauthorized access.
+
+## 10. SUPER ADMIN AND SYSTEM-CRITICAL PERMISSIONS
+
+Establish a carefully controlled Super Administrator capability.
+
+Super Administrator privileges must be explicit, documented and protected.
+
+Only authorized Super Administrators should be able to perform genuinely system-critical operations, such as:
+
+- Manage global roles and permissions.
+- Configure system-wide security.
+- Manage critical integrations.
+- Configure system-wide modules.
+- Manage maintenance and recovery.
+- Access restricted system diagnostics.
+- Perform other explicitly designated system-level operations.
+
+Do not silently grant Super Administrator privileges to ordinary administrators.
+
+Protect against accidental removal of the last active Super Administrator.
+
+Implement appropriate confirmation, re-authentication and audit logging for highly sensitive actions.
+
+## 11. AUTHENTICATION AND SESSION SECURITY
+
+Audit the complete authentication lifecycle.
+
+Verify:
+
+- Secure login.
+- Secure logout.
+- Session expiration.
+- Session revocation.
+- Password reset.
+- Account suspension.
+- Account deactivation.
+- Remember Me functionality, where enabled.
+- Multi-session handling.
+- Google Sign-In, where configured.
+- Authentication token validation.
+- Role and permission refresh.
+
+Important:
+
+When an administrator changes a user's role or permissions, the affected user's effective access must be updated promptly.
+
+Do not rely on stale frontend permission data or long-lived tokens containing outdated authorization claims.
+
+For high-risk actions, revalidate permissions immediately before execution.
+
+When an account is suspended or deactivated, previously issued sessions and credentials must no longer provide access.
+
+## 12. PERMISSION CHANGE MANAGEMENT
+
+Build a professional Role & Permission Management experience.
+
+Authorized administrators should be able to:
+
+- Create roles.
+- Edit roles.
+- Assign modules.
+- Configure individual permissions.
+- Assign users to roles.
+- Remove role assignments.
+- Grant approved individual permissions.
+- Revoke individual permissions.
+- Review a user's effective permissions.
+- View which roles provide each permission.
+- Identify permission conflicts.
+- Review permission change history.
+
+Include a clear permission matrix organized by module and action.
+
+Provide an effective-access summary for each user.
+
+Before saving permission changes, show a clear summary of what access will be granted or removed.
+
+Prevent dangerous accidental configurations, including removing the last active Super Administrator or locking all authorized administrators out of critical security management.
+
+## 13. FILES, EXPORTS AND SENSITIVE DATA
+
+Authorization must also apply to non-page operations.
+
+Audit:
+
+- File uploads.
+- File previews.
+- Image access.
+- Document downloads.
+- Digital product downloads.
+- CSV exports.
+- PDF exports.
+- Excel exports.
+- Print operations.
+- Generated reports.
+- Backups.
+- Attachments.
+- Private media.
+- Direct file URLs.
+
+A user must not be able to bypass permissions by obtaining a direct file URL or manipulating a download request.
+
+Use appropriate private storage and short-lived authorized download mechanisms for restricted files.
+
+Ensure exports contain only information the requesting user is permitted to access.
+
+## 14. REAL-TIME FEATURES AND BACKGROUND OPERATIONS
+
+Apply authorization to:
+
+- WebSocket connections.
+- Chat rooms.
+- Real-time notifications.
+- Community events.
+- Live updates.
+- Scheduled jobs.
+- Background processing.
+- Email queues.
+- Webhooks.
+- Automated system tasks.
+
+Verify permissions when establishing real-time connections and when executing protected operations.
+
+Ensure that changes to permissions or account status take effect for active connections.
+
+Do not allow background tasks or webhook endpoints to become unintended authorization bypasses.
+
+Use appropriate service identities and narrowly scoped permissions for system-generated operations.
+
+## 15. DATABASE AND AUTHORIZATION INTEGRITY
+
+Inspect the current database schema and enforce appropriate relationships and constraints.
+
+Requirements:
+
+- Reliable user-role relationships.
+- Reliable role-permission relationships.
+- Individual permission assignments where needed.
+- Organizational and record ownership relationships.
+- Referential integrity.
+- Unique constraints where appropriate.
+- Safe migrations.
+- Transaction-safe permission changes.
+- Consistent authorization queries.
+- Protection against IDOR.
+- No frontend-only authorization.
+
+Use stable internal IDs for relationships.
+
+Preserve existing users, roles, permissions, records and historical activity during migrations.
+
+Do not reset existing permissions or grant broad access simply to make the application appear functional.
+
+## 16. SECURITY AUDIT LOGGING
+
+Record important security and authorization events.
+
+Include:
+
+- Successful and failed authorization attempts where appropriate.
+- Role creation and modification.
+- Permission grants and revocations.
+- User role assignments.
+- Account suspension and activation.
+- Sensitive record access where required by policy.
+- Administrative configuration changes.
+- Unauthorized direct URL/API attempts.
+- Export and download operations involving sensitive information.
+- Super Administrator actions.
+
+Capture:
+
+- Actor.
+- Action.
+- Target resource.
+- Timestamp.
+- Outcome.
+- Relevant context.
+- Source information where appropriate.
+
+Never store passwords, authentication tokens, session secrets or unnecessary private content in audit logs.
+
+Protect audit logs against unauthorized modification and deletion.
+
+## 17. SECURITY TESTING — REAL AUTHORIZATION TESTS
+
+Do not consider RBAC implemented merely because menu items are hidden.
+
+Create automated tests that exercise actual backend endpoints and protected resources.
+
+Use multiple test accounts with different roles and permissions.
+
+At minimum, test:
+
+### Account A — Super Administrator
+
+Verify access only to the explicitly defined Super Administrator capabilities.
+
+### Account B — Ordinary Administrator
+
+Verify access to assigned administrative modules and denial of restricted system-critical operations.
+
+### Account C — Pastor
+
+Verify access to explicitly assigned pastoral and church-management functions, without assuming unrestricted access to unrelated financial or system configuration modules.
+
+### Account D — Ministry Leader
+
+Verify access to their assigned ministry and denial of unrelated ministry records and management functions.
+
+### Account E — Finance Officer
+
+Verify authorized financial operations and denial of unrelated system and member-management operations.
+
+### Account F — General Member
+
+Verify access to their own authorized member features and denial of internal administrative modules and other members' private information.
+
+### Account G — Restricted or Suspended User
+
+Verify that access is denied according to account status and session policy.
+
+Use the actual role configuration rather than hardcoding these example roles into the authorization engine.
+
+### Required attack and bypass tests
+
+Attempt:
+
+1. Direct access to restricted routes.
+2. Direct API requests without frontend interaction.
+3. Changing record IDs to access other users' data.
+4. Changing user IDs in requests.
+5. Modifying role information in request payloads.
+6. Accessing hidden modules through old bookmarked URLs.
+7. Downloading restricted documents through direct links.
+8. Exporting unauthorized records.
+9. Accessing private chat conversations.
+10. Accessing private notes.
+11. Accessing restricted financial reports.
+12. Accessing unauthorized administration settings.
+13. Reusing expired or revoked sessions.
+14. Continuing to use an active session after permission revocation.
+15. Manipulating WebSocket events and room identifiers.
+16. Accessing unpublished or restricted content.
+17. Performing unauthorized operations through background or integration endpoints.
+
+Every unauthorized attempt must be denied securely without exposing protected data.
+
+## 18. PERFORMANCE AND RELIABILITY
+
+Security must not make the application unnecessarily slow.
+
+- Centralize reusable authorization logic.
+- Avoid repetitive database queries on every small UI render.
+- Use safe permission caching where appropriate.
+- Invalidate caches after role and permission changes.
+- Avoid stale authorization decisions.
+- Optimize database indexes for permission lookups.
+- Avoid unnecessary API requests.
+- Preserve existing application performance.
+- Ensure consistent behaviour across multiple sessions and application instances.
+
+Never trade authorization correctness for performance.
+
+## 19. IMPLEMENTATION RULES
+
+1. Inspect the actual repository and existing authentication/RBAC architecture.
+2. Identify every protected route and backend endpoint.
+3. Produce a complete permission inventory.
+4. Identify frontend-only or missing authorization checks.
+5. Identify record-level access weaknesses.
+6. Implement centralized backend-enforced authorization.
+7. Integrate the permission system with all existing modules.
+8. Correct unauthorized access and information leakage.
+9. Preserve working business functionality.
+10. Perform safe database migrations.
+11. Add automated authorization and security regression tests.
+12. Verify real user workflows using multiple accounts.
+13. Do not create mock security controls.
+14. Do not leave any discovered protected module partially secured without documenting it.
+15. Do not claim security compliance or production readiness without evidence.
+
+## 20. FINAL ACCEPTANCE CRITERIA
+
+The application must satisfy all of the following:
+
+- Every protected page has appropriate authorization.
+- Every protected API endpoint enforces backend authorization.
+- Every sensitive record has the required access restrictions.
+- Every module has appropriate granular permissions.
+- Each user receives only their authorized access.
+- Organizational and record assignments are respected.
+- Sidebar visibility reflects actual permissions.
+- Direct URL access cannot bypass authorization.
+- API manipulation cannot bypass authorization.
+- File and export operations are protected.
+- Real-time operations enforce authorization.
+- Role and permission changes take effect reliably.
+- Suspended users cannot continue using revoked access.
+- Unauthorized users cannot view restricted data through search, dashboards, reports or modals.
+- Audit logging works for sensitive security events.
+- Existing application workflows continue to operate.
+- No unresolved critical or high-severity authorization vulnerabilities remain before release.
+
+## 21. REQUIRED SECURITY REPORT
+
+Produce a comprehensive report containing:
+
+### A. Application coverage
+
+- Total routes discovered.
+- Total modules discovered.
+- Total backend endpoints audited.
+- Total protected resources identified.
+- Modules fully secured.
+- Modules partially secured.
+- Modules with outstanding issues.
+
+### B. RBAC implementation
+
+- Roles inspected.
+- Permissions implemented.
+- Individual permission support.
+- Record-level authorization.
+- Assignment-based access.
+- Backend enforcement coverage.
+- Frontend visibility coverage.
+
+### C. Security findings
+
+For every vulnerability, provide:
+
+- Affected module.
+- Vulnerability description.
+- Severity.
+- Root cause.
+- Fix implemented.
+- Verification evidence.
+
+### D. Test results
+
+Report actual PASS, PARTIAL, FAIL or BLOCKED results for:
+
+- Authentication.
+- Route authorization.
+- API authorization.
+- Record-level access.
+- RBAC configuration.
+- File access.
+- Export security.
+- Real-time authorization.
+- Session revocation.
+- Permission updates.
+- Database integrity.
+- Performance.
+- Regression testing.
+
+### E. Release decision
+
+Use:
+
+- **GO:** All critical authorization workflows pass and no unresolved critical or high-severity security issues remain.
+- **CONDITIONAL GO:** Remaining issues are documented, understood and appropriately mitigated.
+- **NO-GO:** Critical security vulnerabilities, authorization bypasses or data leakage remain.
+
+## FINAL NON-NEGOTIABLE INSTRUCTION
+
+Implement this security enhancement across the entire existing ChurchOS application, not just the dashboard sidebar or selected modules.
+
+The backend must be the final authority on who can access what.
+
+Every user must see and manage only the information and functions they are authorized or assigned to handle.
+
+A user must never gain access simply by knowing a URL, changing a record ID, manipulating a request or bypassing the frontend.
+
+Preserve existing data, roles and working business operations while systematically correcting authorization weaknesses.
+
+**The objective is a secure, professionally governed, fully audited application with consistent authentication, granular RBAC, record-level authorization and reliable access enforcement from end to end.**

@@ -1,0 +1,302 @@
+# Application-Wide Edit, View & Record Navigation Experience — Professional UX Enhancement
+
+Act as a senior full-stack software engineer, UI/UX architect and quality assurance engineer. Professionally audit and enhance the **entire Church App**, starting with the **Church Online Store & Digital Resource Marketplace**, to ensure that every Edit, View, Add, Update and related record interaction takes the user directly to the correct target and guides them through the expected action.
+
+## 1. Fix the Current Edit Experience
+
+### Current issue
+Under **Church Online Store & Digital Resource Marketplace**, when an administrator clicks **Edit** on a product in the table, the application opens the editing section above the table. However, the browser remains focused on the Edit button or the original table position.
+
+The user may not realise that the editing section has opened and is waiting for input. This creates confusion and makes the application feel unresponsive.
+
+### Required behaviour
+
+When a user clicks **Edit** on any record:
+
+1. Immediately identify the correct editing form or section associated with that record.
+2. Open or display the editing interface.
+3. Automatically scroll the page to the editing interface using smooth, controlled scrolling.
+4. Position the editing form appropriately within the viewport, accounting for sticky headers, navigation bars and other fixed elements.
+5. Visually highlight the editing section briefly so the user can immediately identify where to continue.
+6. Set keyboard focus to the appropriate first editable field, or the most meaningful field for that editing task.
+7. Ensure the selected record's existing information is loaded into the correct fields.
+8. Clearly display an informative heading, such as **Edit Product**, together with the product name or another identifying business detail.
+9. Display clear Save Changes and Cancel actions.
+10. Ensure the user can immediately begin editing without searching for the form.
+
+**Important:** Opening an editing form is not enough. The application must automatically guide the user's attention and interaction to the newly opened editing interface.
+
+## 2. Apply the Same Behaviour to View Actions
+
+When a user clicks **View**, the application must immediately guide them to the actual record details.
+
+Depending on the existing interface design, the details may appear in a modal, drawer, dedicated page or inline details section.
+
+Regardless of the presentation method:
+
+- Open the correct record without unnecessary delays.
+- If the details appear in a modal, ensure the modal is visible, centred appropriately and keyboard-accessible.
+- If the details appear in an inline section, automatically scroll to that section.
+- If the application navigates to a dedicated details page, navigate to the correct route and present the record details immediately.
+- If a drawer opens, ensure it is visible and the user can interact with it.
+- Make the record's name or meaningful identifier immediately visible.
+- Provide clearly identifiable Close, Back or Return actions where appropriate.
+- Preserve the user's ability to return to the original table, filters, pagination and scroll position.
+
+Never leave the user focused on the original View button while the actual record details are displayed somewhere else on the page.
+
+## 3. Establish a Consistent Application-Wide Interaction Standard
+
+Audit every module and apply consistent behaviour to all relevant record interactions.
+
+Include, but do not limit the audit to:
+
+- Church Online Store & Digital Resource Marketplace.
+- Products and Digital Resources.
+- Orders and Order Details.
+- Members and Membership Management.
+- Leadership Team.
+- Ministries & Teams.
+- Events and Registrations.
+- Weekly Church Programme.
+- Sermons and Media.
+- Gallery Management.
+- Prayer Requests.
+- Community Hub.
+- Community Chat.
+- Advertisements and Announcements.
+- Subscribers and Contact Inquiries.
+- Accounting and Financial Management.
+- Expenses, Transactions, Invoices and Receipts.
+- Documents and Certifications.
+- Users, Roles and Permissions.
+- Church Settings and Site Configuration.
+- Appearance and Theme Management.
+- Personal Notes and Shared Notes.
+- Notifications and System Activity.
+- Security Audit Logs.
+- Help & Support Centre.
+- All other existing modules and nested dashboard routes.
+
+Inspect every relevant table, card, list, action menu, details panel, modal, drawer and inline form.
+
+Do not limit this enhancement to the Store module. Use it as the starting point for a consistent application-wide solution.
+
+## 4. Standardise Add, Edit, View and Cancel Workflows
+
+Implement a predictable interaction pattern:
+
+**Add New**
+- Open the appropriate creation interface.
+- Automatically guide the user to the form.
+- Focus the first appropriate input.
+- Clearly identify the creation task.
+- Ensure the user knows where to enter information.
+
+**Edit**
+- Load the selected record.
+- Open the correct editing interface.
+- Scroll or navigate to it automatically.
+- Visually identify the active editing section.
+- Focus the appropriate editable field.
+- Clearly identify which record is being edited.
+
+**View**
+- Display the selected record immediately.
+- Guide the user to the details interface.
+- Present relevant business information clearly.
+- Provide appropriate navigation back to the originating context.
+
+**Cancel**
+- Close or exit the current operation.
+- Preserve the original record without unintended changes.
+- Return the user to the appropriate context.
+- Do not unexpectedly redirect the user to the dashboard homepage.
+
+**Save / Update**
+- Validate the form.
+- Prevent accidental duplicate submissions.
+- Show a visible loading state.
+- Persist changes through the existing authorised backend workflow.
+- Display success or actionable error feedback.
+- Refresh or update the affected record without unnecessarily resetting the table, pagination or filters.
+
+## 5. Create a Reusable Interaction and Navigation Mechanism
+
+Inspect the existing application architecture and determine whether a shared interaction utility or reusable component can manage these behaviours consistently.
+
+Where appropriate, introduce reusable functionality for:
+
+- Opening a target form or details section.
+- Scrolling to the intended target.
+- Managing focus.
+- Temporarily highlighting the target.
+- Accounting for sticky headers and responsive layouts.
+- Preserving the originating page and table state.
+- Handling asynchronous content loading.
+- Managing modal, drawer and inline-section interactions.
+
+Use stable element references or unique record identifiers to ensure the correct target is selected.
+
+Avoid fragile implementations based on arbitrary timeouts, fixed pixel offsets, hardcoded selectors or assumptions about DOM structure.
+
+For asynchronously rendered sections, wait until the actual target is mounted and visible before scrolling and focusing it.
+
+Prevent competing scroll operations, repeated focus changes and unexpected jumps.
+
+Do not introduce a new navigation framework if the existing routing and component architecture can support this functionality.
+
+## 6. Professional Visual Feedback
+
+Users must always understand what has happened after interacting with the application.
+
+Implement appropriate feedback, including:
+
+- Clear active form headings.
+- Selected record names.
+- Subtle visual emphasis when an editing or details section opens.
+- Visible loading indicators.
+- Success and error notifications.
+- Unsaved-changes indicators where appropriate.
+- Confirmation before discarding meaningful unsaved changes.
+- Clear empty, loading and error states.
+
+Avoid excessive animations, flashing effects, unnecessary overlays or distracting visual changes.
+
+The objective is to make every interaction obvious, predictable and professional.
+
+## 7. Preserve Context and Prevent Users from Getting Stuck
+
+The application must guide users through each operation.
+
+Ensure that:
+
+- The user never has to manually search for a form that has just opened.
+- The user never has to guess whether a View or Edit action worked.
+- The correct record is always loaded.
+- The correct form is always associated with the selected record.
+- Closing a modal returns the user to the appropriate page.
+- Cancelling an edit returns the user to the correct table or previous context.
+- Browser Back and Forward behave predictably where route navigation is involved.
+- Table filters, search queries, sorting, pagination and scroll position are preserved when appropriate.
+- Breadcrumbs remain accurate when navigating between nested pages.
+- No accidental duplicate forms or conflicting editing states appear.
+- No stale record information is displayed after switching between records.
+
+If an action cannot complete, explain the problem clearly and provide a sensible recovery path.
+
+## 8. Responsive Behaviour and Accessibility
+
+Implement and verify the experience across:
+
+- Desktop computers.
+- Tablets.
+- Mobile phones.
+
+Requirements:
+
+- Scrolling must account for mobile browser interfaces and safe areas.
+- Forms must not open outside the visible viewport.
+- Modals and drawers must remain accessible and usable.
+- The on-screen keyboard must not hide the active field or primary actions.
+- Focus indicators must remain visible.
+- Keyboard users must be able to open, operate and close forms and dialogs.
+- Screen readers must receive appropriate headings, labels and status announcements.
+- Respect reduced-motion preferences.
+- Avoid horizontal overflow and clipped content.
+
+## 9. Security and Backend Integrity
+
+This is a UX enhancement, not a reason to weaken application security.
+
+Preserve and verify:
+
+- Backend-enforced RBAC.
+- Record ownership and access restrictions.
+- Feature and module permissions.
+- Field-level authorization where applicable.
+- Server-side validation.
+- Secure record retrieval and updates.
+- CSRF protection where applicable.
+- Audit logging for authorised record changes.
+- Protection against IDOR and unauthorised record access.
+
+Never rely on frontend visibility or disabled buttons as the only security control.
+
+A user must not be able to view or edit a record by manipulating a URL, record ID or frontend request when their permissions do not allow it.
+
+## 10. Performance and Reliability
+
+The enhancement must remain lightweight and efficient.
+
+- Avoid unnecessary page reloads.
+- Avoid unnecessary API calls.
+- Avoid loading the same record repeatedly.
+- Avoid introducing large dependencies for simple scrolling and focus management.
+- Prevent memory leaks from event listeners and observers.
+- Ensure interactions work with dynamically loaded tables and paginated data.
+- Prevent race conditions when users quickly switch between records.
+- Maintain existing caching and data-fetching strategies where appropriate.
+- Keep all existing business logic and workflows intact.
+
+## 11. Comprehensive Testing
+
+Perform a systematic application-wide audit and test actual user interactions.
+
+At minimum, verify:
+
+1. Clicking Edit on a Store product opens the correct form, loads the correct data, scrolls to it and focuses the appropriate field.
+2. Clicking Edit on another product switches to the correct product without retaining stale information.
+3. Clicking View opens the correct record and guides the user to its details.
+4. Closing a View modal returns the user to the originating table context.
+5. Cancelling an edit does not modify the original record.
+6. Saving changes persists correctly and refreshes the relevant table record.
+7. Validation errors guide the user to the appropriate field.
+8. The experience works with long tables and paginated records.
+9. The experience works with search, filters and sorting.
+10. Multiple rapid Edit/View clicks do not open incorrect records or cause competing navigation.
+11. Sticky headers do not cover the target form or heading.
+12. Desktop, tablet and mobile interactions work correctly.
+13. Restricted users cannot access records or actions outside their permissions.
+14. Browser Back and Forward work correctly for route-based details views.
+
+Repeat the appropriate tests across all modules discovered during the audit.
+
+## 12. Implementation Rules
+
+- Inspect the actual repository before changing anything.
+- Identify all existing Edit, View, Add, Update and Cancel interaction patterns.
+- Trace the relevant frontend components, routes, API endpoints and backend operations.
+- Reuse existing architecture and design conventions.
+- Build a shared solution where appropriate instead of implementing inconsistent module-specific workarounds.
+- Preserve all existing records, relationships, permissions and business logic.
+- Do not replace working components unnecessarily.
+- Do not introduce mock data or fake interactions.
+- Do not leave buttons that appear functional but perform no meaningful action.
+- Do not mark a module complete without testing its actual workflow.
+- Fix discovered related issues where necessary.
+
+## 13. Final Acceptance Criteria and Delivery Report
+
+The implementation is complete only when the actual application consistently guides users to the correct interface after every relevant interaction.
+
+Provide a completion report containing:
+
+- Modules and routes audited.
+- Edit/View/Add workflows tested.
+- Shared components or utilities introduced or improved.
+- Issues discovered and corrected.
+- Backend and permission checks verified.
+- Desktop, tablet and mobile test results.
+- Automated test results.
+- Remaining limitations or blocked integrations.
+
+Classify test results as **PASS, PARTIAL, FAIL or BLOCKED**.
+
+Provide an overall release assessment:
+
+- **GO:** All critical workflows pass, with no unresolved critical or high-severity defects.
+- **CONDITIONAL GO:** Remaining issues are documented, understood and have acceptable mitigations.
+- **NO-GO:** Critical workflow, security, data integrity or navigation defects remain.
+
+**Final instruction:** Implement this enhancement directly in the existing Church App. Do not merely provide recommendations or a list of proposed changes. The goal is a seamless, intelligent and professionally guided user experience in which every Edit, View, Add, Update and Cancel action takes the user to the correct place, displays the correct information and makes the next step obvious.

@@ -1,0 +1,366 @@
+# MASTER IMPLEMENTATION PROMPT: RESPONSIVE LOGO & CHURCH NAME DISPLAY CONFIGURATION
+
+Act as a senior full-stack developer, UI/UX designer and software architect. Inspect the existing Church App and implement a professional, centralized, dashboard-controlled configuration that allows authorized administrators to decide how the church logo and church name/brand label appear across **desktop, tablet and mobile devices independently**.
+
+This must be a real, persistent application feature, not a frontend-only visual adjustment.
+
+## 1. Objective
+
+Allow administrators to choose how the church branding is displayed in the public website header and other relevant shared branding areas.
+
+For each device category, provide three display options:
+
+1. **Logo Only** – Display the church logo without the text label.
+2. **Name Only** – Display the church name/brand label without the logo.
+3. **Logo + Name** – Display both the logo and church name together.
+
+The administrator must be able to configure these options independently for:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+For example, an administrator should be able to configure:
+
+| Device | Display setting |
+|---|---|
+| Desktop | Logo + Name |
+| Tablet | Logo Only |
+| Mobile | Name Only |
+
+These are examples only. The administrator must have complete flexibility to select any supported combination.
+
+## 2. Dashboard Configuration Interface
+
+Integrate the settings into the existing centralized Site Settings, Branding & Imagery or Appearance & Brand Management section.
+
+Create a clearly labelled configuration panel:
+
+**Logo & Church Name Display**
+
+Provide three independent device configuration sections.
+
+### Desktop Display
+Options:
+- Logo Only.
+- Name Only.
+- Logo + Name.
+
+### Tablet Display
+Options:
+- Logo Only.
+- Name Only.
+- Logo + Name.
+
+### Mobile Display
+Options:
+- Logo Only.
+- Name Only.
+- Logo + Name.
+
+Use an accessible segmented control, radio group or professional selection interface.
+
+Each option must have:
+- A clear label.
+- A short explanation.
+- A visual preview showing the expected result.
+
+Provide a live responsive preview that allows the administrator to switch between desktop, tablet and mobile preview sizes and see the actual branding arrangement.
+
+Include:
+- Save Changes.
+- Reset to Defaults.
+- Preview.
+- Clear success and error feedback.
+- Unsaved changes indication.
+
+Do not create three disconnected settings pages. Keep all device configurations together in one centralized branding panel.
+
+## 3. Live Preview and Publishing
+
+When an administrator changes a selection, update the preview immediately without affecting the currently published website.
+
+The preview must accurately represent:
+- Logo dimensions.
+- Church name.
+- Text colour.
+- Alignment.
+- Spacing.
+- Header background.
+- Active theme.
+- Device-specific layout.
+
+Only apply changes to the live website after an authorized administrator saves and publishes the configuration, following the application's existing settings workflow.
+
+If the existing application uses draft and published configuration states, integrate with that system rather than creating another publishing mechanism.
+
+## 4. Centralized Branding Component
+
+Inspect the existing public header, dashboard header, Member Portal header, authentication branding and shared logo/wordmark components.
+
+Implement the configuration through a reusable centralized branding component or service.
+
+Avoid independently hardcoding the logo and church name visibility in individual pages.
+
+The appropriate shared branding areas must read from the same authoritative configuration.
+
+However, do not blindly force public website header styling onto dashboard or authentication layouts. Respect their existing layout requirements while applying the relevant visibility preference consistently wherever the configuration is intended to control branding.
+
+Search the codebase for:
+- Existing church logo rendering.
+- Church name and short-name labels.
+- Hardcoded logo/name visibility.
+- Device-specific branding CSS.
+- Duplicate logo components.
+- Header-specific visibility classes.
+
+Refactor the relevant shared components so there is one reliable configuration source.
+
+## 5. Responsive Device Behaviour
+
+Implement correct responsive behaviour using the application's existing breakpoint system.
+
+The settings must work reliably on:
+- Large desktop screens.
+- Standard desktop screens.
+- Tablets in portrait and landscape.
+- Mobile phones with narrow screens.
+- Mobile phones with larger screens.
+
+Important requirements:
+
+- Desktop settings must not accidentally control tablet or mobile.
+- Tablet settings must not accidentally inherit desktop settings when an explicit tablet selection exists.
+- Mobile settings must work independently.
+- Do not use fragile CSS selectors or arbitrary screen-width checks scattered throughout the application.
+- Use centralized responsive breakpoints.
+- Prevent duplicate logos or duplicate church-name labels at breakpoint transitions.
+- Avoid layout shifts when switching device sizes.
+- Preserve header alignment, navigation and account actions.
+
+Ensure the correct configuration is applied immediately when the viewport crosses a breakpoint.
+
+## 6. Logo and Name Visibility Rules
+
+Implement predictable visibility rules:
+
+**Logo Only**
+- Render the configured church logo.
+- Hide the text label completely.
+- Do not leave unnecessary empty space where the label would have appeared.
+
+**Name Only**
+- Hide the logo completely.
+- Render the configured church name or configured brand label.
+- Maintain correct alignment and spacing.
+
+**Logo + Name**
+- Render both.
+- Allow the existing layout to position the logo and label professionally.
+- Maintain consistent spacing and alignment.
+
+Do not render hidden elements in ways that reserve unwanted layout space or create accessibility confusion.
+
+Use appropriate accessible text alternatives for the logo. Avoid announcing the same church name twice to screen readers when the visible label is already present.
+
+## 7. Dynamic Church Name and Logo Integration
+
+Use the existing centralized church branding configuration.
+
+The church name must come from the existing configurable Site Settings rather than being hardcoded.
+
+The logo must come from the existing configured church logo or approved logo variant.
+
+Support existing branding capabilities, including:
+- Church Name.
+- Short Name.
+- Primary Logo.
+- Alternative Light Logo.
+- Alternative Dark Logo, where supported.
+- Brand Colours.
+- Header Background.
+- Logo Width and Height settings, where available.
+
+Do not introduce duplicate logo-upload or church-name settings.
+
+Preserve the existing logo upload, replacement, preview and removal workflows.
+
+## 8. Automatic Text Contrast and Theme Compatibility
+
+The church name label must always remain clearly visible against its actual background.
+
+Remove hardcoded white text where it causes the church name to disappear on white or light header backgrounds.
+
+Use the existing centralized theme tokens and accessible foreground-colour logic.
+
+Requirements:
+
+- Evaluate the resolved header background.
+- Select an accessible text colour automatically where reliable.
+- Respect explicitly configured accessible branding colours where appropriate.
+- Support light and dark backgrounds.
+- Support custom header colours.
+- Handle HEX, RGB and RGBA colours.
+- Handle transparency and gradients where feasible.
+- For image-based or complex backgrounds where automatic contrast cannot be reliably calculated, use a configured accessible foreground colour or suitable contrasting header surface.
+
+Target WCAG 2.2 AA contrast:
+- 4.5:1 for normal text.
+- 3:1 for large text.
+
+Do not recolour the official church logo automatically. Use configured light/dark logo variants if the application supports them.
+
+Test this across all seven existing public themes and light/dark modes.
+
+## 9. Backend Persistence and Security
+
+Persist the three device settings through the existing centralized branding configuration system.
+
+Use a clear structure such as:
+
+- `desktopDisplayMode`
+- `tabletDisplayMode`
+- `mobileDisplayMode`
+
+Use the application's established naming conventions if they differ.
+
+Allowed values must be strictly validated against:
+
+- `logo_only`
+- `name_only`
+- `logo_and_name`
+
+Requirements:
+
+- Backend remains authoritative.
+- Validate all settings server-side.
+- Only authorized administrators can change or publish branding settings.
+- Enforce existing RBAC permissions.
+- Record changes in the Global System Activity Centre.
+- Preserve existing branding configurations.
+- Use database migrations where required.
+- Avoid duplicate settings records.
+- Handle concurrent updates safely.
+- Do not expose administrative configuration endpoints to unauthorized users.
+
+## 10. Instant Synchronization Across Sessions
+
+After successful publication, propagate the new configuration to relevant application sessions using the existing synchronization architecture.
+
+Inspect and reuse existing mechanisms such as:
+- AppContext.
+- Existing WebSocket events.
+- BroadcastChannel.
+- Configuration versioning.
+- Existing cache invalidation.
+
+Requirements:
+
+- Update the live branding without requiring a full-page reload.
+- Keep multiple browser tabs synchronized.
+- Ensure other authenticated administrator sessions receive the updated configuration.
+- Recover correctly when a browser reconnects after being offline.
+- Prevent stale cached settings from overriding newer published configuration.
+- Avoid unnecessary repeated API requests.
+
+The saved backend configuration must remain authoritative.
+
+## 11. Performance, Accessibility and Error Handling
+
+Ensure:
+
+- No visible branding flicker during initial page rendering.
+- No duplicated logo or name during breakpoint changes.
+- No broken layout when an image is unavailable.
+- Appropriate fallback behaviour for missing branding assets.
+- Accessible controls and keyboard navigation.
+- Visible focus indicators.
+- Clear save/error notifications.
+- No unnecessary page reloads.
+- No console errors.
+- No layout overflow on small screens.
+
+## 12. Testing and Acceptance Criteria
+
+Run actual tests against the existing application.
+
+### Configuration tests
+- Set desktop to Logo Only.
+- Set tablet to Name Only.
+- Set mobile to Logo + Name.
+- Save and reload.
+- Confirm all three settings persist independently.
+- Change one device setting and verify the others remain unchanged.
+- Reset to defaults and verify the expected defaults.
+
+### Responsive tests
+- Verify desktop branding at desktop widths.
+- Verify tablet branding at tablet widths.
+- Verify mobile branding at mobile widths.
+- Resize continuously across breakpoint boundaries.
+- Verify no duplicated or missing elements.
+- Verify no unexpected spacing or header layout shifts.
+
+### Theme tests
+Test all seven public themes:
+- Grace Classic.
+- Grace Royal.
+- Grace Elegance.
+- Grace Modern.
+- Grace Worship.
+- Grace Nature.
+- Grace Heritage.
+
+Test both light and dark modes, including white, light, dark and custom header backgrounds.
+
+### Security tests
+- Verify unauthorized users cannot update the configuration.
+- Verify backend validation rejects unsupported display modes.
+- Verify changes are recorded in the audit log.
+- Verify published configuration cannot be overridden by stale local cache.
+
+### Regression tests
+Ensure existing:
+- Navigation.
+- Church logo uploads.
+- Church name settings.
+- Dashboard branding.
+- Member Portal.
+- Authentication pages.
+- Header phone number.
+- Account menu.
+- Responsive layouts.
+
+continue working correctly.
+
+## 13. Final Implementation Report
+
+After implementation, provide:
+
+1. Components and files modified.
+2. Database or configuration changes.
+3. Backend APIs updated.
+4. Dashboard settings implemented.
+5. Responsive behaviour verified.
+6. Theme and contrast tests completed.
+7. RBAC and audit logging results.
+8. Actual test results.
+9. Any remaining limitations.
+
+Classify requirements as PASS, PARTIAL, FAIL or BLOCKED.
+
+Provide an overall GO, CONDITIONAL GO or NO-GO assessment.
+
+Do not claim that testing passed unless it was actually executed.
+
+---
+
+## FINAL INSTRUCTION
+
+Implement this feature directly in the existing Church App using its established architecture.
+
+The administrator must be able to control logo visibility and church-name visibility independently for desktop, tablet and mobile from one centralized dashboard configuration.
+
+The experience must be intuitive, visually professional, responsive, securely persisted, synchronized across sessions and fully compatible with the existing church branding, all seven public themes and light/dark modes.
+
+Do not deliver a mockup or a frontend-only implementation. Complete the backend, dashboard, shared branding components, responsive behaviour, tests and integration.

@@ -1,0 +1,405 @@
+# MASTER IMPLEMENTATION PROMPT: INSTANT AUTOMATIC MEMBER CODE & PRODUCT SKU GENERATION
+
+**Project:** Grace Gospel Church App / ChurchOS
+**Priority:** High
+**Scope:** Site Settings, Membership Management, Online Store, Database, Backend APIs and all related forms.
+
+
+Important: The numbering is chronological by allocation time, not necessarily by the time a user finishes saving a form. This prevents duplicate codes when several administrators are adding records simultaneously.
+
+
+## 1. PRIMARY OBJECTIVE
+
+Implement a centralized, secure and production-grade automatic identifier-generation system for:
+
+1. **Member Code** — automatically generated when adding a new church member.
+2. **Product SKU** — automatically generated when adding a new online store product.
+
+Both identifiers must appear **immediately when the respective Add New form or modal opens**, without requiring the administrator to type anything, click Generate, or submit the form first.
+
+The generated identifiers must follow a clear chronological sequence, such as:
+
+\<box border radius="lg" padding={3} gap={3}>   \*\*Member Code example\*\*   \<title size="xl" color="success" tabularNums>GCG-2026-001\</title>   \<text color="secondary" size="xs">Next: GCG-2026-002 → GCG-2026-003 → GCG-2026-004\</text>   \<divider color="subtle"/>   \*\*Product SKU example\*\*   \<title size="xl" color="success" tabularNums>GCG-PRD-001\</title>   \<text color="secondary" size="xs">Next: GCG-PRD-002 → GCG-PRD-003 → GCG-PRD-004\</text> \</box>
+
+These are examples of the default format. The actual prefixes, sequence formats and numbering settings must be configurable through Site Settings.
+
+**Critical requirement:** The generated code must be visible as soon as the creation interface opens, remain editable, and be validated and securely persisted when the record is saved.
+
+## 2. INSTANT GENERATION WHEN OPENING ADD FORMS
+
+This requirement is mandatory.
+
+### A. Dashboard → Members → Add New Member
+
+Immediately when the administrator clicks Add New Member:
+
+1. Open the modal.
+2. Automatically request a new Member Code from the backend.
+3. Display the generated Member Code in its field without requiring additional interaction.
+4. Allow the administrator to edit the generated code.
+5. Preserve any manual changes made by the administrator.
+6. Validate the final code before saving.
+7. Persist the exact validated code with the new member record.
+
+The code should appear while the administrator is filling in the other membership information, not after clicking Save.
+
+### B. Dashboard → Online Store → Products → Add New Product
+
+Immediately when the administrator opens Add New Product:
+
+1. Open the product creation modal or page.
+2. Automatically request a new SKU from the backend.
+3. Display the SKU in the SKU field immediately.
+4. Allow manual editing.
+5. Preserve manually entered changes.
+6. Validate the final SKU.
+7. Save the exact validated SKU with the new product.
+
+The administrator must never need to manually invent a product SKU.
+
+### C. Generation loading experience
+
+- Display a subtle loading indicator only while the generation request is pending.
+- Populate the field immediately after the backend responds.
+- Do not block the entire form while generating the code.
+- Do not show an empty field indefinitely.
+- If generation fails, display a clear error and provide a retry option.
+- Prevent accidental duplicate requests from component re-renders.
+- Generate a fresh identifier when a genuinely new creation form is opened.
+- Do not regenerate merely because the user changes tabs, edits another field or causes a component re-render.
+
+## 3. CHRONOLOGICAL SEQUENTIAL NUMBERING
+
+Implement a reliable chronological numbering system for both Member Codes and Product SKUs.
+
+### Default numbering
+
+Use three-digit minimum padding:
+
+| Sequence | Member Code   | Product SKU  |
+| -------: | ------------- | ------------ |
+|        1 | GCG-2026-001  | GCG-PRD-001  |
+|        2 | GCG-2026-002  | GCG-PRD-002  |
+|        3 | GCG-2026-003  | GCG-PRD-003  |
+|        4 | GCG-2026-004  | GCG-PRD-004  |
+|        5 | GCG-2026-005  | GCG-PRD-005  |
+|       10 | GCG-2026-010  | GCG-PRD-010  |
+|      100 | GCG-2026-100  | GCG-PRD-100  |
+|      999 | GCG-2026-999  | GCG-PRD-999  |
+|     1000 | GCG-2026-1000 | GCG-PRD-1000 |
+
+**Important:** Three digits are the minimum display width, not a maximum sequence limit. Once the sequence exceeds 999, numbering must continue naturally without resetting or truncating.
+
+### Chronological integrity
+
+- Allocate identifiers in sequence using a central backend mechanism.
+- Never generate numbers independently in the frontend.
+- Do not rely on `MAX(existing_code) + 1` as the concurrency mechanism.
+- Maintain independent Member Code and Product SKU sequences.
+- Ensure sequence allocation is atomic and transaction-safe.
+- Do not generate duplicate codes during simultaneous requests.
+- Preserve sequence integrity when multiple administrators create records at the same time.
+- Do not reuse previously allocated identifiers after deletion or cancellation.
+- Sequence gaps are acceptable; duplicate identifiers are not.
+
+### Year-based Member Codes
+
+Preserve the existing Automatic Member Code Generation configuration under Site Settings.
+
+If the existing format includes the year, continue using it.
+
+If a new year begins, follow the configured year-based sequence policy. Do not silently reset sequences or change historical Member Codes.
+
+Product SKUs should normally use a continuous sequence independent of the calendar year unless the administrator explicitly configures a different format.
+
+## 4. SITE SETTINGS CONFIGURATION
+
+Extend the existing Site Settings configuration professionally.
+
+### A. Automatic Member Code Generation
+
+Preserve existing functionality and provide configuration for:
+
+- Enable or disable automatic generation.
+- Member Code prefix.
+- Optional year component.
+- Separator.
+- Starting sequence.
+- Minimum digit padding, default `3`.
+- Preview of the generated format.
+- Current sequence information.
+- Safe configuration updates.
+
+Example preview:
+
+`GCG-2026-001`
+
+### B. Automatic Product SKU Generation
+
+Add a corresponding section:
+
+`Site Settings → Automatic Product SKU Generation`
+
+Configuration:
+
+- Enable or disable automatic generation.
+- SKU prefix, default `GCG-PRD`.
+- Separator.
+- Starting sequence.
+- Minimum digit padding, default `3`.
+- Preview of the generated SKU.
+- Current sequence information.
+- Safe configuration updates.
+
+Example preview:
+
+`GCG-PRD-001`
+
+### C. Configuration safety
+
+- Changes to the generation format must not rewrite existing codes.
+- Changing a prefix must not create duplicates.
+- Existing sequence counters must be migrated safely.
+- Only authorized administrators may modify generation settings.
+- Maintain an audit history of configuration changes.
+- Provide a clear warning before changing a sequence or prefix that could affect future identifier generation.
+
+## 5. EDITABLE GENERATED CODES
+
+Both fields must be editable.
+
+### Member Code
+
+- Automatically populate when Add New Member opens.
+- Allow authorized administrators to manually edit before saving.
+- Validate format and uniqueness.
+- Preserve the manually entered value.
+- Do not regenerate during unrelated form edits.
+- Existing Member Codes must not change during ordinary member updates.
+
+### Product SKU
+
+- Automatically populate when Add New Product opens.
+- Allow authorized administrators to manually edit before saving.
+- Allow authorized administrators to edit an existing product SKU through Edit Product.
+- Validate uniqueness.
+- Provide an optional Regenerate action.
+- Regeneration must obtain a fresh backend-generated identifier.
+- Do not overwrite manually edited values automatically.
+- Do not regenerate when unrelated product fields change.
+
+Display helpful text beneath each field:
+
+`Automatically generated. You can edit this code before saving.`
+
+## 6. BACKEND-GENERATED IDENTIFIERS — SINGLE SOURCE OF TRUTH
+
+Implement centralized backend services for both identifier types.
+
+The frontend may request a generated identifier when a form opens, but it must never determine the authoritative next sequence itself.
+
+The backend must:
+
+1. Read the saved generation configuration.
+2. Atomically allocate the next sequence.
+3. Format the identifier correctly.
+4. Reserve or track the allocated identifier.
+5. Return the identifier to the frontend.
+6. Validate any manually edited identifier during final submission.
+7. Enforce uniqueness before persistence.
+
+Where a form remains open for a long time, ensure that the final save validates the identifier again. If another user has already claimed a manually entered code, report the conflict and preserve the form's other values.
+
+Use a reservation mechanism with an appropriate expiration policy if required by the existing architecture. Expired reservations must not compromise uniqueness or allow reuse of permanently allocated identifiers.
+
+## 7. DATABASE INTEGRITY AND CONCURRENCY
+
+Enforce database-level unique constraints on:
+
+- Member Code.
+- Product SKU.
+
+Requirements:
+
+- Atomic sequence allocation.
+- Transaction-safe creation.
+- Unique constraints.
+- Duplicate detection.
+- Safe retry behaviour.
+- Transaction rollback handling.
+- No identifier reuse after deletion.
+- No silent overwriting.
+- No duplicate generation under concurrent requests.
+
+Inspect the current SQLite implementation and use a mechanism compatible with its transaction and concurrency behaviour.
+
+Preserve the planned PostgreSQL migration compatibility.
+
+Existing records must be audited before introducing constraints. Resolve any existing duplicates through controlled migrations without silently overwriting historical data.
+
+## 8. CONSISTENCY ACROSS ALL CREATION WORKFLOWS
+
+### Member Code
+
+Ensure instant automatic generation across:
+
+- Public membership registration.
+- Dashboard Add New Member modal.
+- Dedicated Add Member page, if present.
+- Other member-creation interfaces.
+- Member import workflows, where applicable.
+
+### Product SKU
+
+Ensure instant automatic generation across:
+
+- Dashboard Add New Product.
+- Dedicated product creation page, if present.
+- Other product creation interfaces.
+- Product import workflows, where applicable.
+
+All forms must use the same authoritative backend generation services.
+
+The Dashboard Add New Member modal must display every field required by the public membership registration form, including Member Area of Interest, and must include the automatically generated Member Code field.
+
+## 9. PRESERVE HISTORICAL DATA AND RELATIONSHIPS
+
+Do not compromise existing records.
+
+### Members
+
+Changing a Member Code must not break:
+
+- Attendance.
+- Membership records.
+- Giving and donations.
+- Communications.
+- Ministry assignments.
+- Member Portal access.
+- Historical reports.
+
+### Products
+
+Changing a SKU must not break:
+
+- Historical orders.
+- Order items.
+- Invoices and receipts.
+- Payment transactions.
+- Inventory movements.
+- Accounting records.
+- Product relationships.
+
+Use stable internal database IDs for relational references. A Member Code or SKU must never become the sole relational identifier for historical records.
+
+Unrelated edits must never regenerate existing codes.
+
+## 10. RBAC, VALIDATION AND AUDIT LOGGING
+
+- Enforce authorization on the backend.
+- Only authorized administrators can change generation settings.
+- Only authorized users can manually override codes.
+- Validate all generated and manually entered values server-side.
+- Prevent duplicate submissions.
+- Protect against malformed identifiers and injection attempts.
+- Log manual overrides and configuration changes.
+- Do not expose private sequence allocation information unnecessarily.
+- Preserve existing authentication and RBAC policies.
+
+## 11. AUTOMATED TESTING
+
+Execute real tests for the following scenarios.
+
+### Member Code
+
+- Open Add New Member: code appears automatically.
+- Open another new-member form: a new sequential code appears.
+- Manually edit the generated code: edited value persists.
+- Save a member: correct code is stored.
+- Edit unrelated member information: code remains unchanged.
+- Duplicate code submission: rejected safely.
+- Multiple administrators create members simultaneously: no duplicates.
+- Delete a member: previously allocated code is not reused.
+- Change Site Settings: future codes follow the updated configuration.
+
+### Product SKU
+
+- Open Add New Product: SKU appears automatically.
+- Open another new-product form: next sequential SKU appears.
+- Manually edit the generated SKU: edited value persists.
+- Save product: exact SKU is stored.
+- Edit unrelated product information: SKU remains unchanged.
+- Edit existing SKU: uniqueness is enforced.
+- Duplicate SKU submission: rejected safely.
+- Multiple administrators create products simultaneously: no duplicates.
+- Cancel product creation: allocated identifier is not reused.
+- Change SKU settings: future SKUs follow the updated configuration.
+
+### Additional verification
+
+- Browser refresh.
+- Multiple tabs.
+- Slow network.
+- Backend failure and retry.
+- Form cancellation.
+- Expired reservations, if implemented.
+- Concurrent requests.
+- Database transaction rollback.
+- Import workflows.
+- Existing historical data integrity.
+
+## 12. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when all of the following are verified:
+
+1. Opening Add New Member instantly displays an automatically generated Member Code.
+2. Opening Add New Product instantly displays an automatically generated SKU.
+3. Codes follow chronological sequential numbering: `001`, `002`, `003`, and onward.
+4. Sequence numbers automatically expand beyond three digits.
+5. Both generated identifiers are editable.
+6. Manual changes are preserved and validated.
+7. The backend is authoritative for generation.
+8. Database uniqueness is enforced.
+9. Concurrent creation cannot produce duplicate identifiers.
+10. Existing identifiers remain unchanged during unrelated edits.
+11. Historical member and product relationships remain intact.
+12. All creation interfaces use the same generation services.
+13. Site Settings controls both generation configurations.
+14. All relevant tests pass without unresolved critical or high-severity defects.
+
+## 13. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+- Root cause of any existing generation inconsistencies.
+- Files and components modified.
+- Database migrations performed.
+- Member Code format and sequence implementation.
+- Product SKU format and sequence implementation.
+- Confirmation of instant generation on modal opening.
+- Confirmation of editable generated fields.
+- Configuration screenshots or test evidence where available.
+- Concurrent generation test results.
+- Database integrity results.
+- RBAC and audit logging results.
+- Build and regression test results.
+- Any remaining limitations.
+
+Use PASS, PARTIAL, FAIL or BLOCKED for every major requirement.
+
+**Release decision:** GO, CONDITIONAL GO or NO-GO. Do not claim production readiness without actual verification.
+
+---
+
+**FINAL INSTRUCTION**
+
+Implement this directly within the existing ChurchOS application. The experience must be automatic, immediate, chronological, editable, secure and consistent.
+
+When an administrator opens Add New Member, the Member Code must already be visible. When an administrator opens Add New Product, the SKU must already be visible.
+
+The numbering must progress professionally, for example:
+
+- Members: `GCG-2026-001`, `GCG-2026-002`, `GCG-2026-003`.
+- Products: `GCG-PRD-001`, `GCG-PRD-002`, `GCG-PRD-003`.
+
+No manual numbering, no duplicate codes, no frontend-only generation, no accidental regeneration and no compromise to existing records.
