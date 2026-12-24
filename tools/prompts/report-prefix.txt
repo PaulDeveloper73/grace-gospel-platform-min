@@ -1,0 +1,536 @@
+# Implementation Prompt: Application-Wide Dynamic Document Reference Codes, Site Settings Prefix Synchronization, and Complete Reports & Print Module Audit
+
+Act as a senior full-stack software engineer, database architect, financial systems specialist, and production-readiness auditor.
+
+Conduct a complete application-wide audit and implementation of the document reference-code system across the entire Church App.
+
+The objective is to ensure that **every applicable report, printed document, PDF, and export automatically uses the correct reference prefix configured for its respective document type in Site Settings**.
+
+Currently, some generated reports and printed documents display reference codes that may be hardcoded, incorrectly formatted, or disconnected from the configured document prefixes.
+
+Fix the underlying architecture systematically. Do not simply replace visible text or modify individual report templates without correcting the authoritative reference-generation mechanism.
+
+## 1. Audit the Existing Document Reference Configuration
+
+Inspect the existing:
+
+- Site Settings.
+- Document & Reference Configuration.
+- Reference-generation services.
+- Database tables and sequences.
+- Report-generation services.
+- Print components and print templates.
+- PDF-generation services.
+- Excel and CSV export functionality.
+- Individual module reference-generation logic.
+- Historical document records.
+
+Identify every place where document references are:
+
+- Hardcoded.
+- Generated using old prefixes.
+- Generated using inconsistent formats.
+- Generated separately by individual modules.
+- Generated during printing or exporting.
+- Stored in the database without consulting Site Settings.
+- Displayed using a different format from the original business record.
+
+Document the existing reference-generation architecture before changing it.
+
+Preserve existing working configurations and historical records.
+
+## 2. Make Site Settings the Authoritative Source of Document Prefixes
+
+The existing Site Settings → Document & Reference Configuration must become the authoritative configuration source for all applicable document reference codes.
+
+Each document type must have its own independent configurable prefix and reference format.
+
+Inspect all existing document types and add any missing configuration entries.
+
+Examples of default prefixes include:
+
+| Document / Report Type | Example Prefix |
+|---|---|
+| Weekly Church Programme | GGC-PRG |
+| Events | GGC-EVT |
+| Church Branches | GGC-BRN |
+| Church Projects | GGC-PRJ |
+| Membership | GGC-MBR |
+| Prayer Requests | GGC-PRY |
+| Store Orders | GGC-ORD |
+| Invoices | GGC-INV |
+| Receipts | GGC-RCP |
+| Payments | GGC-PAY |
+| Expenses | GGC-EXP |
+| Donations | GGC-DON |
+| Certificates | GGC-CER |
+
+These are suggested defaults. Inspect the actual application and preserve existing valid formats wherever possible.
+
+Do not force every document to use the same prefix.
+
+For example:
+- A Weekly Programme report must use the Weekly Programme reference configuration.
+- A Church Project report must use the Church Projects reference configuration.
+- A Church Branch report must use the Church Branches reference configuration.
+- An Invoice must use the Invoice reference configuration.
+- An Expense report must use the applicable Expense reference configuration.
+
+Each document type must resolve its own configured prefix independently.
+
+## 3. Support Flexible Reference Formats
+
+Ensure the reference configuration supports appropriate formatting tokens, such as:
+
+- `{prefix}`
+- `{year}`
+- `{month}`
+- `{day}`
+- `{date}`
+- `{sequence}`
+- `{unique}`
+
+Example formats:
+
+`{prefix}-{year}{month}{day}-{sequence}`
+
+`{prefix}-{year}-{sequence}`
+
+`{prefix}-{sequence}`
+
+Administrators should be able to:
+
+- Edit each document type's prefix.
+- Configure the reference format where supported.
+- Preview the resulting reference.
+- Save configuration changes.
+- Reset to the approved default.
+- See validation errors before saving.
+
+Validate prefixes and format strings on both frontend and backend.
+
+Prevent invalid characters, unsupported tokens, malformed formats, and configurations that could produce duplicate references.
+
+The preview must use a sample value. It must not consume a real reference sequence.
+
+## 4. Every Report Must Use Its Correct Reference Configuration
+
+This is the central requirement.
+
+Audit every report and print module in the application.
+
+Whenever a report or generated document has a document reference, ensure that its reference is resolved through the appropriate document-type configuration in Site Settings.
+
+Inspect at least:
+
+- Weekly Church Programme reports.
+- Church Branch reports.
+- Church Project reports.
+- Membership reports.
+- Member lists and member documents.
+- Leadership reports.
+- Ministries and Teams reports.
+- Event reports.
+- Event registration reports.
+- Prayer Request reports.
+- Prayer Queue printouts.
+- Sermon and Media reports.
+- Community reports where applicable.
+- Online Store reports.
+- Product reports where applicable.
+- Order documents.
+- Invoice documents.
+- Receipt documents.
+- Payment reports.
+- Expense reports.
+- Donation reports.
+- Accounting and financial reports.
+- Certificates.
+- Contact Inquiry reports.
+- Subscriber reports.
+- Security Audit Log reports.
+- User and Role Management reports.
+- System Activity Centre reports.
+- Any other module that generates printable or downloadable documents.
+
+Do not assume that every report must have a new reference.
+
+First distinguish between:
+
+**A. Business document references**
+
+These identify actual records, such as:
+- Invoice numbers.
+- Receipt numbers.
+- Payment references.
+- Order numbers.
+- Membership codes.
+- Project references.
+- Branch references.
+- Programme references.
+
+These must remain authoritative, persistent, and unique.
+
+**B. Generated report references**
+
+These identify a particular report document or export generation.
+
+Where appropriate, generate a separate report reference using the relevant report-type configuration.
+
+For example:
+
+- `GGC-PRJ-20261224-0001` – a generated Project Report.
+- `GGC-BRN-20261224-0001` – a generated Branch Report.
+
+Use the actual configured prefix and format, not these literal examples.
+
+**Important:** Do not replace the underlying business reference of a record with a newly generated report reference. A report reference and the business references of records contained in that report are different things.
+
+## 5. Automatically Reflect Prefix Changes in Future Generated Reports
+
+When an authorized administrator changes a prefix in Site Settings, all future reports and generated documents of that type must automatically use the new prefix.
+
+Example:
+
+Existing configuration:
+
+`GGC-PRJ`
+
+Administrator changes it to:
+
+`GGC-PROJECT`
+
+All subsequently generated Project Reports must automatically use:
+
+`GGC-PROJECT-[configured date and sequence]`
+
+No developer intervention, source-code modification, manual template editing, or application rebuild should be required.
+
+Apply the same behaviour to every independently configured document type.
+
+### Important Historical Integrity Rule
+
+Changing a prefix must not silently rewrite:
+
+- Existing project references.
+- Existing branch references.
+- Membership codes.
+- Existing order numbers.
+- Existing invoices.
+- Existing receipts.
+- Payment references.
+- Historical report documents already generated and stored.
+
+Newly generated reports should use the latest published prefix configuration.
+
+Existing business records should retain their original references unless an explicitly authorized migration is designed, approved, and executed.
+
+When an existing record is printed again, display its original stored business reference. Do not generate a new one simply because it is being printed again.
+
+## 6. Centralized Reference Generation Service
+
+Create or improve one authoritative backend reference-generation service.
+
+Every module that needs a new business reference or report reference must use this service.
+
+The service should:
+
+1. Identify the correct document type.
+2. Load its current published prefix configuration.
+3. Validate the configured format.
+4. Generate the appropriate reference.
+5. Allocate the correct sequence.
+6. Guarantee uniqueness.
+7. Persist the reference where required.
+8. Return the same reference when the same existing record is retrieved.
+9. Prevent accidental regeneration during editing, printing, or exporting.
+
+Do not allow frontend JavaScript to become the authority for reference generation.
+
+The backend must generate and validate all authoritative references.
+
+Use the existing application architecture and database conventions rather than creating duplicate reference-generation services.
+
+## 7. Sequence Management and Concurrency Safety
+
+Reference sequences must be reliable, independent, and concurrency-safe.
+
+Requirements:
+
+- Each document type must have its own sequence.
+- Sequences must follow the configured reset policy.
+- Date-based sequences must behave correctly across date changes.
+- Prefix changes must not accidentally reset or duplicate sequences.
+- Simultaneous requests must never generate duplicate references.
+- Use database transactions and suitable unique constraints.
+- Handle failed transactions without leaving inconsistent sequence state.
+- Prevent references from being reused after records are deleted or archived, according to the application's reference policy.
+- Preserve historical sequence allocations.
+
+If the application supports yearly or monthly sequence resets, respect the configured reset policy.
+
+Do not silently introduce a reset policy that changes existing numbering behaviour.
+
+## 8. Prefix Changes and Cached Configuration Synchronization
+
+When an administrator saves a new reference prefix:
+
+- Validate it on the backend.
+- Persist it in the authoritative settings storage.
+- Increment the relevant configuration version where supported.
+- Invalidate stale reference-configuration caches.
+- Synchronize the new configuration with active application sessions.
+- Ensure future report-generation requests use the latest published configuration.
+- Prevent an outdated frontend cache from generating or displaying an old prefix.
+
+Do not require a full application restart or code deployment for normal prefix changes.
+
+Use the application's existing configuration synchronization architecture.
+
+## 9. Audit All Print and Export Templates
+
+Search the entire codebase for reference-related hardcoding and formatting.
+
+Inspect:
+
+- Browser print templates.
+- `@media print` styles.
+- PDF generators.
+- Excel export templates.
+- CSV export services.
+- Report headers and footers.
+- Document detail views.
+- Generated document filenames where references are included.
+- Shared document components.
+- Scheduled and background report generation.
+
+Ensure all applicable document templates retrieve references from the authoritative data or shared reference service.
+
+Do not calculate new references independently inside print components or PDF templates.
+
+### Print and PDF Requirements
+
+Where a report reference is appropriate, display it consistently.
+
+Example:
+
+**Report Reference:** GGC-PRJ-20261224-0001
+
+Use the current configured prefix and actual generated reference.
+
+Ensure the reference appears consistently in:
+- Document header or metadata section.
+- Relevant footer where appropriate.
+- Document details or report summary where appropriate.
+
+Avoid displaying the same reference unnecessarily in multiple places.
+
+### Excel and CSV Requirements
+
+- Excel reports should display report references in appropriate title or metadata sections.
+- Preserve the original dataset and column structure where possible.
+- CSV exports must remain machine-readable.
+- Do not insert decorative rows into CSV files that would corrupt the expected data format.
+- If a CSV report reference is needed, use appropriate metadata or an explicitly documented export convention.
+
+## 10. Reports with Filters and Custom Filter Combinations
+
+Integrate the reference system with the existing dashboard Print and Download PDF functionality.
+
+For reports generated using:
+- Current page.
+- All filtered results.
+- Selected records.
+- Search terms.
+- Custom date ranges.
+- Multiple simultaneous filters.
+- Sorting.
+- Other custom filtering combinations.
+
+Generate the appropriate report reference once for that report-generation operation, where a report reference is required.
+
+Include the report reference and the applied filter summary in the document where appropriate.
+
+Do not generate a new reference every time:
+- A user previews a report.
+- A page refreshes.
+- An image or font loads.
+- The print dialog opens.
+- A PDF rendering retry occurs for the same report job.
+
+Use an idempotent report-generation mechanism so retries of the same generation job do not accidentally allocate multiple report references.
+
+A genuinely new report-generation operation may receive a new reference according to the configured policy.
+
+## 11. Dynamic Church Branding and Report References Must Work Together
+
+Every generated document must use both:
+
+1. The correct configured document reference.
+2. The current published church branding.
+
+Retrieve the church name, approved logo, and brand colours from the existing centralized Site Settings and Branding configuration.
+
+Remove hardcoded church names and old branding from generated reports and print templates.
+
+Ensure this applies to the Weekly Church Programme, Projects, Branches, Accounting, Membership, Store, Events, and every other relevant module.
+
+Changing the church name, logo, brand colours, or document prefix must automatically affect future generated documents without requiring code changes.
+
+Preserve historical documents and existing business references.
+
+## 12. Permissions and Security
+
+Integrate the configuration and reference system with the existing RBAC architecture.
+
+Only authorized administrators should be able to:
+
+- View reference configuration.
+- Change prefixes.
+- Change reference formats.
+- Change sequence policies.
+- Reset configuration where permitted.
+- Perform approved historical migrations.
+
+Normal users should only see and use references permitted by their roles.
+
+Enforce authorization on the backend.
+
+Protect against:
+- Duplicate references.
+- Reference forgery.
+- Sequence manipulation.
+- Unauthorized prefix changes.
+- IDOR vulnerabilities.
+- Concurrent reference allocation errors.
+- Exposure of internal database identifiers.
+
+Record configuration changes in the System Activity Centre or existing audit-log infrastructure.
+
+Audit events should include the administrator, document type, previous configuration, new configuration, and timestamp without exposing sensitive information.
+
+## 13. Backward Compatibility and Database Migration
+
+Before changing the reference system:
+
+- Inspect the existing database schema.
+- Identify existing reference fields and sequence tables.
+- Identify historical records and old formats.
+- Identify references that are already duplicated or malformed.
+- Preserve all existing data.
+
+Implement safe migrations where necessary.
+
+Do not blindly regenerate historical references.
+
+Do not introduce a breaking database migration that destroys existing records or relationships.
+
+Where old references need correction, provide an explicit, authorized, auditable migration process with backup and rollback safeguards.
+
+## 14. Comprehensive Testing
+
+Test the reference configuration and actual document outputs, not just the settings interface.
+
+### Prefix Configuration Tests
+
+- Change the Project Report prefix.
+- Generate a new Project Report.
+- Confirm the new prefix is used.
+- Change the Branch Report prefix.
+- Generate a new Branch Report.
+- Confirm the new prefix is used.
+- Repeat for every supported document type.
+- Change the church name and confirm future reports use it.
+- Change the brand colours and confirm future documents use them.
+
+### Reference Generation Tests
+
+- Generate multiple reports of the same type.
+- Generate reports of different types simultaneously.
+- Test sequence uniqueness.
+- Test concurrent report-generation requests.
+- Test date changes and configured reset policies.
+- Test prefix changes without sequence collisions.
+- Test failed generation and retries.
+- Test existing records and repeated printing.
+- Verify that editing a record does not regenerate its reference.
+
+### Print and Export Tests
+
+For every module discovered during the audit:
+
+1. Generate a browser print document.
+2. Generate a PDF.
+3. Generate relevant Excel and CSV exports.
+4. Open and inspect the actual output.
+5. Confirm the correct reference is displayed where applicable.
+6. Confirm the current church name and logo are used.
+7. Confirm the correct brand colours are used.
+8. Confirm the correct filter summary and record count.
+9. Confirm historical business references remain unchanged.
+10. Confirm no hardcoded old prefix remains in generated output.
+
+### Regression and Security Tests
+
+- Confirm existing modules continue working.
+- Confirm all RBAC restrictions are respected.
+- Confirm unauthorized users cannot change configuration.
+- Confirm unauthorized report data is not exposed.
+- Confirm database constraints prevent duplicates.
+- Confirm all report-generation retries behave correctly.
+
+## 15. Final Audit and Implementation Report
+
+After implementation, provide a comprehensive report containing:
+
+- Reference configuration architecture inspected.
+- All document types discovered.
+- All reference-generation locations audited.
+- All report modules inspected.
+- All print modules inspected.
+- All PDF generators inspected.
+- Excel and CSV export audit results.
+- Hardcoded references removed or corrected.
+- Reference-generation services created or improved.
+- Database migrations performed.
+- Sequence and concurrency test results.
+- Prefix-change synchronization test results.
+- Historical data integrity results.
+- RBAC and security verification.
+- Actual generated-document inspection results.
+- Remaining issues and limitations.
+
+Include a module-by-module status table using:
+
+| Module | Reference Configuration | Print | PDF | Export | Result |
+|---|---|---|---|---|---|
+
+Use **PASS / PARTIAL / FAIL / BLOCKED** for each applicable requirement.
+
+Conclude with:
+
+- **GO** – all critical reference-generation, configuration, persistence, and document-output requirements have been implemented and verified.
+- **CONDITIONAL GO** – implementation works but non-critical limitations remain.
+- **NO-GO** – duplicate references, incorrect prefixes, historical data corruption, authorization failures, or critical document-generation issues remain.
+
+Do not claim production readiness merely because the application compiles or the configuration screen displays the new prefix. Verify the actual generated references in real printed documents, PDFs, and applicable exports.
+
+---
+
+# FINAL IMPLEMENTATION REQUIREMENT
+
+Implement this directly in the existing Church App.
+
+The essential requirement is that **every applicable report and document must automatically obtain its correct reference prefix from the respective document type configured in Site Settings**.
+
+When an authorized administrator changes a prefix, every subsequently generated report or new business document of that type must use the new configuration automatically.
+
+Do not hardcode prefixes in individual modules, report templates, print components, PDF generators, or export services.
+
+Maintain independent reference configurations for different document types, preserve historical business references, and ensure reliable sequence allocation.
+
+Audit the entire application and correct the underlying architecture rather than applying isolated visual fixes.
+
+The final implementation must be secure, maintainable, responsive, backward-compatible, and verified using actual generated reports and documents. No mock references, duplicate reference services, silent historical rewrites, or unverified production-readiness claims.
+
+Important distinction: changing a prefix should affect newly generated references, while existing records retain their original reference codes. Reprinting an existing record must never silently create a different business reference. This protects financial documents, membership records, and historical reports.

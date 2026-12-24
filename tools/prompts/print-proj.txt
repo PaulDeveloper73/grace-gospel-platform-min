@@ -1,0 +1,608 @@
+# Implementation Prompt: Complete Public & Admin Print and Download PDF System for Church Branches and Church Projects
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect, and production-readiness specialist.
+
+Implement a complete, reliable, secure, and professionally branded **Print** and **Download PDF** system across the Church App's **Church Branches** and **Church Projects** modules.
+
+This implementation must cover both:
+
+1. The public-facing Church Branches and Church Projects pages.
+2. The administrative dashboard, including listing tables, record views, filtered results, custom filters, and relevant reports.
+
+The system must generate real documents from authoritative application data. Do not create decorative buttons, mock downloads, incomplete printouts, or frontend-only implementations.
+
+---
+
+## 1. Complete Implementation Scope
+
+### A. Public Church Branches
+
+Implement Print and Download PDF on:
+- Public Church Branches listing page.
+- Individual Church Branch detail pages.
+- Relevant public branch information views.
+
+### B. Public Church Projects
+
+Implement Print and Download PDF on:
+- Public Church Projects listing page.
+- Individual Church Project detail pages.
+- Relevant public project information views.
+
+### C. Admin Dashboard – Church Branches
+
+Implement Print and Download PDF on:
+- Church Branches management listing.
+- Filtered branch results.
+- Individual branch View Details pages, modals, or drawers where appropriate.
+- Relevant branch management reports.
+
+### D. Admin Dashboard – Church Projects
+
+Implement Print and Download PDF on:
+- Church Projects management listing.
+- Filtered project results.
+- Individual project View Details pages, modals, or drawers where appropriate.
+- Relevant project management reports.
+
+Ensure actions are positioned consistently and professionally. Do not overcrowd interfaces or interfere with existing functionality.
+
+## 2. Admin Dashboard Printing Must Respect Applied Filters
+
+This is a critical requirement.
+
+Administrators must be able to print or download exactly the dataset they are currently viewing or have selected through the dashboard filters.
+
+Do not implement printing that always retrieves every database record regardless of the filters applied.
+
+The document-generation system must understand and respect all relevant existing filtering controls.
+
+Examples include:
+
+- Search by branch or project name.
+- Search by location.
+- Search by description or other supported searchable fields.
+- Filter by category.
+- Filter by operational status.
+- Filter by publication status.
+- Filter by responsible person or assigned project manager.
+- Filter by date created.
+- Filter by start date and end date.
+- Filter by upcoming, ongoing, completed, or other applicable dates.
+- Filter by active, inactive, archived, or other supported states.
+- Custom date ranges.
+- Multiple simultaneous filters.
+- Sorting by selected columns.
+- Any additional filters already implemented in the relevant module.
+
+**Important:** Inspect the actual dashboard filter controls and backend query logic. Do not invent filter names or ignore existing filters.
+
+### Custom Filter Support
+
+If the dashboard supports custom filters, the Print and Download PDF actions must use those custom filter values too.
+
+For example, if an administrator selects:
+
+- Project category: Community Outreach.
+- Status: Ongoing.
+- Location: Kampala.
+- Start date: 01 January 2026.
+- End date: 30 November 2026.
+- Search term: Youth.
+
+The generated document must contain only the records matching the complete combination of those filters.
+
+The same principle applies to Church Branches and all supported custom filtering combinations.
+
+### Preserve the Current Dashboard View
+
+When printing or exporting:
+
+- Respect the currently applied filters.
+- Respect the current search term.
+- Respect the selected sorting order.
+- Respect relevant column or record visibility settings.
+- Preserve the administrator's current dashboard state.
+- Do not unexpectedly clear filters.
+- Do not reset pagination.
+- Do not navigate away from the current dashboard page.
+- Do not change the user's selected records.
+- Do not disrupt the existing table or management workflow.
+
+The Print and Download PDF actions must not interfere with the administrator's ongoing work.
+
+## 3. Correct Handling of Pagination and Selected Records
+
+Provide clear and predictable printing options where appropriate.
+
+Administrators should be able to print or download:
+
+1. **Current Page** – only the records visible on the current pagination page.
+2. **All Filtered Results** – every record matching the currently applied filters across all pagination pages.
+3. **Selected Records** – only the records explicitly selected using the existing table selection controls.
+4. **Individual Record** – the complete document for a specific branch or project.
+
+If a module does not support record selection or pagination, do not add unnecessary controls.
+
+Make the selected printing scope clear before generating the document.
+
+For example:
+- Print Current Page (12 records).
+- Print All Filtered Results (48 records).
+- Download Selected Projects (5 records).
+- Download Branch Profile.
+
+The displayed counts must reflect the actual authorized dataset, not estimates.
+
+For large datasets:
+- Fetch records using a reliable backend export endpoint.
+- Respect existing pagination-independent filter logic.
+- Process large results efficiently.
+- Avoid loading thousands of records unnecessarily into browser memory.
+- Use background generation or streaming where appropriate.
+- Show progress or a clear loading state for longer operations.
+
+Never silently truncate a document or omit matching records because of a frontend pagination limit.
+
+## 4. Print and PDF Filter Summary
+
+For administrator-generated reports, include a professional filter summary when filters have been applied.
+
+For example:
+
+**Church Projects Report**
+
+- Category: Community Outreach
+- Project Status: Ongoing
+- Location: Kampala
+- Date Range: 01 January 2026 – 30 November 2026
+- Search: Youth
+- Records Included: 18
+- Generated On: [actual generation date]
+
+Only display filters that are actually applied. Do not display misleading default or empty filter values.
+
+The report should make it clear that the records reflect the selected filtering criteria.
+
+For individual branch and project profiles, use a profile-style document rather than an unnecessary filter summary.
+
+## 5. Correct Content for Generated Documents
+
+### Church Branch Documents
+
+Include available information such as:
+
+- Current church name and approved church logo.
+- Branch name and description.
+- Branch image or featured image.
+- Address and location.
+- Public contact information.
+- Google Maps location and directions where available.
+- Pastor or branch leadership details where approved for display.
+- Service days and schedules.
+- Published activities, facilities, and additional information.
+- Other relevant configured content.
+
+### Church Project Documents
+
+Include available information such as:
+
+- Current church name and approved church logo.
+- Project title and description.
+- Category and location.
+- Featured image and relevant gallery images.
+- Project objectives and background.
+- Activities and beneficiaries.
+- Community impact.
+- Milestones and progress.
+- Achievements and outcomes.
+- Published project updates and dates.
+- Publicly available supporting documents and external links.
+- Approved project contact information.
+
+### Listing and Management Reports
+
+For both branches and projects, generate properly structured reports containing the actual matching records.
+
+Use appropriate columns depending on the module, such as:
+
+- Reference or business code, if configured.
+- Branch or project name.
+- Category.
+- Location.
+- Operational status.
+- Publication status where appropriate for authorized administrators.
+- Responsible person where permitted.
+- Relevant dates.
+- Other useful business information.
+
+Do not expose internal database IDs, UUIDs, raw foreign keys, passwords, private metadata, or technical fields in ordinary reports.
+
+Use readable related names instead of internal relationship identifiers.
+
+## 6. Centralized Church Branding and Document Appearance
+
+Integrate all generated documents with the existing centralized configuration:
+
+- Site Settings.
+- Church Branding & Imagery.
+- Brand Colors & Geometry Tokens.
+- Church Logo & Wordmark.
+- Appearance & Brand Tokens.
+- Document and Reference Configuration.
+- Existing shared print and PDF-generation services.
+
+Every newly generated document must automatically use the current published configuration.
+
+### Dynamic Church Name
+
+Retrieve the church name from the authoritative Site Settings configuration.
+
+Remove hardcoded church names from the new document templates and any existing relevant templates discovered during the audit.
+
+### Dynamic Church Logo
+
+Use the currently approved logo from centralized branding settings.
+
+- Preserve its original aspect ratio.
+- Do not stretch or distort it.
+- Support appropriate light/dark or print variants where configured.
+- Provide a graceful fallback when no logo is configured.
+
+### Dynamic Brand Colors
+
+Use the currently published brand colors and design tokens.
+
+Do not hardcode purple, blue, gold, or other theme colors in document-generation code.
+
+Use print-appropriate color tokens to ensure readable documents in colour and black-and-white.
+
+### Document References
+
+Where a document reference is required, use the centralized Document & Reference Configuration and the existing authoritative reference-generation service.
+
+Never invent references, generate a new reference during printing, or change an existing business reference merely because a document is being printed or downloaded.
+
+The same record must retain its original reference across repeated printing and downloading.
+
+Future generated documents must use the latest published church branding. Previously generated historical documents must not be silently altered.
+
+## 7. Professional Document Layout
+
+Create a shared, professional document design suitable for official church use.
+
+### Header
+- Church logo.
+- Current church name.
+- Document title.
+- Branch or project name where relevant.
+- Report date or generation date.
+- Optional approved document reference.
+
+### Main Content
+- Clear headings and subheadings.
+- Consistent typography.
+- Professional spacing and margins.
+- Properly structured paragraphs.
+- Readable tables and information blocks.
+- Correct image sizing.
+- Meaningful captions where available.
+- Filter summary for filtered dashboard reports.
+- Accurate record counts.
+
+### Footer
+- Current church name.
+- Configured official contact details where appropriate.
+- Page numbers for multi-page documents.
+- Generation date where appropriate.
+- Other configured document-footer information.
+
+Remove unnecessary website navigation, dashboard sidebars, buttons, advertisements, floating actions, cookie banners, and unrelated interface elements from print output.
+
+Ensure professional page breaks and prevent important headings, rows, and images from being unnecessarily split across pages.
+
+## 8. Print Functionality
+
+The Print action must:
+
+- Generate the correct document using the relevant record or filtered dataset.
+- Open the browser's native print dialog.
+- Use dedicated print styles.
+- Support A4 paper dimensions and appropriate margins.
+- Support multiple pages.
+- Include page numbers where supported.
+- Preserve readable tables and images.
+- Wait for fonts and images to load before initiating printing.
+- Avoid blank pages and clipped content.
+- Remain readable in colour and black-and-white.
+- Avoid printing the surrounding application interface.
+
+For admin dashboard reports, print the selected scope and the exact applied filters.
+
+For public pages, print only the relevant published information.
+
+Do not use CSS that hides or modifies the user's actual dashboard interface permanently. Use an isolated print document, dedicated print layout, or another safe architecture.
+
+## 9. Download PDF Functionality
+
+Generate a genuine PDF file containing the correct data.
+
+Requirements:
+
+- Use the same authoritative dataset and document formatting rules as Print.
+- Support individual records, current-page records, all filtered results, and selected records where applicable.
+- Preserve the applied custom filters.
+- Include the report filter summary when applicable.
+- Support multiple pages.
+- Embed or correctly load approved logos and images.
+- Preserve readable text and selectable text where technically feasible.
+- Use A4 document dimensions.
+- Use professional page numbering.
+- Generate safe, meaningful filenames.
+
+Suggested filenames:
+
+- `Church-Branch-[Branch-Name].pdf`
+- `Church-Project-[Project-Name].pdf`
+- `Church-Branches-Overview.pdf`
+- `Church-Projects-Overview.pdf`
+- `Church-Branches-Filtered-Report.pdf`
+- `Church-Projects-Filtered-Report.pdf`
+
+Sanitize filenames and remove invalid characters.
+
+Use existing reliable PDF-generation infrastructure where possible. If additional infrastructure is needed, choose an approach compatible with the existing application architecture.
+
+Do not rename HTML as PDF, return empty files, or simulate successful downloads.
+
+If generation fails:
+- Display a clear error.
+- Preserve the current filters and dashboard state.
+- Allow the administrator to retry.
+- Do not report success unless a valid PDF was generated and delivered.
+
+## 10. Backend Filtering and Export Integrity
+
+The backend must be authoritative for dashboard printing and PDF exports.
+
+Do not trust the frontend to provide an unrestricted list of record IDs or determine which records an administrator may access.
+
+Implement or improve shared backend query services so that:
+
+1. Dashboard listing and document generation use consistent filter definitions.
+2. Custom filter combinations are validated.
+3. Sorting is validated against permitted fields.
+4. Pagination scope is explicitly supported.
+5. Selected record IDs are checked individually.
+6. RBAC and record-level access are enforced.
+7. Only authorized records are included.
+8. Record counts match the actual exported dataset.
+9. Database queries are efficient and safely parameterized.
+10. Generated documents cannot expose unauthorized information.
+
+Where suitable, introduce a shared query/filter service used by both the listing endpoint and document-generation endpoint. Avoid maintaining separate filtering logic that can produce different results.
+
+For long-running PDF generation, use an appropriate background job or streaming approach without losing the original filter configuration.
+
+## 11. RBAC, Privacy and Audit Logging
+
+Integrate with the application's existing Role-Based Access Control system.
+
+Check permissions for:
+
+- Viewing branches.
+- Viewing projects.
+- Viewing individual records.
+- Printing records and reports.
+- Downloading PDF reports.
+- Exporting selected records.
+- Accessing restricted administrative information.
+
+Do not assume that permission to view a dashboard automatically grants permission to export every record.
+
+Enforce authorization on the backend for every print/export request.
+
+Where appropriate, audit administrative export activities, recording:
+
+- User who initiated the action.
+- Module.
+- Action type: Print or PDF Download.
+- Export scope.
+- Applied filter metadata.
+- Number of records included.
+- Timestamp.
+- Outcome: success or failure.
+
+Avoid storing sensitive record contents or private personal information in audit logs.
+
+Public print and download actions must only expose published information that is already authorized for public viewing.
+
+Do not allow export functionality to bypass:
+- Public page visibility settings.
+- Module availability.
+- Maintenance Mode.
+- Coming Soon Mode.
+- Record-level privacy restrictions.
+
+## 12. Professional Dashboard User Experience
+
+Provide clear and consistent actions on the relevant administrative screens.
+
+Suggested layout:
+
+- Print
+- Download PDF
+
+Where multiple scopes are supported, use a small, accessible action menu or dialog to select:
+
+- Current Page.
+- All Filtered Results.
+- Selected Records.
+
+Do not create a large or complicated form for a simple export action.
+
+Before generating, display a concise confirmation of the selected scope and actual record count when necessary.
+
+During generation:
+- Display a loading indicator.
+- Prevent accidental duplicate requests.
+- Keep the administrator on the same page.
+- Preserve filters and pagination.
+- Provide useful progress information for long-running operations.
+
+After generation:
+- Trigger the actual print dialog or PDF download.
+- Display a clear success or error notification.
+- Keep the dashboard state unchanged.
+
+Use the existing application design system, Lucide icons, centralized theme tokens, and responsive patterns.
+
+## 13. Reusable Technical Architecture
+
+Create a centralized document-generation architecture that can later support other modules.
+
+Suggested responsibilities:
+
+- Shared document branding service.
+- Shared document header and footer components.
+- Shared print stylesheet.
+- Shared document formatting utilities.
+- Branch document formatter.
+- Project document formatter.
+- Shared dashboard filter serialization and validation.
+- Shared filtered-data retrieval service.
+- Shared PDF-generation service.
+- Shared export authorization service.
+- Reusable Print and Download PDF actions.
+- Appropriate export audit logging.
+
+Adapt these responsibilities to the actual repository architecture. Do not blindly introduce duplicate services or unnecessary dependencies.
+
+Preserve existing working functionality, database relationships, and historical records.
+
+## 14. Performance and Reliability
+
+- Do not load the entire database into browser memory.
+- Avoid unnecessary repeated queries.
+- Use efficient indexed filtering where appropriate.
+- Support large filtered datasets.
+- Prevent accidental duplicate generation.
+- Handle network interruptions.
+- Provide appropriate timeouts and retry behaviour.
+- Clean up temporary generated files safely.
+- Avoid permanently storing temporary PDFs without a legitimate business requirement.
+- Ensure the public website remains responsive while PDFs are generated.
+- Ensure the administrator's current dashboard session is not disrupted.
+
+## 15. Comprehensive Testing
+
+Test both modules independently.
+
+### Public Website Tests
+- Branch listing Print.
+- Branch listing Download PDF.
+- Individual branch Print.
+- Individual branch Download PDF.
+- Project listing Print.
+- Project listing Download PDF.
+- Individual project Print.
+- Individual project Download PDF.
+
+### Admin Dashboard Tests
+- Print current page.
+- Download current page as PDF.
+- Print all filtered results.
+- Download all filtered results as PDF.
+- Print selected records.
+- Download selected records as PDF.
+- Print individual branch and project profiles.
+- Download individual branch and project profiles.
+- Search-only filtering.
+- Single-filter selection.
+- Multiple simultaneous filters.
+- Custom date range.
+- Custom filter combinations.
+- Sorting combined with filters.
+- Pagination combined with filters.
+- Empty search results.
+- Large datasets.
+- Restricted user attempting unauthorized export.
+
+### Data Integrity Tests
+
+Verify that:
+- Exported records match the dashboard's authorized query results.
+- Filtered record counts are correct.
+- No matching records are silently omitted.
+- No unauthorized records appear.
+- No internal UUIDs or raw technical metadata are exposed.
+- Existing records and references are unchanged.
+- Printing does not create or modify business records.
+
+### Branding and Document Tests
+
+Verify:
+- Current church name is used.
+- Current logo is used.
+- Current brand colors are used.
+- All seven public themes work.
+- Light and dark modes produce readable print output.
+- A4 page layout works.
+- Long content and multiple images work.
+- Multi-page documents have correct page numbering.
+- Print previews and downloaded PDFs have consistent branding and content.
+
+### Responsive and Accessibility Tests
+
+Test:
+- Desktop.
+- Tablet.
+- Mobile.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible action labels.
+- Loading and error states.
+
+## 16. Final Implementation Report
+
+After completing implementation, provide a detailed report covering:
+
+- Existing architecture inspected.
+- Files created and modified.
+- Public Branches implementation.
+- Public Projects implementation.
+- Admin Branches implementation.
+- Admin Projects implementation.
+- Current-page printing and downloading.
+- All-filtered-results printing and downloading.
+- Selected-record printing and downloading.
+- Custom filter support.
+- Backend query and filter consistency.
+- RBAC and data privacy verification.
+- Branding and document reference integration.
+- PDF validity and actual document inspection.
+- Responsive and accessibility testing.
+- Performance testing.
+- Remaining limitations.
+
+Use **PASS / PARTIAL / FAIL / BLOCKED** for each major requirement.
+
+Conclude with one release assessment:
+
+- **GO** – all critical functionality has been implemented and verified.
+- **CONDITIONAL GO** – functionality works, but identified non-critical issues remain.
+- **NO-GO** – critical functionality, security, filtering integrity, or document-generation issues remain.
+
+Do not claim production readiness merely because the buttons render or the code compiles. Verify actual generated documents and compare exported results against the corresponding dashboard query results.
+
+---
+
+## Final Implementation Instruction
+
+Implement this directly in the existing Church App.
+
+The most important requirement is that **administrators must be able to print and download accurate reports using the exact filters and custom filter combinations they have applied in the dashboard**, including all matching records across pagination when they choose that scope.
+
+Both the public website and admin dashboard must have a consistent, secure, responsive, professionally branded Print and Download PDF experience.
+
+Preserve existing functionality and data. Do not rebuild unrelated modules, introduce duplicate document systems, bypass RBAC, or leave mock buttons and incomplete workflows.

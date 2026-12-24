@@ -1,0 +1,753 @@
+# Implementation Prompt: Complete Application-Wide Notification System, New Subscriber Alerts, Duplicate Email Prevention & Dynamic Church Branding in All Confirmation Messages
+
+Act as a senior full-stack software engineer, notification systems architect, database specialist, and production-readiness auditor.
+
+Conduct a comprehensive audit and implementation of the Church App's notification system and all user-facing confirmation messages.
+
+The objective is to ensure that every relevant notification is generated, delivered, displayed to the correct recipient, and shown at the correct time. Additionally, all confirmation messages, email templates, notification content, and other dynamically generated communications must obtain the current church name directly from centralized Site Settings instead of displaying hardcoded church names.
+
+This must be implemented across the entire application, not just one form or module.
+
+Do not create decorative notifications, fake success messages, duplicate notification systems, or frontend-only solutions. Inspect the existing architecture, identify the root causes, implement the necessary improvements, and verify actual end-to-end workflows.
+
+# PART A: COMPLETE APPLICATION-WIDE NOTIFICATION AUDIT
+
+## 1. Identify Every Notification That Should Exist
+
+Inspect the entire application and create a notification inventory.
+
+Identify all events that should generate notifications for:
+
+- Church administrators.
+- Pastors and leadership.
+- Authorized ministry or department leaders.
+- Members.
+- Registered users.
+- Subscribers.
+- Users who submit public forms.
+- Users who interact with relevant application modules.
+
+Audit at least the following areas.
+
+### A. Membership
+- New membership application submitted.
+- New member registered.
+- Membership application approved or rejected.
+- Member profile changes requiring notification.
+- Membership status changes.
+- Member account activation or verification.
+- Relevant membership-related administrative updates.
+
+### B. Subscribers and Newsletter Management
+
+Implement a complete new subscriber notification workflow.
+
+When a visitor successfully subscribes through the public website:
+
+1. Save the subscriber record in the database.
+2. Validate the email address.
+3. Check for an existing subscriber using a normalized email address.
+4. Prevent duplicate subscriber records.
+5. Generate a notification for authorized administrators.
+6. Display the new subscriber notification in the appropriate dashboard notification centre.
+7. Send an administrator email notification where configured.
+8. Display an appropriate success confirmation to the visitor.
+9. Record the subscription event for auditing.
+
+The notification must only be generated after the subscription has actually been accepted and persisted.
+
+**New subscriber notification example:**
+
+Title: New Subscriber
+
+Message: A new visitor has subscribed to receive updates from [Dynamic Church Name].
+
+Include useful details where authorized:
+- Subscriber name, if collected.
+- Email address.
+- Subscription date.
+- Subscription source or form.
+- Link to view the subscriber record in the dashboard.
+
+Do not expose subscriber personal information to unauthorized dashboard users.
+
+### C. Contact and Inquiry Forms
+
+Audit every contact and inquiry form.
+
+When a visitor successfully submits an inquiry:
+
+- Persist the inquiry.
+- Notify the appropriate authorized administrators or assigned recipients.
+- Display the new inquiry in the dashboard notification centre.
+- Send configured email notifications.
+- Display a clear success confirmation to the visitor.
+- Preserve the inquiry's actual submission details.
+
+Include appropriate notifications for:
+- New general inquiry.
+- New contact message.
+- New ministry or department inquiry where supported.
+- New branch-related inquiry.
+- New project-related inquiry.
+- Other relevant inquiry types discovered in the application.
+
+### D. Prayer Request Forms
+
+When a visitor or registered member submits a prayer request:
+
+- Save the prayer request successfully.
+- Notify the appropriate pastor or authorized prayer-team members.
+- Display the notification in the dashboard notification centre.
+- Send email notifications according to configured settings.
+- Display a professional submission confirmation.
+- Preserve the prayer request's privacy and access restrictions.
+
+Respect confidential and private prayer-request settings. Do not expose private prayer content in notifications to unauthorized users.
+
+### E. Events and Programmes
+- New event registration.
+- New programme registration.
+- Registration confirmation.
+- Registration approval or rejection where applicable.
+- Cancellation.
+- Event or programme updates affecting registered participants.
+- Other relevant registration events.
+
+### F. Community and Communication
+- New group chat messages.
+- New direct messages.
+- Mentions and replies where supported.
+- Pinned or important announcements.
+- Community posts and relevant interactions.
+- Moderation actions where notification is appropriate.
+
+### G. Store and Payments
+- New orders.
+- Payment received.
+- Payment failure.
+- Order status changes.
+- Digital resource availability.
+- Refunds or cancellations where supported.
+- Relevant administrator alerts.
+
+### H. Other Modules
+
+Inspect additional modules, including:
+
+- Church Branches.
+- Church Projects.
+- Sermons and Media.
+- Gallery.
+- Leadership and Ministries.
+- Documents and Certificates.
+- Accounting.
+- Expenses and Donations.
+- Personal Notes and Sharing.
+- Help & Support.
+- System Activity Centre.
+- Security events.
+- Other modules with meaningful notification-triggering events.
+
+Do not generate notifications for every database update. Only create notifications for meaningful business events that should genuinely be communicated to a recipient.
+
+## 2. Create a Notification Coverage Matrix
+
+Before implementation, map each notification event to:
+
+- Triggering action.
+- Intended recipient or recipient group.
+- Required permission.
+- Notification channel.
+- Correct delivery timing.
+- Relevant module.
+- Expected user-facing message.
+- Email requirement.
+- Deduplication strategy.
+- Audit requirement.
+
+Identify missing notifications, incorrect recipient routing, duplicated notifications, and events that currently generate no notification.
+
+Implement the missing functionality using the existing notification architecture wherever possible.
+
+# PART B: NOTIFICATIONS MUST APPEAR AT THE CORRECT TIME
+
+## 3. Correct Notification Triggering and Timing
+
+Notifications must be generated when the corresponding business event has genuinely succeeded.
+
+Examples:
+
+- New subscriber notification: after successful subscriber persistence.
+- New contact inquiry notification: after successful inquiry persistence.
+- New prayer request notification: after successful prayer request persistence.
+- New member notification: after successful membership creation or application submission, according to the actual workflow.
+- New event registration notification: after successful registration.
+- New order notification: after successful order creation.
+
+Never display a success notification before the backend confirms that the operation succeeded.
+
+Prevent notifications from being generated when:
+
+- Validation fails.
+- The database transaction fails.
+- The request is rejected.
+- The user cancels the operation.
+- The submission is incomplete.
+- An existing record is merely viewed.
+- An unchanged record is saved without a meaningful business event.
+
+Use transaction-aware event processing or a reliable outbox pattern where appropriate, so successful database operations and notification delivery cannot become inconsistent.
+
+## 4. Notification Delivery Channels
+
+Audit the existing notification architecture and support the appropriate channels.
+
+### In-App Notifications
+
+Display notifications through the existing notification centre.
+
+Ensure:
+- Notifications appear without requiring a full page reload where real-time updates are supported.
+- Unread counts update correctly.
+- Notifications are assigned to the correct users.
+- Users can mark individual notifications as read.
+- Users can mark all as read where authorized.
+- Clicking a notification opens the correct authorized record or module.
+- Expired or irrelevant notifications are handled according to the existing retention policy.
+
+### Email Notifications
+
+Send email notifications for events that require email communication and are enabled in the application's notification configuration.
+
+Use the existing email service and templates.
+
+Requirements:
+- Correct recipients.
+- Correct subject.
+- Correct dynamic church branding.
+- Correct submission or event details.
+- Appropriate links to the dashboard or public pages.
+- Retry failed deliveries safely.
+- Record delivery status.
+- Avoid duplicate emails.
+
+Do not send promotional or optional email communications to users who have unsubscribed or have not provided the required consent.
+
+Distinguish necessary transactional communications from optional newsletter and marketing messages.
+
+### Real-Time Notifications
+
+Where the existing application supports WebSockets, Server-Sent Events, or another real-time mechanism, use the existing architecture.
+
+Ensure notifications appear promptly without unnecessary polling or page reloads.
+
+If real-time delivery is unavailable, provide a reliable fallback.
+
+# PART C: NEW SUBSCRIBER MANAGEMENT AND DUPLICATE EMAIL PREVENTION
+
+## 5. Prevent Duplicate Subscriber Email Addresses
+
+This is a critical requirement.
+
+A visitor must not be able to create multiple subscriber records using the same email address.
+
+Implement duplicate prevention at both the frontend and backend, with a database-level uniqueness guarantee.
+
+### Email Normalization
+
+Before checking or saving an email address:
+
+- Trim leading and trailing spaces.
+- Normalize case consistently.
+- Validate email syntax.
+- Use one consistent normalized representation for comparison and storage.
+
+For example:
+
+`Visitor@Example.com`
+
+and
+
+`visitor@example.com`
+
+must be treated as the same email address.
+
+Do not implement unreliable duplicate checking using only a frontend query.
+
+Use a unique database constraint or an equivalent concurrency-safe mechanism.
+
+### Duplicate Subscription Behaviour
+
+If the email address already exists:
+
+- Do not create another subscriber record.
+- Do not generate another new subscriber notification.
+- Do not send another new subscriber administrator email.
+- Do not reset the subscriber's original subscription date.
+- Do not silently overwrite existing subscription preferences.
+- Do not automatically reactivate an unsubscribed address without the application's approved consent or resubscription workflow.
+
+Display a friendly confirmation that does not unnecessarily expose private subscriber information.
+
+For example:
+
+"If this email address is already subscribed, it will not be added again. Thank you for your interest in receiving our updates."
+
+Use an appropriate message consistent with the existing application experience.
+
+### Subscriber Status Handling
+
+Handle existing subscriber states correctly:
+
+- Active.
+- Unsubscribed.
+- Pending verification.
+- Suppressed.
+- Archived, where applicable.
+
+Implement an explicit resubscription or verification workflow where needed.
+
+Do not treat an unsubscribed person as a new subscriber or send promotional emails without the required consent.
+
+### Subscriber Database Integrity
+
+- Preserve existing subscriber records.
+- Identify existing duplicates.
+- Provide a safe deduplication migration where necessary.
+- Preserve historical subscription information.
+- Avoid destructive automatic merges.
+- Add suitable database indexes and uniqueness constraints.
+- Handle simultaneous subscription requests safely.
+
+## 6. Notification Deduplication
+
+Prevent duplicate notifications and duplicate emails for the same business event.
+
+For example, if a visitor submits one contact inquiry, the system must not create multiple identical new-inquiry notifications because of:
+
+- Double-clicking Submit.
+- Browser retries.
+- Network timeouts.
+- Repeated API requests.
+- Background job retries.
+- Duplicate event listeners.
+- Repeated WebSocket events.
+
+Implement idempotency using stable business-event identifiers and unique notification keys where appropriate.
+
+A retry of the same event should not create another notification or email.
+
+A genuinely new submission must still generate its own notification.
+
+# PART D: DYNAMIC CHURCH NAME IN ALL CONFIRMATION MESSAGES
+
+## 7. Remove Hardcoded Church Names from User-Facing Messages
+
+There is an existing branding problem where confirmation messages and generated communications may contain a hardcoded church name.
+
+For example, after submitting a form, a user may see a message containing an old church name even after the administrator has changed the church name in Site Settings.
+
+Fix this application-wide.
+
+Every dynamically generated user-facing confirmation message must retrieve the current published church name from the centralized Site Settings configuration.
+
+Do not hardcode:
+
+- Grace Gospel Church.
+- Grace Gospel.
+- Grace Church.
+- GGC.
+- Any other previous church name or branding label.
+
+Search the entire codebase for these and other historical branding references.
+
+Distinguish dynamic UI branding from legitimate historical records, user-submitted content, technical identifiers, legal documents, and approved default values.
+
+Do not blindly replace every occurrence.
+
+## 8. Public Contact and Inquiry Form Confirmation
+
+Inspect every public contact and inquiry form.
+
+After a successful submission, display a professional confirmation using the current church name.
+
+Example message structure:
+
+"Thank you for contacting [Dynamic Church Name]. Your message has been received successfully. Our team will review your inquiry and respond using the contact details you provided, where a response is appropriate."
+
+Use the actual configured church name.
+
+Do not promise a response time unless the church has configured and approved one.
+
+Ensure that failed submissions display an error rather than a success confirmation.
+
+## 9. Prayer Request Confirmation
+
+Inspect the public Prayer Request form and every related submission workflow.
+
+After successful persistence, display a warm, professional confirmation that dynamically uses the current church name.
+
+Example:
+
+"Thank you for sharing your prayer request with [Dynamic Church Name]. Your request has been received. Our prayer team will handle it according to the church's prayer-request privacy settings."
+
+Ensure:
+- The message appears only after successful submission.
+- Confidentiality is respected.
+- No private prayer details are exposed in public confirmation messages.
+- The current church name is loaded dynamically.
+- The wording does not make unsupported promises.
+
+## 10. Subscriber Confirmation
+
+After a successful new subscription, display a confirmation using the dynamic church name.
+
+Example:
+
+"Thank you for subscribing to updates from [Dynamic Church Name]. You will receive relevant updates according to your subscription preferences."
+
+If email verification is enabled, use an appropriate verification-pending message instead.
+
+If the email already exists, display the duplicate-safe message rather than falsely reporting a new subscription.
+
+## 11. Audit Every Other Public Form
+
+Do not limit this improvement to Contact, Prayer Request, and Subscriber forms.
+
+Inspect every form that displays a success, error, warning, or informational confirmation.
+
+Include:
+
+- Membership registration.
+- Member account registration.
+- Event registration.
+- Programme registration.
+- Branch inquiries.
+- Project inquiries.
+- Newsletter subscription.
+- Contact and general inquiry.
+- Prayer requests.
+- Support requests.
+- Store checkout and order confirmation.
+- Donation forms where applicable.
+- Password reset and account verification communications where relevant.
+- Any other public or authenticated form discovered in the application.
+
+All church-name references in dynamically generated confirmation messages must use the current Site Settings value.
+
+Do not insert the church name into messages where it is unnecessary. When it is included, it must be dynamic.
+
+# PART E: CENTRALIZED BRANDING FOR EMAILS AND NOTIFICATION CONTENT
+
+## 12. Create or Improve the Central Branding Resolver
+
+Use the existing authoritative Site Settings and branding infrastructure.
+
+All notification and communication templates must resolve:
+
+- Current church name.
+- Church short name where appropriate.
+- Current approved logo.
+- Current brand colours.
+- Approved contact information.
+- Relevant website URL.
+- Approved communication details.
+
+Avoid maintaining separate hardcoded branding configurations in individual notification templates.
+
+If branding configuration is cached, ensure updates invalidate stale values.
+
+Future notifications and emails must use the latest published branding.
+
+Already delivered historical emails and existing notification records must not be silently rewritten.
+
+## 13. Consistent Notification Message Templates
+
+Create or improve reusable message templates for each notification type.
+
+Each template should have:
+
+- Clear title.
+- Concise message.
+- Correct event details.
+- Relevant record reference where appropriate.
+- Correct destination link.
+- Dynamic church name where appropriate.
+- Proper recipient-specific content.
+- Appropriate privacy controls.
+
+Avoid exposing private data in notification titles, previews, or email subjects.
+
+Do not send the full contents of confidential prayer requests or private inquiries in broad administrator notifications.
+
+# PART F: ADMIN DASHBOARD NOTIFICATION MANAGEMENT
+
+## 14. Notification Centre
+
+Inspect the existing dashboard notification centre and improve it where necessary.
+
+Ensure:
+- New subscriber notifications are visible.
+- New contact inquiry notifications are visible.
+- New prayer request notifications are visible.
+- All other configured notification events appear correctly.
+- Notifications are grouped or categorized meaningfully.
+- Unread counts are accurate.
+- Read/unread status persists in the database.
+- Notification timestamps are correct.
+- Clicking a notification navigates to the correct record.
+- Users only see notifications they are authorized to access.
+
+Do not expose subscriber emails, prayer request contents, or private inquiry details to unauthorized dashboard users.
+
+## 15. Notification Preferences and Permissions
+
+Respect the existing RBAC system.
+
+Ensure the correct recipient groups receive each notification.
+
+Examples:
+- Subscriber alerts go to authorized subscriber-management administrators.
+- Contact inquiries go to configured inquiry recipients.
+- Prayer requests go to authorized prayer-team recipients.
+- Membership alerts go to authorized membership administrators.
+- Financial notifications go to authorized financial roles.
+
+Do not assume every administrator should receive every notification.
+
+Where notification preferences exist, respect them while ensuring essential transactional or operational notifications are not accidentally disabled.
+
+If new notification preferences are needed, integrate them into the existing settings architecture rather than creating a separate disconnected system.
+
+# PART G: EMAIL DELIVERY RELIABILITY
+
+## 16. Email Queue and Delivery Tracking
+
+Use the existing email infrastructure and improve it where necessary.
+
+Implement:
+- Reliable asynchronous email delivery.
+- Retry with sensible backoff.
+- Delivery status tracking.
+- Idempotency.
+- Duplicate suppression.
+- Failure logging.
+- Clear administrator visibility into failed deliveries.
+- Safe handling of invalid addresses.
+- Configurable notification recipients.
+
+Do not block public form submission while waiting for an email provider to respond.
+
+A form submission should be persisted first. Email delivery should then be processed reliably.
+
+Do not falsely claim that an email has been delivered merely because it was queued.
+
+Distinguish:
+- Submission saved.
+- Notification created.
+- Email queued.
+- Email sent successfully.
+- Email delivery failed.
+- Email delivery status unknown.
+
+Use accurate user-facing messages. Do not tell a visitor that an email has been sent unless the actual delivery system confirms the relevant status.
+
+# PART H: DATABASE, SECURITY AND PERFORMANCE
+
+## 17. Database and Event Integrity
+
+Inspect existing tables and relationships.
+
+Use or improve appropriate structures for:
+
+- Subscribers.
+- Subscription status and consent.
+- Notification records.
+- Notification recipients.
+- Notification read status.
+- Notification delivery attempts.
+- Email queue.
+- Idempotency keys.
+- Business event references.
+- Audit logs.
+
+Preserve historical records and existing relationships.
+
+Use database transactions, indexes, constraints, and safe migrations.
+
+Avoid creating duplicate notification tables or parallel email queues if suitable existing structures already exist.
+
+## 18. Security and Privacy
+
+- Enforce RBAC on all notification APIs.
+- Enforce record-level authorization.
+- Validate every public form submission.
+- Apply rate limiting and abuse protection.
+- Prevent email enumeration where appropriate.
+- Prevent duplicate subscriber records.
+- Protect confidential prayer requests.
+- Protect private inquiries.
+- Sanitize user-submitted content before rendering.
+- Prevent XSS in notification previews and email templates.
+- Avoid exposing internal database IDs.
+- Do not include secrets or sensitive personal information in logs.
+- Secure unsubscribe and resubscription workflows.
+- Validate notification destination URLs.
+
+## 19. Performance and Reliability
+
+- Avoid unnecessary notification polling.
+- Use existing real-time infrastructure where suitable.
+- Avoid duplicate database queries.
+- Queue email delivery asynchronously.
+- Handle concurrent form submissions.
+- Ensure background jobs recover after failures.
+- Avoid notification storms from bulk operations.
+- Support multiple active user sessions.
+- Ensure unread counts remain consistent across sessions.
+- Preserve notifications when a user temporarily goes offline.
+
+# PART I: COMPREHENSIVE TESTING
+
+## 20. Notification Event Tests
+
+Test every notification type identified during the audit.
+
+At minimum verify:
+
+1. New subscriber generates one administrator notification.
+2. Duplicate subscriber email generates no duplicate new-subscriber notification.
+3. New contact inquiry generates the correct notification.
+4. New prayer request generates the correct notification.
+5. New member or membership application generates the correct notification.
+6. Event registration generates the correct notification.
+7. Other configured module events generate the correct notifications.
+8. Notifications appear at the correct time.
+9. Notifications reach only authorized recipients.
+10. Clicking a notification opens the correct authorized destination.
+
+## 21. Duplicate Prevention Tests
+
+Test:
+- Same email submitted twice.
+- Same email with different letter casing.
+- Same email with surrounding spaces.
+- Two simultaneous subscription requests using the same email.
+- Network retry after a successful subscription.
+- Resubscription after unsubscribe.
+- Pending email verification.
+- Duplicate form submission caused by repeated clicks.
+
+Confirm that no duplicate subscriber records, notifications, or administrator emails are created.
+
+## 22. Dynamic Church Branding Tests
+
+Change the church name in Site Settings to a different test value.
+
+Then test:
+
+- Contact form confirmation.
+- Prayer request confirmation.
+- Subscriber confirmation.
+- Membership registration confirmation.
+- Event registration confirmation.
+- Programme registration confirmation.
+- Branch inquiry confirmation.
+- Project inquiry confirmation.
+- Support request confirmation.
+- Order confirmation.
+- Dashboard notification content where appropriate.
+- Administrator notification emails.
+- Subscriber emails.
+- Other dynamically generated communications.
+
+Confirm that all future messages use the updated church name without source-code changes or application rebuilds.
+
+Also verify that:
+- The correct current logo appears where appropriate.
+- Current brand colours are used in branded email templates.
+- Cached old church names are not displayed.
+- Previously sent messages remain historically unchanged.
+
+## 23. Failure and Security Tests
+
+Test:
+- Database persistence failure.
+- Invalid email address.
+- Email provider outage.
+- Queue retry.
+- Duplicate event delivery.
+- Unauthorized notification access.
+- Unauthorized record navigation.
+- Private prayer request access.
+- Contact inquiry privacy.
+- Rate-limited form submissions.
+- Malicious input in form fields.
+- Stale branding cache.
+
+Ensure that failed operations never produce misleading success confirmations.
+
+# PART J: FINAL IMPLEMENTATION REPORT
+
+After implementation, provide a comprehensive report containing:
+
+1. Notification architecture inspected.
+2. Notification events discovered.
+3. Missing notifications implemented.
+4. New subscriber notification implementation.
+5. Duplicate subscriber prevention.
+6. Notification timing and recipient verification.
+7. In-app notification centre improvements.
+8. Email queue and delivery improvements.
+9. Contact form confirmation corrections.
+10. Prayer request confirmation corrections.
+11. Subscriber confirmation corrections.
+12. Other public and authenticated form confirmation corrections.
+13. Dynamic church branding integration.
+14. Hardcoded church-name references identified and corrected in dynamic communication templates.
+15. Database migrations and integrity results.
+16. RBAC and privacy verification.
+17. Actual email and notification delivery test results.
+18. Regression test results.
+19. Remaining limitations.
+
+Include a notification coverage matrix with columns:
+
+| Event | Trigger | Recipient | In-App | Email | Deduplication | Result |
+|---|---|---|---|---|---|---|
+
+Use **PASS / PARTIAL / FAIL / BLOCKED** for each major requirement.
+
+Conclude with one release assessment:
+
+- **GO** – all critical notification, privacy, duplicate-prevention, and branding requirements have been implemented and verified.
+- **CONDITIONAL GO** – implementation works but identified non-critical limitations remain.
+- **NO-GO** – critical notification, data integrity, privacy, security, or delivery issues remain.
+
+Do not claim production readiness because notifications appear visually or because test messages were created in the frontend. Verify actual database persistence, notification delivery, email processing, duplicate prevention, recipient authorization, and dynamic branding.
+
+---
+
+# FINAL IMPLEMENTATION INSTRUCTION
+
+Implement all required changes directly in the existing Church App.
+
+The essential outcomes are:
+
+1. Every meaningful application event that should notify a user or administrator must have a correctly configured notification.
+2. New subscriber notifications must be implemented and displayed to authorized administrators at the correct time.
+3. Duplicate subscriber email addresses must be prevented through backend validation and database-level uniqueness.
+4. Duplicate notifications and emails must be prevented through reliable idempotency.
+5. All public forms must display accurate success or failure confirmations only after the relevant backend operation has completed.
+6. Contact inquiries, prayer requests, subscriber subscriptions, membership applications, registrations, and other relevant forms must use the current church name from Site Settings.
+7. All dynamic notification messages and email templates must use centralized branding rather than hardcoded church names.
+8. Notification recipients, private information, and delivery permissions must be protected by backend RBAC.
+9. Failed emails and notification deliveries must be tracked and recoverable without creating duplicates.
+
+Preserve existing data, working modules, and notification history. Do not create duplicate notification systems, bypass permissions, send unsolicited promotional emails, or display false success messages.
+
+The final implementation must be systematic, secure, maintainable, responsive, thoroughly tested, and verified using actual end-to-end workflows before being declared ready for production.
+
+
+The most important safeguards are that a successful form submission creates its notification only once, duplicate subscriber emails cannot create duplicate records, and all future confirmations use the latest church name configured in Site Settings.

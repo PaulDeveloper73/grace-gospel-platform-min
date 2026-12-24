@@ -1,0 +1,723 @@
+# MASTER IMPLEMENTATION PROMPT: CENTRALIZED PAGE HERO BANNER MANAGEMENT & DYNAMIC CHURCH NAME BRANDING
+
+Act as a senior full-stack software architect, React/TypeScript developer, UI/UX designer, database engineer and quality assurance specialist.
+
+Inspect the entire existing Church App and implement a comprehensive, centralized and production-grade solution for:
+
+1. Complete management of Page Hero Banners across all public website pages.
+2. Proper integration of hero banner management with Media & Brand.
+3. Ensuring all relevant pages, including Church Projects and other dynamically managed pages, have editable hero banners.
+4. Removing hardcoded church names from public pages, hero sections, dashboard authentication screens and other application interfaces.
+5. Automatically retrieving the current church name from centralized Site Settings everywhere it should appear.
+
+**IMPORTANT:** This is an application-wide implementation task. Do not fix only the examples mentioned below. Search the entire repository, identify all affected components and implement the improvements systematically.
+
+Do not deliver a visual mockup or a frontend-only solution. All settings must be properly integrated with the backend, database, dashboard, public website, authentication screens and existing branding architecture.
+
+---
+
+# PART 1: COMPLETE PAGE HERO BANNER MANAGEMENT
+
+## 1. Audit All Existing Public Page Hero Sections
+
+Inspect every public website route and identify all pages that contain a hero section, banner, page heading area or featured page image.
+
+Include, but do not limit the audit to:
+
+- Home.
+- About Us.
+- Our Leadership.
+- Ministries & Teams.
+- Church Branches.
+- Church Projects.
+- Articles & Insights.
+- Sermons.
+- Community Testimonies.
+- Events.
+- Weekly Church Programme.
+- Gallery.
+- Media.
+- Online Store.
+- Contact Us.
+- Prayer Requests.
+- Member-related public pages.
+- Legal pages.
+- Other public pages discovered in the actual application.
+
+Also inspect dynamic routes, including individual project details, branch details, article details and other content-detail pages.
+
+Do not assume that every page currently uses the same hero component.
+
+Identify hardcoded hero content, images, backgrounds, titles, descriptions, overlays, spacing and styling.
+
+## 2. Centralized Page Hero Banner Management
+
+Create or enhance the existing dashboard **Page Hero Banners** management system.
+
+The objective is to allow authorized administrators to manage the hero presentation of every relevant public page from the dashboard without editing source code.
+
+Each supported page should have its own editable hero configuration.
+
+Provide a professional management table showing:
+
+- Page Name.
+- Page Route.
+- Hero Image Thumbnail.
+- Hero Heading.
+- Short Description.
+- Hero Configuration Status.
+- Last Updated.
+- Updated By.
+- Actions: View, Edit, Preview, Enable/Disable and Reset to Default.
+
+Provide search, filtering and sorting where appropriate.
+
+The management system must automatically recognize supported public pages and dynamically managed content pages.
+
+Do not require administrators to manually register every new page through code if the application can discover or register its page configuration through its existing CMS architecture.
+
+## 3. Flexible Hero Banner Configuration
+
+For each page hero, support independently configurable fields.
+
+### A. Hero Content
+
+- Hero Heading.
+- Subtitle.
+- Description.
+- Optional secondary text.
+- Optional breadcrumb visibility.
+- Optional CTA button label.
+- CTA destination URL.
+- Secondary CTA where appropriate.
+- Hero visibility: Enabled/Disabled.
+
+### B. Hero Background and Images
+
+Support:
+
+- Upload image from computer.
+- Select an existing image from Media Library.
+- Replace image.
+- Remove image.
+- Preview current image.
+- Desktop image, where supported.
+- Mobile-specific image, where supported.
+- Background positioning.
+- Background size and display mode.
+- Overlay colour.
+- Overlay opacity.
+- Optional gradient overlay.
+
+Preserve the original uploaded image and allow administrators to adjust its presentation without uploading it again.
+
+Validate image formats, file sizes and image dimensions.
+
+Never display raw image URLs instead of image previews.
+
+### C. Layout and Appearance
+
+Where supported by the existing design system, allow configuration of:
+
+- Hero height or minimum height.
+- Content alignment.
+- Text alignment.
+- Heading size.
+- Description width.
+- Image positioning.
+- Overlay strength.
+- CTA button visibility.
+- Breadcrumb visibility.
+- Desktop, tablet and mobile behaviour.
+
+Use safe predefined layout options and centralized design tokens. Do not allow arbitrary unsafe CSS or JavaScript to be entered into the CMS.
+
+Do not make every page visually identical. Preserve each page's appropriate layout while making its hero content and image centrally manageable.
+
+## 4. Draft, Preview and Publish Workflow
+
+Every hero configuration must support a safe editing workflow.
+
+Provide:
+
+- Edit Draft.
+- Live Preview.
+- Save Changes.
+- Publish.
+- Disable Hero.
+- Restore Default.
+
+Changes made in the editor must not unexpectedly overwrite the live website before publishing if the application uses draft/published configuration.
+
+Preview must accurately reflect the actual page, active theme and responsive layout.
+
+The administrator must be able to preview desktop, tablet and mobile presentations.
+
+Ensure the Preview function uses the actual page content and does not merely display an isolated sample card.
+
+---
+
+# PART 2: CHURCH PROJECTS MUST HAVE EDITABLE HERO BANNERS
+
+## 5. Integrate Church Projects with Page Hero Management
+
+Specifically inspect the existing Church Projects implementation.
+
+Ensure that:
+
+- The main Church Projects landing page has an editable hero banner.
+- Individual project detail pages can have their own hero image or use an appropriate project featured image.
+- Project-specific hero content can be updated whenever required.
+- Project image changes appear correctly on the public website.
+- Existing project images and content are preserved.
+
+### Main Projects Page
+
+Allow administrators to configure:
+
+- Page hero image.
+- Heading.
+- Description.
+- Overlay.
+- Alignment.
+- Visibility.
+- CTA options, where appropriate.
+
+### Individual Project Pages
+
+Support flexible hero behaviour:
+
+- Use the project's featured image by default.
+- Optionally override it with a dedicated project hero image.
+- Use the project title dynamically as the heading by default.
+- Allow an authorized user to customize the hero subtitle or description.
+- Allow administrators to update the hero at any time.
+- Provide a clear fallback when no project-specific hero image exists.
+
+If a project featured image changes, reflect that change in the hero automatically when the hero is configured to use the featured image.
+
+If a dedicated hero override exists, do not unexpectedly overwrite it when the featured image changes.
+
+Do not require administrators to create duplicate project records or upload identical images into separate systems unnecessarily.
+
+Apply equivalent integration to other dynamically managed content types where appropriate, such as individual Church Branches or articles, without confusing page-level banners with content-specific featured images.
+
+---
+
+# PART 3: INTEGRATION WITH MEDIA & BRAND
+
+## 6. Inspect and Enhance Media & Brand
+
+Inspect the existing dashboard section labelled **Media & Brand**.
+
+Determine whether Page Hero Banners already has a dedicated management panel, media library integration or incomplete configuration.
+
+Integrate the hero banner system properly with Media & Brand.
+
+The objective is to provide a centralized place for managing church media and brand assets while maintaining logical separation between different types of assets.
+
+Where appropriate, organize the interface into sections such as:
+
+- Church Logo & Wordmark.
+- Brand Colors & Appearance.
+- Media Library.
+- Page Hero Banners.
+- Page and Project Images.
+- Social Media Assets.
+- Other existing brand-related configurations.
+
+Do not create duplicate Page Hero Banner settings or duplicate media libraries.
+
+### Media Library Requirements
+
+- Display actual image thumbnails.
+- Search and filter uploaded assets.
+- Show image names and relevant metadata.
+- Allow authorized users to reuse existing images for multiple hero banners.
+- Support upload, replace and remove.
+- Preserve relationships between media assets and pages.
+- Prevent deleting an image that is actively used without appropriate confirmation.
+- Identify where an image is currently being used where feasible.
+- Support safe image optimization.
+- Enforce upload validation and access control.
+
+### Integration Rules
+
+When an administrator selects an image from Media Library for a hero:
+
+- Save the correct media reference.
+- Load the image correctly on the public page.
+- Preserve the image association after page refresh.
+- Ensure replacing an image updates the correct hero.
+- Ensure deleting or archiving media does not create unexplained broken hero images.
+
+Media & Brand must remain synchronized with the actual published hero configurations.
+
+---
+
+# PART 4: DYNAMIC CHURCH NAME FROM SITE SETTINGS
+
+## 7. Remove Hardcoded Church Names Across the Entire Application
+
+This is a critical application-wide requirement.
+
+Currently, some public pages and dashboard interfaces contain hardcoded church names such as:
+
+- Grace Gospel Church.
+- Grace Gospel Church staff email.
+- Contact Grace Gospel Church.
+- Other page-specific text containing the church name.
+
+These must be audited and corrected.
+
+The application must retrieve the current church name from the authoritative centralized **Site Settings → Church Name** configuration.
+
+When an administrator changes the church name, all relevant dynamic application branding must automatically reflect the new name.
+
+For example:
+
+Current Site Settings:
+
+`Grace Gospel Church`
+
+Later updated to:
+
+`Victory Church – Mbuya Kinawataka`
+
+The appropriate public page headings, hero descriptions, authentication messages and other dynamic branding references should automatically reflect the updated name without manually editing individual pages.
+
+## 8. Public Website: Dynamic Church Name
+
+Inspect every public page, shared component, hero section, title, description, contact heading, call-to-action and other relevant user-facing content.
+
+Specific example:
+
+Current:
+
+`Contact Grace Gospel Church`
+
+Required dynamic behaviour:
+
+`Contact {Current Church Name}`
+
+Where `{Current Church Name}` is retrieved from the centralized Site Settings configuration.
+
+Audit all similar content, including:
+
+- Contact page headings.
+- About page content where the church name is dynamically referenced.
+- Page hero headings and descriptions.
+- Footer branding.
+- Header branding.
+- Public registration pages.
+- Member Portal branding.
+- Public login and signup pages.
+- Password reset and verification screens.
+- Prayer request interfaces.
+- Public enquiry forms.
+- Church branch and project pages where church-wide branding is referenced.
+- SEO titles and descriptions where appropriate.
+- Other shared public website messages.
+
+Do not simply replace the exact phrase `Grace Gospel Church` everywhere without understanding its context.
+
+Use the dynamic church name where the content is intended to represent the current church identity.
+
+Preserve legitimate historical references, quoted content, testimonials, user-submitted text, legal documents and independently authored content unless those records are explicitly designed to use dynamic church branding.
+
+## 9. Dashboard Login: Dynamic Church Name
+
+Specifically inspect the dashboard login page.
+
+Current example:
+
+`Sign in with your Grace Gospel Church staff email or username and password.`
+
+Replace the hardcoded church name with a dynamically resolved value.
+
+Expected structure:
+
+`Sign in with your {Current Church Name} staff email or username and password.`
+
+The actual wording may be improved for clarity, but the church name must be dynamic.
+
+Also inspect:
+
+- Dashboard login heading.
+- Dashboard login descriptions.
+- Authentication form labels.
+- Forgot Password.
+- Reset Password.
+- Email Verification.
+- Account Activation.
+- Registration.
+- Session expiry messages.
+- Sign-out and account notices.
+- Dashboard logo and branding labels.
+- Authentication error and success messages containing the church name.
+
+Ensure that the dynamic church name appears correctly before authentication, after authentication and during authentication-related workflows.
+
+Do not require a user to log in before the public branding configuration can be resolved.
+
+## 10. Dynamic Branding Architecture
+
+Implement or improve a centralized branding provider/service.
+
+The service must retrieve and expose the current published branding configuration, including:
+
+- Church Name.
+- Church Short Name.
+- Church Logo.
+- Applicable branding variants.
+- Other relevant identity fields already supported by Site Settings.
+
+Use a consistent API/context/service rather than repeating direct API calls in individual page components.
+
+Requirements:
+
+- Backend-published Site Settings remain authoritative.
+- Public-safe branding fields must be accessible to unauthenticated visitors where needed.
+- Sensitive Site Settings must never be exposed through the public branding response.
+- Authenticated dashboard interfaces must use the same authoritative church identity.
+- Avoid hardcoded fallback church names in production.
+- Use a neutral safe fallback only when the branding configuration is genuinely unavailable.
+- Handle loading and API failures gracefully.
+- Avoid visible text flickering between a hardcoded default and the actual configured name.
+
+When the church name changes:
+
+- Save the new value securely.
+- Update relevant branding components.
+- Invalidate stale caches.
+- Synchronize open application sessions using the existing synchronization architecture.
+- Update future page renders and relevant metadata.
+- Avoid requiring users to clear their browser cache manually.
+- Do not force unnecessary full-page reloads.
+
+Preserve historical records and previously sent messages. Do not rewrite old content or historical documents simply because the church name changes.
+
+---
+
+# PART 5: APPLICATION-WIDE HARDCODED BRANDING AUDIT
+
+## 11. Search the Entire Repository
+
+Perform a comprehensive search for hardcoded occurrences of:
+
+- Grace Gospel Church.
+- Grace Gospel.
+- Grace Church.
+- GGC.
+- Other hardcoded church-name variants discovered in the codebase.
+
+Inspect relevant files and distinguish between:
+
+1. Dynamic application branding that must use Site Settings.
+2. Technical identifiers that should remain unchanged.
+3. Historical or user-generated content that must be preserved.
+4. Legal documents that require explicit administrative review before modification.
+5. Default configuration values that should only be used during initial setup.
+
+Search across:
+
+- Public website components.
+- Dashboard pages.
+- Authentication components.
+- Member Portal.
+- Shared components.
+- Header and footer.
+- Hero sections.
+- Dashboard sidebar.
+- Email templates.
+- Notification templates.
+- PDF and print templates.
+- Page metadata and SEO.
+- Error messages.
+- Confirmation messages.
+- Empty states.
+- Loading messages.
+- Static configuration files.
+- Other relevant application areas.
+
+Do not perform unsafe global text replacement.
+
+Create or improve a centralized branding helper or provider that supports safe dynamic interpolation.
+
+Examples:
+
+- `Contact {churchName}`
+- `Welcome to {churchName}`
+- `Sign in to your {churchName} account`
+
+Use the application's existing naming conventions and localization strategy where appropriate.
+
+## 12. Dashboard Sidebar and Administrative Branding
+
+Inspect the dashboard sidebar and other administrative branding areas.
+
+Ensure configurable values such as:
+
+- Dashboard church name.
+- Short church name.
+- Header wordmark.
+- Login branding.
+- Dashboard footer branding.
+
+are retrieved from the centralized configuration where appropriate.
+
+Preserve technical identifiers, database names, route paths and existing business identifiers that are not intended to change with the public church name.
+
+Do not break existing URLs, APIs, authentication or database relationships when the church name changes.
+
+---
+
+# PART 6: THEME, RESPONSIVE DESIGN AND VISUAL CONSISTENCY
+
+## 13. All Seven Public Themes
+
+Ensure Page Hero Banners and dynamic church branding work with all existing themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Requirements:
+
+- Respect centralized theme tokens.
+- Preserve the distinct identity of each theme.
+- Maintain correct typography.
+- Ensure readable text over hero backgrounds.
+- Use accessible overlay and contrast rules.
+- Support light and dark modes.
+- Avoid hardcoded purple, white or other theme-specific values.
+- Preserve the global zoom setting.
+- Ensure hero images render correctly across themes.
+
+## 14. Desktop, Tablet and Mobile
+
+Test all hero configurations and branding behaviour across:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Requirements:
+
+- Correct hero height.
+- Correct image cropping and positioning.
+- Readable headings.
+- No clipped descriptions.
+- No overlapping navigation.
+- No broken CTA buttons.
+- Correct responsive image selection.
+- No horizontal overflow.
+- Dynamic church names must wrap or scale appropriately without breaking layouts.
+
+Ensure the hero management dashboard is also responsive.
+
+---
+
+# PART 7: BACKEND, DATABASE, RBAC AND AUDIT LOGGING
+
+## 15. Data Persistence
+
+Inspect the existing Page Hero Banner and Site Settings persistence architecture.
+
+Reuse existing tables and services wherever appropriate.
+
+Where required, implement proper migrations and relationships for:
+
+- Page hero configurations.
+- Page-specific hero media references.
+- Draft and published hero states.
+- Hero configuration history.
+- Central church branding settings.
+- Relevant media relationships.
+
+Requirements:
+
+- Backend-authoritative configuration.
+- Safe updates.
+- Validation.
+- Unique page identifiers or routes where appropriate.
+- Versioning or concurrency protection where needed.
+- Proper error handling.
+- No duplicated configuration records.
+- Preserve existing published values and media associations.
+
+## 16. RBAC and Security
+
+Enforce backend permissions for:
+
+- View Page Hero Management.
+- Create Hero Configuration.
+- Edit Hero Configuration.
+- Upload or Select Hero Media.
+- Preview Hero.
+- Publish Hero.
+- Disable Hero.
+- Restore Defaults.
+- Edit Church Branding Settings.
+- Publish Church Branding Changes.
+- Manage Media Library.
+
+Do not rely only on hiding dashboard controls.
+
+Protect all related APIs and file operations.
+
+Only authorized administrators should change published branding or hero configurations.
+
+## 17. Global System Activity Centre
+
+Record important actions, including:
+
+- Hero banner created.
+- Hero banner edited.
+- Hero banner published.
+- Hero banner disabled.
+- Hero image replaced.
+- Hero banner reset.
+- Church name updated.
+- Church branding published.
+- Media asset assigned to a page.
+
+Record the authenticated user, action, affected record, timestamp and appropriate change summary.
+
+Do not store sensitive credentials or unnecessary personal data in audit logs.
+
+---
+
+# PART 8: TESTING AND ACCEPTANCE CRITERIA
+
+## 18. Page Hero Tests
+
+Verify:
+
+- Every relevant public page has the correct editable hero configuration.
+- Church Projects landing page hero can be edited.
+- Individual project hero images and content can be updated.
+- Media Library images can be selected and reused.
+- Uploaded images persist after refresh.
+- Replacing an image updates the correct page.
+- Draft changes do not unintentionally overwrite published content.
+- Preview accurately represents the live page.
+- Published hero content appears on the correct public route.
+- Disabled hero sections behave correctly.
+- Missing images have appropriate fallbacks.
+
+## 19. Dynamic Church Name Tests
+
+Test by temporarily changing the Site Settings church name to a different test value.
+
+Verify that the correct new name appears in:
+
+- Public header.
+- Public footer.
+- Contact page heading.
+- Relevant page hero sections.
+- Dashboard login description.
+- Dashboard branding.
+- Member Portal.
+- Public registration and login.
+- Password reset and verification interfaces.
+- Other audited dynamic branding locations.
+- Relevant future email and print templates.
+
+Then change the name again and confirm that the application updates consistently.
+
+Verify:
+
+- No stale hardcoded name remains in relevant dynamic branding locations.
+- No duplicated church names appear.
+- No page layout breaks with longer names.
+- Historical records and user-generated content remain unchanged.
+- Technical identifiers and routes remain intact.
+
+## 20. Theme and Responsive Tests
+
+Test all seven themes in light and dark modes.
+
+Test desktop, tablet and mobile.
+
+Check:
+- Hero image quality.
+- Text contrast.
+- Branding visibility.
+- Dynamic church name wrapping.
+- Image cropping.
+- CTA layout.
+- Header spacing.
+- No horizontal overflow.
+- No broken components.
+
+## 21. Security and Persistence Tests
+
+Verify:
+
+- Unauthorized users cannot edit or publish hero banners.
+- Unauthorized users cannot change the church name.
+- Public endpoints expose only safe published branding.
+- Draft hero configurations cannot be retrieved publicly.
+- Uploaded media is securely validated.
+- Changes persist after application restart.
+- Cache invalidation works.
+- Multiple browser sessions synchronize correctly.
+- Audit events are generated correctly.
+
+---
+
+# PART 9: FINAL IMPLEMENTATION REPORT
+
+After completing implementation, provide a detailed but clear report covering:
+
+1. All public pages audited.
+2. All hero sections discovered.
+3. Hero management functionality implemented.
+4. Church Projects hero integration.
+5. Media & Brand integration.
+6. Shared components created or updated.
+7. Hardcoded church-name references identified.
+8. References converted to dynamic Site Settings.
+9. Dashboard login branding corrected.
+10. Backend and database changes.
+11. RBAC permissions.
+12. Audit logging.
+13. Theme and responsive testing.
+14. Actual test results.
+15. Remaining limitations or external configuration requirements.
+
+For every major requirement, report:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+Provide an overall release assessment:
+
+- **GO:** Required functionality and security checks pass, with no unresolved critical or high-severity blockers.
+- **CONDITIONAL GO:** Only clearly identified non-critical issues or external configuration steps remain.
+- **NO-GO:** Critical functionality, data integrity, authorization or security requirements remain unresolved.
+
+Do not claim that all hardcoded references have been eliminated unless the repository-wide audit has actually been completed and verified.
+
+---
+
+# FINAL IMPLEMENTATION INSTRUCTION
+
+Implement everything directly within the existing Church App.
+
+The Page Hero Banners system must be centralized, flexible and easy for authorized administrators to update at any time. Church Projects and all other relevant public pages must be properly integrated, including pages managed dynamically through the CMS.
+
+Media & Brand must provide a consistent place to manage and reuse hero images without creating duplicate media systems.
+
+Most importantly, the church name must come from the centralized Site Settings configuration everywhere it represents the application's current church identity.
+
+When the administrator changes the church name, the relevant public website, hero sections, dashboard login, dashboard branding and other dynamic interfaces must automatically display the updated name.
+
+**Do not stop after fixing the examples. Audit the entire application, fix all relevant occurrences, preserve existing data and functionality, run the actual tests, and deliver a complete, secure and deployment-ready implementation.**

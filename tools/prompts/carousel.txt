@@ -1,0 +1,580 @@
+# MASTER IMPLEMENTATION PROMPT: PUBLIC WEBSITE CONTENT CAROUSELS, DYNAMIC HOMEPAGE STATISTICS & PRINT FUNCTIONALITY
+
+Act as a senior frontend engineer, full-stack developer, UI/UX specialist and software quality assurance engineer. Inspect the existing Church App thoroughly and implement the following improvements systematically across the public-facing website.
+
+**Objective:** Improve content presentation, especially on mobile devices, reduce unnecessary vertical scrolling, make homepage statistics automatically reflect actual church data, and ensure the Print functionality works reliably.
+
+Do not create mockups or cosmetic-only changes. Inspect the existing components, data sources, API endpoints, responsive layouts and print implementation. Fix the actual underlying issues while preserving existing functionality.
+
+---
+
+# 1. COMMUNITY TESTIMONIES: PROFESSIONAL CAROUSEL PRESENTATION
+
+Locate the existing **Community Testimonies** section on the public website.
+
+Currently, testimonies occupy too much vertical space, particularly on mobile devices, requiring visitors to scroll excessively to view the available content.
+
+Enhance this section using a professional, responsive carousel system.
+
+## A. Carousel Layout
+
+Present testimonies within one compact, organized section instead of rendering every testimony as a vertically stacked card.
+
+Requirements:
+
+- Display one testimony at a time on mobile.
+- Display an appropriate number of cards on tablet and desktop.
+- Keep all testimony content accessible through the carousel.
+- Use consistent card dimensions and spacing.
+- Prevent unusually long testimonies from making the carousel excessively tall.
+- Provide a clear Read More or View Full Testimony action where necessary.
+- Allow visitors to access the complete testimony without losing the carousel's position.
+
+Use a professional card layout containing available information such as:
+
+- Testifier's name.
+- Profile image, where available.
+- Testimony title.
+- Short excerpt.
+- Testimony category, where available.
+- Publication date, where appropriate.
+
+Do not display empty fields or placeholder content.
+
+## B. Carousel Controls
+
+Provide:
+
+- Previous arrow.
+- Next arrow.
+- Pagination indicators or slide position.
+- Touch swipe on mobile.
+- Keyboard navigation.
+- Accessible button labels.
+- Optional automatic rotation only if appropriate.
+
+Automatic rotation must:
+- Be subtle and not distract visitors.
+- Pause when the user interacts with the carousel.
+- Pause when the carousel receives keyboard focus or is hovered where appropriate.
+- Respect reduced-motion preferences.
+- Never prevent manual navigation.
+
+Avoid excessively fast automatic transitions.
+
+## C. Full Testimony Access
+
+When visitors select Read More or View Full Testimony:
+
+- Display the complete testimony in an appropriate detail page, modal or existing content-viewing interface.
+- Preserve the testimony title, author attribution and other available information.
+- Provide a clear way to return to the carousel.
+- Ensure the complete content is accessible on mobile.
+- Preserve existing sharing and navigation features where available.
+
+Do not truncate the actual stored testimony content. Only limit the carousel preview.
+
+## D. Data Integration
+
+Use the existing testimony management system and authoritative backend data.
+
+Requirements:
+
+- Show published and publicly available testimonies only.
+- Respect publication status and visibility settings.
+- Do not introduce duplicate testimony records.
+- Support newly published testimonies automatically.
+- Respect existing sorting and featured-content rules.
+- Display an appropriate empty state when no public testimonies are available.
+- Avoid unnecessary API requests.
+
+---
+
+# 2. AUDIT OTHER PUBLIC SECTIONS FOR SIMILAR CAROUSEL IMPROVEMENTS
+
+Do not limit the improvement to Community Testimonies.
+
+Inspect the entire public website, especially the homepage and content-heavy sections.
+
+Look for sections that unnecessarily occupy excessive vertical space because multiple similar cards or records are displayed one after another.
+
+Potential sections to inspect include:
+
+- Articles & Insights.
+- Sermons.
+- Community Testimonies.
+- Events and Upcoming Programmes.
+- Featured Ministries.
+- Leadership or Pastor profiles.
+- Church Projects.
+- Media and Gallery previews.
+- Featured Resources.
+- Other repeated-content sections discovered in the actual application.
+
+## A. Apply Carousel Presentation Where Appropriate
+
+For sections where several similar content cards are displayed together, consider a responsive carousel to improve content discovery and reduce vertical scrolling.
+
+However, do not convert every section into a carousel indiscriminately.
+
+Use professional judgment.
+
+A carousel is appropriate when:
+- Content items are of the same category.
+- Items can be browsed independently.
+- A limited preview is sufficient.
+- The section benefits from horizontal navigation.
+- The complete content remains accessible.
+
+Keep normal layouts where they are more suitable, especially for:
+- Long-form articles.
+- Full detail pages.
+- Complex forms.
+- Important church information.
+- Content requiring side-by-side comparison.
+- Sections where carousel navigation would reduce usability or accessibility.
+
+## B. Responsive Display Rules
+
+Use the following as design guidance, adapting to the existing application:
+
+- Mobile: One card at a time, with optional partial visibility of the next card to indicate horizontal navigation.
+- Tablet: Approximately two cards where space allows.
+- Desktop: Approximately three cards where space allows.
+
+Use appropriate responsive breakpoints and card dimensions.
+
+Requirements:
+
+- No horizontal page overflow.
+- No clipped content.
+- No broken images.
+- No unnecessarily tall cards.
+- Consistent alignment.
+- Smooth and accessible navigation.
+- Proper touch interaction.
+- No excessive nested carousels.
+- Preserve the existing theme design.
+
+## C. Reusable Carousel Architecture
+
+Where multiple sections need carousel functionality, create or improve a reusable carousel component.
+
+It should support configurable:
+
+- Items per breakpoint.
+- Card width.
+- Gap and spacing.
+- Navigation arrows.
+- Pagination indicators.
+- Touch interaction.
+- Optional autoplay.
+- Transition behaviour.
+- Accessibility labels.
+- Empty states.
+- Loading states.
+
+Do not duplicate separate carousel implementations for every public section if a reusable component can handle the requirements.
+
+Preserve each section's unique design and content behaviour.
+
+---
+
+# 3. DYNAMIC HOMEPAGE STATISTICS: INCLUDE CHURCH BRANCHES AUTOMATICALLY
+
+Inspect the existing homepage statistics section.
+
+Examples of current statistics may include:
+
+- Active Ministries.
+- Published Sermons.
+- Church Members.
+- Upcoming Events.
+- Other existing church statistics.
+
+Enhance the statistics system so that all figures are derived from actual authoritative backend data.
+
+## A. Add Church Branches Statistic Dynamically
+
+Integrate the Church Branches Management feature into the homepage statistics.
+
+Expected behaviour:
+
+**When the church has only its main church and no additional active branches:**
+- Do not display a Church Branches statistic.
+- Do not display zero branches.
+- Do not reserve an empty space for the missing statistic.
+
+**When the church has one or more additional eligible branches:**
+- Automatically display a Church Branches statistic.
+- Calculate the number from actual eligible branch records.
+- Update the number automatically when branch records change.
+- Use an appropriate label such as Church Branches or Active Branches.
+
+Do not hardcode the branch count.
+
+## B. Branch Counting Rules
+
+Inspect the existing Church Branches data model and establish a clear counting rule.
+
+Count only genuine additional church branches that qualify for public display.
+
+Exclude:
+- The designated main/headquarters church.
+- Draft branches.
+- Unpublished branches.
+- Archived branches.
+- Permanently closed branches.
+- Disabled branches.
+- Deleted records.
+
+Include only branches meeting the established active/public eligibility rules.
+
+Do not accidentally count the main church as an additional branch.
+
+If the application has a branch feature-level enable/disable setting, respect it. When the overall feature is disabled, hide the branch statistic.
+
+Do not count records that exist only as test data or incomplete drafts.
+
+## C. Other Statistics Must Also Be Accurate
+
+Audit every existing homepage statistic.
+
+Examples:
+
+- Active Ministries: count eligible active ministries.
+- Published Sermons: count published and publicly available sermons.
+- Church Branches: count eligible additional branches.
+- Upcoming Events: count eligible published future events.
+- Other statistics: use the correct business rules for the relevant module.
+
+Do not count:
+- Draft records.
+- Deleted records.
+- Archived records.
+- Unpublished records.
+- Disabled records.
+- Duplicate records.
+
+Use authoritative backend queries or an existing statistics service.
+
+Avoid deriving sensitive or inaccurate figures from incomplete frontend data.
+
+## D. Dynamic Statistics API and Performance
+
+Where appropriate, use a centralized homepage statistics service or existing public statistics endpoint.
+
+Requirements:
+
+- Return only statistics approved for public display.
+- Apply consistent counting rules.
+- Avoid exposing private member information.
+- Avoid one API request per statistic.
+- Use efficient database queries and appropriate indexes.
+- Cache results where appropriate.
+- Invalidate or refresh relevant statistics after important record changes.
+- Handle loading, error and empty states professionally.
+
+The frontend must not display stale hardcoded statistics as if they were live database values.
+
+## E. Responsive Statistics Layout
+
+Ensure the statistics section adjusts automatically when the number of visible statistics changes.
+
+For example:
+- If five statistics are eligible, display five.
+- If four are eligible, display four.
+- If the branch statistic is hidden, close the gap automatically.
+
+Maintain:
+- Consistent card sizing.
+- Balanced spacing.
+- Responsive grid behaviour.
+- Readable numbers and labels.
+- Proper mobile layout.
+- Active theme colours.
+- Light/dark compatibility.
+
+Do not leave empty grid columns or blank cards.
+
+---
+
+# 4. PRINT SCHEDULE: RENAME TO PRINT AND FIX THE COMPLETE WORKFLOW
+
+Locate the existing **Print Schedule** action in the Weekly Church Programme or relevant schedule-management interface.
+
+Change its visible label from:
+
+**Print Schedule**
+
+to:
+
+**Print**
+
+This is a label change, not permission to remove or break the existing schedule-printing functionality.
+
+## A. Trace and Fix the Existing Print Implementation
+
+Inspect:
+
+- Button click handler.
+- Schedule data retrieval.
+- Print component or document generation.
+- Browser print invocation.
+- Print CSS.
+- Existing print templates.
+- Modal or drawer behaviour.
+- Authentication and RBAC requirements.
+- Browser console and runtime errors.
+
+Identify why the existing Print Schedule action may not work and fix the actual root cause.
+
+Do not simply attach `window.print()` to a button without ensuring the correct schedule content is prepared.
+
+## B. Required Print Behaviour
+
+When the user clicks **Print**:
+
+1. Load or use the correct schedule data.
+2. Prepare a clean, print-specific document or print view.
+3. Include the selected schedule information and applicable filters.
+4. Apply the church's centralized print branding.
+5. Open the browser's print dialog or use the existing verified PDF-generation workflow.
+6. Ensure the print output contains the correct records.
+7. Allow the user to print or save as PDF through the supported browser workflow.
+
+The action must work with actual schedule data, not placeholder information.
+
+## C. Print Document Presentation
+
+The print output should be professionally formatted.
+
+Include appropriate elements such as:
+
+- Church name.
+- Church logo, where configured.
+- Document title: Weekly Church Programme or relevant schedule title.
+- Selected date range or schedule period.
+- Programme names.
+- Days and dates.
+- Start and end times.
+- Venue or location.
+- Relevant descriptions.
+- Page numbers when supported.
+- Generated date, where appropriate.
+
+Only include information available and intended for printing.
+
+## D. Print CSS and Browser Compatibility
+
+Implement appropriate print styles.
+
+Requirements:
+
+- Hide dashboard navigation.
+- Hide buttons and interactive controls.
+- Hide unrelated page content.
+- Prevent unnecessary blank pages.
+- Avoid cutting schedule rows across pages where possible.
+- Repeat table headers on subsequent pages where applicable.
+- Use readable fonts and spacing.
+- Support portrait and landscape layouts where appropriate.
+- Ensure colour and black-and-white readability.
+- Avoid dark-mode backgrounds appearing as dark print pages.
+- Preserve the active church branding and print theme configuration.
+- Prevent modals, overlays and sticky headers from appearing incorrectly.
+
+Use the existing centralized printing architecture wherever available.
+
+## E. Print Button User Experience
+
+The button must:
+
+- Have the visible label Print.
+- Use an appropriate print icon.
+- Have a clear tooltip where appropriate.
+- Provide feedback when the document is being prepared.
+- Prevent duplicate print requests.
+- Handle missing schedule data gracefully.
+- Show a meaningful error if preparation fails.
+- Respect the user's permissions.
+
+Do not show a success notification before the print document has actually been prepared.
+
+---
+
+# 5. PRESERVE EXISTING THEME AND BRANDING SYSTEM
+
+All changes must integrate with the existing seven public themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Requirements:
+
+- Use centralized design tokens.
+- Support light and dark modes.
+- Preserve church branding.
+- Maintain accessible colour contrast.
+- Respect global zoom settings.
+- Avoid hardcoded theme colours.
+- Ensure carousels, statistics and print actions match the active theme.
+- Ensure print output remains readable regardless of the selected screen theme.
+
+Do not create a separate design system for these improvements.
+
+---
+
+# 6. SECURITY, ACCESSIBILITY AND PERFORMANCE
+
+Ensure the implementation follows existing application security and architecture standards.
+
+### Security
+- Use backend-authoritative public content visibility.
+- Never expose unpublished testimonies or articles.
+- Protect restricted records through API authorization.
+- Do not expose private member information in public statistics.
+- Preserve existing RBAC rules for schedule management and printing.
+- Validate all incoming data.
+- Do not introduce unsafe HTML rendering.
+
+### Accessibility
+- Keyboard-accessible carousel controls.
+- Accessible names for previous/next buttons.
+- Screen-reader-friendly carousel position information.
+- Appropriate image alt text.
+- Respect reduced-motion settings.
+- Visible focus indicators.
+- Semantic headings and sections.
+- Adequate text contrast.
+
+### Performance
+- Avoid loading every large image immediately.
+- Lazy-load off-screen images.
+- Use optimized image sizes.
+- Avoid duplicate API calls.
+- Use efficient statistics queries.
+- Avoid unnecessary component re-renders.
+- Do not introduce layout shifts during carousel initialization.
+- Preserve fast initial homepage rendering.
+
+---
+
+# 7. TESTING AND ACCEPTANCE CRITERIA
+
+Perform actual tests in the existing application.
+
+### Community Testimonies
+- Verify multiple testimonies appear in a carousel.
+- Verify only published testimonies are displayed.
+- Verify next/previous controls.
+- Verify mobile swipe.
+- Verify full testimony access.
+- Verify long content does not create excessive card height.
+- Verify the empty state.
+- Verify autoplay behaviour, if enabled.
+
+### Other Public Sections
+- Audit Articles & Insights and all other relevant content sections.
+- Confirm appropriate sections use carousels.
+- Confirm inappropriate sections retain their better existing presentation.
+- Verify no content becomes inaccessible.
+- Verify no excessive vertical scrolling remains where carousel presentation is suitable.
+
+### Homepage Statistics
+Test at least these scenarios:
+
+1. Main church only: Church Branches statistic is hidden.
+2. Main church plus one eligible branch: count displays 1.
+3. Main church plus multiple eligible branches: correct count displays.
+4. A branch is unpublished: it is excluded.
+5. A branch is archived: it is excluded.
+6. A branch is disabled or permanently closed: it is excluded according to the established eligibility rules.
+7. The overall Church Branches feature is disabled: branch statistic is hidden.
+8. A qualifying branch is added or published: statistic updates.
+9. A qualifying branch is removed or archived: statistic updates.
+
+Also verify all existing homepage statistics against actual database records.
+
+### Print
+- Click Print.
+- Confirm the correct schedule is prepared.
+- Confirm the browser print dialog opens or the existing PDF workflow completes.
+- Verify actual print preview.
+- Verify Save as PDF.
+- Verify page breaks and headers.
+- Verify no dashboard controls appear in the output.
+- Verify missing data and print errors are handled correctly.
+
+### Responsive and Theme Testing
+
+Test on:
+- Desktop.
+- Tablet.
+- Mobile.
+
+Test all seven themes and light/dark modes.
+
+Check:
+- Carousel navigation.
+- Text readability.
+- Card heights.
+- Image proportions.
+- Statistics grid.
+- Button visibility.
+- No horizontal overflow.
+- No broken layouts.
+- Print output.
+
+---
+
+# 8. FINAL IMPLEMENTATION REPORT
+
+After completing the work, report:
+
+1. Public sections audited.
+2. Sections converted to carousel layouts and reasons.
+3. Reusable carousel components created or improved.
+4. Homepage statistics data sources and counting rules.
+5. Church Branches statistic behaviour verified.
+6. Print Schedule button renamed to Print.
+7. Actual print root cause identified and fixed.
+8. Files and components modified.
+9. API/database changes.
+10. Accessibility and performance improvements.
+11. Tests executed and actual results.
+12. Remaining limitations or external requirements.
+
+Classify each requirement:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+Provide an overall release assessment:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not fabricate successful tests or claim production readiness without evidence.
+
+---
+
+# FINAL INSTRUCTION
+
+Implement these improvements directly within the existing Church App.
+
+The result must provide a compact, professional and easy-to-navigate public website, especially on mobile devices.
+
+Community Testimonies and other suitable repeated-content sections should use accessible carousels to reduce unnecessary vertical scrolling. Homepage statistics must reflect actual church records, with Church Branches appearing automatically only when qualifying additional branches exist. The schedule action must be labelled Print and must reliably produce the correct, professionally branded print document.
+
+Preserve all existing content, data, themes, navigation, permissions and functionality. Complete the actual implementation, not just the visual redesign.
+
+Important design decision: The carousel should reduce unnecessary scrolling without hiding content, and the branch statistic should count only eligible additional branches—not the main church itself.

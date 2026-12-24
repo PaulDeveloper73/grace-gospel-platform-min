@@ -1,0 +1,682 @@
+# MASTER IMPLEMENTATION PROMPT: CENTRALIZED DOCUMENT REFERENCE PREFIXES, DYNAMIC CHURCH BRANDING & PRINT/EXPORT INTEGRITY
+
+Act as a senior full-stack software architect, database engineer, document-generation specialist, UI/UX designer and application security engineer.
+
+Inspect the entire existing Church App and implement a centralized, flexible and production-grade document identification and branding system for all printed documents, generated PDFs and exported data.
+
+The objective is to ensure that:
+
+1. Document reference numbers use configurable prefixes from Site Settings.
+2. Every document type can have its own configurable reference prefix and generation format.
+3. Existing reference codes, such as `GGC-PRG-20261224-E4CE6A`, are generated from centralized configuration rather than hardcoded values.
+4. Church name, logo and branding colours on printed documents, PDFs and exports automatically come from the current published Site Settings.
+5. All document templates use consistent branding and reference-generation rules.
+6. Administrators can manage these settings without editing source code.
+
+**Do not fix only the example reference. Audit the entire application and implement the solution across every relevant module.**
+
+---
+
+# PART 1: AUDIT ALL DOCUMENT REFERENCE GENERATION
+
+## 1. Find Every Existing Document Reference
+
+Search the entire repository for reference-generation logic and displayed reference codes.
+
+Examples include:
+
+`GGC-PRG-20261224-E4CE6A`
+
+Inspect all places where references are generated, stored, displayed, printed, exported or included in emails.
+
+Audit modules including:
+
+- Weekly Church Programme.
+- Events and Event Registrations.
+- Church Branches.
+- Church Projects.
+- Membership.
+- Prayer Requests.
+- Sermons and Media.
+- Community Testimonies.
+- Articles & Insights.
+- Online Store.
+- Product SKUs.
+- Orders.
+- Invoices.
+- Receipts.
+- Payments.
+- Accounting and Financial Reports.
+- Expenses.
+- Donations and Giving.
+- Contact Inquiries.
+- Certificates and Legal Documents.
+- Document Management.
+- Leadership and Ministries.
+- Church Administration.
+- System Activity and Audit Reports.
+- Any other module that generates a business or document reference.
+
+Do not assume all references follow the same format.
+
+Identify the actual source of each reference, its current generation algorithm, storage location, uniqueness requirements and dependent records.
+
+## 2. Remove Hardcoded Reference Prefixes
+
+Where references currently contain hardcoded values such as:
+
+- GGC.
+- GGC-PRG.
+- Other church-specific prefixes.
+
+Refactor the appropriate generation logic to use centrally configured prefixes.
+
+For example, if the Weekly Church Programme reference currently uses:
+
+`GGC-PRG-20261224-E4CE6A`
+
+Allow the administrator to configure:
+
+`VCC-PRG-20261224-E4CE6A`
+
+The prefix must be obtained from the relevant Site Settings configuration.
+
+Never hardcode the church name or prefix inside individual module components, PDF templates or export utilities.
+
+Preserve existing reference records. Do not rewrite historical references simply because the administrator changes a prefix.
+
+---
+
+# PART 2: CENTRALIZED DOCUMENT REFERENCE MANAGEMENT
+
+## 3. Add Document Reference Settings to the Dashboard
+
+Integrate a professional settings panel into the existing:
+
+**Site Settings → Document & Reference Configuration**
+
+Reuse the existing Site Settings architecture and permissions.
+
+The administrator should be able to configure reference generation for each relevant document category independently.
+
+Provide settings such as:
+
+| Setting | Description |
+|---|---|
+| Document Type | The module or document category |
+| Reference Prefix | Configurable short identifier |
+| Date Component | Enable/disable date in the reference |
+| Date Format | Select supported date formats |
+| Sequence/Unique Identifier | Configurable identifier strategy |
+| Separator | Supported separator |
+| Example Preview | Automatically generated sample |
+| Status | Enabled/Disabled |
+
+Examples of document categories:
+
+- Weekly Programme.
+- Events.
+- Branches.
+- Projects.
+- Members.
+- Prayer Requests.
+- Orders.
+- Invoices.
+- Receipts.
+- Payments.
+- Expenses.
+- Donations.
+- Certificates.
+- Other supported document types.
+
+Do not force every module to use a reference if it does not need one.
+
+Allow new document categories to be added through the existing system architecture without requiring hardcoded prefix changes in multiple files.
+
+## 4. Reference Configuration Examples
+
+Provide sensible initial defaults based on the existing application's current formats.
+
+Examples:
+
+| Document Type | Default Prefix |
+|---|---|
+| Weekly Programme | GGC-PRG |
+| Event | GGC-EVT |
+| Church Branch | GGC-BRN |
+| Church Project | GGC-PRJ |
+| Member | GGC-MBR |
+| Prayer Request | GGC-PRY |
+| Order | GGC-ORD |
+| Invoice | GGC-INV |
+| Receipt | GGC-RCP |
+| Payment | GGC-PAY |
+| Expense | GGC-EXP |
+| Donation | GGC-DON |
+| Certificate | GGC-CER |
+
+These are examples and initial defaults, not a requirement to replace existing working reference conventions without inspection.
+
+The administrator must be able to change a prefix independently for each document type.
+
+Changing the church name or short name must not silently overwrite custom prefixes.
+
+Provide an explicit option to use the current configured church short name as the default prefix for new reference configurations, where appropriate.
+
+## 5. Flexible Reference Format
+
+Support configurable reference patterns using safe predefined tokens, such as:
+
+- `{prefix}`
+- `{date}`
+- `{year}`
+- `{month}`
+- `{day}`
+- `{sequence}`
+- `{unique}`
+
+Example formats:
+
+`{prefix}-{date}-{unique}`
+
+`{prefix}-{year}-{sequence}`
+
+`{prefix}-{year}{month}{day}-{unique}`
+
+Example output:
+
+`GGC-PRG-20261224-E4CE6A`
+
+The reference preview must update immediately when the administrator changes the configuration.
+
+Validate all tokens and separators server-side.
+
+Do not allow arbitrary code, executable expressions or unsafe formatting instructions.
+
+## 6. Reference Generation Must Be Backend-Authoritative
+
+Create or improve a centralized reference-generation service.
+
+Every module that needs a document reference must call this service instead of generating references independently.
+
+Requirements:
+
+- Generate references on the backend.
+- Ensure uniqueness.
+- Use secure random identifiers or properly managed sequences as appropriate.
+- Prevent collisions.
+- Use database unique constraints.
+- Handle simultaneous requests safely.
+- Use transactions where necessary.
+- Prevent duplicate generation during retries.
+- Preserve references after record creation.
+- Never regenerate references during ordinary edits.
+- Never reuse previously assigned references after deletion or archival.
+- Support reliable backfilling for existing records where required.
+- Ensure reference generation works after application restarts.
+
+If a reference is included in an order, invoice or payment relationship, preserve the existing business relationships and historical consistency.
+
+Do not rely on a random six-character suffix alone as the only guarantee of uniqueness.
+
+## 7. Existing Reference Compatibility
+
+The application may already contain historical reference formats.
+
+Do not break existing records.
+
+Implement a safe compatibility strategy:
+
+- Existing references remain unchanged.
+- New records use the current published configuration.
+- Editing an old record must not regenerate its reference.
+- Historical exports retain their original identifiers.
+- Changing a prefix affects future references only unless an administrator explicitly initiates a separately approved migration.
+- Ensure old reference searches continue to work.
+
+---
+
+# PART 3: CENTRALIZED DOCUMENT BRANDING
+
+## 8. Remove Hardcoded Church Names From All Printed and Exported Documents
+
+Inspect all PDF generators, print templates, document exports and spreadsheet/CSV export utilities.
+
+I currently see church names hardcoded in some printed or exported documents.
+
+Remove hardcoded dynamic branding references and retrieve the church name from the authoritative:
+
+**Site Settings → Church Name**
+
+For example, if the current church name is:
+
+`Grace Gospel Church`
+
+and the administrator updates it to:
+
+`Victory Church – Mbuya Kinawataka`
+
+all future applicable printed documents, PDFs and exports must use the new church name automatically.
+
+Audit:
+
+- PDF headers.
+- PDF footers.
+- Print templates.
+- Browser print layouts.
+- Excel exports.
+- CSV exports.
+- Financial reports.
+- Member reports.
+- Programme schedules.
+- Event reports.
+- Branch directories.
+- Project reports.
+- Store orders.
+- Invoices.
+- Receipts.
+- Payment documents.
+- Certificates.
+- Audit reports.
+- Document-management exports.
+- Any other generated documents.
+
+Do not simply replace text in the PDF after generation.
+
+Fix the source branding configuration and shared document-generation architecture.
+
+## 9. Centralized Church Logo
+
+All applicable printed documents and PDFs should retrieve the currently configured church logo from Site Settings.
+
+Requirements:
+
+- Use the current published logo.
+- Respect approved light/dark or print logo variants where supported.
+- Maintain aspect ratio.
+- Avoid stretching.
+- Avoid pixelated oversized logos where better assets are available.
+- Provide a safe fallback if no logo is configured.
+- Do not hardcode a logo file path separately in each module.
+- Ensure exported documents use accessible, valid image assets.
+
+Do not allow dark backgrounds or screen-only effects to make printed logos unreadable.
+
+## 10. Dynamic Branding Colours
+
+This is a critical requirement.
+
+Printed and exported documents must use the current centralized church branding colours from the existing **Brand Colors & Appearance / Appearance & Brand Tokens** configuration.
+
+Inspect the current design-token architecture and integrate document generation with the authoritative published colour settings.
+
+Retrieve applicable tokens such as:
+
+- Primary Brand Colour.
+- Secondary Brand Colour.
+- Accent Colour.
+- Heading Colour.
+- Body Text Colour.
+- Border Colour.
+- Table Header Background.
+- Table Header Text.
+- Footer Colour.
+- Other relevant document tokens.
+
+Do not hardcode purple, gold, blue, white or any other brand colour inside individual PDF generators or print templates when the colour should be controlled centrally.
+
+### Important print-specific behaviour
+
+Screen branding and print branding must be compatible but not blindly identical.
+
+Use centralized print-aware tokens derived from the active church brand configuration.
+
+Requirements:
+
+- Keep text readable.
+- Preserve professional contrast.
+- Use appropriate table-header styling.
+- Ensure borders and separators are visible.
+- Maintain colour and black-and-white print readability.
+- Avoid excessive dark backgrounds and unnecessary ink consumption.
+- Keep body text legible.
+- Preserve important status distinctions where appropriate.
+
+When the church updates its branding colours, future generated PDFs and print previews must reflect the new colours automatically.
+
+Do not rewrite previously generated and archived PDF documents unless an authorized user explicitly regenerates them.
+
+---
+
+# PART 4: ONE CENTRALIZED DOCUMENT TEMPLATE AND BRANDING SYSTEM
+
+## 11. Create or Enhance Shared Document Generation Services
+
+Inspect the existing printing and PDF-generation architecture.
+
+Where appropriate, implement or improve reusable shared services for:
+
+- Document Branding.
+- Document Header.
+- Document Footer.
+- Reference Display.
+- Church Logo Rendering.
+- Document Title.
+- Metadata.
+- Page Numbering.
+- Date and Time Formatting.
+- Table Styling.
+- Print CSS.
+- PDF Generation.
+- Export Formatting.
+
+All applicable modules should use these shared services.
+
+Avoid creating separate, inconsistent branding implementations for each module.
+
+However, allow appropriate document-specific layouts.
+
+For example:
+
+- An invoice should have an invoice-specific layout.
+- A programme schedule should have a schedule-specific layout.
+- A membership report should have a report-specific layout.
+- A certificate should have a certificate-specific layout.
+
+The branding should be centralized while each document maintains its own functional structure.
+
+## 12. Standard Document Header
+
+Where appropriate, include:
+
+- Current church logo.
+- Current church name.
+- Document title.
+- Document reference.
+- Relevant branch or department, where applicable.
+- Reporting period or document date.
+
+Do not force every document to show every field.
+
+Use document-specific configuration to determine which metadata is appropriate.
+
+## 13. Standard Document Footer
+
+Where appropriate, include:
+
+- Current church name.
+- Configured church contact information.
+- Website or email, if configured.
+- Page numbers.
+- Generated date.
+- Other approved document metadata.
+
+Use centralized Site Settings.
+
+Avoid printing empty labels or broken contact details.
+
+Do not expose private administrator contact information in public documents.
+
+## 14. Printed and Exported Reference Display
+
+Where a document has an assigned reference, display the correct stored reference.
+
+For example:
+
+`Ref: GGC-PRG-20261224-E4CE6A`
+
+Ensure:
+
+- The reference is retrieved from the actual saved record.
+- It is not regenerated during printing.
+- It is not regenerated during export.
+- It remains identical across repeated exports of the same record.
+- It is searchable where relevant.
+- It uses the appropriate configured document category format for newly created records.
+
+Do not generate a new reference simply because a user clicked Print or Export.
+
+---
+
+# PART 5: SETTINGS SYNCHRONIZATION AND ADMINISTRATOR EXPERIENCE
+
+## 15. Immediate Settings Synchronization
+
+When an authorized administrator changes:
+
+- Church name.
+- Church logo.
+- Church short name.
+- Brand colours.
+- Document reference prefix.
+- Reference format.
+- Print branding configuration.
+
+the relevant future print and export operations must use the latest published settings.
+
+Reuse the existing application synchronization architecture.
+
+Requirements:
+
+- Backend configuration remains authoritative.
+- Proper cache invalidation.
+- Version-aware configuration updates.
+- Support multiple browser sessions.
+- Recover correctly after offline periods.
+- No stale hardcoded branding.
+- No unnecessary full-page reload.
+
+## 16. Preview Before Publishing
+
+Provide an administrator preview for:
+
+- Reference formats.
+- Document header.
+- Document footer.
+- Logo placement.
+- Branding colours.
+- Table styling.
+
+Use representative sample data.
+
+Clearly identify previews as previews and never save them as actual business documents or create real business references during preview.
+
+Allow authorized administrators to publish changes after reviewing the result.
+
+---
+
+# PART 6: RBAC, SECURITY AND AUDIT LOGGING
+
+## 17. Role-Based Permissions
+
+Integrate with existing RBAC.
+
+Support appropriate permissions such as:
+
+- View Document Reference Settings.
+- Manage Document Reference Prefixes.
+- Manage Reference Formats.
+- View Document Branding Settings.
+- Edit Document Branding.
+- Publish Document Branding.
+- Preview Document Templates.
+- Generate PDFs.
+- Print Documents.
+- Export Data.
+
+Enforce all permissions on the backend.
+
+Do not rely on frontend button visibility.
+
+Never expose private Site Settings or secret configuration values through public document-generation endpoints.
+
+## 18. Audit Logging
+
+Record significant actions in the Global System Activity Centre.
+
+Examples:
+
+- Reference prefix created or updated.
+- Reference format changed.
+- Church name changed.
+- Logo changed.
+- Brand colours changed.
+- Document branding published.
+- Document template updated.
+- Export generated, where audit tracking is appropriate.
+
+Record:
+
+- Authenticated user.
+- Action.
+- Affected configuration or document type.
+- Previous and new values where appropriate.
+- Timestamp.
+- Outcome.
+
+Do not store secrets, passwords or unnecessary personal information in audit logs.
+
+---
+
+# PART 7: TESTING AND ACCEPTANCE CRITERIA
+
+## 19. Reference Generation Tests
+
+Use actual database operations.
+
+Verify:
+
+1. Weekly Programme generates a reference using its configured prefix.
+2. Events use their own configured prefix.
+3. Projects use their own configured prefix.
+4. Branches use their own configured prefix.
+5. Other supported document types use their respective configurations.
+6. Changing one prefix does not change other document types.
+7. Concurrent record creation does not produce duplicate references.
+8. Editing an existing record does not regenerate its reference.
+9. Printing and exporting do not regenerate references.
+10. Existing historical references remain unchanged.
+11. Application restart does not break generation.
+12. Invalid format tokens are rejected safely.
+
+## 20. Dynamic Branding Tests
+
+Temporarily update the church name in Site Settings and verify:
+
+- Generated PDFs use the new name.
+- Browser print previews use the new name.
+- Excel exports use the new name where appropriate.
+- CSV exports use the new name in applicable metadata or headers.
+- Financial reports use the new name.
+- Programme schedules use the new name.
+- Invoices and receipts use the new name.
+- Branch and project reports use the new name.
+- Other applicable documents use the new name.
+
+Then change the logo and verify future documents use the new logo.
+
+## 21. Branding Colour Tests
+
+Temporarily change the primary and secondary brand colours.
+
+Generate representative documents and verify:
+
+- PDF headers reflect the updated branding.
+- Table headers use the correct tokens.
+- Footer styling is consistent.
+- Headings remain readable.
+- Body text remains legible.
+- Borders remain visible.
+- Black-and-white printing remains usable.
+- No hardcoded old brand colours remain in applicable templates.
+
+Test across all seven existing public themes and light/dark modes, ensuring the print-specific variant remains readable and appropriate.
+
+## 22. Print and Export Regression Tests
+
+Test representative outputs from:
+
+- Weekly Programme.
+- Members.
+- Church Branches.
+- Church Projects.
+- Events.
+- Orders.
+- Invoices.
+- Receipts.
+- Accounting Reports.
+- Expenses.
+- Audit Logs.
+- Certificates.
+
+Verify:
+
+- Correct data.
+- Correct reference.
+- Correct church name.
+- Correct logo.
+- Correct branding colours.
+- Page numbering where applicable.
+- Correct headers and footers.
+- No clipped tables.
+- No blank pages.
+- No raw technical identifiers unless explicitly required.
+- No broken images.
+- No sensitive information leakage.
+
+Test actual generated files and browser print previews, not just screen rendering.
+
+---
+
+# PART 8: FINAL IMPLEMENTATION REPORT
+
+After implementation, provide a clear technical report covering:
+
+1. All document reference generators audited.
+2. Document types with configurable prefixes.
+3. Reference-generation service implemented or improved.
+4. Site Settings changes.
+5. Existing reference compatibility measures.
+6. PDF and print templates audited.
+7. Hardcoded church-name references removed from dynamic document branding.
+8. Centralized logo integration.
+9. Dynamic branding colour integration.
+10. Shared document-generation components.
+11. Database migrations and API changes.
+12. RBAC and audit logging.
+13. Actual tests executed.
+14. Remaining limitations and external requirements.
+
+Classify every major requirement:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+
+Provide an overall release assessment:
+
+- **GO:** Required functionality and security checks pass with no unresolved critical or high-severity blockers.
+- **CONDITIONAL GO:** Only clearly identified non-critical issues or external configuration steps remain.
+- **NO-GO:** Critical functionality, data integrity, authorization or security requirements remain unresolved.
+
+Never fabricate successful tests or claim that every template is fixed without auditing and verifying it.
+
+---
+
+# FINAL IMPLEMENTATION INSTRUCTION
+
+Implement this system directly within the existing Church App.
+
+The administrator must be able to manage document reference prefixes and formats centrally, with each supported document category using its own configuration.
+
+Every newly generated reference must be assigned once by the backend, stored permanently and reused consistently in View, Print, PDF and Export operations.
+
+All future applicable documents must automatically use the current published church name, church logo and branding colours from Site Settings.
+
+**Do not leave individual PDF generators, print templates or export utilities using hardcoded church names, reference prefixes or brand colours where centralized configuration should be authoritative.**
+
+Preserve historical references and previously generated documents, maintain business data integrity, enforce RBAC and complete actual implementation and testing before reporting the work as finished.
+
+
+Important: Existing references should remain unchanged after you edit a prefix. The new prefix should apply to newly created records, while previously generated PDFs should retain their original content unless an administrator deliberately regenerates them. This protects historical records and financial-document integrity.

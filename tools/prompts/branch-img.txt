@@ -1,0 +1,625 @@
+# Implementation Prompt: Unified Media Library & Image Selection, Live URL Slug Generation, and Application-Wide Dynamic Church Branding for Print and Export
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect, and production-readiness specialist.
+
+Implement the following improvements directly in the existing Church App. The objective is to make Church Projects and Church Branches easier to manage while ensuring that all image fields, URL slugs, printed documents, PDFs, and exported reports work consistently with the application's centralized configuration.
+
+This is an implementation task, not a design-only exercise. Inspect the actual codebase, identify the root causes, implement the changes, and verify the complete workflows.
+
+# PART A: UNIFIED IMAGE MANAGEMENT FOR CHURCH PROJECTS AND CHURCH BRANCHES
+
+## 1. Fix the Banner Image URL Field
+
+In the admin dashboard, inspect:
+
+- Church Projects → Add Project / Edit Project.
+- Church Branches → Add Branch / Edit Branch.
+
+Currently, the forms contain a field labelled:
+
+`Banner Image URL (optional)`
+
+This field should no longer require administrators to manually find, copy, and paste image URLs.
+
+Replace the basic URL-only experience with a professional, reusable image-selection interface connected to the existing Media Library and upload system.
+
+The administrator must be able to:
+
+1. Select an existing image directly from the Media Library.
+2. Upload a new image directly from their computer.
+3. Preview the selected image immediately.
+4. Replace the currently selected image.
+5. Remove the selected image.
+6. View the image filename and other useful media information where appropriate.
+7. See a clear indication of whether the image comes from the Media Library, a new upload, or an external URL.
+
+Use a clean interface with clear actions such as:
+
+- Choose from Media Library.
+- Upload from Computer.
+- Preview Image.
+- Replace Image.
+- Remove Image.
+
+Do not force users to manually paste URLs for ordinary image selection.
+
+## 2. Media Library Integration
+
+When an administrator selects **Choose from Media Library**:
+
+- Open the existing Media Library selection interface, preferably as a properly sized modal or drawer.
+- Display actual image thumbnails rather than raw file URLs.
+- Support image search.
+- Support existing Media Library categories or filters where available.
+- Allow the administrator to select an image and return to the original form.
+- Clearly indicate the currently selected image.
+- Allow previewing images before selection.
+- Preserve the user's current form data while the Media Library is open.
+- Do not navigate away from the Add/Edit form unnecessarily.
+
+Use the existing Media Library as the single source of truth. Do not create a separate duplicate image repository for Projects and Branches.
+
+## 3. Direct Computer Upload
+
+When an administrator chooses **Upload from Computer**:
+
+- Open the native file picker.
+- Support appropriate image formats such as JPEG, PNG, WebP, and other formats already supported by the application.
+- Validate file type and size on both frontend and backend.
+- Provide an upload progress indicator.
+- Display the uploaded image preview immediately after successful upload.
+- Allow replacing or removing the uploaded image before saving the record.
+- Preserve existing form data during upload.
+- Handle upload failures with clear error messages.
+- Prevent duplicate uploads caused by repeated clicks.
+
+Use the application's existing secure upload infrastructure.
+
+Backend validation must verify actual file content and permitted MIME types, not rely only on filename extensions or browser-supplied metadata.
+
+Do not store arbitrary executable files or unsafe content as images.
+
+## 4. Image Storage and Persistence
+
+The selected image must be saved correctly when the Project or Branch record is created or updated.
+
+Use the existing media identifier or authoritative storage reference where available rather than depending unnecessarily on hardcoded public URLs.
+
+Requirements:
+
+- Persist the selected media reference in the correct database field.
+- Resolve the correct display URL through the application's media service.
+- Preserve existing image references.
+- Do not break previously created Projects or Branches.
+- Handle deleted or unavailable media gracefully.
+- Do not silently delete a Media Library asset when removing it from a Project or Branch.
+- Only delete an asset through the proper Media Library deletion workflow and appropriate permissions.
+
+If an external image URL is still supported, make it an optional alternative under a clearly labelled option such as **Use External Image URL**.
+
+Validate external URLs and prevent unsafe protocols and server-side request forgery.
+
+## 5. Image Preview and Display
+
+After image selection, display an actual image preview.
+
+The preview must:
+
+- Use the real selected image.
+- Maintain its aspect ratio.
+- Avoid stretching or distortion.
+- Use a professional preview container.
+- Display a suitable fallback if the image cannot load.
+- Support replacement and removal.
+
+Ensure the selected banner image is used consistently in the relevant public Project or Branch page, including its hero/banner section where that field is intended.
+
+Do not display raw image URLs in View Details, tables, or public content when an actual thumbnail or image preview is appropriate.
+
+# PART B: LIVE AUTOMATIC URL SLUG GENERATION
+
+## 6. URL Slug Must Generate Immediately
+
+In both Church Projects and Church Branches, inspect the field:
+
+`URL Slug`
+
+Currently, users should not have to manually type the slug after entering a project title or branch name.
+
+Implement live automatic slug generation.
+
+### Church Projects
+
+When an administrator enters or changes the Project Title, automatically generate the URL Slug immediately.
+
+Example:
+
+Project Title:
+
+`Community Outreach Programme`
+
+Automatically generated slug:
+
+`community-outreach-programme`
+
+### Church Branches
+
+When an administrator enters or changes the Branch Name, automatically generate the URL Slug immediately.
+
+Example:
+
+Branch Name:
+
+`Victory Church - Mbuya Kinawataka`
+
+Automatically generated slug:
+
+`victory-church-mbuya-kinawataka`
+
+The slug must update live as the user types, with a small debounce if needed for a smooth experience.
+
+Do not require the administrator to save the record before seeing the generated slug.
+
+## 7. Professional Slug Generation Rules
+
+Implement one shared slug-generation utility for both modules.
+
+It should:
+
+- Convert letters to lowercase.
+- Remove unnecessary punctuation and special characters.
+- Replace spaces with hyphens.
+- Remove duplicate consecutive hyphens.
+- Remove unnecessary leading and trailing hyphens.
+- Handle accented characters appropriately.
+- Produce clean, URL-safe slugs.
+- Avoid empty slugs.
+- Handle long titles and branch names sensibly.
+
+Example:
+
+`Our Church's Youth & Children's Ministry!`
+
+Becomes:
+
+`our-churchs-youth-childrens-ministry`
+
+Do not generate slugs containing spaces, unnecessary punctuation, or invalid URL characters.
+
+## 8. Preserve Manual Slug Editing
+
+Automatic generation must not prevent an administrator from manually customizing the URL Slug.
+
+Implement the following behaviour:
+
+1. Initially, the slug is generated from the Project Title or Branch Name.
+2. If the title or branch name changes while the slug is still automatically managed, update the slug live.
+3. If the administrator manually edits the slug, mark it as manually customized.
+4. Do not unexpectedly overwrite a manually customized slug when the title or branch name changes.
+5. Provide a clear option such as **Regenerate from Name** to generate a fresh slug from the current title or branch name.
+6. Validate the final slug before saving.
+
+Display a subtle indication showing whether the slug is automatically generated or manually customized.
+
+## 9. Slug Uniqueness and Backend Validation
+
+Slug uniqueness must be enforced by the backend and database, not only by frontend validation.
+
+Requirements:
+
+- Check for duplicate slugs within the appropriate entity scope.
+- Generate a unique alternative when a collision occurs, where appropriate.
+- Clearly inform the administrator when manual slug selection conflicts with an existing record.
+- Preserve the existing slug when editing unrelated fields.
+- Do not silently change published URLs without a deliberate action.
+- Preserve old URL redirects where the application already supports them or implement a safe redirect strategy for changed published slugs.
+- Avoid broken links and search-engine indexing problems.
+
+For example:
+
+`community-outreach-programme`
+
+If already in use, generate a unique alternative such as:
+
+`community-outreach-programme-2`
+
+Ensure uniqueness checks are concurrency-safe.
+
+Never expose internal database IDs as public URL slugs.
+
+# PART C: APPLICATION-WIDE IMAGE FIELD AUDIT
+
+## 10. Audit All Image URL Fields
+
+Do not fix only the two Banner Image URL fields.
+
+Search the entire application for image-related form fields, including:
+
+- Banner Image URL.
+- Hero Image URL.
+- Featured Image URL.
+- Cover Image URL.
+- Thumbnail URL.
+- Profile Image URL where applicable.
+- Gallery Image URL.
+- Background Image URL.
+- Ministry Image URL.
+- Leadership Image URL.
+- Event Image URL.
+- Other equivalent image URL fields.
+
+Inspect public forms, dashboard forms, settings panels, CMS interfaces, and reusable components.
+
+For each relevant image field, determine whether it should support:
+
+- Media Library selection.
+- Direct computer upload.
+- Image preview.
+- Replace and remove actions.
+- Optional external image URL.
+- Appropriate image validation.
+- Correct persistence and display.
+
+Replace basic URL-only experiences with the unified image picker wherever appropriate.
+
+### Important distinction
+
+Do not blindly convert every URL field into an image picker.
+
+Some URL fields may legitimately represent:
+- YouTube links.
+- Website links.
+- Google Maps URLs.
+- Social media URLs.
+- Downloadable document URLs.
+- Other non-image resources.
+
+Only change fields that genuinely represent image assets.
+
+Preserve the existing business purpose of every field.
+
+## 11. Create a Reusable Image Picker Component
+
+Where appropriate, implement a shared image picker component that can be reused across the application.
+
+It should support configurable properties such as:
+
+- Image category.
+- Accepted image types.
+- Maximum upload size.
+- Aspect ratio guidance.
+- Existing selected media.
+- Preview mode.
+- Required or optional status.
+- Replacement and removal behaviour.
+- External URL support where appropriate.
+
+Adapt the component to the existing frontend architecture.
+
+Avoid duplicating different image-upload experiences across modules.
+
+Ensure that the Media Library selection process returns the selected media to the correct form without losing existing unsaved form values.
+
+# PART D: APPLICATION-WIDE DYNAMIC CHURCH BRANDING FOR ALL PRINT AND EXPORT FEATURES
+
+## 12. Identify and Fix Hardcoded Church Names Everywhere
+
+There is an existing problem where printed PDFs and exported documents display a hardcoded church name even after the administrator has changed the church name in Site Settings.
+
+For example, when using Download PDF or Print on the Weekly Church Programme, the generated document may still display an old hardcoded church name.
+
+This must be fixed systematically across the entire application.
+
+Do not fix only the Weekly Church Programme.
+
+Conduct a comprehensive audit of every printing, PDF-generation, and export implementation.
+
+Search for hardcoded references such as:
+
+- Grace Gospel Church.
+- Grace Gospel.
+- Grace Church.
+- GGC.
+- Any other previously used church name or branding label.
+
+Distinguish configurable branding references from:
+
+- Historical records.
+- User-created content.
+- Legal documents.
+- Technical identifiers.
+- Database table names.
+- Default values.
+- Historical document snapshots.
+
+Do not blindly replace every occurrence of these strings.
+
+The objective is to remove hardcoded branding from dynamically generated application documents and use the authoritative Site Settings configuration.
+
+## 13. Modules and Export Features to Audit
+
+Inspect all relevant modules, including but not limited to:
+
+- Weekly Church Programme.
+- Church Branches.
+- Church Projects.
+- Events and Registrations.
+- Membership.
+- Member Reports.
+- Leadership and Ministries.
+- Prayer Requests and Prayer Queue.
+- Sermons and Media.
+- Community and Communications.
+- Online Store.
+- Products and Orders.
+- Invoices and Receipts.
+- Payments.
+- Accounting and Financial Reports.
+- Expenses and Donations.
+- Certificates and Documents.
+- Contact Inquiries.
+- Subscribers.
+- Security Audit Logs.
+- User and Role Management.
+- System Activity Centre.
+- Any other module with printing, PDF, spreadsheet, CSV, or report export functionality.
+
+Audit browser printing, generated PDFs, and data exports separately.
+
+## 14. Centralized Dynamic Church Branding
+
+All dynamically generated documents must retrieve the current published church branding from the existing centralized Site Settings and branding configuration.
+
+Use the existing authoritative source for:
+
+- Church name.
+- Church short name.
+- Church logo.
+- Approved logo variants.
+- Brand primary colour.
+- Brand secondary colour.
+- Accent colour.
+- Other configured appearance tokens.
+- Official contact details where appropriate.
+- Document header and footer settings.
+- Document reference settings where applicable.
+
+Do not introduce a second independent branding system.
+
+### Church Name
+
+Every newly generated document must automatically display the current configured church name where the document layout requires it.
+
+If the church name changes, all future printouts and exports must reflect the new name without requiring developers to edit templates individually.
+
+### Church Logo
+
+Use the current approved logo.
+
+Maintain correct proportions and use an appropriate variant for the document background.
+
+### Brand Colors
+
+Use the currently published brand colour tokens.
+
+Do not hardcode colours such as purple, gold, blue, or other previous brand values in new or existing dynamic print templates.
+
+Create print-appropriate styling so documents remain readable even when printed without background colours.
+
+### Contact Details
+
+Where documents display church contact information, retrieve the correct values from centralized settings rather than embedding old contact details in individual templates.
+
+## 15. Centralized Document Branding and Rendering Service
+
+Inspect the existing document-generation architecture and consolidate it where appropriate.
+
+Create or improve a shared service responsible for:
+
+- Retrieving current published church branding.
+- Resolving the approved church logo.
+- Resolving current document colours.
+- Rendering consistent document headers.
+- Rendering consistent document footers.
+- Applying page numbering.
+- Applying generation dates.
+- Applying configured references.
+- Applying print-specific typography and spacing.
+- Supporting browser print output.
+- Supporting PDF generation.
+- Supporting Excel and CSV exports where branding or metadata is applicable.
+
+All modules should consume the shared service rather than implementing separate hardcoded church headers.
+
+Do not unnecessarily redesign document layouts that already work well. Preserve module-specific content and reporting requirements while centralizing branding.
+
+## 16. Apply Branding Correctly Across Different Export Formats
+
+### Browser Print
+
+- Use the current church name and logo.
+- Apply current brand tokens.
+- Use appropriate print-specific colours.
+- Include configured headers and footers.
+- Remove unrelated website and dashboard controls.
+
+### PDF
+
+- Use the current church name and logo.
+- Apply current published brand colours.
+- Support multi-page layouts.
+- Include consistent page numbering.
+- Ensure readable output.
+
+### Excel and CSV
+
+- Preserve actual exported data and values.
+- For Excel files, apply church branding in report titles and headers where appropriate.
+- For CSV, do not insert decorative branding rows that corrupt the dataset or break machine-readable use.
+- Where useful, provide report metadata separately from the actual data table.
+
+### Other Reports
+
+Ensure the same centralized branding rules apply to all relevant report and export generators.
+
+## 17. Historical Document Integrity
+
+Dynamic branding must apply to future document generation.
+
+Do not silently rewrite previously generated or archived documents.
+
+If historical documents are regenerated intentionally, clearly use the appropriate historical or current branding policy defined by the application.
+
+Do not change existing financial records, membership records, project references, branch references, invoices, receipts, or transaction history merely because document templates are being updated.
+
+# PART E: SECURITY, PERFORMANCE AND USER EXPERIENCE
+
+## 18. Backend Security
+
+- Enforce image upload permissions through backend RBAC.
+- Validate uploaded files on the server.
+- Restrict accepted file types and file sizes.
+- Use secure storage and safe file paths.
+- Prevent unsafe external image URL handling.
+- Prevent unauthorized Media Library access.
+- Validate slugs on the backend.
+- Enforce slug uniqueness at the database level.
+- Protect document-generation endpoints with the correct access rules.
+- Ensure public PDFs cannot expose draft or restricted information.
+- Do not expose internal database metadata in generated documents.
+
+## 19. Responsive and Accessible Interface
+
+Ensure the new image picker and slug experience work on:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Requirements:
+
+- Professional modal or drawer dimensions.
+- No clipped image previews.
+- Clear labels and helper text.
+- Keyboard accessibility.
+- Accessible focus states.
+- Clear loading and error messages.
+- No unnecessary page reloads.
+- No loss of unsaved form data.
+- Consistent styling across all seven public themes and light/dark modes.
+
+## 20. Testing and Verification
+
+### Image Management Tests
+
+- Select existing Media Library image for a Project.
+- Select existing Media Library image for a Branch.
+- Upload an image from a computer.
+- Preview selected images.
+- Replace images.
+- Remove image selections.
+- Save and reload records to verify persistence.
+- Edit existing records without losing images.
+- Test invalid file types and oversized files.
+- Test deleted or unavailable media references.
+- Confirm public pages show the correct image.
+- Confirm Media Library assets are not accidentally deleted.
+
+### URL Slug Tests
+
+- Enter a new Project Title and verify live slug generation.
+- Enter a new Branch Name and verify live slug generation.
+- Change titles and names.
+- Manually customize slugs.
+- Regenerate slugs.
+- Test duplicate slugs.
+- Test special characters and accented characters.
+- Verify uniqueness under concurrent creation.
+- Verify published URL changes and redirects where supported.
+- Verify existing record URLs remain stable when unrelated fields are edited.
+
+### Dynamic Branding Tests
+
+Test actual generated documents from:
+
+- Weekly Church Programme.
+- Church Branches.
+- Church Projects.
+- Membership reports.
+- Event reports.
+- Accounting reports.
+- Store documents.
+- Invoices and receipts.
+- Security Audit Logs.
+- Other relevant modules discovered during the audit.
+
+For every applicable module:
+
+1. Generate a print document.
+2. Generate a PDF.
+3. Generate relevant spreadsheet or CSV exports.
+4. Inspect the actual output.
+5. Confirm the current church name appears correctly.
+6. Confirm the current logo appears correctly where appropriate.
+7. Confirm current brand colours are used.
+8. Confirm no old hardcoded church name remains in dynamically generated output.
+9. Confirm historical business data remains unchanged.
+
+### Regression Tests
+
+Verify that:
+- Existing module functionality still works.
+- Existing forms retain their values.
+- Existing Media Library functionality remains intact.
+- Existing public routes remain functional.
+- Existing dashboard permissions remain intact.
+- Existing printing and export operations continue working.
+- No new duplicate image-management systems have been introduced.
+
+# PART F: FINAL IMPLEMENTATION REPORT
+
+After implementation, provide a detailed report showing:
+
+1. Existing architecture and services inspected.
+2. Files created and modified.
+3. Church Projects image picker implementation.
+4. Church Branches image picker implementation.
+5. Other image URL fields audited and updated.
+6. Live URL Slug generation results.
+7. Manual slug editing and uniqueness results.
+8. Media Library and computer upload results.
+9. Centralized document branding implementation.
+10. Weekly Church Programme branding correction.
+11. Other modules whose print/export branding was corrected.
+12. PDF, browser print, Excel, and CSV test results.
+13. Security and RBAC verification.
+14. Responsive and accessibility verification.
+15. Remaining issues and limitations.
+
+Use **PASS / PARTIAL / FAIL / BLOCKED** for each major requirement.
+
+Conclude with one release assessment:
+
+- **GO** – all critical functionality has been implemented and verified.
+- **CONDITIONAL GO** – functionality works, but identified non-critical issues remain.
+- **NO-GO** – critical functionality, security, persistence, or document-integrity issues remain.
+
+Do not claim production readiness merely because the forms look correct or the code compiles. Verify actual image uploads, Media Library selection, database persistence, generated slugs, and real PDF/print/export output.
+
+---
+
+# FINAL IMPLEMENTATION INSTRUCTION
+
+Implement all changes directly in the existing Church App.
+
+The essential outcomes are:
+
+1. Church Projects and Church Branches must have an easy, professional image picker supporting Media Library selection and direct computer uploads.
+2. URL Slug must generate live from the Project Title or Branch Name while still allowing controlled manual customization.
+3. All other genuine image URL fields across the application must be audited and upgraded to use the unified image-selection experience where appropriate.
+4. Every dynamically generated printout, PDF, and relevant export must use the current church name, approved logo, and published brand colours from centralized Site Settings and branding configuration.
+5. Specifically fix the Weekly Church Programme and every other module where old hardcoded church branding appears in printed or exported documents.
+
+Preserve existing functionality, historical data, business references, and database relationships. Avoid unnecessary rewrites, duplicate services, mock functionality, and frontend-only solutions.
+
+The implementation must be secure, maintainable, responsive, thoroughly tested, and supported by actual verification evidence before it is declared ready for production.

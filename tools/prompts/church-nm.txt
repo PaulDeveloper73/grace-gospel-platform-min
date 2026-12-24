@@ -1,0 +1,409 @@
+# Application-Wide Dynamic Church Name Audit, Hardcoded Branding Removal & Live Synchronization
+
+## Objective
+
+Conduct a comprehensive application-wide audit of every public website page, dashboard route, authentication screen, Member Portal, modal, component, notification and generated document to identify and eliminate inappropriate hardcoded references to **“Grace Gospel Church”**, **“Grace Gospel”**, **“Grace Church”** and related church-name variations.
+
+The church name must be retrieved dynamically from the authoritative **Site Settings → Church Branding** configuration.
+
+When an authorized administrator changes the church name and saves the new setting, the updated name must automatically reflect throughout the entire application without requiring developers to modify source code, manually update individual pages, or perform a new deployment.
+
+Implement the changes directly in the existing application. Do not deliver only an audit report.
+
+---
+
+## 1. Begin with a Complete Repository and Route Audit
+
+Inspect the actual codebase, architecture, routing configuration, components, APIs, database schema, authentication system, theme engine and existing branding settings before making changes.
+
+Identify every occurrence of:
+
+- Grace Gospel Church
+- Grace Gospel
+- Grace Church
+- GGC
+- Any other hardcoded church-name variations or branding labels.
+
+Search the entire repository, including:
+
+- Public website pages and nested routes.
+- Dashboard pages and nested administrative routes.
+- Member Portal and authenticated user pages.
+- Shared layouts, headers, navigation and footers.
+- Page titles, headings, subtitles and descriptions.
+- Breadcrumbs and navigation labels.
+- Login, registration and password recovery pages.
+- Modals, drawers, forms, confirmation dialogs and notifications.
+- Empty states, loading states and error messages.
+- Email templates and automated communication.
+- PDF, print, Excel and CSV report templates.
+- SEO metadata, page titles and social sharing metadata.
+- Authentication and verification messages.
+- Dashboard branding and sidebar labels.
+- Any dynamically generated content templates.
+
+Create an internal inventory showing the file, component, route, occurrence and required action for every relevant match.
+
+**Important:** Do not blindly replace every occurrence. Distinguish dynamic interface branding from legitimate historical content, legal documents, user-generated content, technical identifiers, database defaults and explicitly historical records.
+
+---
+
+## 2. Establish One Authoritative Church Branding Source
+
+Use the existing Site Settings branding configuration if available. Extend and repair it rather than creating duplicate settings.
+
+The central branding configuration must support:
+
+- Church Name — default: Grace Gospel Church.
+- Short Church Name — default: GGC.
+- Church Logo.
+- Approved light and dark logo variants, where supported.
+- Brand colours and appearance tokens.
+- Other existing branding settings.
+
+The full church name must have one authoritative backend-persisted value.
+
+All application components must obtain the current value through a centralized branding service, provider, context or equivalent architecture already used by the application.
+
+Do not allow individual pages or components to maintain separate hardcoded church-name values.
+
+### Required implementation principles
+
+1. The backend-published Site Settings configuration is authoritative.
+2. Public-facing components must consume a safe, read-only branding configuration.
+3. Authenticated dashboard components must use the same authoritative branding source.
+4. Use shared components and reusable branding utilities.
+5. Do not duplicate church-name configuration across modules.
+6. Preserve existing configuration and database records.
+7. Provide a safe fallback only when the branding configuration genuinely cannot be loaded.
+8. Do not silently override a saved custom church name with the default value.
+
+---
+
+## 3. Audit and Update Every Public Website Page
+
+Inspect every registered public route, including nested routes and dynamically generated pages.
+
+Ensure the configured church name is used wherever the church identity is displayed.
+
+Examples include:
+
+- Homepage headings and welcome messages.
+- Public header and footer.
+- About Us pages.
+- Contact Us headings and descriptions.
+- Leadership and Ministries pages.
+- Sermons and Media pages.
+- Events and Weekly Church Programme.
+- Projects and Church Branches.
+- Gallery and Testimonies.
+- Prayer Request and Membership pages.
+- Online Store and checkout communications.
+- Public forms and confirmation messages.
+- Public authentication pages.
+- Maintenance and Coming Soon pages.
+
+For example, replace hardcoded headings such as:
+
+`Contact Grace Gospel Church`
+
+with a dynamically generated heading using the configured church name.
+
+The resulting heading must automatically change when an administrator updates the church name.
+
+Do not unnecessarily change unrelated wording, page layouts, SEO structure or working functionality.
+
+---
+
+## 4. Audit Every Dashboard Route and Administrative Component
+
+The same dynamic branding must apply throughout the entire administration dashboard.
+
+Inspect:
+
+- Dashboard overview.
+- Sidebar expanded and collapsed states.
+- Dashboard top navigation.
+- Page headers and breadcrumbs.
+- Module management pages.
+- Membership and Member Portal administration.
+- Leadership and Ministries.
+- Events and Weekly Programme.
+- Prayer Requests.
+- Community and Chat.
+- Sermons, Media and Gallery.
+- Projects and Branches.
+- Online Store, Products and Orders.
+- Accounting and Financial Management.
+- Notifications and Communications.
+- Contact Inquiries and Subscribers.
+- Documents and Certificates.
+- Reports and Audit Logs.
+- Administration and System.
+- Site Settings and Appearance Studio.
+- User, Role and Permission Management.
+- All Add, Edit and View modals.
+- Confirmation dialogs and empty states.
+
+The dashboard must not continue displaying an old church name after the Site Settings value changes.
+
+Preserve existing route permissions, sidebar grouping, navigation functionality and module behaviour.
+
+---
+
+## 5. Authentication and Member Portal Branding
+
+Audit every authentication and account-related screen.
+
+Include:
+
+- Administrator login.
+- Staff login.
+- Member login.
+- Public registration.
+- Member registration.
+- Password reset.
+- Password recovery.
+- Email verification.
+- Account activation.
+- Google Sign-In and Sign-Up screens.
+- Session-expired messages.
+- Authentication error messages.
+- Member Portal header and account pages.
+
+Replace hardcoded church-name references with the central branding value.
+
+Ensure dynamic branding is applied consistently without changing authentication logic, session management, Google authentication or security controls.
+
+---
+
+## 6. Live Synchronization After Site Settings Changes
+
+This is a critical requirement.
+
+When an authorized administrator updates the Church Name in Site Settings:
+
+1. Validate the submitted value on the backend.
+2. Save it successfully to the authoritative database.
+3. Return the updated published branding configuration.
+4. Update the central frontend branding state.
+5. Invalidate or refresh relevant cached branding data.
+6. Broadcast the configuration update to other active application sessions using the existing synchronization architecture.
+7. Update public website pages, dashboard routes and Member Portal interfaces automatically.
+8. Update page titles and other applicable document metadata.
+9. Ensure newly opened pages and refreshed sessions load the latest saved name.
+
+Use the application's existing live synchronization mechanism where available, such as its existing WebSocket events, BroadcastChannel or state synchronization service.
+
+Do not introduce unnecessary duplicate real-time infrastructure.
+
+### Important behaviour
+
+- No manual source-code edits after a name change.
+- No full-page reload should be required for ordinary branding updates.
+- No stale hardcoded branding should reappear after navigation.
+- No inconsistent church names between different dashboard modules.
+- No configuration loss when users navigate between routes.
+- Newly authenticated sessions must retrieve the latest branding.
+- Offline clients must synchronize when connectivity returns.
+- Concurrent administrator updates must not silently overwrite newer settings.
+
+---
+
+## 7. Email, Notifications and Generated Communications
+
+Audit all existing email and notification templates.
+
+Ensure future communications resolve the church name dynamically from the current published branding configuration.
+
+Include:
+
+- Membership confirmations.
+- Subscriber confirmations.
+- Contact inquiry acknowledgements.
+- Prayer request confirmations.
+- Event and programme registrations.
+- Branch and project inquiries.
+- Password recovery and verification emails.
+- Store order confirmations.
+- Payment and receipt notifications.
+- General church announcements.
+- Administrative notifications.
+- Other existing automated email workflows.
+
+Use a centralized branding resolver for communication templates.
+
+Preserve historical emails, issued documents and archived records as historical records. Do not rewrite old communications merely because the current church name has changed.
+
+Do not send notifications or emails again simply because the branding configuration was updated.
+
+---
+
+## 8. Reports, Printing and PDF Branding
+
+Audit every report and document generator to ensure the church name is dynamically obtained from the current published Site Settings configuration when generating new documents.
+
+Include:
+
+- Membership reports.
+- Event and programme reports.
+- Prayer reports.
+- Accounting and financial reports.
+- Store and order reports.
+- Project and branch reports.
+- Subscriber and inquiry reports.
+- Audit logs.
+- Certificates and church documents.
+- All other existing printable and downloadable reports.
+
+Ensure the current approved church logo and branding configuration are used where appropriate.
+
+Preserve existing document-reference numbers, historical records, report calculations, page numbering, filters and authorization rules.
+
+A previously generated historical document must not silently change its contents when the church name is subsequently updated.
+
+---
+
+## 9. Remove Hardcoded Branding Without Breaking Legitimate Content
+
+Remove hardcoded church-name references from dynamic interface components and replace them with the central branding resolver.
+
+However, preserve:
+
+- Historical records.
+- Existing signed or issued certificates.
+- Archived emails and documents.
+- Legal documents whose wording has been explicitly approved.
+- User-generated content.
+- Technical identifiers and database keys.
+- Default configuration values where they are intentionally required.
+- Existing URLs and routes unless a separate approved migration is necessary.
+
+Do not replace technical identifiers merely because they contain `GGC`.
+
+Do not modify the application's branding in a way that changes the meaning of historical church records.
+
+---
+
+## 10. Performance, Reliability and Security
+
+Ensure the implementation:
+
+- Uses a single authoritative branding configuration.
+- Avoids unnecessary repeated API calls on every component render.
+- Uses appropriate caching and cache invalidation.
+- Prevents stale configuration from overwriting newer configuration.
+- Validates configuration updates on the backend.
+- Restricts branding changes to authorized administrators.
+- Records branding changes in the System Activity Centre or existing audit log.
+- Prevents unauthorized users from changing published branding.
+- Exposes only appropriate public branding fields through public endpoints.
+- Handles loading, missing configuration, server errors and offline states gracefully.
+
+Never expose private Site Settings, credentials, SMTP information or other administrative configuration through the public branding endpoint.
+
+---
+
+## 11. Comprehensive Testing and Verification
+
+Perform actual application tests, not just code searches.
+
+### Required test scenarios
+
+**Test A — Default branding**
+
+- Confirm the default church name displays correctly throughout the application.
+- Verify no unexpected blank or missing branding areas.
+
+**Test B — Change the church name**
+
+- Change Grace Gospel Church to a different test church name through Site Settings.
+- Save the configuration.
+- Confirm that public pages, dashboard routes and Member Portal display the new name.
+- Confirm that existing active sessions synchronize automatically.
+
+**Test C — Navigation and refresh**
+
+- Navigate across all public and dashboard routes.
+- Refresh the browser.
+- Open pages directly through their URLs.
+- Confirm the updated name remains consistent.
+
+**Test D — Authentication**
+
+- Test login, registration, password recovery and verification screens.
+- Confirm dynamic branding appears correctly.
+
+**Test E — Communications**
+
+- Generate representative notifications and emails.
+- Verify that newly generated content uses the latest saved church name.
+- Verify duplicate notifications are not created by a branding update.
+
+**Test F — Printing and reports**
+
+- Generate representative PDF, browser-print and export outputs.
+- Confirm the current church name and logo appear correctly.
+- Confirm historical documents remain unchanged.
+
+**Test G — Permissions**
+
+- Confirm unauthorized users cannot modify branding.
+- Confirm public endpoints expose no sensitive settings.
+
+**Test H — Responsive and theme compatibility**
+
+- Test desktop, tablet and mobile.
+- Test all seven existing public themes.
+- Test light and dark modes.
+- Confirm branding remains readable and properly positioned.
+
+---
+
+## 12. Final Repository-Wide Hardcoded Name Audit
+
+After implementation, repeat the repository-wide search.
+
+Classify every remaining occurrence of the previous church name into:
+
+- APPROVED: legitimate historical content, legal content, default configuration or technical identifiers.
+- FIXED: dynamic interface references successfully migrated.
+- REVIEW REQUIRED: remaining occurrences requiring human confirmation.
+
+There must be no unexplained hardcoded church-name references in dynamic public or dashboard interface components.
+
+Do not simply report that all occurrences have been removed without providing evidence.
+
+---
+
+## 13. Final Implementation Report
+
+Provide a professional implementation and verification report containing:
+
+1. Files and components audited.
+2. Total public routes audited.
+3. Total dashboard routes audited.
+4. Authentication and Member Portal screens audited.
+5. Total hardcoded occurrences identified.
+6. Total dynamic branding replacements completed.
+7. Remaining approved historical or technical occurrences.
+8. Backend and database changes.
+9. Live synchronization changes.
+10. Email, notification, print and report integrations.
+11. Security and RBAC test results.
+12. Responsive and theme test results.
+13. Actual automated and manual test results.
+14. Any outstanding limitations or blockers.
+
+Classify each result as PASS, PARTIAL, FAIL or BLOCKED.
+
+Give a final release assessment:
+
+- GO — all critical requirements verified.
+- CONDITIONAL GO — only documented non-critical limitations remain.
+- NO-GO — unresolved critical security, data-integrity or functionality problems remain.
+
+**Final acceptance criterion:** An authorized administrator must be able to change the church name once in Site Settings, save it, and have that new name consistently reflected throughout every applicable public page, dashboard route, authentication screen, Member Portal, notification, email and newly generated report or document without manually editing individual components or deploying new source code.
+
+
+The key requirement is one authoritative branding configuration, not separate name settings scattered across individual modules. This also preserves historical documents while ensuring all newly generated content uses the latest church name.
