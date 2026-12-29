@@ -1,0 +1,219 @@
+# CRITICAL BUG FIX — OPENING A SINGLE INQUIRY CRASHES THE SYSTEM AND AUTOMATICALLY LOGS OUT THE USER
+
+**Priority:** CRITICAL  
+**Target:** Production-ready bug investigation, root-cause correction and regression prevention.
+
+## 1. Problem Description
+
+When an authenticated administrator attempts to open or view an individual inquiry from the Inquiries Management section of the Church App, the application crashes and automatically logs the administrator out.
+
+Fix this issue at its actual root cause. Do not simply hide the error, suppress the exception, redirect the user, or add frontend workarounds.
+
+**Expected behaviour:** An authorized administrator must be able to open, inspect, review, update and manage an individual inquiry without the application crashing, losing the active session or unexpectedly redirecting to the login page.
+
+## 2. Investigate the Complete Inquiry Workflow
+
+Trace the entire process from the moment the administrator clicks an inquiry record:
+
+1. Inquiry listing and row-click action.
+2. Inquiry ID/reference passed to the detail component.
+3. Frontend route, navigation parameters and state.
+4. Inquiry detail API request.
+5. Express route and middleware execution.
+6. Authentication and session validation.
+7. Backend controller and service logic.
+8. Database query, joins and relationships.
+9. Response serialization and frontend data rendering.
+10. Any related attachments, messages, replies, contact information or activity history loaded with the inquiry.
+
+Inspect actual browser console errors, failed network requests, HTTP status codes, Express/server logs and database errors. Reproduce the problem using an existing inquiry record.
+
+Do not assume the cause. Identify and document the exact root cause before applying the fix.
+
+## 3. Fix Authentication and Session Handling
+
+Investigate whether opening an inquiry incorrectly triggers logout because of:
+
+- An expired or incorrectly validated session.
+- Authentication middleware rejecting a valid user.
+- Incorrect token or cookie handling.
+- Session cookie configuration, including `SameSite`, `Secure`, domain and path.
+- API requests omitting credentials.
+- An inquiry endpoint using the wrong authentication middleware.
+- A backend exception being incorrectly interpreted as an authentication failure.
+- A global Axios/fetch interceptor automatically logging out users for every failed API request.
+- Incorrect HTTP status handling, especially treating HTTP 400, 403, 404 or 500 as session expiration.
+- Session regeneration, invalidation or destruction occurring unexpectedly.
+- A frontend authentication context incorrectly resetting its user state.
+- Concurrent requests causing session-state inconsistencies.
+
+### Mandatory correction
+
+Only perform automatic logout when the backend reliably confirms that the user's authentication session is genuinely invalid or expired (HTTP 401 under the application's established authentication contract).
+
+Do not automatically log out an authenticated user because of:
+
+- HTTP 400 — Bad Request.
+- HTTP 403 — Forbidden.
+- HTTP 404 — Inquiry not found.
+- HTTP 409 — Conflict.
+- HTTP 422 — Validation failure.
+- HTTP 429 — Rate limit.
+- HTTP 500 — Internal server error.
+- Network errors or temporary server unavailability.
+
+Handle each failure with the correct user-facing message while preserving the authenticated session whenever it remains valid.
+
+Never weaken authentication or authorization to prevent logout.
+
+## 4. Fix Inquiry Detail API and Database Queries
+
+Inspect the endpoint responsible for retrieving one inquiry.
+
+Ensure that:
+
+- The inquiry ID is validated before querying the database.
+- The query retrieves the correct record.
+- Database joins and relationships are correct.
+- Missing optional fields do not crash the application.
+- Null values and empty fields are handled safely.
+- Missing attachments, replies or activity records do not cause exceptions.
+- Database errors are handled and logged properly.
+- Query results are safely serialized into the expected API response structure.
+- The endpoint returns a proper 404 when the inquiry does not exist.
+- The endpoint returns a proper 403 when the authenticated user lacks permission.
+- Sensitive information is not exposed to unauthorized users.
+
+Use parameterized/prepared SQL queries or the existing ORM/query conventions. Avoid unsafe SQL construction.
+
+## 5. Fix Frontend Inquiry Detail Rendering
+
+Inspect the individual inquiry detail page/modal/drawer and all its child components.
+
+Correct:
+
+- Undefined or null property access.
+- Incorrect object destructuring.
+- Unexpected API response shapes.
+- Invalid inquiry IDs.
+- Missing loading and error states.
+- Incorrect component assumptions about optional data.
+- Unhandled promise rejections.
+- Rendering errors caused by missing attachments, contact details, messages or timestamps.
+- State updates after a component has been unmounted.
+- Incorrect modal or route transitions.
+- Any React rendering exceptions.
+
+Implement professional loading, empty, success and error states.
+
+If an inquiry cannot be loaded, show a clear message and provide a retry option. Do not crash the dashboard or destroy the user's session.
+
+## 6. Preserve RBAC and Inquiry Privacy
+
+Verify that the fix respects the existing backend-enforced Role-Based Access Control.
+
+- Only authorized roles can view individual inquiries.
+- Frontend visibility must never be the only security control.
+- Unauthorized access must return the correct response.
+- Inquiry contact information and attachments must remain protected.
+- Existing permissions for viewing, replying, updating, assigning, printing and deleting inquiries must remain intact.
+- Do not grant additional permissions as a workaround.
+
+## 7. Improve Error Handling and Diagnostic Logging
+
+Add appropriate structured logging around the inquiry detail workflow.
+
+Record useful diagnostic information, including:
+
+- Request ID.
+- Inquiry ID.
+- Authenticated user ID or internal identifier.
+- API endpoint and HTTP method.
+- Response status.
+- Error category.
+- Server-side exception details.
+- Timestamp.
+
+Never log passwords, authentication tokens, session cookies or unnecessary sensitive inquiry contents.
+
+Ensure production responses do not expose stack traces, database credentials or internal implementation details.
+
+Add meaningful frontend notifications for recoverable errors without automatically logging out the administrator.
+
+## 8. Regression Testing — Mandatory
+
+Test the actual application, not just isolated components.
+
+| Test scenario | Expected result |
+|---|---|
+| Open an existing inquiry | Details load successfully |
+| Open multiple different inquiries | Each displays the correct record |
+| Open inquiry with missing optional fields | No crash |
+| Open inquiry with attachments | Attachments load correctly |
+| Open inquiry with replies/history | Related information loads correctly |
+| Open a nonexistent inquiry | Clear not-found message; session preserved |
+| Open inquiry without permission | Access denied; session preserved |
+| Simulate a server error | Error message; session preserved |
+| Simulate a network failure | Retry option; session preserved |
+| Genuine expired session | Correct authentication handling |
+| Navigate back to inquiry list | List remains functional |
+| Refresh the inquiry detail page | Correct behavior without unexpected logout |
+| Open inquiry on mobile/tablet | Responsive and functional |
+| Reply/update an inquiry | Existing workflow remains operational |
+
+Also test all relevant inquiry-management actions to ensure this fix has not introduced regressions.
+
+## 9. Verify the Entire Application Authentication Flow
+
+Because the problem involves unexpected logout, inspect shared authentication infrastructure, including:
+
+- Authentication provider/context.
+- Session or token management.
+- Axios/fetch configuration.
+- Global response interceptors.
+- Protected routes.
+- Express authentication middleware.
+- Session persistence.
+- API error handlers.
+
+Ensure that fixing the inquiry module does not introduce authentication regressions in other dashboard modules.
+
+## 10. Implementation Requirements
+
+- Work directly in the existing repository.
+- Identify the actual root cause and fix it at the correct layer.
+- Follow the existing project architecture and coding conventions.
+- Reuse existing authentication, API, database and notification services.
+- Do not duplicate inquiry APIs or create unnecessary parallel authentication logic.
+- Do not remove existing functionality or delete inquiry records.
+- Do not use mock data or fake success responses.
+- Do not bypass backend security.
+- Add regression tests for the discovered failure.
+- Keep the implementation responsive and compatible with the existing light/dark themes.
+- Apply database migrations only if genuinely necessary and make them safe for existing production data.
+
+## 11. Final Verification and Report
+
+After implementation, run the relevant automated tests, build checks and real inquiry workflow tests.
+
+Provide an evidence-based report containing:
+
+1. Exact root cause of the crash and unexpected logout.
+2. Files and components affected.
+3. Backend/API/database corrections.
+4. Authentication/session corrections.
+5. Frontend rendering and error-handling corrections.
+6. Tests performed and actual results.
+7. Any unresolved issues or deployment requirements.
+
+Classify every test as **PASS, FAIL, PARTIAL or BLOCKED**.
+
+Conclude with one release recommendation:
+
+- **GO:** Root cause fixed and critical regression tests pass.
+- **CONDITIONAL GO:** Fix implemented but a clearly identified verification requirement remains.
+- **NO-GO:** The crash, unexpected logout or another critical issue remains.
+
+**FINAL ACCEPTANCE CRITERION:** An authenticated and authorized administrator can repeatedly open and manage individual inquiries without application crashes or unexpected logout. Genuine authentication expiration must still be handled securely. The fix must be verified against the actual application, not assumed from code changes alone.
+
+Important: Do not accept a fix that merely prevents the logout redirect. The underlying crash, API failure or authentication defect must be identified and corrected.

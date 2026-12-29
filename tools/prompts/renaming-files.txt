@@ -1,0 +1,667 @@
+# CHURCH APP — COMPLETE SYSTEM-WIDE CHURCH BRANDING, DOCUMENT GENERATION, REPORTING & EXPORT AUDIT
+
+**Priority:** CRITICAL — Application-wide production readiness  
+**Scope:** Entire public website, frontend, backend, administration dashboard, APIs, database, document-generation services, reporting engines, printing and all downloadable/exported files.
+
+**Primary objective:** Conduct a comprehensive application-wide audit and implement a centralized, dynamic and production-grade church branding and document-generation system. Every public-facing and administrative document, report, export and generated file must consistently use the current church identity and branding configured in Site Settings.
+
+This is not a limited PDF-header correction. Audit and correct the complete system, including public and backend-generated documents, all export formats, document templates, file naming, printing, metadata, storage, download endpoints and related workflows.
+
+---
+
+## 1. ESTABLISH SITE SETTINGS AS THE SINGLE SOURCE OF TRUTH
+
+Inspect the existing Site Settings implementation and identify the authoritative configuration for:
+
+- Official church name.
+- Church display name.
+- Primary church logo.
+- Alternative logo variants, where configured.
+- Light-background and dark-background logos.
+- Primary brand color.
+- Secondary brand color.
+- Accent color.
+- Additional configured brand colors.
+- Church physical address and location.
+- Official telephone number.
+- Official email address.
+- Official website URL.
+- Existing document header and footer preferences.
+- Other relevant organizational identity settings.
+
+All document-generation and export services must retrieve the correct values from this existing configuration.
+
+### Mandatory requirements
+
+1. Never hardcode Grace Church, Grace Gospel Church or any previous church identity in operational branding templates.
+2. Never hardcode a church logo, brand color or church contact detail inside individual export modules.
+3. Never assume the church name or branding from a previous installation.
+4. Never introduce a competing church branding configuration.
+5. Never require a developer to modify source code when an administrator changes ordinary church identity or branding settings.
+6. Use the current saved Site Settings values for all newly generated documents.
+7. Handle missing settings safely without inventing a church name, logo or official identity.
+
+The branding configuration must be centralized and reusable across the entire application.
+
+## 2. COMPLETE PUBLIC WEBSITE AUDIT
+
+Audit every publicly accessible page, section and visitor-facing workflow.
+
+Inspect:
+
+- Home page.
+- About Us.
+- Leadership.
+- Church branches.
+- Plan Visit.
+- Contact Us.
+- Write to Our Church Office.
+- Donate.
+- Record Giving Intention.
+- Events and programmes.
+- Weekly Church Programme.
+- Sermons and media.
+- Gallery.
+- Resources.
+- Church Store.
+- Membership registration.
+- Public membership information.
+- Prayer requests.
+- Public inquiry forms.
+- Community-facing content.
+- Legal pages.
+- Certificates and public verification pages.
+- Advertisements and announcements.
+- Other existing public pages and modules.
+
+### Verify all public-facing branding
+
+- Church name and logo.
+- Favicon and browser identity where configured.
+- Public page titles and metadata where appropriate.
+- Contact information.
+- Public document previews.
+- Downloadable documents.
+- Printable content.
+- Publicly available certificates.
+- Event and programme documents.
+- Public forms and their confirmation/response documents.
+- Any generated PDF or document available to visitors.
+
+Ensure all public-facing church identity elements use the appropriate current Site Settings values.
+
+Do not modify legitimate historical content or user-managed text simply because it contains a previous church name. Correct operational branding and templates without destroying historical information.
+
+## 3. COMPLETE ADMIN DASHBOARD AUDIT
+
+Audit every dashboard module and all its associated document, print and export functions.
+
+Include:
+
+### Financial Management
+- Income reports.
+- Expense reports.
+- Donation and giving reports.
+- Giving intention reports.
+- Visitor giving reports.
+- Cash book.
+- Bank book.
+- General ledger.
+- Trial balance.
+- Balance sheet.
+- Income and expenditure statements.
+- Budgets.
+- Account statements.
+- Payment records.
+- Receipts.
+- Reconciliation reports.
+- Audit reports.
+
+### Membership Management
+- Member registers.
+- Member profiles.
+- Membership certificates.
+- Member statements.
+- Member lists.
+- Attendance reports.
+- Membership statistics.
+- Membership import/export templates.
+
+### Inquiry and Communication
+- Contact inquiry reports.
+- Plan Visit records.
+- Prayer request reports.
+- Counselling requests.
+- Giving intention records.
+- Subscribers.
+- Event and programme registrations.
+- Inquiry details and correspondence exports.
+
+### Church Administration
+- Users and roles.
+- Permissions.
+- Ministries and departments.
+- Branches.
+- Staff and leadership records.
+- System activity logs.
+- Audit reports.
+- Configuration exports.
+
+### Events, Programmes and Community
+- Event reports.
+- Registration lists.
+- Attendance sheets.
+- Weekly programmes.
+- Ministry timetables.
+- Community activity reports.
+- Certificates.
+- Church calendars.
+
+### Store and Transactions
+- Product catalogues.
+- Order reports.
+- Customer records.
+- Sales reports.
+- Payment records.
+- Invoices.
+- Receipts.
+- Refund reports.
+- Coupon reports.
+- Digital resource records.
+
+### Legal and Document Management
+- Privacy Policy.
+- Terms of Use.
+- Legal documents.
+- Certifications.
+- Approval documents.
+- Document registers.
+- Verification documents.
+
+Also inspect every additional dashboard module that supports printing, exporting, downloading or document generation.
+
+**Do not assume that a module is compliant merely because its main dashboard screen displays the correct church logo. Test the actual generated files.**
+
+## 4. COMPLETE BACKEND AND API AUDIT
+
+Audit the backend independently from the frontend.
+
+Inspect all:
+
+- Express routes.
+- Controllers.
+- Services.
+- Database queries.
+- Report-generation endpoints.
+- PDF-generation endpoints.
+- DOCX-generation endpoints.
+- Spreadsheet export endpoints.
+- CSV export endpoints.
+- Print-data endpoints.
+- File download endpoints.
+- Background jobs.
+- Scheduled report generation.
+- Email attachment generation.
+- Receipt-generation workflows.
+- Certificate-generation workflows.
+- Document storage and retrieval services.
+- Public document endpoints.
+- Administrative document endpoints.
+
+Identify every location where the backend creates, modifies, stores, retrieves or delivers a document or export.
+
+### Backend acceptance requirements
+
+- Use centralized Site Settings branding.
+- Ensure the correct church identity is loaded server-side.
+- Do not trust branding information supplied by an untrusted frontend request.
+- Validate document-generation requests.
+- Enforce backend RBAC.
+- Verify record ownership and access permissions.
+- Prevent unauthorized downloads.
+- Handle generation failures correctly.
+- Return appropriate HTTP status codes.
+- Avoid exposing server paths, stack traces or sensitive configuration.
+- Ensure generated files are complete before allowing downloads.
+- Avoid corrupted, empty or partially written documents.
+- Implement safe temporary-file cleanup.
+- Preserve existing API contracts unless a justified backward-compatible change is required.
+
+## 5. CENTRALIZED BRANDING AND DOCUMENT GENERATION ARCHITECTURE
+
+Implement or improve a shared document branding service.
+
+Every supported document-generation engine must use the same authoritative branding configuration.
+
+The service should provide:
+
+- Current church name.
+- Correct logo and supported variants.
+- Primary, secondary and accent colors.
+- Official church contact information.
+- Address and website.
+- Document header and footer settings.
+- Page numbering preferences.
+- Existing print preferences.
+- Other relevant branding settings.
+
+### Technical requirements
+
+- Reuse the existing application architecture.
+- Support client-side and server-side generation.
+- Ensure the backend retrieves current saved settings.
+- Cache branding assets safely where appropriate.
+- Invalidate or refresh cached settings when administrators update them.
+- Avoid stale browser state.
+- Ensure each document uses one consistent branding snapshot during generation.
+- Handle missing or unavailable assets gracefully.
+- Prevent duplicate branding implementations.
+- Use shared templates without forcing every document into an identical layout.
+
+Financial statements, receipts, certificates, legal documents and ordinary reports must retain their appropriate document structures while sharing the same church identity and branding source.
+
+## 6. DYNAMIC LOGO, CHURCH NAME AND BRAND COLORS
+
+### Logo
+
+- Retrieve the logo from Site Settings.
+- Embed it correctly in PDF and DOCX files.
+- Support supported image formats.
+- Preserve aspect ratio.
+- Prevent stretching and distortion.
+- Support transparent logos.
+- Select the appropriate light/dark logo variant.
+- Ensure backend-generated documents do not depend on inaccessible browser-only assets.
+- Do not fall back to another church's logo.
+- Use a clean text-based identity header if no logo is configured.
+
+### Church name
+
+Every generated document must use the current official church name.
+
+If the name changes in Site Settings, subsequent generated documents must use the updated name.
+
+Never use Grace Church as a fallback.
+
+### Brand colors
+
+Dynamically map configured brand colors to:
+
+- Header elements.
+- Church identity.
+- Report titles.
+- Section headings.
+- Table headers.
+- Table accents.
+- Divider lines.
+- Summary sections.
+- Footer accents.
+- Charts and graphs.
+- Certificates and document borders.
+
+Automatically maintain readable text contrast.
+
+Do not assume the old church's purple, gold or any other fixed color scheme.
+
+**Important:** Distinguish official church identity branding from decorative public website theme colors. Use the configured brand identity as the document branding authority while respecting explicit document appearance settings.
+
+## 7. COMPLETE EXPORT FORMAT AUDIT
+
+Test every supported export format independently.
+
+### PDF
+
+Ensure:
+- Correct dynamic church name.
+- Correct embedded church logo.
+- Dynamic brand colors.
+- Professional header and footer.
+- Page numbering.
+- Appropriate margins.
+- Consistent typography.
+- Proper table alignment.
+- Multi-page continuation.
+- Repeated table headers where appropriate.
+- Correct date and currency formatting.
+- No clipped text or columns.
+- Proper font and image embedding.
+- Print-ready output.
+
+### DOCX
+
+Ensure:
+- Correct church name.
+- Correct embedded logo.
+- Dynamic branding colors.
+- Professional editable Word styles.
+- Consistent headings.
+- Editable tables.
+- Appropriate margins.
+- Header and footer branding.
+- Page numbering.
+- Correct image placement.
+- No missing or broken images.
+- No hardcoded church names in template content or document properties.
+
+### XLSX
+
+Ensure:
+- Dynamic church identity.
+- Logo where supported.
+- Professional report heading.
+- Dynamic table and heading colors.
+- Correct numeric and currency formats.
+- Accurate formulas and totals.
+- Appropriate column widths.
+- Filters and sorting where applicable.
+- Frozen headers where useful.
+- No broken formulas.
+
+### CSV
+
+Preserve clean, machine-readable data.
+
+- Do not insert decorative branding rows that break import compatibility.
+- Preserve the existing data schema and column structure.
+- Use a dynamically branded filename.
+- Include metadata only when compatible with the existing export contract.
+
+### Browser printing
+
+Ensure:
+- Dynamic church identity.
+- Correct logo.
+- Dynamic brand colors.
+- Appropriate print-only layouts.
+- Correct page breaks.
+- Proper margins.
+- Page numbering where applicable.
+- No unnecessary dashboard navigation or controls.
+- Consistent print titles.
+
+Also audit any other existing export format and document-generation library used by the application.
+
+## 8. DYNAMIC EXPORTED FILE NAMING
+
+Audit all frontend and backend filename-generation logic.
+
+Use one centralized naming convention:
+
+`{ChurchName}_{DocumentType}_{ReferenceOrPeriod}_{YYYY-MM-DD}.{extension}`
+
+Illustrative examples:
+
+- `Victory_Church_Member_Register_2026-12-28.pdf`
+- `Victory_Church_Income_Report_2026-12-28.xlsx`
+- `Victory_Church_Giving_Intentions_2026-12-28.docx`
+
+These examples are illustrative only. Never hardcode Victory Church or any sample church name.
+
+### Filename requirements
+
+- Retrieve the current church name from Site Settings.
+- Normalize it into a filesystem-safe identifier.
+- Remove unsafe characters.
+- Handle long names safely.
+- Preserve readability.
+- Include a meaningful document type.
+- Include a reference or reporting period where appropriate.
+- Include the generation date where useful.
+- Preserve the correct file extension.
+- Prevent accidental overwriting.
+- Use unique suffixes when required.
+- Do not expose sensitive personal information in filenames.
+- Ensure the HTTP download filename matches the actual generated file.
+
+If the church name is missing, use a neutral identifier such as `Church`.
+
+The naming service must be shared across all export modules, not separately implemented in each report.
+
+## 9. DOCUMENT METADATA AND HIDDEN TEMPLATE CONTENT
+
+Inspect more than the visible document body.
+
+Audit:
+
+- PDF metadata.
+- DOCX core properties.
+- DOCX headers and footers.
+- Template placeholders.
+- Spreadsheet workbook properties.
+- Spreadsheet headers.
+- Export metadata.
+- Embedded images.
+- Browser print titles.
+- Generated file names.
+- Email attachment names.
+- Cached document templates.
+
+Remove previous hardcoded operational church identity references from these locations.
+
+Do not blindly delete legitimate historical references or user-authored content.
+
+## 10. REFERENCE PREFIX AND REPORT IDENTIFIER INTEGRATION
+
+Reuse the existing:
+
+**Site Settings → Reference Prefix Configuration**
+
+Requirements:
+
+- All report references use their appropriate configured prefixes.
+- All document references use the existing centralized reference generator.
+- Church branding and document reference generation remain separate concerns.
+- Changing the church name must not silently change historical reference numbers.
+- Prefix changes apply to new records according to the existing rules.
+- Previously issued receipts, financial documents, legal records and certificates retain their original references.
+- No new hardcoded reference prefixes.
+
+## 11. PUBLIC AND ADMINISTRATIVE DOCUMENT ACCESS
+
+Ensure the public and administrative document workflows are treated appropriately.
+
+### Public documents
+- Only intentionally public documents are accessible without authentication.
+- Do not expose private church reports or personal records.
+- Use the correct public document branding.
+- Verify public downloads and printable pages.
+
+### Administrative documents
+- Enforce backend RBAC for every restricted document.
+- Verify access to the underlying records.
+- Prevent unauthorized file downloads.
+- Preserve audit trails for sensitive exports where required.
+- Protect generated files and temporary storage.
+- Ensure private document URLs cannot be accessed by unauthorized users.
+
+## 12. EMAIL ATTACHMENTS AND AUTOMATED DOCUMENTS
+
+Audit all email and notification workflows that generate or attach documents.
+
+Include:
+- Financial receipts.
+- Giving confirmations.
+- Event confirmations.
+- Membership documents.
+- Certificates.
+- Administrative reports.
+- Scheduled reports.
+- Other automated document attachments.
+
+Ensure that:
+- The correct church identity is embedded.
+- The correct logo and branding are used.
+- Filenames are dynamically generated.
+- Attachments are complete and readable.
+- No old hardcoded branding remains.
+- Sensitive documents are delivered only to authorized recipients.
+
+Do not change email content or financial workflows unnecessarily.
+
+## 13. SETTINGS CHANGE AND HISTORICAL DOCUMENT INTEGRITY
+
+When administrators update the church name, logo, colors or contact information:
+
+- Persist changes through existing backend settings.
+- Refresh branding caches.
+- Ensure subsequent generated files use the updated settings.
+- Avoid requiring a source-code change or rebuild.
+- Use one consistent branding snapshot per generation.
+- Do not silently rewrite already-issued documents.
+- Preserve historical financial and legal records.
+- If document regeneration is supported, require the appropriate authorization and audit trail.
+
+## 14. PERFORMANCE, RELIABILITY AND ERROR HANDLING
+
+Ensure:
+- Efficient logo and branding asset loading.
+- No unnecessary repeated settings queries.
+- No stale branding after updates.
+- Large reports can be generated safely.
+- Multi-page documents render correctly.
+- Temporary files are cleaned up.
+- Duplicate generation jobs are controlled.
+- Failed exports provide useful error messages.
+- Downloads do not start before file generation completes.
+- Corrupted or incomplete documents are not presented as successful exports.
+
+## 15. COMPLETE REGRESSION AND END-TO-END TESTING
+
+Do not rely only on unit tests or code inspection.
+
+Generate real test documents from the actual application and inspect their contents.
+
+### Branding tests
+
+| Scenario | Expected result |
+|---|---|
+| Generate document | Current church name appears |
+| Change church name | New exports use updated name |
+| Change logo | New exports use updated logo |
+| Change primary color | New exports reflect updated color |
+| Change secondary/accent colors | Appropriate elements update |
+| Missing logo | Clean text identity header |
+| Missing church name | Neutral fallback, no invented identity |
+| Historical documents | Remain unchanged |
+
+### Export tests
+
+| Format | Expected result |
+|---|---|
+| PDF | Correct identity and professional layout |
+| DOCX | Correct embedded identity and editable content |
+| XLSX | Correct branding and functioning formulas |
+| CSV | Clean compatible data |
+| Browser print | Correct branding and page layout |
+| Receipts | Correct current identity |
+| Certificates | Correct identity and appearance |
+| Email attachments | Correct branding and filenames |
+
+### Filename tests
+
+| Scenario | Expected result |
+|---|---|
+| Generate export | Current church identity used |
+| Change church name | New filenames reflect the change |
+| Special characters | Safe normalization |
+| Long church name | Valid readable filename |
+| Repeated exports | No accidental overwrites |
+| Different formats | Correct extensions |
+| Missing church name | Neutral `Church` identifier |
+| Sensitive data | No personal information in filename |
+
+### Module coverage
+
+Verify actual exports from:
+
+- Every public module that offers printing or downloads.
+- Every dashboard module with export functionality.
+- Every backend report endpoint.
+- Every scheduled document-generation workflow.
+- Every email attachment workflow.
+- Every receipt, certificate and legal-document workflow.
+
+For each discovered export pathway, record the exact test result.
+
+## 16. AUTOMATED TESTING AND PRODUCTION QUALITY
+
+Implement appropriate tests for:
+
+- Centralized branding retrieval.
+- Site Settings updates and cache invalidation.
+- PDF generation.
+- DOCX generation.
+- XLSX and CSV generation.
+- Filename normalization.
+- Multi-page reports.
+- Missing logos and missing settings.
+- Backend authorization.
+- Public/private document access.
+- API response handling.
+- Email attachments.
+- Historical document preservation.
+- Regression across existing report modules.
+
+Run the existing application build, linting, type checks and relevant automated tests.
+
+Do not suppress errors merely to achieve a passing build.
+
+Do not introduce unnecessary dependencies or duplicate document-generation engines.
+
+Preserve existing production data and application workflows.
+
+## 17. FINAL IMPLEMENTATION REPORT — EVIDENCE REQUIRED
+
+Provide a comprehensive implementation report with the following sections:
+
+1. **Public Website Audit:** Every public page and document workflow reviewed.
+2. **Admin Dashboard Audit:** Every relevant module and export function reviewed.
+3. **Backend Audit:** Routes, controllers, services and document-generation endpoints inspected.
+4. **Database Audit:** Settings, schemas, migrations and historical data integrity.
+5. **Branding Audit:** Hardcoded names, logos, colors and contact details found and corrected.
+6. **Centralized Branding:** Shared service and integration coverage.
+7. **PDF Audit:** Generation and real-file inspection results.
+8. **DOCX Audit:** Generation and real-file inspection results.
+9. **XLSX/CSV Audit:** Generation and data-integrity results.
+10. **Print Audit:** Public and administrative print workflows.
+11. **Filename Audit:** Dynamic naming coverage.
+12. **Metadata Audit:** Hidden properties, headers, footers and template content.
+13. **Email Attachment Audit:** Automated document generation and delivery.
+14. **Security Audit:** RBAC, file access and sensitive data protection.
+15. **Performance Audit:** Large reports, caching and generation reliability.
+16. **Files Modified:** Exact files, services, components and templates.
+17. **Database Changes:** Migrations and deployment requirements.
+18. **Test Evidence:** Actual results, not assumed results.
+19. **Outstanding Issues:** Any limitations or unresolved defects.
+
+Classify every audited item as:
+
+- **PASS:** Implemented and verified.
+- **PARTIAL:** Some requirements remain incomplete.
+- **FAIL:** Requirement is not functioning correctly.
+- **BLOCKED:** Could not be verified due to a documented dependency or environment limitation.
+- **NOT APPLICABLE:** The feature does not exist in the application.
+
+Do not mark an item PASS based only on the presence of code. Verify the actual workflow and generated output.
+
+## 18. FINAL RELEASE DECISION
+
+Conclude with one of the following:
+
+**GO:** All critical public, administrative, backend and export requirements have been implemented and verified. No unresolved critical/high-severity defects remain.
+
+**CONDITIONAL GO:** The implementation is complete, but specific non-critical verification or deployment requirements remain documented.
+
+**NO-GO:** Critical branding, security, data integrity, document generation or export defects remain.
+
+## FINAL ACCEPTANCE CRITERION
+
+The entire Church App must use one authoritative church identity and branding configuration from Site Settings.
+
+Every relevant public-facing and administrative document, backend-generated report, PDF, DOCX, spreadsheet, CSV, receipt, certificate, email attachment, browser printout and downloaded file must dynamically use the correct current church identity and branding.
+
+Every exported filename must use the dynamically configured church name through a safe, consistent naming convention.
+
+There must be no operational hardcoded Grace Church branding or previous church identity in document-generation logic, report templates, backend export services, print layouts, metadata or filename-generation logic.
+
+**Do not limit implementation to the frontend. Audit and verify the entire application, including public pages, admin modules, backend services, APIs, database integration, generated files and download workflows. The task is complete only when actual generated documents and exports have been inspected and verified against the saved Site Settings.**

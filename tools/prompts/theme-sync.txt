@@ -1,0 +1,288 @@
+# THEME-AWARE CUSTOMIZER — AUTOMATIC SYNCHRONIZATION OF BRAND COLORS, GEOMETRY & APPEARANCE TOKENS
+
+## 1. OBJECTIVE
+
+Under the administration area:
+
+**Logo, Display & Section Imagery**
+
+There are two configuration sections that must become fully theme-aware:
+
+1. **Brand Colors & Geometry Tokens**
+2. **Appearance & Brand Tokens**
+
+Currently, under **7 Distinct Public Website Themes & Theme-Aware Customizer**, changing the selected website theme automatically updates the corresponding theme colors and visual styling as expected.
+
+I want exactly the same automatic theme synchronization behavior implemented in the two sections above.
+
+**When an administrator changes the active public website theme, the Brand Colors & Geometry Tokens and Appearance & Brand Tokens must automatically update to reflect the newly selected theme without requiring manual editing or refreshing the page.**
+
+This must be a genuine integration with the existing centralized theme configuration, not an independent color-switching implementation.
+
+## 2. USE THE EXISTING SEVEN-THEME SYSTEM AS THE SOURCE OF TRUTH
+
+First, inspect the existing implementation of:
+
+**7 Distinct Public Website Themes & Theme-Aware Customizer**
+
+Identify how the system currently:
+- Detects the selected theme.
+- Loads the corresponding theme configuration.
+- Retrieves theme-specific color values.
+- Updates CSS variables and design tokens.
+- Synchronizes theme changes with the public website.
+- Persists theme selections and configuration.
+- Handles light and dark modes.
+
+Reuse this established architecture.
+
+Do not introduce a second theme engine, duplicate theme definitions or independent hardcoded color configurations.
+
+The existing centralized theme configuration must remain the single authoritative source for theme-specific default values.
+
+## 3. BRAND COLORS & GEOMETRY TOKENS — AUTOMATIC THEME SYNCHRONIZATION
+
+Under **Logo, Display & Section Imagery → Brand Colors & Geometry Tokens**, ensure all relevant theme-dependent values automatically update whenever the active theme changes.
+
+Audit every available setting in this section, including:
+
+### Brand color tokens
+- Primary brand color.
+- Secondary brand color.
+- Accent color.
+- Background colors.
+- Surface and card colors.
+- Heading colors.
+- Body text colors.
+- Muted text colors.
+- Border colors.
+- Button colors.
+- Link colors.
+- Hover and active colors.
+- Any additional configurable color tokens already present.
+
+### Geometry and visual tokens
+- Border radius.
+- Card radius.
+- Button radius.
+- Input radius.
+- Border thickness.
+- Shadow styles.
+- Spacing and sizing tokens where theme-dependent.
+- Other existing geometry settings.
+
+When the administrator switches from one public theme to another, these values must automatically load the corresponding values defined for the selected theme.
+
+For example:
+
+- Grace Classic loads its established color and geometry configuration.
+- Grace Royal loads its royal purple, violet and gold visual configuration.
+- Grace Elegance loads its ivory, burgundy and gold configuration.
+- Grace Modern loads its modern white, grey and blue configuration.
+- Grace Worship loads its indigo, midnight, violet and gold configuration.
+- Grace Nature loads its cream, green and sage configuration.
+- Grace Heritage loads its navy, burgundy and antique gold configuration.
+
+These are examples of the intended behavior. Retrieve the actual configured values from the existing theme definitions rather than inventing new values or overwriting established theme designs.
+
+## 4. APPEARANCE & BRAND TOKENS — AUTOMATIC THEME SYNCHRONIZATION
+
+Under **Logo, Display & Section Imagery → Appearance & Brand Tokens**, implement the same automatic synchronization.
+
+Audit all existing settings and ensure theme-dependent appearance values update immediately when the active public theme changes.
+
+This includes applicable settings such as:
+
+- Typography colors.
+- Heading and body text appearance.
+- Navigation appearance.
+- Header background and text colors.
+- Footer background and text colors.
+- Button appearance.
+- Card and content-section appearance.
+- Section backgrounds.
+- Border and divider colors.
+- Icon appearance.
+- Form and input appearance.
+- Hover and active states.
+- Shadows and visual effects.
+- Any other existing theme-dependent appearance tokens.
+
+Do not leave these values displaying the previous theme's configuration after switching themes.
+
+## 5. INSTANT SYNCHRONIZATION — NO PAGE REFRESH REQUIRED
+
+Implement proper live synchronization.
+
+When the administrator selects another theme:
+
+1. Capture the newly selected theme.
+2. Retrieve its authoritative theme configuration.
+3. Update Brand Colors & Geometry Tokens.
+4. Update Appearance & Brand Tokens.
+5. Refresh the relevant customizer previews.
+6. Update the public website preview.
+7. Update the active theme's CSS variables and design tokens.
+8. Synchronize the displayed values in both configuration sections.
+
+All updates should happen automatically without:
+- Manually reopening the sections.
+- Refreshing the browser.
+- Saving each token individually.
+- Navigating away and returning.
+- Re-entering color values.
+
+Use the existing state-management and synchronization architecture.
+
+Avoid unnecessary repeated API requests, race conditions, stale state and flickering.
+
+## 6. IMPORTANT — DISTINGUISH THEME DEFAULTS FROM ADMINISTRATOR CUSTOMIZATIONS
+
+Preserve the existing configuration model and implement a reliable distinction between:
+
+**A. Theme-provided default values**
+
+These are the original color, geometry and appearance values associated with each of the seven themes.
+
+**B. Administrator-customized values**
+
+These are intentional changes made by an administrator to customize the appearance of a particular theme.
+
+When switching themes:
+
+- Load the selected theme's corresponding configuration.
+- Do not accidentally carry the previous theme's custom colors into another theme.
+- Preserve customizations belonging to each individual theme.
+- If an administrator has customized Grace Royal, switching to Grace Modern must not overwrite Grace Modern with Grace Royal's custom values.
+- Returning to Grace Royal should restore its saved configuration according to the existing customization model.
+- Provide a reliable way to restore the selected theme's original defaults if the application already supports reset functionality.
+
+Do not silently destroy saved theme configurations.
+
+If the existing application uses global tokens rather than per-theme overrides, extend the existing architecture carefully to support theme-specific values without breaking existing settings.
+
+## 7. TWO-WAY CONFIGURATION CONSISTENCY
+
+Ensure the synchronization works in both directions.
+
+**Direction 1 — Theme selection to token sections**
+
+Changing the active public theme automatically updates the values displayed in both Brand Colors & Geometry Tokens and Appearance & Brand Tokens.
+
+**Direction 2 — Token customization to theme preview**
+
+When an administrator intentionally modifies a token within either section:
+
+- Update the corresponding preview immediately.
+- Apply the modification to the appropriate theme configuration.
+- Keep the two token sections consistent where they share a token.
+- Ensure the public website preview reflects the change.
+- Persist the customization using the existing save mechanism.
+
+Avoid conflicting duplicate definitions of the same design token.
+
+## 8. LIGHT AND DARK MODE COMPATIBILITY
+
+Theme synchronization must also respect the existing light/dark mode architecture.
+
+Verify that:
+- Theme-specific light-mode tokens load correctly.
+- Theme-specific dark-mode tokens load correctly.
+- Switching the public theme does not accidentally reset the user's preferred display mode.
+- Text and backgrounds maintain sufficient contrast.
+- Both token sections display the values corresponding to the currently selected theme and active appearance mode.
+- No hardcoded colors override the centralized theme configuration.
+
+## 9. PERSISTENCE AND BACKEND INTEGRATION
+
+Inspect the existing database schema, settings APIs and persistence mechanisms.
+
+Ensure:
+- The selected theme remains persisted correctly.
+- Theme-specific token customizations are saved reliably.
+- Refreshing the administration page restores the correct values.
+- Public pages receive the correct active theme configuration.
+- Multiple administrator sessions receive consistent updates according to the existing synchronization architecture.
+- Backend authorization protects all configuration changes.
+- Unauthorized users cannot modify theme tokens through direct API requests.
+
+Do not introduce localStorage as a competing source of truth if the application already uses backend-persisted settings.
+
+Use existing API endpoints and extend them only when necessary.
+
+## 10. TEST ALL SEVEN THEMES
+
+Perform systematic verification by switching through all seven configured themes.
+
+For every theme, verify:
+
+| Test | Expected result |
+|---|---|
+| Change active theme | Both token sections update automatically |
+| Brand Colors & Geometry Tokens | Correct theme-specific values appear |
+| Appearance & Brand Tokens | Correct theme-specific values appear |
+| Preview | Updates immediately |
+| Public website | Displays the selected theme |
+| Light mode | Correct colors and appearance |
+| Dark mode | Correct colors and appearance |
+| Custom token modification | Preview updates immediately |
+| Save and refresh | Correct configuration is restored |
+| Switch away and return | Saved theme-specific customizations are preserved |
+
+Also test desktop, tablet and mobile administration layouts.
+
+## 11. REGRESSION PREVENTION
+
+Ensure the implementation does not break:
+
+- Existing seven-theme selection.
+- Interactive Draft Preview.
+- Theme activation and publishing.
+- Logo and imagery management.
+- Existing brand color controls.
+- Existing geometry controls.
+- Appearance and brand token controls.
+- Public header and footer.
+- Dashboard theme appearance.
+- Buttons, cards, modals, forms and navigation.
+- Light/dark mode.
+- Existing saved configurations.
+
+Add or update automated tests for theme switching, token synchronization, persistence and per-theme customization isolation.
+
+## 12. FINAL ACCEPTANCE CRITERIA
+
+The task is complete only when:
+
+1. Changing the selected theme automatically updates **Brand Colors & Geometry Tokens**.
+2. Changing the selected theme automatically updates **Appearance & Brand Tokens**.
+3. Both sections always display the correct values for the currently selected theme.
+4. Both sections use the same centralized theme configuration as the existing seven-theme system.
+5. Theme switching requires no page refresh or manual synchronization.
+6. Individual theme customizations remain isolated and persist correctly.
+7. Light and dark modes work correctly.
+8. Public previews and the actual public website reflect the correct configuration.
+9. Backend authorization and persistence are verified.
+10. No existing theme or customization functionality is broken.
+
+## 13. REQUIRED IMPLEMENTATION REPORT
+
+After completing the implementation, provide:
+
+- Root cause of the previous synchronization problem.
+- Files and components updated.
+- Theme configuration architecture reused or extended.
+- Tokens synchronized in each section.
+- Confirmation of instant theme-switch behavior.
+- Confirmation of per-theme customization persistence.
+- Results for all seven theme tests.
+- Results for light/dark mode and responsive tests.
+- Any outstanding issues.
+
+Classify each test as PASS, PARTIAL, FAIL or BLOCKED.
+
+**FINAL DESIGN AND IMPLEMENTATION DIRECTION:**
+
+The two sections must behave exactly like integrated parts of the existing seven-theme customizer. A theme change must automatically update every applicable color, geometry and appearance token, while preserving each theme's individual configuration and administrator customizations.
+
+Implement the actual functionality across the frontend, backend and persistence layers where required. Do not deliver a visual-only change or mark the work complete without verifying the rendered previews and persisted settings.

@@ -1,0 +1,1195 @@
+# CHURCH FINANCIAL MANAGEMENT — COMPLETE MULTI-CURRENCY ACCOUNTING, GIVING, DONATIONS & FUNDRAISING INTEGRATION
+
+## 1. PROJECT OBJECTIVE
+
+Perform a complete audit and professional upgrade of the entire Church App **Accounts & Financial Management System**.
+
+The goal is to implement a reliable, secure, efficient, fully integrated multi-currency financial management system that supports receiving, recording, tracking, reconciling and reporting church finances in different currencies.
+
+The system must correctly handle:
+
+1. Money received in different currencies.
+2. Money spent in different currencies.
+3. Manual visitor giving and contributions.
+4. Public giving intentions and donation pledges.
+5. Online donations and fundraising integrations.
+6. Foreign currency conversion and exchange-rate management.
+7. Bank, cash, mobile money and other financial accounts.
+8. Automatic synchronization across all accounting books.
+9. Financial statements, reports and dashboards.
+10. Audit trails, reconciliation and financial accountability.
+
+**Important:** Do not implement this as an isolated donation form or currency selector. Build a consistent multi-currency financial architecture that integrates all existing accounting modules.
+
+Inspect the actual application, existing database, accounting workflows, payment integrations, Site Settings and currency configuration before implementation.
+
+Preserve existing financial records and working functionality.
+
+---
+
+# 2. CENTRALIZED CURRENCY CONFIGURATION
+
+## 2.1 Use Site Settings as the authoritative currency configuration
+
+Inspect:
+
+**Site Settings → Currency Management**
+
+Reuse the existing centralized currency configuration.
+
+The system must support the existing configured currencies, including UGX, USD, EUR, GBP, KES, TZS and other enabled currencies.
+
+Do not introduce a separate currency configuration for accounting, donations, fundraising or expenses.
+
+The central currency configuration must control:
+
+- Enabled currencies.
+- Default operating currency.
+- Currency symbols.
+- Currency codes.
+- Decimal precision.
+- Currency display formats.
+- Exchange-rate configuration.
+- Permitted transaction currencies.
+- Currency conversion rules.
+
+### Default operating currency
+
+Set or preserve:
+
+**UGX — Ugandan Shilling**
+
+as the default operating currency unless an authorized administrator changes it through Site Settings.
+
+UGX should be the default currency for the church's main financial reporting and consolidated accounting.
+
+However, the system must allow legitimate transactions in other currencies.
+
+## 2.2 Separate the different currency concepts
+
+Do not confuse these concepts:
+
+**A. Operating/Base Currency**
+
+The church's configured accounting and consolidated reporting currency. Default: UGX.
+
+**B. Transaction Currency**
+
+The actual currency in which money was received, paid or recorded.
+
+**C. Donor-Selected Currency**
+
+The currency a donor chooses when expressing a giving intention or making a contribution.
+
+**D. Payment Gateway Currency**
+
+The currency supported and accepted by the selected payment provider for a particular transaction.
+
+**E. Settlement Currency**
+
+The actual currency in which the payment provider settles funds into the church's bank or merchant account.
+
+**F. Account Currency**
+
+The currency associated with a particular cash, bank or mobile money account, where applicable.
+
+These must be stored and handled independently.
+
+Never silently reinterpret a USD transaction as UGX or change the original transaction amount when converting currencies.
+
+---
+
+# 3. COMPLETE MULTI-CURRENCY INCOME MANAGEMENT
+
+Upgrade all income recording workflows to support multiple currencies.
+
+Income categories should include the existing categories and applicable items such as:
+
+- Tithes.
+- Offerings.
+- General Giving.
+- Thanksgiving.
+- Missions.
+- Building Fund.
+- Welfare.
+- Special Contributions.
+- Visitor Giving.
+- Online Donations.
+- Fundraising.
+- Other Income.
+
+All categories must remain manageable through the existing financial settings where applicable.
+
+### When recording income manually
+
+Provide the following fields:
+
+- Income category.
+- Description.
+- Amount.
+- Currency selector.
+- Transaction date.
+- Receiving account.
+- Payment method.
+- Reference number.
+- Contributor/donor, where known and appropriate.
+- Supporting attachment.
+- Notes.
+- Recorded by.
+
+**Currency behavior:**
+
+- Default the currency selector to UGX.
+- Allow authorized users to select any enabled transaction currency.
+- Display the correct currency symbol and code.
+- Validate the amount according to the selected currency's precision.
+- Retrieve the applicable exchange rate.
+- Calculate the equivalent operating-currency value.
+- Preserve both original and converted amounts.
+
+Example:
+
+Amount received: USD 100  
+Transaction currency: USD  
+Exchange rate: 1 USD = 3,700 UGX  
+Operating-currency equivalent: UGX 370,000.
+
+The figures above are illustrative. Use the actual configured or verified exchange rate for real transactions.
+
+Store the original USD 100 transaction permanently, together with the UGX equivalent and the exchange-rate details used.
+
+---
+
+# 4. COMPLETE MULTI-CURRENCY EXPENSE MANAGEMENT
+
+Upgrade all expense workflows to support different currencies.
+
+Examples:
+
+- Office expenses.
+- Ministry expenses.
+- Transport.
+- Utilities.
+- Equipment.
+- Building and construction.
+- Missions.
+- Staff and ministry support.
+- Welfare.
+- Maintenance.
+- Other expenses.
+
+When recording an expense, provide:
+
+- Expense category.
+- Description.
+- Amount.
+- Currency selector.
+- Transaction date.
+- Paying account.
+- Payment method.
+- Payee/vendor.
+- Reference number.
+- Supporting receipt or invoice.
+- Approval status.
+- Notes.
+- Recorded by.
+
+Default the currency to UGX while allowing other enabled currencies.
+
+For every expense:
+
+- Preserve the original transaction amount.
+- Preserve the original currency.
+- Calculate the operating-currency equivalent.
+- Record the exchange rate and rate source.
+- Track the actual account from which the payment was made.
+- Record transaction and approval history.
+
+Do not convert the displayed original amount in a way that hides what was actually paid.
+
+---
+
+# 5. FOREIGN EXCHANGE RATE MANAGEMENT
+
+Implement a reliable exchange-rate management service integrated with the existing currency settings.
+
+Support:
+
+- Configured exchange-rate providers.
+- Authorized manual exchange-rate entry.
+- Administrator approval where required.
+- Rate source.
+- Rate date and timestamp.
+- Rate freshness.
+- Historical exchange rates.
+- Rate precision.
+- Conversion calculations.
+
+### Exchange-rate rules
+
+1. Use a verified rate source where available.
+2. Allow authorized administrators to enter an actual bank or cash exchange rate when necessary.
+3. Store the rate used for every financial transaction.
+4. Never retroactively change historical transaction values when the exchange rate changes.
+5. Show the exchange rate used when viewing or auditing a transaction.
+6. Flag stale or unavailable rates.
+7. Do not silently substitute an invented exchange rate.
+8. If no valid rate exists, allow an appropriately authorized user to enter or approve one, or block conversion until a valid rate is available.
+
+### Exchange-rate precision
+
+Use decimal-safe financial calculations.
+
+Avoid JavaScript floating-point arithmetic for authoritative accounting calculations.
+
+Use the existing decimal or integer-minor-unit approach supported by the database and currency precision.
+
+Store sufficient precision for exchange rates and apply explicit rounding rules when calculating reportable amounts.
+
+### Exchange gain and loss
+
+Where the accounting model supports it, properly record realized and unrealized foreign exchange gains or losses.
+
+Do not treat exchange-rate differences as ordinary donations or expenses.
+
+---
+
+# 6. PUBLIC DONATE PAGE — RECORD GIVING INTENTION
+
+Inspect the actual public:
+
+**Donate → Record Giving Intention**
+
+form.
+
+Upgrade it to support donor-selected currencies.
+
+### 6.1 Currency selection
+
+Add a clearly visible currency selector to the giving intention form.
+
+Requirements:
+
+- Default selected currency: UGX.
+- Allow donors to choose any enabled currency permitted for giving intentions.
+- Display currency codes and symbols clearly.
+- Update the amount presentation based on the selected currency.
+- Validate the amount using the selected currency's decimal precision.
+- Preserve the donor's selected currency when the form is submitted.
+
+Example:
+
+A donor can select:
+
+- UGX.
+- USD.
+- EUR.
+- GBP.
+- KES.
+- TZS.
+
+The available list must come from the central Site Settings currency configuration, not a hardcoded list.
+
+### 6.2 Giving intention form fields
+
+Preserve existing fields and support applicable fields such as:
+
+- Full Name.
+- Email Address.
+- Phone Number.
+- Giving Category.
+- Intended Amount.
+- Currency.
+- Giving Frequency, if supported.
+- Intended Giving Date.
+- Preferred Giving Method.
+- Optional Message.
+- Consent and privacy acknowledgment.
+
+Keep the form simple, responsive and easy to complete.
+
+### 6.3 Correct meaning of giving intention
+
+A giving intention is not an actual received payment.
+
+When a donor submits the form:
+
+- Create a giving-intention record.
+- Store the original amount and donor-selected currency.
+- Store the intended giving category.
+- Store the intended date and donor details according to privacy settings.
+- Generate a unique giving-intention reference.
+- Set an appropriate status such as Pending, Confirmed, Fulfilled or Cancelled.
+- Notify authorized finance administrators.
+- Display the record in the relevant dashboard.
+
+**Do not automatically record a giving intention as received income.**
+
+Only create an actual accounting receipt when the contribution has genuinely been received and verified.
+
+When the donor later fulfills the intention, authorized finance personnel must be able to convert the intention into a properly recorded receipt without duplicating the original pledge or counting it twice.
+
+### 6.4 Giving intention dashboard
+
+Allow authorized administrators to:
+
+- View all giving intentions.
+- Filter by donor.
+- Filter by category.
+- Filter by currency.
+- Filter by status.
+- Filter by date.
+- View the original intended amount.
+- View the equivalent operating-currency value where a valid historical rate is available.
+- Confirm fulfillment.
+- Record the actual payment received.
+- Link the actual receipt to the original intention.
+- Record partial fulfillment.
+- Record outstanding balances where appropriate.
+- Cancel or close an intention with an audit trail.
+
+Support partial contributions.
+
+Example:
+
+Giving intention: USD 100.
+
+First contribution: USD 40.
+
+Outstanding intention balance: USD 60.
+
+Second contribution: USD 60.
+
+Outstanding intention balance: USD 0.
+
+Only the actual USD 100 received must appear in recognized income, not the original intention plus the two fulfillment transactions.
+
+---
+
+# 7. MANUAL VISITOR FUND, CASH GIVING & OFFLINE CONTRIBUTIONS
+
+Upgrade the manual recording of visitor giving, cash contributions and other offline giving workflows.
+
+The system must support contributions received physically at church, including:
+
+- Visitor giving.
+- Cash offerings.
+- Cash tithes.
+- Special contributions.
+- Manual fundraising collections.
+- Anonymous giving.
+- Other approved offline contributions.
+
+### 7.1 Manual giving entry
+
+Provide an easy-to-use dashboard form with:
+
+- Giving category.
+- Amount received.
+- Currency selector.
+- Default currency: UGX.
+- Date received.
+- Service or event.
+- Receiving cash/bank/mobile money account.
+- Payment method.
+- Contributor name, optional.
+- Visitor/member classification, where appropriate.
+- Anonymous giving option.
+- Receipt reference.
+- Recorded by.
+- Notes.
+- Supporting attachment, where applicable.
+
+### 7.2 Anonymous visitor giving
+
+Support recording anonymous contributions without forcing the administrator to invent a donor identity.
+
+Allow authorized finance personnel to record:
+
+- Anonymous contribution.
+- Known visitor contribution.
+- Identified member contribution.
+
+Maintain financial accountability without exposing unnecessary donor information.
+
+### 7.3 Cash collection reconciliation
+
+Where multiple ushers or finance officers collect contributions:
+
+- Allow authorized users to record collection batches.
+- Associate collections with a service, event or collection session.
+- Record collector information.
+- Record currency and amount.
+- Support independent counting and verification.
+- Record the verified amount.
+- Record any discrepancy.
+- Require appropriate approval before posting where configured.
+- Preserve the original collection record.
+
+Prevent the same collection batch from being posted twice.
+
+### 7.4 Actual accounting treatment
+
+A verified offline contribution must create the appropriate financial transaction and accounting entries.
+
+A visitor giving entry that has not been verified must remain pending and must not automatically inflate received-income reports.
+
+Support appropriate cash-receipt numbering and printable receipts.
+
+---
+
+# 8. FUNDRAISING AND EXTERNAL DONATION INTEGRATIONS
+
+Inspect the existing application and verify the actual implementation and availability of integrations such as:
+
+- GoFundMe.
+- DonorMe.
+- Other configured fundraising platforms.
+- Existing payment gateways.
+- Any additional donation provider already supported by the application.
+
+Do not assume that every named provider has an available API or direct integration.
+
+Verify each provider's actual integration method, supported currencies, settlement rules, API capabilities and configuration before implementing or changing its behavior.
+
+### 8.1 Provider-specific currency handling
+
+Each external provider must use its own verified supported currency configuration.
+
+For example:
+
+- If a provider supports USD, USD may be selected when appropriate.
+- If it supports EUR or GBP, those currencies may be offered where configured.
+- If a provider supports only a restricted set of currencies, use only that verified set.
+- If a provider supports multiple currencies, use the configured and verified supported options.
+
+Do not force every external provider to use USD.
+
+Do not force UGX on a provider that cannot accept it.
+
+Do not assume GoFundMe, DonorMe or any other provider has identical currency capabilities.
+
+### 8.2 Provider currency configuration dashboard
+
+Provide a management area under the existing integrations/payment settings where authorized administrators can manage:
+
+- Provider name.
+- Integration status.
+- Supported transaction currencies.
+- Default currency for that provider.
+- Minimum and maximum donation amounts, where applicable.
+- Provider-specific currency restrictions.
+- Settlement currency.
+- Conversion requirements.
+- Payment method configuration.
+- Test/live mode.
+- API configuration status.
+- Webhook configuration status.
+- Integration health.
+
+The provider's verified supported currencies must determine what can actually be submitted to that provider.
+
+Do not present unsupported currencies as available payment options.
+
+### 8.3 Currency compatibility and conversion
+
+If the donor selects a currency not supported by the selected provider:
+
+1. Identify the provider's supported currencies.
+2. Determine whether a valid conversion path exists.
+3. Select an appropriate supported currency based on the configured provider rules.
+4. Retrieve a valid exchange rate.
+5. Calculate the converted amount accurately.
+6. Show the original amount, selected provider currency and converted amount before confirmation.
+7. Explain any applicable conversion fees.
+8. Obtain the donor's confirmation before creating the payment.
+9. Record both currencies and the exchange-rate details.
+
+If no valid supported currency or conversion path exists, do not create a misleading payment request. Provide an appropriate alternative or explain the limitation.
+
+### 8.4 Payment verification
+
+Never mark a donation as received merely because:
+
+- The donor submitted a form.
+- A payment button was clicked.
+- The browser redirected successfully.
+- A client-side success message appeared.
+
+Use authoritative payment verification through supported provider APIs, signed webhooks and server-side transaction checks.
+
+Support:
+
+- Unique payment references.
+- Idempotency.
+- Duplicate webhook prevention.
+- Payment status tracking.
+- Failed payment handling.
+- Refund handling.
+- Reconciliation.
+- Secure webhook signature verification.
+- Server-side amount and currency verification.
+
+Record only verified payments as actual income.
+
+---
+
+# 9. AUTOMATIC SYNCHRONIZATION ACROSS ALL ACCOUNTING BOOKS
+
+This is a critical requirement.
+
+All financial modules must use a unified accounting transaction and ledger architecture.
+
+Do not create separate, disconnected income totals for donations, tithes, expenses, fundraising, bank accounts and other modules.
+
+A verified financial transaction must update the appropriate accounting books systematically.
+
+### 9.1 Books and records to synchronize
+
+Audit and integrate all existing accounting records, including:
+
+1. General Ledger.
+2. Cash Book.
+3. Bank Book.
+4. Income Register.
+5. Expense Register.
+6. Donations and Giving Register.
+7. Tithes and Offerings Register.
+8. Visitor Giving Register.
+9. Fundraising Register.
+10. Accounts Receivable, where applicable.
+11. Accounts Payable, where applicable.
+12. Trial Balance.
+13. Income and Expenditure Statement.
+14. Balance Sheet.
+15. Cash Flow Statement.
+16. Budget Performance.
+17. Financial Dashboard.
+18. Ministry and Department Financial Reports.
+19. Branch Financial Reports.
+20. Bank and Mobile Money Reconciliation.
+
+Use the actual modules present in the application and extend the architecture where necessary.
+
+### 9.2 Unified posting engine
+
+Implement or refine a centralized backend accounting posting service.
+
+Every approved financial transaction must pass through the appropriate accounting posting process.
+
+For example:
+
+**Verified cash donation of UGX 100,000**
+
+- Debit: Appropriate cash account — UGX 100,000.
+- Credit: Appropriate donation income account — UGX 100,000.
+
+**Verified USD donation received into a USD bank account**
+
+- Debit: USD bank account — USD 100.
+- Credit: Appropriate donation income account — USD 100.
+- Record the UGX reporting equivalent using the transaction's verified exchange rate.
+
+The exact account mappings must follow the application's chart of accounts and accounting policy.
+
+These are illustrative accounting entries, not fixed account names.
+
+### 9.3 Double-entry accounting
+
+Enforce proper double-entry accounting for posted transactions.
+
+For every journal:
+
+- Total debits must equal total credits in the journal's functional/accounting currency.
+- Currency conversions must be explicit and traceable.
+- Account balances must be updated through authoritative ledger postings.
+- Posted transactions must not be silently edited or deleted.
+- Corrections must use properly authorized reversals or adjustment entries.
+- Every posting must have a source transaction reference.
+
+Use database transactions to ensure that all related accounting entries are committed together or not committed at all.
+
+### 9.4 Avoid duplicate posting
+
+A single verified payment must not create duplicate accounting entries when:
+
+- A webhook is delivered more than once.
+- An administrator refreshes a page.
+- A payment is verified through multiple channels.
+- A giving intention is fulfilled.
+- A fundraising platform sends repeated notifications.
+- A transaction is imported and later manually reconciled.
+
+Use idempotency keys and unique source-transaction constraints.
+
+### 9.5 Live dashboard synchronization
+
+After a valid financial posting:
+
+- Update relevant account balances.
+- Update the general ledger.
+- Update income and expense registers.
+- Update cash and bank books.
+- Update the financial dashboard.
+- Update applicable reports.
+- Update ministry or branch summaries where applicable.
+
+Use the existing real-time synchronization architecture or reliable invalidation and refresh mechanisms.
+
+Do not rely on frontend-only balance calculations.
+
+---
+
+# 10. MULTI-CURRENCY BANK, CASH AND FINANCIAL ACCOUNTS
+
+Audit the existing chart of accounts and financial account management.
+
+Support accounts with appropriate currencies, including:
+
+- UGX cash account.
+- USD bank account.
+- UGX bank account.
+- Mobile money account.
+- Other configured foreign currency accounts.
+
+Allow authorized administrators to configure:
+
+- Account name.
+- Account type.
+- Currency.
+- Account number or masked identifier.
+- Bank or provider.
+- Branch.
+- Opening balance.
+- Opening balance date.
+- Account status.
+- Assigned custodian.
+- Reconciliation settings.
+
+Do not combine balances from different currencies without clearly converting them into the configured operating currency.
+
+Display both:
+
+- Actual account balance in its own currency.
+- Equivalent operating-currency value, with the exchange rate and valuation date identified.
+
+Preserve account currency integrity.
+
+A USD bank account must not be treated as UGX simply because UGX is the church's operating currency.
+
+---
+
+# 11. MULTI-CURRENCY FINANCIAL REPORTING
+
+Upgrade all financial reports to support multi-currency accounting.
+
+Every report should clearly identify the currency basis.
+
+Support:
+
+- Transaction-currency reporting.
+- Account-currency reporting.
+- Operating-currency consolidated reporting.
+- Currency-specific filters.
+- Date-range filters.
+- Branch filters.
+- Ministry/department filters.
+- Income-category filters.
+- Expense-category filters.
+- Payment-method filters.
+
+### 11.1 Report presentation
+
+For each applicable financial record, show:
+
+| Field | Description |
+|---|---|
+| Transaction Amount | Original amount received or paid |
+| Transaction Currency | Original currency code |
+| Exchange Rate | Rate used |
+| Operating Currency | Configured base currency |
+| Converted Amount | Operating-currency equivalent |
+| Transaction Date | Actual date |
+| Reference | Unique transaction reference |
+| Account | Actual receiving or paying account |
+| Status | Pending, Posted, Reversed or other valid state |
+
+Never display a converted amount without identifying its currency.
+
+### 11.2 Consolidated financial reports
+
+All consolidated reports should use the configured operating currency.
+
+The report must clearly state:
+
+- Reporting currency.
+- Reporting period.
+- Exchange-rate methodology.
+- Relevant exchange-rate dates.
+- Any unrealized or realized foreign exchange adjustments.
+
+Do not add UGX, USD, EUR and GBP amounts directly together.
+
+Convert them using the appropriate accounting valuation rules.
+
+### 11.3 Print, PDF and export
+
+Ensure all reports support professional:
+
+- PDF.
+- Print.
+- Excel, where supported.
+- CSV, where supported.
+
+Use the same underlying ledger data for every report.
+
+Do not build separate report totals that can disagree with the general ledger.
+
+---
+
+# 12. BUDGETS, MINISTRY FUNDS AND RESTRICTED CONTRIBUTIONS
+
+Inspect the existing budgeting and fund management architecture.
+
+Support currency-aware budgets and contributions for:
+
+- General church operations.
+- Missions.
+- Building projects.
+- Welfare.
+- Departments.
+- Ministries.
+- Special fundraising initiatives.
+- Restricted donations.
+
+Where a fund is restricted to a particular purpose:
+
+- Preserve its fund designation.
+- Prevent unauthorized reclassification.
+- Track its contributions and approved expenditures.
+- Show the original contribution currency.
+- Show its operating-currency equivalent.
+- Provide fund-specific financial reports.
+
+Do not treat restricted donations as freely available general income.
+
+Budget comparisons must use a consistent currency basis and document the conversion methodology.
+
+---
+
+# 13. FINANCIAL APPROVALS AND ROLE-BASED SECURITY
+
+Implement backend-enforced permissions for all financial operations.
+
+Suggested permissions include:
+
+- View Financial Dashboard.
+- View Income.
+- Record Income.
+- Approve Income.
+- Record Visitor Giving.
+- Manage Giving Intentions.
+- Confirm Giving Fulfillment.
+- View Donations.
+- Manage Fundraising.
+- Record Expenses.
+- Approve Expenses.
+- Manage Financial Accounts.
+- Manage Exchange Rates.
+- Manage Currency Settings.
+- Manage Payment Integrations.
+- Manage Chart of Accounts.
+- Post Journal Entries.
+- Reverse Transactions.
+- Reconcile Bank Accounts.
+- View Financial Reports.
+- Export Financial Reports.
+- Manage Budgets.
+- View Audit History.
+
+Integrate with the application's existing dynamic RBAC system.
+
+Example role boundaries:
+
+**Super Administrator**
+- System-level financial configuration and authorized oversight.
+
+**Finance Manager**
+- Manage financial workflows and approved accounting operations.
+
+**Accountant**
+- Record and manage permitted transactions and reconciliations.
+
+**Treasurer**
+- Review financial records and perform authorized approvals.
+
+**Giving/Collection Officer**
+- Record authorized manual giving and collection batches.
+
+**Department/Ministry Leader**
+- View financial information permitted for their assigned department.
+
+**Auditor**
+- Read-only access to authorized financial records and audit history.
+
+Do not hardcode these roles if the application already supports dynamic role assignment.
+
+### Segregation of duties
+
+Where configured:
+
+- A user who records an expense should not automatically approve it.
+- A user who creates a journal should not automatically approve a restricted adjustment.
+- Exchange-rate changes should be permission-controlled.
+- Manual financial reversals must require authorization.
+- Sensitive financial settings must have audit trails.
+
+---
+
+# 14. FINANCIAL AUDIT TRAIL AND ACCOUNTABILITY
+
+Maintain a complete audit history for:
+
+- Income recorded.
+- Expenses recorded.
+- Giving intentions submitted.
+- Giving intentions fulfilled.
+- Manual visitor giving entered.
+- Collection batches reconciled.
+- Online donations received.
+- Fundraising transactions synchronized.
+- Exchange rates updated.
+- Currency settings changed.
+- Payment verified.
+- Transaction posted.
+- Transaction reversed.
+- Bank reconciliation completed.
+- Financial reports generated.
+- Account configuration changed.
+
+Capture where applicable:
+
+- User.
+- Action.
+- Original transaction reference.
+- Amount and currency.
+- Previous value.
+- New value.
+- Date and timestamp.
+- Reason or comment.
+- Approval details.
+
+Prevent unauthorized alteration or deletion of financial audit records.
+
+---
+
+# 15. PERFORMANCE, EFFICIENCY AND RELIABILITY
+
+Ensure the multi-currency system is efficient.
+
+Requirements:
+
+- Centralized exchange-rate service.
+- Cached rates with explicit freshness controls.
+- No unnecessary repeated API calls.
+- Indexed financial transaction queries.
+- Efficient report aggregation.
+- Paginated transaction registers.
+- Database transactions for financial posting.
+- Asynchronous processing for non-critical integration tasks.
+- Reliable webhook retries.
+- Duplicate event protection.
+- Appropriate error handling.
+- No frontend-only accounting calculations.
+- No unnecessary full-page reloads after transactions.
+
+A failed external integration must not corrupt local accounting records.
+
+If a provider payment is received but posting temporarily fails, preserve the verified transaction in a controlled pending-posting state and retry safely.
+
+Provide administrators with a way to identify and resolve failed synchronization events.
+
+---
+
+# 16. DATA MIGRATION AND HISTORICAL TRANSACTION PRESERVATION
+
+Before implementing multi-currency functionality:
+
+1. Audit existing financial tables.
+2. Identify existing currency fields.
+3. Identify existing financial accounts.
+4. Identify existing income and expense records.
+5. Identify current accounting journal structures.
+6. Identify payment integrations.
+7. Identify existing reports and balances.
+8. Identify existing giving intentions and visitor giving records.
+
+Migrate carefully.
+
+Rules:
+
+- Do not delete existing financial transactions.
+- Do not reinterpret historical amounts using today's exchange rates.
+- Preserve historical transaction dates.
+- Preserve existing receipt references.
+- Preserve original currencies wherever available.
+- Clearly identify legacy records with unknown currency.
+- Do not invent exchange rates for historical records.
+- Flag incomplete records for authorized reconciliation.
+- Preserve all existing financial audit information.
+
+Provide reversible database migrations and backup guidance.
+
+---
+
+# 17. REQUIRED END-TO-END TESTING
+
+Use controlled test accounts, test currencies and sandbox integrations.
+
+### Test A — UGX income
+
+Record UGX 100,000 in manual income.
+
+Verify:
+- UGX 100,000 is preserved.
+- Correct cash or bank account is updated.
+- Appropriate ledger entries are created.
+- Income reports reflect the transaction.
+- Dashboard totals update correctly.
+
+### Test B — USD income
+
+Record USD 100.
+
+Verify:
+- USD 100 remains the original transaction amount.
+- The applicable exchange rate is stored.
+- UGX equivalent is calculated correctly.
+- Correct USD account is updated.
+- Consolidated reports show the correct UGX equivalent.
+- No duplicate income is created.
+
+### Test C — Foreign currency expense
+
+Record a USD expense from a USD account.
+
+Verify:
+- Original USD amount is preserved.
+- Correct expense category is used.
+- USD account balance updates.
+- UGX equivalent is recorded.
+- Cash book, ledger and expense reports synchronize.
+
+### Test D — Giving intention
+
+1. Open the public Donate page.
+2. Open Record Giving Intention.
+3. Verify UGX is selected by default.
+4. Select USD.
+5. Submit a giving intention.
+6. Verify the donor-selected currency is preserved.
+7. Confirm the intention appears in the dashboard.
+8. Verify no actual received income is recorded yet.
+
+### Test E — Giving fulfillment
+
+Fulfill the giving intention with an actual verified contribution.
+
+Verify:
+- The contribution is linked to the original intention.
+- Actual received income is posted once.
+- Partial fulfillment is supported.
+- Outstanding balance is correct.
+- No duplicate donation is recorded.
+
+### Test F — Visitor giving
+
+Record anonymous visitor giving in UGX and another enabled currency.
+
+Verify:
+- Anonymous identity is preserved.
+- Actual currency is preserved.
+- Collection details are stored.
+- Authorized verification is required where configured.
+- Correct accounting entries are posted.
+
+### Test G — External integrations
+
+For each configured provider:
+
+- Verify actual supported currencies.
+- Verify default currency.
+- Test currency compatibility.
+- Test conversion and donor confirmation.
+- Test payment verification.
+- Test webhook signature verification.
+- Test duplicate webhook handling.
+- Test refunds and reconciliation where supported.
+- Verify accounting synchronization.
+
+### Test H — Accounting book synchronization
+
+For each valid posted transaction, verify that the appropriate:
+
+- General Ledger.
+- Cash Book.
+- Bank Book.
+- Income Register.
+- Expense Register.
+- Donation Register.
+- Trial Balance.
+- Financial Dashboard.
+- Financial Statements.
+
+reflect consistent results.
+
+### Test I — RBAC
+
+Test unauthorized access through direct API calls.
+
+Verify that users cannot bypass permissions by manipulating frontend requests.
+
+---
+
+# 18. FINAL IMPLEMENTATION RULES
+
+These requirements are mandatory:
+
+1. Inspect the existing application before implementation.
+2. Reuse centralized Site Settings currency configuration.
+3. Preserve UGX as the default operating currency unless explicitly changed.
+4. Allow donors to select their own enabled currency for giving intentions, with UGX as the default.
+5. Keep giving intentions separate from actual received income.
+6. Record manual visitor giving in the actual currency received.
+7. Verify every external fundraising provider's actual supported currencies.
+8. Never force USD on providers that support other configured currencies.
+9. Never offer unsupported provider currencies.
+10. Preserve original transaction amounts and currencies.
+11. Use immutable historical exchange-rate records for posted transactions.
+12. Synchronize all accounting books through a centralized posting process.
+13. Enforce double-entry accounting.
+14. Prevent duplicate posting.
+15. Enforce backend RBAC.
+16. Preserve historical financial records.
+17. Make reports consistent with the underlying ledger.
+18. Do not introduce fake payment success or mock accounting functionality.
+19. Do not mark unverified payments as received.
+20. Do not claim compliance or successful integration without evidence.
+
+---
+
+# 19. FINAL ACCEPTANCE CRITERIA
+
+The system is accepted only when:
+
+- UGX is correctly configured as the default operating currency.
+- Multiple enabled transaction currencies work for income and expenses.
+- Foreign currency accounts preserve their actual currencies.
+- Exchange rates are stored and traceable.
+- Giving intentions support donor-selected currencies with UGX as default.
+- Manual visitor giving supports multiple currencies.
+- Giving intentions are not incorrectly counted as received income.
+- Partial giving fulfillment works.
+- External fundraising providers use their verified supported currencies.
+- Currency conversions are transparent and confirmed before payment.
+- Verified donations post correctly into the accounting ledger.
+- All relevant accounting books synchronize consistently.
+- Double-entry accounting is enforced.
+- Financial reports use the correct currency basis.
+- Historical records remain intact.
+- Backend permissions protect all financial actions.
+- Duplicate transactions are prevented.
+- No critical or high-severity financial integrity defects remain unresolved.
+
+---
+
+# 20. REQUIRED IMPLEMENTATION REPORT
+
+Provide a detailed implementation report.
+
+### A. Currency Architecture
+- Default operating currency.
+- Enabled transaction currencies.
+- Account currency handling.
+- Exchange-rate source and management.
+- Conversion methodology.
+
+### B. Income and Expenses
+- Multi-currency income.
+- Multi-currency expenses.
+- Manual visitor giving.
+- Cash collection reconciliation.
+
+### C. Public Giving
+- Record Giving Intention currency selector.
+- UGX default behavior.
+- Donor-selected currency persistence.
+- Giving fulfillment and partial contributions.
+
+### D. External Integrations
+For each provider, report:
+- Integration status.
+- Verified supported currencies.
+- Configured default currency.
+- Conversion behavior.
+- Payment verification results.
+- Settlement currency handling.
+
+### E. Accounting Synchronization
+- Books and registers integrated.
+- Ledger posting behavior.
+- Double-entry validation.
+- Duplicate prevention.
+- Reconciliation results.
+
+### F. Security and Permissions
+- Permissions implemented.
+- Approval workflows.
+- API security testing.
+- Audit trail verification.
+
+### G. Technical Changes
+- Frontend files.
+- Backend services.
+- Database schema and migrations.
+- API endpoints.
+- Webhooks and background jobs.
+
+### H. Testing Results
+
+Classify each test:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+### I. Release Recommendation
+
+Provide:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not recommend production release if critical financial integrity, reconciliation, security or payment verification requirements remain unresolved.
+
+---
+
+## FINAL IMPLEMENTATION DIRECTIVE
+
+Build a unified, professional multi-currency church accounting and giving system.
+
+The church must be able to receive, spend, record and report finances in different currencies while maintaining UGX as its default operating currency.
+
+The public **Record Giving Intention** form must allow donors to choose their preferred enabled currency, defaulting to UGX.
+
+Manual visitor giving must support the actual currency received.
+
+External fundraising integrations such as GoFundMe and DonorMe must use their verified supported currencies and the application's configured provider-specific currency rules.
+
+Most importantly, every genuine financial transaction must flow through the same authoritative accounting architecture so that all relevant books, account balances, ledgers, reports and dashboards remain consistent.
+
+**Implement the complete solution across the public website, administration dashboard, backend, database, payment integrations, accounting engine, reporting and security layers. The result must be accurate, auditable, efficient, secure and suitable for real-world church financial operations.**
+Critical accounting distinction: A giving intention is a pledge, not money received. Keeping it separate from verified contributions is essential to prevent inflated income figures and inaccurate financial statements.

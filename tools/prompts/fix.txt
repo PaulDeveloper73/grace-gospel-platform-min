@@ -1,0 +1,679 @@
+# IMPLEMENTATION PROMPT: OUR IMPACT PAGE — THEME-AWARE DESIGN, CENTRALIZED DATA SYNCHRONIZATION & UNIFIED CONTENT MANAGEMENT
+
+Act as a senior full-stack software architect, UI/UX engineer, database engineer and QA specialist. Perform a comprehensive audit and implement the following improvements directly in the existing Church App.
+
+**Objective:** Make the Our Impact page professionally designed, fully responsive, theme-aware and dynamically synchronized with the existing church management modules. Eliminate duplicate data, duplicate management features and disconnected records. All changes must work through the existing dashboard, backend, database and APIs.
+
+Do not simply provide recommendations. Inspect the actual application, identify the relevant components and implement the required changes while preserving all existing working features and records.
+
+---
+The key architectural requirement is that Our Impact should reuse existing church records and modules, while controlling only how those records are presented on that page. This prevents duplicate projects, testimonies, partners and media records while allowing independent visibility and page design.
+---
+
+## 1. Fix theme-aware text and button contrast across all hero sections
+
+### Current issue
+
+After switching to a different website theme under Settings, the Our Impact page displays the following PDF download action:
+
+`Download PDF`
+
+The button background and its text are both white, making the text difficult or impossible to read.
+
+### Required implementation
+
+Investigate the Our Impact hero section and its PDF download button, then correct the underlying theme-token and button-style implementation.
+
+The button must automatically use contrasting text and background colours based on the currently active public website theme selected by the administrator.
+
+For example:
+- If the button background is white or a very light colour, use a sufficiently dark text colour.
+- If the button background is dark, use a sufficiently light text colour.
+- If the active theme uses a coloured background, select an appropriate contrasting text colour.
+- Ensure hover, focus, active, disabled and loading states remain readable.
+- Preserve the existing PDF download functionality and API integration.
+
+Do not fix this using a single hardcoded white, black or other text colour. Use the application's centralized theme tokens, design system or existing theme-aware button component.
+
+### Audit every public hero section
+
+Extend the same investigation to **all public website pages that have hero sections**, including but not limited to:
+
+- Home
+- About Us
+- Our Impact
+- Plan Visit
+- Donate
+- Contact Us
+- Events and Programmes
+- Sermons and Media
+- Resources
+- Membership and other public-facing pages with hero actions
+
+Inspect every hero button, CTA, link styled as a button, PDF download action and secondary action.
+
+Ensure:
+1. Button text contrasts clearly with its background.
+2. Primary and secondary buttons remain visually distinct.
+3. Text and icons have sufficient contrast.
+4. Buttons use the current active theme's configured design tokens.
+5. Hover, focus, active and disabled states are theme-aware.
+6. Light and dark appearance modes remain readable.
+7. The layout remains consistent across desktop, tablet and mobile.
+
+Create or reuse a centralized theme-aware button implementation where appropriate. Avoid separate hardcoded CSS fixes on individual pages.
+
+**Important:** Switching themes in the administrator dashboard must update the relevant public page hero buttons automatically without requiring manual CSS changes or a page-specific redesign.
+
+---
+
+## 2. Our Impact must reuse existing church projects
+
+### Current requirement
+
+Under **Our Impact Management**, do not create a second independent project-management system.
+
+The application already has a church projects module. Our Impact must use that existing project data.
+
+### Required implementation
+
+Audit the existing Projects module, including:
+- Database tables and relationships.
+- Project creation and editing.
+- Project descriptions and objectives.
+- Project categories.
+- Project images and galleries.
+- Project status and lifecycle.
+- Project dates and locations.
+- Project achievements and progress.
+- Existing public visibility settings.
+- Existing API endpoints and authorization.
+
+Integrate the existing project records into Our Impact.
+
+### Synchronization behaviour
+
+- Every eligible existing church project should become available for display on Our Impact automatically.
+- Newly created projects in the main Projects module should automatically become available to Our Impact.
+- Updates to an existing project should reflect on Our Impact without creating another project record.
+- Changes to project images, descriptions, status or other approved display information should synchronize automatically.
+- Deleted or archived projects must follow the application's established lifecycle and public visibility rules.
+- Do not duplicate project records, images, descriptions or project references.
+
+### Our Impact-specific visibility controls
+
+Provide an independent dashboard control to show or hide each project on the Our Impact page.
+
+For example:
+- Project exists in the main Projects module.
+- Administrator enables **Show on Our Impact**.
+- The existing project appears on Our Impact.
+- Administrator disables **Show on Our Impact**.
+- The project disappears from Our Impact but remains safely stored in the main Projects module.
+
+This must not delete, archive or otherwise alter the original project.
+
+Use a proper relationship or page-specific visibility configuration rather than copying project information into a separate Our Impact projects table.
+
+If the existing Projects module already has a suitable public visibility field, assess whether a separate Our Impact visibility setting is necessary. Do not introduce redundant settings.
+
+---
+
+## 3. Synchronize Our Impact testimonies with the existing Testimonies module
+
+The application already has a Testimonies management module. Our Impact must reuse that module's records rather than maintaining an independent collection of testimonies.
+
+### Required behaviour
+
+- Automatically make eligible existing testimonies available for Our Impact.
+- Automatically make newly added testimonies available for selection.
+- Synchronize edits to existing testimony records.
+- Reuse existing testimony text, author/display name, images, dates, categories and approved media.
+- Respect the original testimony's publication status, approval status and privacy settings.
+- Do not expose unpublished, rejected, private or restricted testimonies.
+
+### Our Impact-specific controls
+
+Provide a **Show on Our Impact** toggle for each eligible testimony.
+
+When enabled:
+- Display the approved testimony on Our Impact.
+- Use the existing testimony record as the authoritative source.
+
+When disabled:
+- Hide it from Our Impact.
+- Retain the original testimony and its information in the Testimonies module.
+
+### Two-way management consistency
+
+If an administrator adds a testimony through an Our Impact management interface, it must create or update the record in the existing Testimonies module through the same backend service and validation rules.
+
+It must not create a second testimony record.
+
+If the existing testimony is edited elsewhere, Our Impact must reflect the updated record.
+
+Use the existing testimony module as the single source of truth.
+
+---
+
+## 4. Synchronize partnerships and partner organizations
+
+Audit the existing application to determine whether a Partnerships, Partners, Organizations, Sponsors or equivalent module already exists.
+
+### If an equivalent module exists
+
+Reuse it. Do not create a second partnership-management system.
+
+Synchronize eligible partner records with Our Impact using the same principles as Projects and Testimonies.
+
+### If no suitable module exists
+
+Implement one centralized Partnerships management capability that can serve the entire application, including Our Impact, rather than creating a page-specific duplicate.
+
+### Partner information
+
+Support the following fields where appropriate:
+
+- Organization or company name.
+- Company logo (optional).
+- Description and contribution.
+- Partnership category.
+- Website URL.
+- Contact information (private and permission-controlled).
+- Partnership start date.
+- Partnership end date, where applicable.
+- Partnership status.
+- Display order.
+- Approval/publication status.
+- Public visibility.
+
+### Optional company logo management
+
+Administrators must be able to add a partner logo using either:
+
+1. Direct upload from their device through a secure file browser.
+2. Selection from the application's existing Media Library.
+
+Logo upload must be optional.
+
+When a logo is provided:
+- Validate file type, size and dimensions.
+- Optimize the image for performance.
+- Generate suitable responsive versions where supported.
+- Provide a preview before saving.
+- Allow replacement or removal.
+- Store and reuse the existing media asset rather than creating unnecessary duplicates.
+
+When no logo exists, display a professional text-based partner identity or an appropriate neutral placeholder.
+
+### Our Impact visibility
+
+Provide an independent **Show on Our Impact** toggle for each eligible partner.
+
+Hiding a partner from Our Impact must not delete or deactivate the original partner record.
+
+---
+
+## 5. Add Our Impact to centralized Hero Section Management
+
+Our Impact must be fully integrated into the existing dashboard module that manages hero sections and hero background images across the public website.
+
+Do not create a separate, disconnected hero-image management module.
+
+### Our Impact hero configuration
+
+Add Our Impact as an available page in the existing hero management interface.
+
+The administrator must be able to independently manage:
+
+- Hero background image.
+- Desktop image.
+- Mobile image, if the existing architecture supports responsive hero assets.
+- Hero image positioning.
+- Background overlay.
+- Overlay opacity.
+- Hero title.
+- Subtitle.
+- Supporting text.
+- CTA buttons and their destinations.
+- Text alignment.
+- Hero height or layout variant, where supported.
+- Image focal point.
+- Visibility and publication status.
+
+### Independent hero image
+
+Our Impact must have its own independently configurable hero background image, just like other public pages.
+
+The administrator must be able to:
+- Upload a new hero image.
+- Select an existing image from the Media Library.
+- Preview the selected image.
+- Replace the image at any time.
+- Restore the previous image where version history exists.
+- Save and publish changes.
+- Preview the result before activation.
+
+Changing the Our Impact hero image must not unintentionally replace the hero image on Home, About, Donate or another page.
+
+### Theme integration
+
+Ensure the hero image, overlay, text and CTA buttons work with the active theme.
+
+If the theme changes:
+- Preserve the independently configured Our Impact hero image.
+- Apply the new theme's typography, colours, button styles and layout tokens.
+- Maintain readable text against the background.
+- Avoid hardcoded white text that becomes invisible on light backgrounds.
+
+---
+
+## 6. Comprehensive audit of every Our Impact section
+
+Audit the complete public Our Impact page and its dashboard management interface.
+
+For every section, identify whether the same information already exists in another application module.
+
+Use this integration principle:
+
+**One authoritative record, multiple approved presentations, independent page-level visibility where required.**
+
+Review at least the following:
+
+| Our Impact content | Existing authoritative source to inspect |
+|---|---|
+| Hero background image | Centralized Hero Section Management |
+| Projects and activities | Church Projects module |
+| Testimonies | Testimonies module |
+| Partners and organizations | Existing Partnerships/Partners module |
+| Church events and activities | Events and Programmes module |
+| Sermons and ministry media | Sermons and Media module, where relevant |
+| Church galleries | Existing Media/Gallery module |
+| Leadership and ministry information | Existing Leadership/Ministries modules |
+| Giving and financial impact figures | Authoritative Accounting and Finance modules |
+| Community announcements | Existing Announcements module |
+| Contact and participation actions | Existing Contact, Membership and relevant public forms |
+
+The table is an audit guide, not permission to expose every module's data publicly.
+
+Only integrate information that is relevant, approved for publication and appropriate for Our Impact.
+
+### For each section, determine:
+
+1. Does an authoritative module already exist?
+2. Does the same information already exist elsewhere?
+3. Is the data currently duplicated?
+4. Can the existing API or service provide the required information?
+5. Is a relationship or page-specific configuration sufficient?
+6. Does the information require independent Our Impact visibility?
+7. Are the required publication and privacy permissions respected?
+
+Where a suitable module exists, integrate it rather than creating another CRUD system.
+
+Where no equivalent functionality exists, implement it centrally and make it reusable across the application.
+
+---
+
+## 7. Our Impact Management dashboard redesign
+
+Make Our Impact Management a professional page-configuration and content-composition interface, not a second copy of all the existing church management modules.
+
+The interface should allow authorized administrators to:
+
+- View all available Our Impact sections.
+- See the authoritative module supplying each section's content.
+- Select eligible records from existing modules.
+- Enable or disable individual records on Our Impact.
+- Arrange display order.
+- Configure section headings and supporting descriptions where appropriate.
+- Configure section-specific display options.
+- Preview the actual public presentation.
+- Save drafts and publish changes.
+- Restore previous configurations where version history exists.
+
+### Recommended section management layout
+
+Organize the management interface into clear groups:
+
+**A. Page & Hero Configuration**
+- Hero image.
+- Title and subtitle.
+- Overlay and layout.
+- Hero CTA buttons.
+
+**B. Projects & Activities**
+- Select existing projects.
+- Show/hide on Our Impact.
+- Display ordering.
+- Project presentation settings.
+
+**C. Testimonies**
+- Select existing approved testimonies.
+- Show/hide on Our Impact.
+- Display ordering.
+
+**D. Partnerships**
+- Select existing partner organizations.
+- Manage optional logos through the central Media Library.
+- Show/hide on Our Impact.
+- Display ordering.
+
+**E. Other Existing Church Content**
+- Relevant events, galleries, ministry activities and other approved information.
+- Connect to existing modules instead of recreating their records.
+
+**F. Statistics & Accountability**
+- Use verified data from the authoritative finance or reporting modules where appropriate.
+- Clearly distinguish manually entered approved figures from calculated figures.
+- Include source and reporting period.
+- Never invent financial or community impact figures.
+
+**G. Page Layout & Publishing**
+- Section ordering.
+- Section visibility.
+- Draft preview.
+- Publication controls.
+- Version history where supported.
+
+---
+
+## 8. Eliminate duplicate functionality and duplicate information across the application
+
+Perform an application-wide audit of the relevant modules before implementing new database tables, forms, APIs or dashboard menus.
+
+Do not introduce:
+- A second Projects module.
+- A second Testimonies module.
+- A second Partnerships module when one already exists.
+- A second Media Library.
+- A separate Our Impact hero-image manager.
+- Duplicate project, testimony or partner records.
+- Competing sources of truth for the same information.
+- Multiple independent versions of the same management feature.
+
+### Required architecture
+
+Use the existing modules as authoritative sources.
+
+Our Impact should function as a page-specific presentation and content-composition layer.
+
+A recommended logical structure is:
+
+- Existing Projects records remain authoritative.
+- Existing Testimonies records remain authoritative.
+- Existing Partner records remain authoritative.
+- Existing Media Library assets remain authoritative.
+- Existing Hero Management remains authoritative for hero configuration.
+- Our Impact stores only the relationships, display settings, ordering and page-specific overrides that are genuinely required.
+
+Where the same record appears on multiple public pages, use one record with clearly separated page-level presentation and visibility settings.
+
+### Example
+
+A project may appear on:
+- The Projects page.
+- The Home page.
+- Our Impact page.
+
+These must all reference the same project record.
+
+Hiding the project on Our Impact must not automatically hide it from the Projects page or Home page.
+
+Apply the same principle to testimonies, partners, galleries and other shared content.
+
+### Changes initiated from Our Impact
+
+If the administrator is allowed to create or edit a shared record from Our Impact Management, route the operation through the existing module's backend service.
+
+For example:
+- Creating a project from Our Impact must create it in the main Projects module.
+- Creating a testimony from Our Impact must create it in the main Testimonies module.
+- Creating a partner from Our Impact must create it in the central Partnerships module.
+
+After saving, the new record must be available in its original module and automatically linked to Our Impact when the administrator's action indicates that it should be displayed there.
+
+Use appropriate transactions, validation and duplicate checks.
+
+---
+
+## 9. Database, API and synchronization requirements
+
+Inspect the current database architecture before proposing migrations.
+
+Implement the integration using the application's existing database conventions and relationship patterns.
+
+Requirements:
+
+- Use stable record IDs and foreign-key relationships.
+- Enforce uniqueness where appropriate.
+- Avoid copying authoritative records into Our Impact-specific tables.
+- Use page-specific visibility configuration only where necessary.
+- Support safe deletion and archival behaviour.
+- Handle missing or unavailable source records gracefully.
+- Preserve existing records and historical information.
+- Ensure database migrations are reversible where practical.
+- Use prepared statements or the application's established safe database access layer.
+- Apply server-side validation.
+- Enforce authorization on every relevant endpoint.
+- Use transactional operations where multiple records or relationships change together.
+
+### API behaviour
+
+Ensure APIs support:
+- Retrieving eligible projects, testimonies and partners for Our Impact.
+- Retrieving the current Our Impact page configuration.
+- Updating page-specific visibility.
+- Updating display ordering.
+- Saving hero settings through the existing hero management service.
+- Creating or editing shared records through their authoritative services.
+- Publishing and previewing the page.
+- Proper validation and error responses.
+
+Do not rely on frontend state or localStorage as the authoritative source of published content or visibility settings.
+
+### Cache synchronization
+
+After changes to a shared record or its Our Impact configuration:
+- Invalidate relevant server-side and client-side caches.
+- Refresh the appropriate public content.
+- Avoid unnecessary full-page reloads.
+- Prevent stale or duplicated entries.
+- Ensure changes become visible according to the application's publishing workflow.
+
+---
+
+## 10. Permissions, security and audit logging
+
+Apply existing backend-enforced RBAC.
+
+Separate permissions for:
+- Viewing Our Impact Management.
+- Managing page configuration.
+- Managing Our Impact visibility.
+- Managing hero configuration.
+- Creating or editing projects.
+- Creating or editing testimonies.
+- Managing partners.
+- Publishing Our Impact changes.
+- Managing media assets.
+
+Do not grant users permission to edit the original project, testimony or partner record simply because they can control its visibility on Our Impact.
+
+The backend must enforce these permissions. Hiding a button in the frontend is not sufficient.
+
+Record important actions in the existing audit/activity system, including:
+- Record linked to Our Impact.
+- Record removed from Our Impact.
+- Visibility enabled or disabled.
+- Display order changed.
+- Hero image changed.
+- Page content published.
+- Shared record created or edited through Our Impact.
+
+Include the acting user, timestamp, action, affected record and relevant change details without logging passwords, session tokens or unnecessary private information.
+
+---
+
+## 11. Public website design and user experience
+
+The public Our Impact page must remain visually polished and consistent with the selected theme.
+
+Requirements:
+- Responsive desktop, tablet and mobile layouts.
+- Consistent typography and spacing.
+- Professionally designed project cards.
+- High-quality testimony presentation.
+- Clean partner logo layouts.
+- Appropriate image ratios and responsive image loading.
+- Consistent CTA buttons.
+- Clear section hierarchy.
+- Smooth but restrained transitions.
+- Accessible headings, links, buttons and image alternatives.
+- No broken images or empty visual containers.
+- No unnecessary duplicated content.
+- No horizontal overflow or clipped sections.
+- Proper loading, empty and error states.
+
+Use actual approved church images and records.
+
+Do not use AI-generated or stock images as evidence of actual church projects, beneficiaries, activities or partnerships.
+
+Apply appropriate consent and safeguarding requirements when displaying children, vulnerable individuals and identifiable beneficiaries.
+
+---
+
+## 12. Performance and reliability
+
+Optimize the page and all supporting management workflows.
+
+Implement where appropriate:
+- Database indexes for frequently used relationships and filters.
+- Efficient queries and pagination.
+- Avoidance of N+1 queries.
+- Optimized and responsive images.
+- Lazy loading for below-the-fold media.
+- Appropriate caching and cache invalidation.
+- Efficient API responses.
+- Safe media upload handling.
+- Graceful handling of missing relationships.
+- Protection against duplicate submissions.
+- Reliable save and publish operations.
+
+Do not sacrifice data consistency or security for performance.
+
+---
+
+## 13. Comprehensive testing and verification
+
+Test the implementation against the actual application, not just the presence of code or UI controls.
+
+### A. Theme and hero buttons
+- Test Our Impact PDF download button in every available public theme.
+- Test all other public hero buttons and CTAs.
+- Test light and dark modes.
+- Test primary and secondary actions.
+- Test hover, focus, active and disabled states.
+- Confirm readable contrast after switching themes.
+- Confirm the actual PDF download still works.
+
+### B. Project synchronization
+- Create a project in the main Projects module.
+- Confirm it becomes available in Our Impact Management.
+- Enable its Our Impact visibility.
+- Confirm it appears publicly.
+- Edit the original project and verify the public page updates.
+- Disable its Our Impact visibility.
+- Confirm it disappears from Our Impact but remains in the Projects module.
+- Confirm no duplicate record is created.
+
+### C. Testimony synchronization
+- Create a testimony in the existing Testimonies module.
+- Confirm it becomes available in Our Impact.
+- Enable and disable its visibility.
+- Edit it in the original module and confirm synchronization.
+- Attempt to display unpublished or restricted testimonies and confirm they remain protected.
+- Create a testimony through Our Impact, where authorized, and confirm it appears in the original module without duplication.
+
+### D. Partnerships
+- Create and edit a partner.
+- Test without a logo.
+- Test direct logo upload.
+- Test Media Library selection.
+- Replace and remove a logo.
+- Enable and disable Our Impact visibility.
+- Confirm changes remain synchronized with the central Partnerships module.
+
+### E. Hero management
+- Change the Our Impact hero image.
+- Confirm the new image appears on Our Impact.
+- Confirm other pages retain their own hero images.
+- Switch public themes and confirm the configured Our Impact image remains intact.
+- Test desktop and mobile image behaviour.
+
+### F. Duplicate-data prevention
+- Verify that the same project, testimony or partner cannot accidentally be inserted twice through Our Impact.
+- Verify that multiple pages can reference one authoritative record.
+- Verify that hiding a record on Our Impact does not affect its visibility on unrelated pages.
+- Verify that changes from the original module appear correctly on Our Impact.
+
+### G. Permissions and reliability
+- Test authorized and unauthorized users.
+- Test direct API access without the required permissions.
+- Test validation errors and missing records.
+- Test concurrent updates where relevant.
+- Test database persistence after a restart.
+- Test cache invalidation.
+- Confirm no unrelated modules or existing records are damaged.
+
+---
+
+## 14. Final implementation audit and delivery report
+
+After implementation, provide a clear evidence-based report covering:
+
+1. Theme-aware Our Impact PDF button fix.
+2. Other public hero buttons audited and corrected.
+3. Our Impact Projects synchronization.
+4. Testimonies synchronization.
+5. Partnerships synchronization.
+6. Optional partner logo upload and Media Library selection.
+7. Our Impact hero integration with centralized Hero Management.
+8. Full Our Impact section audit.
+9. Duplicate functionality and data eliminated or prevented.
+10. Database and API changes.
+11. RBAC and audit logging.
+12. Responsive and accessibility verification.
+13. Performance improvements.
+14. Automated and manual test results.
+15. Files/components/services changed.
+16. Database migrations and deployment requirements.
+17. Any remaining limitations or blockers.
+
+Use these statuses for each requirement:
+
+- **PASS:** Implemented and verified.
+- **PARTIAL:** Implemented but not fully verified or incomplete.
+- **FAIL:** Tested and not working as required.
+- **BLOCKED:** Could not be completed because of a documented dependency.
+- **NOT APPLICABLE:** Verified as not relevant to the current application.
+
+Conclude with one overall release recommendation:
+
+- **GO:** All critical requirements are implemented and verified, with no unresolved critical or high-severity defects.
+- **CONDITIONAL GO:** Only documented, acceptable non-critical issues remain.
+- **NO-GO:** Critical functionality, data integrity, security or reliability issues remain.
+
+### Final non-negotiable instructions
+
+- Implement changes in the existing application architecture.
+- Do not create duplicate modules when an equivalent authoritative module already exists.
+- Do not create duplicate project, testimony or partner records.
+- Use centralized theme tokens for all public hero buttons.
+- Use the existing centralized Hero Section Management for Our Impact's independent hero configuration.
+- Keep Our Impact visibility independent from visibility on other pages.
+- Preserve existing data and working functionality.
+- Do not use mock data to simulate successful synchronization.
+- Do not claim completion without actual implementation and verification.
+- Ensure the final result is secure, efficient, maintainable, responsive and production-ready to the extent demonstrated by the tests and evidence.
+
+The key architectural requirement is that Our Impact should reuse existing church records and modules, while controlling only how those records are presented on that page. This prevents duplicate projects, testimonies, partners and media records while allowing independent visibility and page design.

@@ -1,0 +1,395 @@
+# IMPLEMENTATION PROMPT: GLOBAL PARTNER LOGO CAROUSEL, OUR IMPACT PARTNERSHIP DEDUPLICATION & CENTRALIZED DASHBOARD MANAGEMENT
+
+Act as a senior full-stack software architect, UI/UX engineer, database engineer and QA specialist. Audit and implement a professional, reusable, theme-aware Partner & Organization Logo Carousel across the entire public website.
+
+The carousel must appear at the bottom of every applicable public page, immediately before the footer, across all seven available website themes.
+
+Manage it centrally from the administrator dashboard with an easy, persistent global show/hide toggle.
+
+**Additional critical requirement:** The existing Our Impact page currently has a duplicate Partners section. Audit the page and remove the redundant presentation so that partner information is not unnecessarily repeated. Our Impact must integrate correctly with the centralized Partnerships module and the new global carousel without duplicating partner records or displaying repetitive partner sections.
+
+Do not simply provide recommendations. Inspect the actual repository and implement the changes within the existing architecture.
+
+## 1. Audit and eliminate the duplicate Partners section on Our Impact
+
+Investigate the complete Our Impact page, including:
+- Existing Partners and Partnerships sections.
+- Partner logo displays.
+- Partner cards and organization listings.
+- Any partner carousel already present.
+- Shared global footer components.
+- Any newly introduced global partner carousel.
+- Our Impact Management dashboard configuration.
+- Partner data relationships and API responses.
+
+### Required correction
+
+Remove the redundant Partners presentation from the Our Impact page.
+
+The global Partner & Organization Logo Carousel should be the single shared partner-logo presentation immediately before the footer across public pages, including Our Impact.
+
+Do not leave two separate partner-logo sections on Our Impact.
+
+If the existing Our Impact Partners section and the new global carousel would show the same organizations, eliminate the duplicate presentation rather than displaying both.
+
+### Important distinction
+
+Do not delete or deactivate the actual partner records.
+
+Do not delete partner logos or website URLs.
+
+Do not remove the centralized Partnerships module.
+
+Do not break the existing Our Impact partner relationships or historical records.
+
+Only remove the redundant public presentation and unnecessary duplicate page-specific configuration.
+
+If Our Impact contains genuinely distinct partnership information that adds value beyond the global logo carousel, such as detailed partnership achievements or specific collaboration stories, evaluate whether it should remain as a separate editorial section. Retain it only when it provides meaningful additional information and does not repeat the same logo grid or partner listings.
+
+The objective is a clean, professional Our Impact page with no redundant partner presentation.
+
+## 2. Global public website placement
+
+Create or reuse one centralized Partner & Organization Logo Carousel component.
+
+Display it immediately before the footer on all applicable public pages:
+
+- Home.
+- About Us.
+- Our Impact.
+- Plan Visit.
+- Donate.
+- Contact Us.
+- Events and Programmes.
+- Sermons and Media.
+- Resources.
+- Membership.
+- Other applicable public pages.
+
+Requirements:
+- Integrate into the shared public website layout.
+- Display only once per page.
+- Do not manually duplicate the component across page implementations.
+- Preserve existing page sections and footer functionality.
+- Do not create additional empty containers when the carousel is disabled.
+
+## 3. One horizontal row on all devices
+
+The carousel must always display as one horizontal row.
+
+Test desktop, laptop, tablet and mobile.
+
+- Never wrap logos into multiple rows.
+- Display an appropriate number of logos within the available width.
+- Allow horizontal scrolling when necessary.
+- Maintain consistent logo alignment and spacing.
+- Preserve logo proportions.
+- Prevent horizontal page overflow.
+- Avoid oversized or distorted logos.
+
+## 4. Automatic horizontal scrolling
+
+Implement smooth, continuous automatic horizontal scrolling.
+
+Requirements:
+- Consistent scrolling speed.
+- Seamless looping.
+- No sudden jumps.
+- No visible blank gaps.
+- No unnecessary pauses.
+- Support one, two or many partner logos.
+- Pause on desktop hover where appropriate.
+- Support touch interaction.
+- Respect reduced-motion accessibility preferences.
+
+Any duplicated visual elements used to create the infinite animation must remain presentation-only. Never duplicate actual database records.
+
+## 5. Optional partner website linking
+
+Use each partner's existing website URL from the central Partnerships module.
+
+When a valid website URL exists:
+- Make the logo clickable.
+- Open the correct destination in a new tab.
+- Use appropriate `target="_blank"` and `rel="noopener noreferrer"` attributes.
+- Provide an accessible organization name.
+- Maintain professional hover and focus states.
+
+When no website URL exists:
+- Display the logo normally.
+- Do not create an empty link.
+- Do not make the logo appear clickable.
+- Continue automatic scrolling normally.
+
+Website URLs must remain optional.
+
+## 6. Centralized Partnerships module integration
+
+Audit and reuse the existing Partnerships/Partners management module.
+
+The global carousel must automatically retrieve eligible partner records from this authoritative source.
+
+Do not create a second partner-management module.
+
+Eligible partners must satisfy the applicable publication, active status, logo availability and carousel visibility rules.
+
+Automatically reflect relevant partner changes:
+- New partners.
+- Logo uploads and replacements.
+- Website URL changes.
+- Organization name changes.
+- Publication changes.
+- Active/inactive changes.
+- Carousel visibility changes.
+- Display order changes.
+
+Reuse the existing Media Library assets. Avoid duplicate media storage.
+
+### Independent visibility
+
+Provide a partner-level setting:
+
+**Show in Global Partner Carousel**
+
+This must remain independent of:
+- Show on Our Impact.
+- Visibility on other public pages.
+- General partner publication status.
+
+Disabling this setting must not delete the partner or affect other legitimate presentations.
+
+## 7. Central dashboard management
+
+Integrate management into the existing dashboard, preferably:
+
+**Dashboard → Website Management → Global Partner Carousel**
+
+Provide the main persistent toggle:
+
+**Display Partner Carousel Across Public Website**
+
+- ON: Display the carousel immediately before the footer across applicable public pages.
+- OFF: Hide it across all public pages.
+
+When disabled:
+- Retain all settings.
+- Retain partner records and logos.
+- Retain website URLs.
+- Retain ordering.
+- Do not affect the Partnerships module or Our Impact records.
+- Remove the carousel container and unnecessary spacing from the public layout.
+
+### Additional settings
+
+Where appropriate, allow administrators to manage:
+- Optional section title.
+- Optional supporting description.
+- Automatic scrolling on/off.
+- Scrolling speed.
+- Logo size.
+- Logo spacing.
+- Background appearance.
+- Border or separator.
+- Display ordering.
+- Section padding.
+
+Provide a genuine live preview using existing partner records and the currently selected theme.
+
+## 8. Partner logo management
+
+Within the existing Partnerships module, allow administrators to:
+
+- Upload a logo directly from their device.
+- Select a logo from the existing Media Library.
+- Preview the logo.
+- Replace or remove it.
+- Manage the partner website URL.
+- Enable or disable carousel visibility.
+- Change display order.
+
+Logo upload must be optional.
+
+Validate file types, sizes and dimensions, optimize images and preserve the original aspect ratio.
+
+When a logo is unavailable, do not display a broken image.
+
+## 9. Theme-aware presentation across all seven themes
+
+Use the centralized theme system.
+
+The carousel must automatically adapt to the active public theme, including:
+- Background.
+- Section title.
+- Supporting text.
+- Borders and separators.
+- Spacing.
+- Hover and focus states.
+- Logo presentation.
+
+Support light and dark appearance modes.
+
+Do not hardcode colours that become invisible when switching themes.
+
+Do not distort or recolour official partner logos.
+
+## 10. Our Impact page integration and final layout
+
+After removing the duplicate Partners section, audit the complete Our Impact page to ensure that the layout remains balanced.
+
+Check:
+- Hero section.
+- Introduction.
+- Impact statistics.
+- Projects and activities.
+- Testimonies.
+- Community impact.
+- Partnerships-related content.
+- Galleries.
+- Call-to-action sections.
+- Global partner carousel.
+- Footer.
+
+Ensure the global carousel is the single shared partner-logo presentation and appears immediately before the footer.
+
+### Existing Our Impact synchronization must remain intact
+
+- Projects must continue synchronizing with the central Projects module.
+- Testimonies must continue synchronizing with the central Testimonies module.
+- Partnerships must continue synchronizing with the central Partnerships module.
+- Our Impact visibility must remain independent of global carousel visibility.
+- Hiding a partner from the global carousel must not remove it from Our Impact if another legitimate partnership presentation is retained.
+- Hiding a partner from Our Impact must not automatically remove it from the global carousel.
+
+Do not introduce duplicate records or conflicting visibility settings.
+
+## 11. Backend, database and security
+
+Use the existing database, services and API conventions.
+
+Persist:
+- Global carousel visibility.
+- Carousel presentation settings.
+- Individual partner carousel visibility.
+- Partner display ordering.
+
+Use backend-enforced RBAC.
+
+Protect management endpoints against unauthorized access.
+
+Validate external URLs and uploaded media.
+
+Use safe database queries, suitable indexes, proper relationships and reliable cache invalidation.
+
+Do not use frontend localStorage as the authoritative source of published settings.
+
+Preserve existing partner information and avoid unnecessary migrations.
+
+## 12. Performance and accessibility
+
+Ensure:
+- Optimized logo images.
+- Appropriate lazy loading.
+- Reserved image dimensions to avoid layout shifts.
+- Efficient data retrieval.
+- Reusable cached partner data.
+- Correct cache invalidation.
+- No excessive animation or CPU usage.
+- Keyboard-accessible links.
+- Meaningful logo alternative text.
+- Visible focus indicators.
+- Reduced-motion support.
+- No broken images or links.
+
+## 13. Comprehensive testing
+
+### Duplicate-section verification
+- Inspect the Our Impact page before and after implementation.
+- Confirm there is no redundant Partners section.
+- Confirm the global carousel appears only once.
+- Confirm no duplicate partner logo presentations remain.
+- Confirm existing partner records are preserved.
+- Confirm Our Impact's other sections remain intact.
+
+### Global carousel verification
+- Confirm placement immediately before the footer on every applicable public page.
+- Confirm one horizontal row on all screen sizes.
+- Confirm continuous automatic scrolling.
+- Confirm seamless looping.
+- Confirm optional partner website links work.
+- Confirm partners without URLs are not clickable.
+- Confirm global visibility ON/OFF works.
+
+### Synchronization verification
+- Create and edit partners in the central module.
+- Verify changes appear in the carousel.
+- Test logo uploads and Media Library selection.
+- Test individual visibility.
+- Test display ordering.
+- Confirm no duplicate database records.
+- Confirm independent Our Impact and global carousel visibility.
+
+### Theme and responsive verification
+
+Test all seven themes, light and dark modes, and screen widths:
+
+320px, 360px, 375px, 390px, 414px, 768px, 1024px, 1366px and 1920px.
+
+Confirm:
+- One-row layout.
+- Correct logo proportions.
+- Readable section text.
+- No horizontal page overflow.
+- No footer overlap.
+- No duplicated sections.
+
+### Regression verification
+
+Confirm no breakage to:
+- Existing footer.
+- Partnerships module.
+- Our Impact page.
+- Media Library.
+- Theme customizer.
+- Public navigation.
+- Floating action icons.
+- Community chat.
+- Other shared page layouts.
+
+## 14. Final implementation report
+
+Provide evidence-based results covering:
+1. Duplicate Our Impact Partners section identified and corrected.
+2. Final Our Impact page structure.
+3. Global carousel component.
+4. Public pages integrated.
+5. Global dashboard visibility toggle.
+6. Individual partner visibility settings.
+7. Partnerships module synchronization.
+8. Optional website linking.
+9. Logo upload and Media Library integration.
+10. Seven-theme compatibility.
+11. Responsive one-row behaviour.
+12. Database/API/RBAC changes.
+13. Performance and accessibility verification.
+14. Tests completed.
+15. Files changed and migrations.
+16. Outstanding issues.
+
+Use PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE for each requirement.
+
+Conclude with GO, CONDITIONAL GO or NO-GO based on actual implementation and test evidence.
+
+### NON-NEGOTIABLE REQUIREMENTS
+
+- Remove the redundant Partners presentation from Our Impact.
+- Display one shared global partner-logo carousel immediately before the footer.
+- Never display duplicate partner-logo sections on Our Impact.
+- Keep one authoritative Partnerships module.
+- Keep partner website links optional.
+- Always use one horizontal row on all devices.
+- Support automatic horizontal scrolling.
+- Provide global and individual dashboard visibility controls.
+- Preserve independent Our Impact visibility.
+- Support all seven themes and light/dark modes.
+- Do not delete partner records or media when hiding the carousel.
+- Do not claim successful implementation without testing the actual application.

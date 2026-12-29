@@ -1,0 +1,637 @@
+# CHURCH APP — COMPLETE PUBLIC WEBSITE CONTENT MANAGEMENT, DONATION STEWARDSHIP & ACCOUNTABILITY, OUR IMPACT AND PLAN VISIT CMS IMPLEMENTATION
+
+## 1. PROJECT OBJECTIVE
+
+Implement a comprehensive, centralized, user-friendly Public Website Content Management System (CMS) that gives the church full control over its public website content directly from the dashboard.
+
+The immediate priorities are:
+
+1. Make the entire **Stewardship & Accountability Overview** section on the Donate page dynamically manageable from the dashboard, including all statistics, numerical values, percentages, headings, descriptions and supporting information.
+2. Add the same Stewardship & Accountability Overview section to the Our Impact page, using centrally managed content and statistics where appropriate.
+3. Provide independent dashboard visibility toggle controls to show or hide the Stewardship & Accountability Overview on Donate and Our Impact whenever required, without deleting its content or settings.
+4. Make the entire Plan Visit page dynamically manageable from the dashboard, including every heading, paragraph, instruction, image, service detail, visitor information and call to action.
+5. Audit and integrate ALL existing public website pages and routes into a centralized dashboard content-management experience.
+
+**The ultimate requirement is that authorized users must never need to edit source code directly to update ordinary public website content, page information, images, statistics, sections, links, presentation settings or other CMS-managed information. All such operations must be performed through a professional dashboard interface.**
+
+---
+
+## 2. DONATE PAGE — STEWARDSHIP & ACCOUNTABILITY OVERVIEW
+
+Locate the existing section:
+
+**Stewardship & Accountability Overview**
+
+Make every part of this section manageable through the dashboard.
+
+Do not remove its existing visual identity or unnecessarily redesign a section that is already professionally presented.
+
+### A. Complete content management
+
+Allow authorized dashboard users to manage:
+
+- Section title.
+- Subtitle.
+- Introductory description.
+- Supporting paragraphs.
+- Information notes.
+- Accountability statements.
+- Financial stewardship explanations.
+- Donation transparency information.
+- Supporting images and illustrations.
+- Icons.
+- Links and call-to-action buttons.
+- Display order.
+- Publication status.
+- Visibility settings.
+
+The administrator must be able to modify all displayed text without editing code.
+
+### B. Mandatory dashboard visibility toggle
+
+Add a clearly identifiable, easy-to-use toggle control in the dashboard for the Stewardship & Accountability Overview section.
+
+Suggested dashboard setting:
+
+**Stewardship & Accountability Overview**
+
+<escape> </escape> **Visibility: [ON / OFF]**
+
+The toggle must control whether the section appears on the public Donate page.
+
+Requirements:
+
+- ON: Display the section publicly using its latest published content.
+- OFF: Completely hide the section from the public Donate page.
+- Changing visibility must not delete the section.
+- All existing text, statistics, images, settings and configuration must remain saved when hidden.
+- Authorized users must be able to turn it back on at any time.
+- Require appropriate permission to change the setting.
+- Save the setting persistently in the database.
+- Reflect the change reliably on the public page.
+- Provide a clear success or failure notification.
+- Prevent unauthorized direct API updates.
+- Record visibility changes in the audit log.
+
+The toggle should be accessible from the relevant Donate page content-management interface, without requiring users to search through unrelated settings.
+
+### C. Dynamic statistics and stat cards
+
+Every statistic displayed in the section must be manageable through the dashboard.
+
+Support configurable cards such as:
+
+- Total Funds Received.
+- Funds Allocated to Ministry Activities.
+- Community Outreach Support.
+- Projects Supported.
+- Percentage of Funds Used for Programmes.
+- Administrative Expenditure Percentage.
+- Active Ministry Initiatives.
+- Reporting Period.
+- Other approved accountability indicators.
+
+These are examples only. Do not automatically create or publish fabricated financial figures.
+
+For each statistic, allow authorized users to manage:
+
+- Statistic title.
+- Numerical value.
+- Percentage, amount or count.
+- Currency, where applicable.
+- Prefix and suffix.
+- Description.
+- Reporting period.
+- Source or calculation method.
+- Last updated date.
+- Display icon.
+- Display order.
+- Visibility.
+- Publication status.
+
+### D. Manual and calculated statistics
+
+Support two management methods:
+
+**Manual statistics:** Authorized users enter verified values through the dashboard.
+
+**Calculated statistics:** Where reliable financial or ministry records exist, statistics may be calculated from approved underlying application data.
+
+For calculated statistics:
+- Identify the source module.
+- Define the calculation.
+- Specify the reporting period.
+- Respect transaction verification and accounting rules.
+- Refresh when underlying records change or according to a configured schedule.
+- Display the last updated date where appropriate.
+
+Never silently replace verified manual figures with calculated figures.
+
+Never treat giving intentions, pledges or unconfirmed donations as received income.
+
+Never calculate percentages using incompatible currencies or incomplete accounting data.
+
+### E. Financial transparency
+
+Where financial statistics are sourced from the accounting system, ensure they use approved and reconciled records.
+
+Preserve historical financial data and currency information.
+
+Respect the existing accounting system's base currency, transaction currency and exchange-rate handling.
+
+Public financial disclosures must only display figures approved for publication.
+
+Do not expose private donor information, individual contribution records, bank details or confidential accounting information.
+
+---
+
+## 3. OUR IMPACT PAGE — REUSE STEWARDSHIP & ACCOUNTABILITY OVERVIEW
+
+Add a dedicated section named:
+
+**Stewardship & Accountability Overview**
+
+to the existing Our Impact page.
+
+The section should demonstrate how the church responsibly manages resources entrusted to it and how those resources support ministry, outreach, community development and other approved activities.
+
+### A. Content presentation
+
+Support:
+- Section title.
+- Introductory text.
+- Financial stewardship information.
+- Impact-related statistics.
+- Approved expenditure or allocation percentages.
+- Reporting periods.
+- Project funding summaries.
+- Community support achievements.
+- Supporting images.
+- Relevant links.
+- Optional downloadable accountability reports.
+
+### B. Independent visibility toggle for Our Impact
+
+Add a separate dashboard visibility toggle for the same section on the Our Impact page.
+
+Suggested dashboard setting:
+
+**Stewardship & Accountability Overview — Our Impact**
+
+**Visibility: [ON / OFF]**
+
+Requirements:
+
+- ON: Display the section on the public Our Impact page.
+- OFF: Hide the section from the public Our Impact page.
+- Preserve all saved content, statistics, images and configurations when OFF.
+- Allow authorized users to restore visibility instantly.
+- Persist the setting in the database.
+- Enforce backend permissions.
+- Record changes in the audit log.
+- Show the actual saved visibility state when the dashboard is reopened.
+
+**Important:** The Donate and Our Impact visibility controls must be independent.
+
+For example:
+
+- Donate: ON / Our Impact: ON — Display on both pages.
+- Donate: ON / Our Impact: OFF — Display only on Donate.
+- Donate: OFF / Our Impact: ON — Display only on Our Impact.
+- Donate: OFF / Our Impact: OFF — Hide from both pages while retaining all content.
+
+Turning the section OFF on one page must never automatically turn it OFF on the other page.
+
+### C. Shared content management
+
+Where the same stewardship information appears on Donate and Our Impact, support a centralized content source with reusable content blocks.
+
+The dashboard should allow authorized users to choose between:
+
+1. **Shared content:** One centrally managed version displayed on both pages.
+2. **Page-specific content:** Separate content for Donate and Our Impact where the context requires different wording or presentation.
+
+For example:
+- The Donate page may explain giving transparency and how contributions are managed.
+- The Our Impact page may explain how approved resources support actual projects and community activities.
+
+Shared statistics should remain consistent across both pages when they use the same source and reporting period.
+
+Do not duplicate financial records or create separate competing sources of truth.
+
+The visibility controls must remain independent regardless of whether the underlying content is shared or page-specific.
+
+---
+
+## 4. PLAN VISIT PAGE — COMPLETE DASHBOARD CONTENT MANAGEMENT
+
+Make the entire existing Plan Visit page dynamically manageable from the dashboard.
+
+**Important:** The Plan Visit page already exists and is linked under About. Preserve its current navigation arrangement. Do not add duplicate Plan Visit navigation links, pages, routes or buttons as part of this task.
+
+### A. Page content
+
+Allow authorized dashboard users to manage:
+
+- Page title.
+- Hero heading.
+- Subtitle.
+- Welcome message.
+- Introductory paragraphs.
+- Church visitor information.
+- What to expect during a visit.
+- Worship and service information.
+- Service days and times.
+- Church address and location details.
+- Directions and transport guidance.
+- Parking information.
+- Accessibility information.
+- Children's ministry information.
+- Youth ministry information.
+- Available facilities.
+- Dress guidance, if applicable.
+- Frequently asked questions.
+- Contact information.
+- Visitor instructions.
+- Call-to-action text.
+- Supporting images and galleries.
+- Google Map configuration where supported.
+- Relevant links and buttons.
+- Page metadata and SEO information.
+
+All content must be editable through the dashboard.
+
+### B. Service and programme information
+
+Where Plan Visit displays service times or weekly programme information, reuse the existing authoritative church programme or service scheduling module where appropriate.
+
+Do not create duplicate service schedules that become inconsistent with the existing weekly programme management system.
+
+Allow administrators to control how the information is presented on the Plan Visit page.
+
+### C. Visitor information and form integration
+
+Preserve the existing Plan Visit submission workflow.
+
+Ensure:
+- Existing form fields remain functional.
+- The optional phone number remains optional.
+- Existing backend validation and database persistence remain intact.
+- Form submissions continue appearing in the appropriate dashboard module.
+- Email notifications and other existing integrations continue working.
+- Existing RBAC and privacy rules are preserved.
+
+The Plan Visit page's content editor must not interfere with visitor submission data or form processing.
+
+### D. Plan Visit page layout management
+
+Allow authorized users to:
+- Enable or disable content sections.
+- Reorder sections.
+- Edit section headings and descriptions.
+- Replace images.
+- Manage frequently asked questions.
+- Configure calls to action.
+- Preview desktop, tablet and mobile presentation.
+- Save drafts.
+- Publish changes.
+
+Do not require developers to modify components whenever the church wants to update visitor information.
+
+---
+
+## 5. CENTRALIZED PUBLIC WEBSITE CONTENT MANAGEMENT SYSTEM
+
+Audit every public-facing page and route in the existing Church App.
+
+Create or extend a centralized dashboard area named:
+
+**Website Content Management**
+
+Do not create a second, disconnected CMS if the application already has a suitable content-management architecture.
+
+Register and expose every applicable existing public page, including:
+
+- Home.
+- About Us.
+- Our Leadership.
+- Church Branches.
+- Our Impact.
+- Plan Visit.
+- Contact Us.
+- Donate.
+- Events.
+- Weekly Church Programme.
+- Sermons.
+- Posts & Articles.
+- Devotionals.
+- Gallery.
+- Resources.
+- Church Store.
+- Membership information.
+- Ministries and departments.
+- Prayer Request.
+- Community pages.
+- Legal information.
+- Privacy Policy.
+- Terms of Use.
+- Certificates and document verification.
+- Other existing public-facing pages.
+
+Do not create duplicate pages or routes.
+
+### Page management centre
+
+Provide a searchable page inventory showing:
+
+- Page name.
+- Public URL/slug.
+- Page category.
+- Publication status.
+- Visibility.
+- Last updated date.
+- Last updated by.
+- Available editing permissions.
+- SEO status where applicable.
+
+Allow authorized users to open a page and manage its content through an intuitive dashboard interface.
+
+### Section-based page editor
+
+Expose each page's supported editable sections in a clear hierarchy.
+
+Allow authorized users to:
+
+- Edit headings and paragraphs.
+- Add and remove supported content blocks.
+- Upload and replace images.
+- Manage galleries.
+- Add links and buttons.
+- Edit labels.
+- Manage statistic cards.
+- Reorder supported sections.
+- Enable or disable sections.
+- Preview the page.
+- Save drafts.
+- Publish updates.
+
+Do not expose raw source code, SQL, HTML or technical configuration as the normal content-editing experience.
+
+---
+
+## 6. PAGE EDITOR — PREVIEW, DRAFTS AND PUBLISHING
+
+Every editable public page must support a reliable content lifecycle.
+
+### Draft management
+- Save changes without immediately changing the live website.
+- Preserve the last published version.
+- Display draft status.
+- Prevent accidental overwriting of newer changes.
+
+### Live preview
+- Use the actual page layout.
+- Reflect current content.
+- Respect the active public website theme.
+- Support desktop, tablet and mobile previews.
+- Clearly distinguish unpublished previews from live content.
+
+### Publishing workflow
+
+Support:
+- Save Draft.
+- Preview.
+- Submit for Review, where enabled.
+- Approve.
+- Publish.
+- Unpublish.
+- Schedule Publication, where supported.
+- Restore Previous Version.
+
+Only authorized users should publish content.
+
+### Version history
+
+Maintain previous content versions, editor identity, change dates and publication history. Allow authorized users to inspect and restore previous versions safely.
+
+---
+
+## 7. DASHBOARD RBAC AND AUTHORIZED CONTENT MANAGEMENT
+
+Integrate all CMS functionality with the existing centralized Role-Based Access Control system.
+
+Create granular permissions as appropriate, including:
+
+- View website content management.
+- View specific pages.
+- Edit specific pages.
+- Manage Donate content.
+- Manage Our Impact content.
+- Manage Plan Visit content.
+- Manage stewardship content.
+- Change Donate stewardship visibility.
+- Change Our Impact stewardship visibility.
+- Manage statistics.
+- Manage images and galleries.
+- Preview unpublished content.
+- Submit for review.
+- Approve content.
+- Publish content.
+- Unpublish content.
+- Restore previous versions.
+
+Allow the super administrator or another authorized administrator to assign these permissions to appropriate staff members.
+
+Enforce all permissions on the backend. Frontend button hiding alone is not authorization.
+
+Maintain audit records for content edits, approvals, publications and visibility changes.
+
+---
+
+## 8. CENTRALIZED BRANDING AND DESIGN INTEGRATION
+
+Integrate all CMS-managed pages with the existing Site Settings and Appearance & Design Management systems.
+
+Respect:
+- Official church name.
+- Logo configuration.
+- Brand colors.
+- Typography.
+- Seven existing public website themes.
+- Light and dark modes where applicable.
+- Responsive layouts.
+
+Do not hardcode church identity, logos or brand colors in individual CMS pages.
+
+---
+
+## 9. PUBLIC PRINTING AND PDF INTEGRATION
+
+Preserve and verify existing printing and export functionality.
+
+For Donate, Our Impact and Plan Visit:
+
+- Reflect the latest published content.
+- Respect each section's page-specific visibility setting.
+- Exclude unpublished content.
+- Use official church branding.
+- Generate actual PDF files through the existing document-generation architecture.
+- Exclude dashboard controls and editing interfaces.
+- Respect public visibility and privacy.
+
+If the Stewardship & Accountability Overview is hidden on Donate, it must not appear in the public Donate page's print output or PDF. The same rule applies independently to Our Impact.
+
+Dashboard reports must follow the user's permissions and selected filters.
+
+---
+
+## 10. DATABASE, BACKEND AND PERFORMANCE
+
+Inspect the actual application architecture before implementation.
+
+Reuse existing CMS structures where appropriate.
+
+Persist:
+- Page definitions.
+- Page sections.
+- Shared and page-specific content.
+- Section visibility settings per page.
+- Statistics.
+- Drafts.
+- Publication status.
+- Version history.
+- Approval workflows.
+- Audit history.
+
+Use secure APIs, server-side validation, database constraints, transactions where necessary, efficient indexes and reliable caching.
+
+Visibility changes must be saved in the database and reflected reliably on the public website.
+
+Do not rely on temporary frontend state or local storage as the authoritative visibility setting.
+
+Implement cache invalidation so hiding or showing a section is reflected promptly and does not leave stale content visible.
+
+---
+
+## 11. TESTING AND VERIFICATION
+
+Test the following scenarios explicitly.
+
+### Donate visibility
+- Turn ON the stewardship section.
+- Verify it appears publicly.
+- Turn OFF the section.
+- Verify it disappears completely.
+- Reopen dashboard and verify OFF remains saved.
+- Turn it ON again.
+- Verify all previous content and statistics are restored.
+
+### Our Impact visibility
+Repeat the same tests independently.
+
+### Independence test
+Verify all four combinations:
+
+| Donate | Our Impact | Expected result |
+|---|---|---|
+| ON | ON | Visible on both |
+| ON | OFF | Donate only |
+| OFF | ON | Our Impact only |
+| OFF | OFF | Hidden on both |
+
+Verify that toggling one page never changes the other page's visibility.
+
+### Content persistence
+- Edit section title and descriptions.
+- Update statistics and percentages.
+- Upload and replace images.
+- Change display ordering.
+- Save drafts.
+- Publish changes.
+- Verify persistence after refreshing and restarting the application.
+
+### Security
+- Verify unauthorized users cannot change visibility through the API.
+- Verify audit records capture visibility changes.
+- Verify private financial and donor information remains protected.
+
+### Printing
+- Verify hidden sections are excluded from public printing and PDFs.
+- Verify visible sections appear correctly in print and PDF output.
+- Verify dashboard reports respect their own filters and permissions.
+
+Also verify all existing public pages, CMS functionality, RBAC, themes, mobile layouts and application workflows remain operational.
+
+---
+
+## 12. STRICT IMPLEMENTATION RULES
+
+Do not:
+
+- Delete content when hiding a section.
+- Use one shared visibility toggle that unintentionally controls both pages.
+- Assume shared content requires shared visibility.
+- Hardcode the section's text or statistics.
+- Require source-code edits for normal content updates.
+- Expose raw code to ordinary dashboard users.
+- Create duplicate Plan Visit routes or navigation items.
+- Create duplicate financial data sources.
+- Publish unverified financial figures.
+- Allow frontend-only authorization.
+- Claim visibility changes succeeded without backend confirmation.
+- Break existing donation, accounting, visitor submission or reporting workflows.
+
+---
+
+## 13. FINAL ACCEPTANCE CRITERIA
+
+The task is complete only when:
+
+1. Donate has a fully dashboard-managed Stewardship & Accountability Overview.
+2. Our Impact also has the same section.
+3. Both sections have independent ON/OFF dashboard toggle controls.
+4. Hiding a section preserves its content, statistics, images and settings.
+5. Re-enabling a section restores its saved content.
+6. Visibility settings persist in the database.
+7. Public pages, printing and PDF exports respect the relevant visibility setting.
+8. Shared content stays consistent where configured.
+9. The entire Plan Visit page is dashboard-managed.
+10. All applicable public pages are accessible through the centralized CMS.
+11. Authorized users can update content without editing source code.
+12. Backend RBAC, audit logging and publishing controls work correctly.
+13. Existing functionality and integrations remain intact.
+
+## 14. FINAL IMPLEMENTATION REPORT
+
+Provide a report covering:
+
+| Area | Required Status |
+|---|---|
+| Donate stewardship content management | PASS / PARTIAL / FAIL / BLOCKED |
+| Donate visibility toggle | PASS / PARTIAL / FAIL / BLOCKED |
+| Our Impact stewardship integration | PASS / PARTIAL / FAIL / BLOCKED |
+| Our Impact visibility toggle | PASS / PARTIAL / FAIL / BLOCKED |
+| Independent visibility behavior | PASS / PARTIAL / FAIL / BLOCKED |
+| Statistics and percentage management | PASS / PARTIAL / FAIL / BLOCKED |
+| Plan Visit CMS management | PASS / PARTIAL / FAIL / BLOCKED |
+| Centralized public page CMS | PASS / PARTIAL / FAIL / BLOCKED |
+| Draft and publishing workflows | PASS / PARTIAL / FAIL / BLOCKED |
+| Backend persistence | PASS / PARTIAL / FAIL / BLOCKED |
+| RBAC and security | PASS / PARTIAL / FAIL / BLOCKED |
+| Public printing and PDF | PASS / PARTIAL / FAIL / BLOCKED |
+| Performance and reliability | PASS / PARTIAL / FAIL / BLOCKED |
+| Regression testing | PASS / PARTIAL / FAIL / BLOCKED |
+
+List files modified, migrations, APIs, permissions, tests actually executed and outstanding issues.
+
+Conclude with GO, CONDITIONAL GO or NO-GO based on actual verification.
+
+## FINAL DIRECTIVE
+
+Implement this as a complete, professional, centralized Church Website CMS.
+
+Authorized users must be able to manage public page content, statistics, images, publishing and section visibility through the dashboard without editing application source code.
+
+**The Stewardship & Accountability Overview must have two independent, persistent dashboard visibility toggles: one for Donate and another for Our Impact. Hiding either section must never delete its content or affect the visibility of the other page.**
+
+Build for security, performance, accuracy, ease of use, maintainability and long-term growth. Implement the actual functionality and verify the complete workflows before declaring the task complete.

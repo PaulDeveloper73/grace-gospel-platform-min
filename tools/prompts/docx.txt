@@ -1,0 +1,1032 @@
+# LEGAL, POLICIES & CERTIFICATIONS GOVERNANCE — COMPLETE DYNAMIC DOCUMENT REFERENCES, METADATA MANAGEMENT, ROLE-BASED ACCESS & PRODUCTION IMPLEMENTATION
+
+## 1. PROJECT OBJECTIVE
+
+Perform a comprehensive audit and upgrade of the entire:
+
+**Legal, Policies & Certifications Governance**
+
+module.
+
+The objective is to establish a professional, centralized, configurable and production-ready document governance system in which every legal document, policy, certificate and governance record has:
+
+1. An automatically generated unique reference number.
+2. A configurable document-specific reference prefix sourced from Site Settings.
+3. Easily manageable document information and metadata through the administration dashboard.
+4. Appropriate issuing body, jurisdiction, document category and other relevant details.
+5. Proper version control and document lifecycle management.
+6. Secure role-based access and approval permissions.
+7. Professionally formatted public views, administrative views, downloads and printed documents.
+8. Reliable backend persistence and audit history.
+
+**Important:** Do not treat this as a simple reference-number formatting change. Audit and implement the complete document governance workflow across the frontend, backend, database, permissions, reporting, document generation and printing.
+
+Preserve existing documents and functionality.
+
+---
+
+## 2. CENTRALIZED REFERENCE PREFIX CONFIGURATION
+
+### 2.1 Use Site Settings as the authoritative source
+
+Inspect the existing:
+
+**Site Settings → Reference Prefix Configuration**
+
+Reuse the existing centralized reference-prefix management system.
+
+Do not create a separate hardcoded prefix configuration specifically for Legal, Policies & Certifications.
+
+The document governance module must automatically retrieve the correct configured prefix for each respective document category.
+
+For example, if the configured prefix is:
+
+`GGC-LEG`
+
+A Terms of Use document could receive:
+
+`GGC-LEG-TOU-001`
+
+A Privacy Policy could receive:
+
+`GGC-LEG-PRI-001`
+
+A Child Protection Policy could receive:
+
+`GGC-LEG-CPP-001`
+
+A Code of Conduct could receive:
+
+`GGC-LEG-COC-001`
+
+A certificate could receive its own separately configured certificate prefix and reference pattern.
+
+These are illustrative examples. Inspect the actual existing Site Settings prefix configuration and reuse its established naming conventions.
+
+### 2.2 Support individual document-type prefixes
+
+Ensure administrators can manage reference prefixes independently for each applicable document type.
+
+Examples:
+
+| Document type | Example reference |
+|---|---|
+| Terms of Use | GGC-LEG-TOU-001 |
+| Privacy Policy | GGC-LEG-PRI-001 |
+| Data Protection Policy | GGC-LEG-DPP-001 |
+| Child Protection Policy | GGC-LEG-CPP-001 |
+| Code of Conduct | GGC-LEG-COC-001 |
+| Constitution | GGC-LEG-CON-001 |
+| Financial Policy | GGC-LEG-FIN-001 |
+| Certificate | GGC-CER-MEM-001 |
+| Baptism Certificate | GGC-CER-BAP-001 |
+| Marriage Certificate | GGC-CER-MAR-001 |
+
+Do not assume these exact categories are exhaustive. Inspect the existing module and implement all relevant document types.
+
+### 2.3 Dynamic reference generation
+
+When an administrator creates a new document:
+
+- Automatically identify its document type.
+- Retrieve the corresponding configured prefix.
+- Generate the next available sequential reference.
+- Display the generated reference immediately in the creation form.
+- Save the reference permanently when the document is created.
+- Ensure the reference is unique across the relevant document namespace.
+- Never require the administrator to manually type a reference number.
+
+The reference generation process must be:
+
+- Backend-controlled.
+- Database-backed.
+- Atomic and concurrency-safe.
+- Protected against duplicate references.
+- Independent of frontend-only calculations.
+- Reliable across multiple administrators creating documents simultaneously.
+
+Use database transactions, unique constraints and the existing database architecture.
+
+Do not rely on counting existing records in the frontend to generate the next number.
+
+### 2.4 Reference configuration changes
+
+If an administrator changes a prefix in Site Settings:
+
+- All subsequently created documents of the affected type must use the updated prefix.
+- Existing document references must remain unchanged.
+- Historical documents must retain their original references.
+- Existing document links and verification records must continue working.
+- Never silently rename previously issued or published documents.
+
+Example:
+
+Previous prefix: `GGC-LEG`
+
+New prefix: `VWC-LEG`
+
+New documents should receive references such as:
+
+`VWC-LEG-TOU-001`
+
+Previously issued documents retain their original reference numbers.
+
+### 2.5 Reference management dashboard
+
+Provide a centralized, permission-controlled way to view the prefixes used by each document type.
+
+Where supported by the existing Site Settings architecture, administrators should be able to:
+
+- View the current prefix.
+- Edit the prefix.
+- View the next sequence number.
+- Configure the sequence starting value where permitted.
+- Configure document-type codes.
+- Configure separators and formatting patterns if supported.
+- View reference-generation history.
+- Identify unused or duplicate configuration values.
+- Validate changes before saving.
+
+Do not allow ordinary document editors to override system-generated references.
+
+Reference corrections, if ever necessary, must use a restricted administrative process with an audit trail.
+
+---
+
+## 3. DOCUMENT METADATA — ADMINISTRATOR-MANAGED INFORMATION
+
+One of the most important requirements is that document details must not be permanently hardcoded into templates.
+
+Every document type must have an appropriate metadata configuration that administrators can manage from the dashboard.
+
+For example, a document displaying:
+
+**Issuing Body, Jurisdiction:**
+
+must obtain those values from the saved document record or its configured metadata, not from hardcoded text.
+
+### 3.1 Core document metadata
+
+Audit existing fields and support the following applicable information:
+
+| Field | Purpose |
+|---|---|
+| Document Title | Official document name |
+| Reference Number | Automatically generated unique reference |
+| Document Type | Policy, legal document, certificate or other category |
+| Document Category | Governance classification |
+| Issuing Body | Organization or authority issuing the document |
+| Jurisdiction | Applicable geographical or legal jurisdiction |
+| Document Owner | Responsible department or authorized person |
+| Responsible Officer | Person responsible for document administration |
+| Prepared By | Author or preparer |
+| Reviewed By | Authorized reviewer |
+| Approved By | Authorized approving authority |
+| Approval Date | Date of approval |
+| Effective Date | Date the document becomes effective |
+| Review Date | Next scheduled review |
+| Expiry Date | Expiry date where applicable |
+| Version Number | Current document version |
+| Document Status | Draft, Pending Review, Approved, Published, Archived, Expired or other applicable status |
+| Publication Date | Date made publicly available |
+| Last Updated | Last modification timestamp |
+| Related Documents | Linked policies, certificates or supporting records |
+| Notes | Administrative notes |
+| Attachments | Supporting files where applicable |
+
+Not every field must be mandatory for every document.
+
+Implement document-type-specific field requirements.
+
+### 3.2 Issuing Body and Jurisdiction management
+
+Specifically ensure that:
+
+**Issuing Body** and **Jurisdiction** are fully manageable from the dashboard.
+
+Administrators with appropriate permissions must be able to:
+
+- Set the issuing body.
+- Edit the issuing body.
+- Set the applicable jurisdiction.
+- Edit the jurisdiction.
+- Define whether either field is required for a specific document type.
+- Choose whether a field is displayed publicly.
+- Configure field labels where appropriate.
+- Save and reuse approved values where appropriate.
+
+Do not assume every church document has a statutory issuing authority.
+
+For internal church policies, the issuing body may be the church or its governing authority.
+
+For external legal documents, the relevant authority and jurisdiction must be explicitly configured and verified.
+
+Do not invent legal authorities, regulatory approvals or jurisdictional claims.
+
+### 3.3 Additional configurable metadata
+
+Where appropriate, allow administrators to configure:
+
+- Document number.
+- Registration number.
+- Organization name.
+- Department.
+- Country.
+- Region.
+- District.
+- Branch.
+- Signatory names.
+- Signatory titles.
+- Witness details.
+- Approval authority.
+- Document language.
+- Confidentiality classification.
+- Distribution restrictions.
+- Supporting legislation or references.
+- Retention period.
+- Renewal requirements.
+- Verification URL or verification instructions.
+
+Use document-type-specific metadata schemas instead of displaying every possible field on every document.
+
+---
+
+## 4. DOCUMENT TYPE MANAGEMENT
+
+Create or refine a centralized document-type management interface.
+
+Administrators with the appropriate permissions should be able to manage:
+
+- Document type name.
+- Document code.
+- Reference prefix association.
+- Document category.
+- Description.
+- Required metadata fields.
+- Optional metadata fields.
+- Public visibility defaults.
+- Default issuing body.
+- Default jurisdiction.
+- Default document owner.
+- Approval requirements.
+- Review frequency.
+- Expiry requirements.
+- Document template.
+- Default status.
+- Access classification.
+
+Examples of document types:
+
+**Legal and governance documents**
+- Church Constitution.
+- Terms of Use.
+- Privacy Policy.
+- Data Protection Policy.
+- Financial Governance Policy.
+- Child Protection Policy.
+- Safeguarding Policy.
+- Code of Conduct.
+- Conflict of Interest Policy.
+- Records Retention Policy.
+
+**Certificates and official records**
+- Membership Certificate.
+- Baptism Certificate.
+- Marriage Certificate.
+- Dedication Certificate.
+- Ordination Certificate.
+- Ministry Appointment Certificate.
+- Other authorized church certificates.
+
+**Other governance documents**
+- Internal regulations.
+- Operational policies.
+- Administrative guidelines.
+- Departmental policies.
+- Memoranda and official notices.
+
+These categories must be configurable rather than permanently fixed in the code.
+
+Do not create fictional documents or publish sample legal content as genuine approved policy.
+
+---
+
+## 5. PROFESSIONAL DOCUMENT CREATION AND EDITING
+
+Refine the Add Document and Edit Document workflows.
+
+When an authorized administrator creates a document, provide an organized form containing:
+
+**Section A — Document Identity**
+- Title.
+- Document type.
+- Category.
+- Automatically generated reference.
+- Version.
+
+**Section B — Issuing and Governance Information**
+- Issuing Body.
+- Jurisdiction.
+- Document Owner.
+- Responsible Officer.
+- Approval Authority.
+
+**Section C — Important Dates**
+- Preparation Date.
+- Approval Date.
+- Effective Date.
+- Review Date.
+- Expiry Date, where applicable.
+
+**Section D — Document Content**
+- Rich-text document content or existing document editor.
+- Supporting attachments.
+- Related documents.
+- Notes.
+
+**Section E — Publication and Access**
+- Public visibility.
+- Member-only visibility.
+- Internal-only access.
+- Publication status.
+- Download permissions.
+- Print permissions.
+
+**Section F — Approval**
+- Reviewer.
+- Approver.
+- Approval status.
+- Approval comments.
+- Approval history.
+
+Make the interface clean, logical and easy to navigate.
+
+Use conditional fields according to document type.
+
+Display the generated reference prominently but keep it read-only for ordinary administrators.
+
+When editing an existing document, preserve its reference unless an authorized correction workflow is explicitly used.
+
+---
+
+## 6. DOCUMENT VERSION CONTROL AND LIFECYCLE
+
+Implement proper document version management.
+
+Each document must maintain a reliable version history.
+
+Support:
+
+- Initial version.
+- Subsequent revisions.
+- Version numbering.
+- Revision summaries.
+- Change descriptions.
+- Author information.
+- Review history.
+- Approval history.
+- Effective dates.
+- Previous versions.
+- Archived versions.
+
+When an approved document is revised:
+
+1. Preserve the previous approved version.
+2. Create a new revision.
+3. Record the changes.
+4. Apply the appropriate review and approval workflow.
+5. Publish the new version only after the required authorization.
+6. Preserve historical references and document history.
+
+Do not overwrite previously approved legal documents without preserving their history.
+
+Support document statuses such as:
+
+- Draft.
+- Pending Review.
+- Returned for Revision.
+- Pending Approval.
+- Approved.
+- Published.
+- Superseded.
+- Archived.
+- Expired.
+
+Use only statuses appropriate to the document's lifecycle.
+
+---
+
+## 7. ROLE-BASED ACCESS CONTROL
+
+Implement strict backend-enforced RBAC for the entire Legal, Policies & Certifications Governance module.
+
+Do not rely on hiding frontend buttons.
+
+Create or reuse granular permissions, including:
+
+| Permission | Capability |
+|---|---|
+| View Legal Documents | View authorized records |
+| Create Legal Documents | Create documents |
+| Edit Legal Documents | Modify permitted documents |
+| Delete Legal Documents | Delete records where permitted |
+| Manage Document Types | Configure document categories |
+| Manage Document Prefixes | Manage reference configuration |
+| Manage Document Metadata | Configure metadata fields |
+| Submit for Review | Submit drafts for review |
+| Review Documents | Review submitted documents |
+| Approve Documents | Approve authorized documents |
+| Publish Documents | Publish approved documents |
+| Archive Documents | Archive documents |
+| Manage Certificates | Manage certificate records |
+| Issue Certificates | Issue authorized certificates |
+| Verify Certificates | Verify issued certificates |
+| Download Documents | Download permitted files |
+| Print Documents | Print permitted documents |
+| Export Reports | Export authorized reports |
+| View Audit History | Inspect document activity |
+| Manage Governance Settings | Manage module configuration |
+
+### Role examples
+
+**Super Administrator**
+- Full system-level access.
+- Manage document types and prefix configurations.
+- Manage permissions and governance settings.
+- Review all audit history.
+
+**Church Administrator**
+- Manage documents according to assigned permissions.
+- Configure approved metadata and workflows where authorized.
+
+**Legal/Policy Officer**
+- Prepare and edit assigned documents.
+- Submit documents for review.
+- Manage permitted document metadata.
+
+**Reviewer**
+- Review submitted documents.
+- Return documents for revision.
+- Add review comments.
+
+**Approver**
+- Approve or reject documents within assigned authority.
+
+**Publisher**
+- Publish approved documents.
+
+**Certificate Officer**
+- Create, issue and manage authorized certificates.
+
+**Read-Only Officer**
+- View documents permitted by assigned access level.
+
+These are suggested role profiles, not a reason to hardcode roles. Integrate with the application's existing dynamic role and permission management system.
+
+Enforce ownership, departmental restrictions, document confidentiality and approval separation where configured.
+
+A user must not approve their own document unless the organization's explicitly configured policy permits it.
+
+---
+
+## 8. DOCUMENT APPROVAL AND PUBLICATION WORKFLOW
+
+Implement a proper workflow for documents requiring review and approval.
+
+Suggested process:
+
+Draft → Submitted for Review → Under Review → Approved → Published.
+
+Support alternative outcomes:
+
+- Returned for Revision.
+- Rejected.
+- Archived.
+- Superseded.
+
+Requirements:
+
+- Only authorized users can submit, review, approve or publish.
+- Approval actions must be recorded.
+- Approval comments must be preserved.
+- Unauthorized publication must be blocked by the backend.
+- Publishing must not automatically occur simply because a document is saved.
+- Documents awaiting approval must not appear publicly.
+- Published documents must reflect the approved version.
+
+Allow administrators to configure which document types require review, approval and publication authorization.
+
+---
+
+## 9. PUBLIC WEBSITE AND MEMBER PORTAL PRESENTATION
+
+Audit how Legal, Policies & Certifications documents are displayed on the public website and Member Portal.
+
+Ensure public document views are professional and consistent with the active website theme.
+
+Where appropriate, display:
+
+- Document title.
+- Document reference.
+- Document type.
+- Issuing Body.
+- Jurisdiction.
+- Version.
+- Effective Date.
+- Last Updated.
+- Publication Date.
+- Expiry Date, if relevant.
+- Download action.
+- Print action.
+
+Respect the configured visibility and confidentiality settings.
+
+Do not expose:
+- Internal administrative notes.
+- Private attachments.
+- Approval discussions.
+- Confidential document metadata.
+- Internal audit records.
+- Unpublished drafts.
+
+Public documents must always display the correct approved version.
+
+When an administrator changes the church name, public branding must use the current centralized Site Settings value for newly rendered document presentations, while historical issued documents retain their original approved content where legally or operationally required.
+
+---
+
+## 10. PROFESSIONAL PRINT, PDF AND DOWNLOAD GENERATION
+
+Audit every document-generation and printing workflow.
+
+All generated documents must use the correct stored document metadata and automatically generated reference.
+
+The document header should support:
+
+- Church logo.
+- Configured church name.
+- Document title.
+- Document reference.
+- Document type.
+
+The document information section should display applicable metadata, including:
+
+- Issuing Body.
+- Jurisdiction.
+- Version.
+- Effective Date.
+- Approval Date.
+- Review Date.
+- Expiry Date.
+
+The document footer should support:
+
+- Page numbers.
+- Document reference.
+- Version information.
+- Confidentiality notice where applicable.
+- Configured church contact information.
+- Generation date.
+
+Requirements:
+
+- Professional typography and page layout.
+- Consistent margins and spacing.
+- Proper page breaks.
+- No clipped text or missing metadata.
+- Multi-page document support.
+- Consistent print and PDF appearance.
+- Correct logo sizing.
+- Theme-aware branding where appropriate.
+- Appropriate signature and approval sections.
+- Readable output on A4 paper.
+
+Use actual saved database values, not hardcoded examples.
+
+A generated PDF must not invent an issuing body, jurisdiction, approval date, signatory or legal status.
+
+---
+
+## 11. CERTIFICATE MANAGEMENT AND VERIFICATION
+
+Treat certificates as controlled official records, not ordinary editable documents.
+
+Support:
+
+- Certificate categories.
+- Automatic certificate references.
+- Recipient information.
+- Issuing body.
+- Issuing authority.
+- Jurisdiction where applicable.
+- Issue date.
+- Effective date where relevant.
+- Signatories.
+- Certificate status.
+- Supporting documents.
+- Certificate template.
+- Verification status.
+
+Generate unique references using the configured certificate prefix and relevant document-type code.
+
+Where public verification is enabled, provide a secure certificate verification mechanism.
+
+A verification page should confirm only permitted information, such as:
+
+- Certificate reference.
+- Certificate type.
+- Recipient name, subject to privacy settings.
+- Issuing organization.
+- Issue date.
+- Current validity/status.
+
+Protect personal information and prevent certificate enumeration.
+
+Use unguessable verification identifiers or secure verification tokens where appropriate.
+
+Revocation, correction or replacement of certificates must be recorded in an audit trail.
+
+Never silently modify a previously issued certificate.
+
+---
+
+## 12. DASHBOARD MANAGEMENT AND ADMINISTRATIVE EXPERIENCE
+
+Ensure administrators can manage all applicable document information directly from the dashboard.
+
+Provide clear management areas for:
+
+1. Document Register.
+2. Legal Documents.
+3. Policies and Governance.
+4. Certificates.
+5. Document Types.
+6. Reference Prefixes.
+7. Metadata and Field Configuration.
+8. Review and Approval Queue.
+9. Published Documents.
+10. Expiring and Overdue Documents.
+11. Archived Documents.
+12. Document Version History.
+13. Audit History.
+14. Governance Reports.
+
+Where appropriate, use a shared document register with filters instead of creating unnecessary duplicate screens.
+
+Provide:
+
+- Search by title and reference.
+- Filter by document type.
+- Filter by issuing body.
+- Filter by jurisdiction.
+- Filter by status.
+- Filter by version.
+- Filter by approval date.
+- Filter by expiry and review dates.
+- Sort and pagination.
+- View, edit, print, download and archive actions according to permissions.
+
+Use clear status indicators.
+
+When an administrator selects Edit, navigate or scroll to the actual editing area so the administrator immediately understands where to make changes.
+
+Avoid confusing stacked forms, invisible edit panels or unnecessary modal navigation.
+
+---
+
+## 13. AUTOMATIC DOCUMENT LIFECYCLE MONITORING
+
+Where documents have review or expiry dates, implement appropriate monitoring.
+
+Support dashboard alerts for:
+
+- Documents approaching review.
+- Overdue reviews.
+- Documents approaching expiry.
+- Expired documents.
+- Documents awaiting approval.
+- Documents returned for revision.
+- Recently published documents.
+
+Allow authorized administrators to configure alert thresholds and recipients.
+
+Use reliable server-side scheduled processing if the existing application supports background jobs.
+
+Prevent duplicate notifications and ensure alerts respect user permissions.
+
+Do not mark a document expired merely because its review date has passed. Review dates and expiry dates must remain separate concepts.
+
+---
+
+## 14. AUDIT TRAIL AND ACCOUNTABILITY
+
+Record important document governance activities.
+
+Examples:
+
+- Document created.
+- Reference generated.
+- Metadata changed.
+- Issuing body changed.
+- Jurisdiction changed.
+- Document submitted for review.
+- Document approved.
+- Document rejected.
+- Document published.
+- Version created.
+- Document archived.
+- Certificate issued.
+- Certificate verified.
+- Certificate revoked.
+- Reference configuration changed.
+
+Each audit event should capture, where applicable:
+
+- User.
+- Action.
+- Document identifier.
+- Document reference.
+- Previous value.
+- New value.
+- Timestamp.
+- Relevant reason or comment.
+
+Audit records must be protected against unauthorized alteration or deletion.
+
+Never log sensitive document contents unnecessarily.
+
+---
+
+## 15. DATABASE AND BACKEND REQUIREMENTS
+
+Inspect the actual database schema and API architecture before implementation.
+
+Ensure the data model properly supports:
+
+- Document records.
+- Document types.
+- Document references.
+- Prefix configurations.
+- Reference sequences.
+- Metadata definitions.
+- Document metadata values.
+- Document versions.
+- Approval workflows.
+- Document attachments.
+- Certificate records.
+- Verification tokens.
+- Audit events.
+- Role and permission associations.
+
+Use appropriate foreign keys, unique constraints, indexes and database transactions.
+
+Avoid storing important metadata exclusively in frontend state or localStorage.
+
+Validate all incoming data on the backend.
+
+Protect file uploads against malicious file types, excessive file sizes and unauthorized access.
+
+Use secure file storage and authorized download endpoints.
+
+Ensure database migrations are safe, repeatable and preserve existing records.
+
+---
+
+## 16. DATA MIGRATION AND EXISTING DOCUMENT PRESERVATION
+
+Before modifying existing document records:
+
+1. Inspect all existing document categories and records.
+2. Identify current reference formats.
+3. Identify hardcoded document metadata.
+4. Identify existing prefixes.
+5. Identify duplicate or missing references.
+6. Identify existing approval and version history.
+
+Migrate existing data carefully.
+
+Important rules:
+
+- Do not delete existing documents.
+- Do not automatically replace valid historical references.
+- Do not fabricate missing issuing bodies or jurisdictions.
+- Do not invent approval dates or signatories.
+- Do not mark drafts as approved.
+- Do not publish previously unpublished records.
+- Preserve existing attachments and document links.
+- Flag incomplete metadata for authorized administrators to review.
+
+Where legacy references need normalization, provide a controlled migration or correction process with a full audit trail.
+
+---
+
+## 17. SECURITY, PRIVACY AND PRODUCTION RELIABILITY
+
+Verify:
+
+- Backend-enforced RBAC on every protected endpoint.
+- Input validation and output encoding.
+- Secure file upload and download.
+- CSRF protection where applicable.
+- Protection against IDOR and unauthorized document access.
+- Secure certificate verification.
+- Rate limiting for public verification endpoints.
+- Protection against duplicate reference generation.
+- Safe database transactions.
+- Proper error handling.
+- No exposure of secrets or confidential metadata.
+- Proper session and authentication checks.
+- No unauthorized public access to unpublished documents.
+
+For legal content, do not claim that a document is legally compliant, registered or approved by a regulator unless the relevant evidence and authorization exist.
+
+The system should manage documents and their metadata; it must not invent legal validity.
+
+---
+
+## 18. REQUIRED END-TO-END TESTING
+
+Test the complete workflow using real persisted records in the development/test environment.
+
+### Reference generation tests
+
+1. Create a Terms of Use document.
+2. Verify that its reference uses the configured legal prefix.
+3. Create a Privacy Policy.
+4. Verify that its reference uses its respective configured prefix.
+5. Create a certificate.
+6. Verify that its reference uses the certificate prefix.
+7. Change a prefix in Site Settings.
+8. Create another document.
+9. Verify that the new reference uses the updated prefix.
+10. Confirm previously issued references remain unchanged.
+11. Test simultaneous document creation to verify no duplicate references occur.
+
+### Metadata tests
+
+- Edit Issuing Body.
+- Edit Jurisdiction.
+- Edit Document Owner.
+- Edit Approval Authority.
+- Edit Effective Date.
+- Edit Review Date.
+- Edit Expiry Date.
+- Change the applicable metadata fields for different document types.
+- Save, refresh and verify that all values persist.
+
+### RBAC tests
+
+Test each permission using accounts with different roles.
+
+Attempt unauthorized API access directly, not just through the interface.
+
+Confirm that prohibited actions are rejected by the backend.
+
+### Workflow tests
+
+Test:
+
+- Draft creation.
+- Submission.
+- Review.
+- Return for revision.
+- Approval.
+- Publication.
+- Revision.
+- Archiving.
+- Expiry.
+- Certificate issuance.
+- Certificate verification.
+- Certificate revocation.
+
+### Output tests
+
+Verify that:
+- Document references are correct.
+- Metadata is accurate.
+- PDF and print layouts are professional.
+- Public pages display only permitted information.
+- Historical versions remain accessible according to permissions.
+
+---
+
+## 19. IMPLEMENTATION RULES
+
+Follow these non-negotiable instructions:
+
+1. Inspect the existing application before changing code.
+2. Reuse the existing Site Settings reference-prefix system.
+3. Reuse the existing RBAC and role-management architecture.
+4. Reuse the existing centralized church branding configuration.
+5. Implement genuine backend persistence.
+6. Keep document references unique and immutable after issuance unless an authorized correction is recorded.
+7. Make all relevant document metadata manageable through the dashboard.
+8. Avoid hardcoded issuing bodies, jurisdictions, document codes and legal details.
+9. Do not create duplicate reference-generation systems.
+10. Do not introduce mock buttons or fake workflows.
+11. Do not break existing document records.
+12. Do not compromise other modules.
+13. Do not report functionality as complete without testing it.
+
+Where the current architecture requires changes, implement them systematically and document database migrations, API changes and permission updates.
+
+---
+
+## 20. FINAL ACCEPTANCE CRITERIA
+
+The implementation is accepted only when:
+
+- Every applicable document type has a correctly configured reference prefix.
+- References are generated automatically from Site Settings.
+- Each reference is unique and concurrency-safe.
+- Prefix changes affect new documents without rewriting historical references.
+- Issuing Body is manageable from the dashboard.
+- Jurisdiction is manageable from the dashboard.
+- All applicable metadata fields are manageable from the dashboard.
+- Document types and required fields are configurable.
+- Version history and approval workflows function correctly.
+- Certificates have controlled issuance and verification.
+- RBAC is enforced by the backend.
+- Public documents respect visibility and confidentiality settings.
+- PDF, print and download outputs use actual saved metadata.
+- Existing documents and historical records are preserved.
+- Audit history records important governance actions.
+- No critical or high-severity security or data-integrity issues remain unresolved.
+
+## 21. REQUIRED FINAL IMPLEMENTATION REPORT
+
+Provide a structured report covering:
+
+**A. Reference Management**
+- Existing prefix system reused.
+- Document types covered.
+- Prefixes configured.
+- Reference-generation implementation.
+- Duplicate-prevention and concurrency test results.
+
+**B. Document Metadata**
+- Metadata fields implemented.
+- Issuing Body management.
+- Jurisdiction management.
+- Document-specific field configuration.
+- Dashboard management locations.
+
+**C. Governance Workflows**
+- Document lifecycle.
+- Version control.
+- Review and approval.
+- Certificate issuance and verification.
+
+**D. Security and Permissions**
+- Permissions created or reused.
+- Backend authorization tests.
+- File and public-access security results.
+
+**E. Technical Implementation**
+- Frontend files updated.
+- Backend files updated.
+- Database tables and migrations.
+- API endpoints.
+- Scheduled tasks, if applicable.
+
+**F. Testing Results**
+Classify each requirement as:
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+**G. Release Recommendation**
+Provide one of:
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not claim full production readiness while critical or high-severity defects, incomplete workflows, failed migrations or unverified security controls remain.
+
+---
+
+## FINAL IMPLEMENTATION DIRECTIVE
+
+Transform **Legal, Policies & Certifications Governance** into a centralized, professionally managed document governance system.
+
+The reference displayed on every applicable document must be automatically generated from the respective prefix configured in Site Settings.
+
+The administrator must be able to manage each document's issuing body, jurisdiction, dates, version, approval information, metadata, visibility and other applicable details directly from the dashboard.
+
+For example:
+
+**Ref:** GGC-LEG-TOU-001  
+**Issuing Body:** [Configured issuing organization]  
+**Jurisdiction:** [Configured jurisdiction]  
+**Version:** 1.0  
+**Effective Date:** [Configured date]  
+**Approved By:** [Authorized approver]
+
+These values must come from actual system configuration and saved document records, not hardcoded placeholders.
+
+**Implement the complete solution across the dashboard, public website, backend, database, permissions, document generation, printing and reporting. The result must be systematic, secure, maintainable, auditable and suitable for real production use.**
+
+
+NB:Important design principle: Keep the reference prefix centrally controlled in Site Settings, but make document metadata independently configurable for each document type. This prevents a prefix change from accidentally altering historical records or overwriting document-specific information.

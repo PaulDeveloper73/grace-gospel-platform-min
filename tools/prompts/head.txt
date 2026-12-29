@@ -1,0 +1,212 @@
+# CHURCH APP — OPTIONAL PHONE NUMBER INTEGRATION ACROSS PUBLIC FORMS AND HEADER NAVIGATION UPDATE
+
+**Priority:** System-wide enhancement  
+**Scope:** Existing Plan Visit form, Contact Us, Record Giving Intention, other relevant public inquiry forms, and the website header navigation.
+
+## 1. EXISTING NAVIGATION AND HEADER REQUIREMENTS
+
+The Plan Visit page is already accessible through the existing **About** dropdown menu. The website header also currently displays a standalone **Plan a Visit** button beside the **Donate** button. Remove that standalone header button.
+
+Requirements:
+
+- Remove only the **Plan a Visit** button displayed beside the **Donate** button in the website header.
+- Keep the **Donate** button visible and preserve its current styling, position as far as practical, link, and functionality.
+- Keep the existing **Plan Visit** page accessible through its current location in the **About** dropdown.
+- Preserve the existing Plan Visit page, route/URL, form, content, and functionality.
+- Do not remove, rename, duplicate, or move the existing Plan Visit link in the About dropdown.
+- Do not create another Plan Visit page, route, URL, navigation item, or standalone header button.
+- Do not make unrelated changes to the website navigation or header.
+- After removing the button, adjust the header spacing and alignment so the remaining navigation and Donate button look intentional and balanced.
+- Verify that the header remains clean, properly aligned, and responsive on desktop, tablet, and mobile devices.
+
+**Important:** This is a targeted header cleanup, not a navigation redesign. The only navigation change required is removing the standalone **Plan a Visit** button beside **Donate**. The existing Plan Visit link under **About** must remain unchanged and functional.
+
+## 2. OBJECTIVE
+
+Introduce a consistent **Phone Number (Optional)** field across:
+
+1. The existing Plan Visit form.
+2. Contact page → Write to Our Church Office.
+3. Donate → Record Giving Intention.
+4. All other relevant public inquiry, communication, and request forms.
+
+Also remove the standalone **Plan a Visit** header button beside **Donate**, while retaining the existing Plan Visit link in the About dropdown and preserving the Donate button.
+
+The phone number must remain optional throughout the entire system. Users must be able to submit forms successfully without entering a phone number.
+
+## 3. STANDARD PHONE NUMBER FIELD
+
+Use a consistent field design:
+
+- **Label:** Phone Number (Optional)
+- **Placeholder:** Enter your phone number (optional)
+
+Requirements:
+
+- Never mark the field as required.
+- Accept blank, null, or omitted values.
+- Support local and international phone numbers.
+- Do not assume every user uses Uganda's +256 calling code.
+- Use an appropriate international country-code selector where supported by the existing application.
+- Validate the number only when a value is supplied.
+- Preserve the entered number accurately.
+- Maintain consistent styling, spacing, and accessibility across all forms.
+
+## 4. UPDATE THE EXISTING PLAN VISIT FORM
+
+Locate the existing Plan Visit page, which remains accessible through the About dropdown, and update its current form.
+
+- Add **Phone Number (Optional)** near the visitor's name and email fields.
+- Preserve all existing fields and form functionality.
+- Allow visitors to submit without providing a phone number.
+- Save the number against the correct visit request when supplied.
+- Display the number in the authorized Plan Visit administration view.
+- Include it in relevant administrative details, printouts, and exports.
+- Preserve existing notifications and visitor-management workflows.
+- Do not create a new Plan Visit form or page.
+- Do not change the existing Plan Visit route or its About dropdown link.
+
+## 5. UPDATE CONTACT — WRITE TO OUR CHURCH OFFICE
+
+Locate the existing Contact page section:
+
+**Write to Our Church Office**
+
+Add **Phone Number (Optional)** near the existing name and email fields.
+
+- Preserve the existing message field and all other fields.
+- Allow submission without a phone number.
+- Persist the supplied number against the correct inquiry.
+- Display it in the dashboard's Contact & Inquiries management section.
+- Include it in authorized inquiry details, print views, and exports where appropriate.
+- Preserve existing email notifications and inquiry workflows.
+
+## 6. UPDATE DONATE — RECORD GIVING INTENTION
+
+Locate the existing:
+
+**Donate → Record Giving Intention**
+
+Add **Phone Number (Optional)** near the donor's contact information.
+
+- Allow donors to submit without a phone number.
+- Persist the supplied number against the correct giving intention.
+- Display it in the authorized giving management view.
+- Include it in relevant administrative reports and print views.
+- Respect anonymous giving and donor privacy settings.
+- Do not change the existing giving amount, currency, fund selection, pledge status, payment processing, receipt generation, or accounting workflows.
+- Preserve the Donate button's existing header functionality and styling.
+
+## 7. AUDIT ALL OTHER RELEVANT PUBLIC FORMS
+
+Inspect the complete public website and add the same optional phone number field to other relevant inquiry and communication forms.
+
+Examples include:
+
+- General inquiries.
+- Prayer requests, where applicable.
+- Counselling requests, where applicable.
+- Ministry inquiries.
+- Event and programme inquiries.
+- Other existing public request forms.
+
+Only add the field where it is relevant to the form's purpose. Preserve each form's existing fields, submission process, notifications, and functionality.
+
+## 8. BACKEND AND DATABASE INTEGRATION
+
+Implement the phone-number enhancement end-to-end.
+
+- Update the appropriate existing database models and schemas.
+- Update API request and response structures.
+- Persist supplied numbers correctly against the relevant records.
+- Allow null, blank, and omitted values.
+- Preserve existing historical records.
+- Handle database migrations safely where required.
+- Maintain existing authentication and backend validation.
+- Avoid duplicate database fields or unnecessary tables.
+- Ensure updates do not accidentally overwrite previously stored phone numbers.
+- Do not weaken existing validation or security controls for any form.
+
+## 9. ADMIN DASHBOARD INTEGRATION
+
+Ensure authorized administrators can view phone numbers in the appropriate existing management modules:
+
+- Plan Visit.
+- Contact & Inquiries.
+- Giving Intentions.
+- Other affected inquiry modules.
+
+When no number is provided, display **Not provided**.
+
+Where appropriate, support click-to-call for authorized administrators using safely normalized telephone links. Maintain existing role-based access control (RBAC) and privacy restrictions.
+
+## 10. DESIGN, PRIVACY, AND RESPONSIVENESS
+
+- Use a reusable phone input component where appropriate.
+- Maintain consistent field styling.
+- Support all existing public website themes.
+- Support light and dark modes.
+- Ensure all forms work on mobile, tablet, and desktop.
+- Prevent overflow and layout-breaking international numbers.
+- Protect phone numbers from unauthorized public access.
+- Avoid exposing personal phone numbers in unnecessary logs or public API responses.
+- Keep the website header clean and correctly aligned after removing the standalone Plan a Visit button.
+- Ensure the Donate button remains visible and functional.
+- Ensure the About dropdown and its existing Plan Visit link remain usable at desktop, tablet, and mobile breakpoints.
+
+## 11. TESTING AND VERIFICATION
+
+Verify the following:
+
+| Test | Expected result |
+|---|---|
+| Plan Visit without phone | Submission succeeds |
+| Plan Visit with phone | Number saved correctly |
+| Contact without phone | Submission succeeds |
+| Contact with phone | Number saved correctly |
+| Giving Intention without phone | Submission succeeds |
+| Giving Intention with phone | Number saved correctly |
+| Other relevant inquiries | Optional field works correctly |
+| International numbers | Supported |
+| Blank phone number | No validation error |
+| Dashboard details | Correct number displayed |
+| Missing phone number | Not provided displayed |
+| Print/export | Number included where appropriate |
+| Existing records | Preserved |
+| Unauthorized access | Protected |
+| Standalone Plan a Visit header button | Removed from beside the Donate button |
+| Donate header button | Remains visible and retains its existing styling and functionality |
+| About dropdown | Existing Plan Visit link remains in its current position and works |
+| Plan Visit page and URL | Existing page, URL, form, and functionality remain unchanged apart from the optional phone field |
+| Duplicate Plan Visit links or pages | None introduced |
+| Header on desktop | Clean spacing and alignment; no standalone Plan a Visit button beside Donate |
+| Header on tablet | Responsive layout; Donate remains accessible |
+| Header on mobile | Responsive layout; Donate remains accessible and navigation remains usable |
+
+Classify each test result as **PASS**, **PARTIAL**, **FAIL**, or **BLOCKED**. Report actual results; do not mark a test as passed unless it has been performed.
+
+## 12. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+1. All public forms inspected.
+2. Forms updated.
+3. Frontend components changed.
+4. Backend, API, and database changes.
+5. Dashboard and reporting changes.
+6. Header navigation change confirming removal of the standalone Plan a Visit button beside Donate.
+7. Confirmation that the Donate button remains visible and functional.
+8. Confirmation that the existing Plan Visit link remains under About and that its page and URL are unchanged.
+9. Security and privacy verification.
+10. Actual test results, classified as PASS, PARTIAL, FAIL, or BLOCKED.
+
+**FINAL ACCEPTANCE CRITERIA:**
+
+- Add the optional phone number field to the existing Plan Visit form, Write to Our Church Office, Record Giving Intention, and every other relevant public inquiry form.
+- Ensure supplied phone numbers are securely saved and available only to authorized administrators in the appropriate management views.
+- Remove the standalone **Plan a Visit** button displayed beside **Donate** in the website header.
+- Keep the **Donate** button visible and preserve its current styling and functionality.
+- Keep the existing **Plan Visit** link under the **About** dropdown, in its current position, with the same page, URL, and functionality.
+- Do not introduce duplicate navigation items, pages, or routes.
+- Ensure the updated header remains clean, aligned, and responsive on desktop, tablet, and mobile devices.
+- Preserve all unrelated website functionality and existing workflows.
