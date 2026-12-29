@@ -1,0 +1,871 @@
+# MASTER IMPLEMENTATION PROMPT: CENTRALIZED MODULE & PAGE ENABLE/DISABLE SYNCHRONIZATION ACROSS THE ENTIRE CHURCH APP
+
+Act as a senior full-stack software architect, backend engineer, frontend engineer, database architect and QA specialist.
+
+Perform a complete application-wide audit and implement a centralized, reliable Module & Page Availability Management System.
+
+**Primary objective:** Whenever an authorized administrator enables or disables a module, page, feature or public website section from the dashboard, every related part of the application must automatically respond consistently according to the configured availability rules.
+
+This must include the public header, footer, navigation menus, dropdowns, buttons, links, dashboard sidebar, dashboards, routes, APIs, widgets, search results, related pages, reports and every other component connected to the affected module or page.
+
+Do not implement isolated visibility fixes. Establish one authoritative configuration and ensure the entire application respects it.
+
+Do not simply provide recommendations. Inspect the actual repository, identify existing module/page management functionality and implement the necessary changes within the current architecture.
+
+---
+
+## 1. Audit the existing Module & Page Management system
+
+Start by inspecting the complete existing implementation of:
+
+- Dashboard module management.
+- Public page management.
+- Site Settings.
+- Navigation management.
+- Header and footer configuration.
+- Sidebar management.
+- Role and permission management.
+- Route definitions.
+- Backend APIs and middleware.
+- Database module/page configuration.
+- Public website layout.
+- Dashboard layout.
+- Shared components.
+- Feature flags and configuration services.
+- Related content modules.
+- Reports, exports and document-generation services.
+
+Identify every place where module or page availability is currently configured, checked, hardcoded or independently controlled.
+
+### Identify inconsistencies such as:
+
+- A module disabled in the dashboard but still appearing in the header.
+- A disabled page still appearing in footer links.
+- A hidden navigation item whose direct URL remains accessible.
+- A disabled feature remaining accessible through a dashboard widget.
+- A page remaining accessible through an internal link.
+- A dashboard sidebar showing a disabled module.
+- A search result linking to an unavailable page.
+- A homepage section displaying information from a disabled module.
+- A public CTA linking to a disabled page.
+- A related-content card displaying unavailable information.
+- An API continuing to return data from a disabled public module.
+- A page being disabled in one location but remaining active elsewhere.
+
+Document the existing architecture and identify the authoritative settings source before modifying anything.
+
+---
+
+## 2. Establish one centralized availability configuration
+
+Implement or improve a centralized availability-management service.
+
+The system must maintain a single authoritative source for the availability state of every registered module, page and applicable feature.
+
+Do not maintain conflicting copies of the same enable/disable setting in multiple unrelated components or tables.
+
+Use the existing database and configuration architecture where possible.
+
+### Recommended availability dimensions
+
+Keep these concepts separate:
+
+**A. Module availability**
+
+Determines whether a module is globally enabled or disabled.
+
+Examples:
+- Membership.
+- Donations.
+- Accounting.
+- Projects.
+- Testimonies.
+- Partnerships.
+- Events.
+- Sermons.
+- Resources.
+- Church Store.
+- Community.
+- Prayer Requests.
+- Contact & Inquiries.
+- Legal Documents.
+- Our Impact.
+
+**B. Public page availability**
+
+Determines whether a specific public website page is available.
+
+Examples:
+- Home.
+- About Us.
+- Our Impact.
+- Plan Visit.
+- Donate.
+- Contact Us.
+- Events.
+- Sermons.
+- Resources.
+- Membership.
+
+**C. Section availability**
+
+Determines whether an individual section inside a public page is displayed.
+
+Examples:
+- Homepage hero.
+- Our Impact projects.
+- Our Impact testimonies.
+- Partner carousel.
+- Donate stewardship section.
+- Footer partner section.
+
+**D. User authorization**
+
+Determines whether a specific user role or account can access a module or perform an action.
+
+**E. Maintenance and Coming Soon modes**
+
+Determine whether the public application is temporarily restricted globally.
+
+These settings must not overwrite or bypass one another.
+
+A module being globally enabled does not automatically grant every user permission to access it.
+
+A page being publicly available does not automatically grant an administrator access to its management functions.
+
+---
+
+## 3. Define consistent availability rules
+
+Implement predictable availability rules across the application.
+
+Use the following behaviour as the required baseline.
+
+| Configuration | Expected behaviour |
+|---|---|
+| Module enabled | Module is available according to its public/private access rules and RBAC. |
+| Module disabled | Module functionality is unavailable across connected areas. |
+| Public page enabled | Page can be displayed and accessed according to publication and access rules. |
+| Public page disabled | Page is unavailable publicly and all unnecessary references are removed or safely handled. |
+| Section enabled | Section appears in its authorized presentation locations. |
+| Section disabled | Section is hidden from all locations governed by that section setting. |
+| User lacks permission | User cannot access protected functionality regardless of visibility. |
+| Maintenance enabled | Apply the configured maintenance restrictions consistently. |
+
+### Important distinction
+
+Disabling a module or page must not automatically delete its data.
+
+It must not:
+- Delete records.
+- Delete media.
+- Delete financial history.
+- Delete member accounts.
+- Delete historical reports.
+- Delete related documents.
+- Delete configuration.
+- Destroy database relationships.
+
+Disabling must control availability and presentation, not perform destructive data operations.
+
+---
+
+## 4. Automatically synchronize the public header
+
+Audit every header implementation and ensure it respects the centralized availability configuration.
+
+### Main navigation
+
+When a public page is disabled:
+- Remove its navigation item from the public header.
+- Remove it from relevant dropdown menus.
+- Remove it from mobile navigation.
+- Remove it from tablet navigation.
+- Remove it from mega menus or secondary navigation.
+- Prevent unavailable links from being displayed through shared navigation components.
+
+When the page is enabled again:
+- Restore its navigation item according to the existing configured navigation order and visibility settings.
+
+### Module-dependent navigation
+
+If a navigation item depends on a disabled module, it must follow the configured module availability rules.
+
+For example:
+- Disabling the Store module must not leave a functional Store link in navigation.
+- Disabling Membership must not leave a public Membership registration link if that functionality depends on the disabled module.
+- Disabling Events must remove event navigation and relevant event actions where required.
+
+### Preserve navigation configuration
+
+Do not delete administrator-defined navigation settings when an item becomes unavailable.
+
+Preserve:
+- Display order.
+- Labels.
+- Icons.
+- Dropdown structure.
+- Custom URLs.
+- Parent-child relationships.
+- Theme settings.
+- Existing navigation configuration.
+
+When the underlying page or module is re-enabled, restore its configured navigation behaviour without requiring administrators to rebuild the menu.
+
+Do not automatically expose every enabled module in the header. Respect the administrator's separate navigation visibility and ordering settings.
+
+---
+
+## 5. Automatically synchronize the public footer
+
+The footer must follow the same centralized availability rules.
+
+Audit:
+- Quick Links.
+- Useful Links.
+- About links.
+- Services links.
+- Resources links.
+- Legal and policy links.
+- Social and action links.
+- Footer columns.
+- Footer dropdowns or grouped navigation.
+- Dynamic page references.
+
+When a page is disabled:
+- Remove its unavailable link from the public footer.
+- Do not leave broken or inaccessible links.
+- Do not leave empty link containers or unnecessary blank spaces.
+- Reorganize remaining links naturally.
+- Preserve the footer's visual alignment.
+
+When a page is enabled again:
+- Restore its configured footer link where it was previously configured to appear.
+
+### Module-dependent footer content
+
+If the footer contains information or actions dependent on a disabled module, update that content appropriately.
+
+For example:
+- Store links.
+- Donation actions.
+- Membership links.
+- Events.
+- Resources.
+- Partner sections.
+- Other module-dependent footer content.
+
+Do not remove unrelated footer content simply because another module is disabled.
+
+### Global partner carousel
+
+Ensure the existing global partner carousel continues to respect its independent global visibility setting and its individual partner visibility settings.
+
+Do not confuse:
+- Partner module availability.
+- Individual partner publication.
+- Global carousel visibility.
+- Our Impact partner visibility.
+
+Apply the correct combined availability rules.
+
+---
+
+## 6. Synchronize the entire dashboard
+
+When a module is disabled, ensure all dashboard interfaces respect that state.
+
+Audit:
+- Main dashboard sidebar.
+- Grouped sidebar navigation.
+- Collapsible menus.
+- Icon-only navigation.
+- Dashboard overview widgets.
+- Quick actions.
+- Statistics cards.
+- Recent activity widgets.
+- Charts.
+- Reports.
+- Management shortcuts.
+- Search.
+- Notifications.
+- Related module links.
+- Breadcrumbs.
+- Settings pages.
+
+### Expected behaviour
+
+- Disabled modules must not remain available through normal dashboard navigation.
+- Related dashboard widgets must be hidden or display an appropriate unavailable state.
+- Quick actions must not direct users to disabled functionality.
+- Breadcrumbs must not expose invalid navigation destinations.
+- Dashboard search must not advertise unavailable modules.
+- Related dashboard pages must follow the same availability rules.
+
+### Preserve configuration access
+
+Ensure authorized administrators can still access the central Module & Page Management settings to re-enable disabled modules.
+
+Do not accidentally lock administrators out of the settings required to restore availability.
+
+The Super Admin or appropriately authorized system administrator must retain the necessary management access.
+
+---
+
+## 7. Enforce availability at route level
+
+Frontend visibility alone is insufficient.
+
+Audit all frontend and backend route definitions.
+
+### Frontend routes
+
+When a public page is disabled:
+- Direct navigation to its URL must not display the disabled page.
+- Internal links must not bypass the setting.
+- Browser refresh must respect the latest availability state.
+- Browser history navigation must respect availability.
+- Deep links must be handled correctly.
+- Unknown or disabled routes must display an appropriate fallback.
+
+Use a professional unavailable-page experience.
+
+Do not redirect every disabled page blindly to the homepage. Use an appropriate unavailable or not-found presentation and preserve existing route conventions.
+
+### Backend routes
+
+Implement backend availability checks for protected module functionality.
+
+A disabled module must not remain operational simply because a user knows its API endpoint.
+
+Ensure:
+- Module-dependent APIs check availability.
+- Page-publication APIs respect page availability.
+- Data retrieval follows public/private access rules.
+- Write operations are blocked where the module is disabled.
+- Existing RBAC is still enforced.
+- Unauthorized direct requests cannot bypass the dashboard setting.
+
+Return appropriate HTTP responses and structured error codes.
+
+Do not incorrectly treat every unavailable module as an expired authentication session.
+
+Disabling a module must not automatically log users out of the application.
+
+---
+
+## 8. Audit every internal connection and dependency
+
+This is a critical application-wide requirement.
+
+Do not stop after updating the header and footer.
+
+Search the complete codebase for every reference to a module or page and identify all dependent components.
+
+Audit:
+
+- Buttons.
+- CTA links.
+- Text links.
+- Cards.
+- Hero actions.
+- Dropdown items.
+- Sidebar items.
+- Dashboard widgets.
+- Forms.
+- Related-content sections.
+- Search results.
+- Sitemap generation.
+- Breadcrumbs.
+- Notifications.
+- Email templates.
+- Automated messages.
+- Report links.
+- PDF download links.
+- Document actions.
+- Print actions.
+- API endpoints.
+- Background jobs.
+- Scheduled tasks.
+- Public feeds.
+- Metadata and SEO references.
+- Social sharing links.
+- Mobile navigation.
+- Floating action icons.
+- Community links.
+- Cross-module shortcuts.
+
+### Example
+
+If the Events module is disabled:
+- Hide or disable its public navigation link.
+- Remove or appropriately suppress event-dependent homepage sections.
+- Remove event CTAs where the underlying action is unavailable.
+- Prevent event registrations.
+- Prevent public event-detail access.
+- Stop relevant dashboard shortcuts.
+- Ensure related API operations follow the availability policy.
+- Prevent automated public event links from advertising unavailable functionality.
+
+Apply the same dependency-aware approach to every module and page.
+
+### Important exception
+
+Not every reference to a module should automatically disappear.
+
+For example, historical financial records may remain visible to authorized accounting administrators even if a public Donations feature is disabled.
+
+Use dependency classification to distinguish:
+- Public functionality.
+- Administrative functionality.
+- Historical records.
+- Reporting dependencies.
+- Shared data services.
+- Background processing.
+- Security and system-maintenance functionality.
+
+Do not break historical access, financial integrity or essential internal administration merely because a public-facing feature is disabled.
+
+---
+
+## 9. Centralized dependency registry
+
+Where appropriate, implement a reusable module/page dependency registry rather than scattering hardcoded checks throughout the application.
+
+Each registered module or page should have a stable identifier and appropriate metadata.
+
+The registry should identify:
+- Module/page ID.
+- Display name.
+- Module or page type.
+- Availability source.
+- Parent dependencies.
+- Dependent navigation items.
+- Dependent public sections.
+- Relevant routes.
+- Relevant dashboard widgets.
+- API availability requirements.
+- Permission requirements.
+- Fallback behaviour.
+- Whether the item is protected from ordinary administrator disabling.
+
+Use the registry to drive centralized availability checks and navigation rendering.
+
+Do not create a second competing source of truth if the application already has a suitable registry or configuration architecture.
+
+Keep dependencies explicit, maintainable and testable.
+
+---
+
+## 10. Dependency and conflict handling
+
+Implement safe behaviour when administrators disable modules that other modules depend on.
+
+Before disabling a module, determine whether it has dependent functionality.
+
+Example:
+
+If the Projects module is disabled:
+- Project listings on Our Impact must not continue presenting unavailable live project functionality.
+- Project management actions must be unavailable.
+- Existing records must remain preserved.
+- Historical reports may remain accessible according to their permissions.
+- Other unrelated Our Impact sections must continue working.
+
+If a module is required by another enabled feature, provide an appropriate warning before applying the change.
+
+### Dashboard confirmation
+
+When disabling a module with active dependencies:
+- Show the administrator a clear explanation.
+- Identify affected modules, pages and features.
+- Explain the expected impact.
+- Allow the administrator to cancel.
+- Require confirmation for significant dependency changes.
+
+Do not silently cascade-disable unrelated modules.
+
+Only cascade a setting when the existing configuration explicitly defines that behaviour and the administrator has been informed.
+
+---
+
+## 11. Availability synchronization and cache invalidation
+
+Changes made in Module & Page Management must propagate reliably.
+
+When an administrator enables or disables a module/page:
+
+1. Validate the request on the backend.
+2. Check the administrator's permission.
+3. Save the new state transactionally.
+4. Update the centralized availability configuration.
+5. Invalidate relevant server-side caches.
+6. Invalidate or refresh relevant client-side cached data.
+7. Update navigation and shared layout configuration.
+8. Update affected route availability.
+9. Update dependent dashboard and public components.
+10. Record the change in the existing audit system.
+11. Provide a clear success or failure notification.
+
+### Real-time and refresh behaviour
+
+Use the existing application architecture to ensure connected browser sessions receive updated availability settings where practical.
+
+Where real-time updates are supported, use the existing WebSocket, server-sent event or event infrastructure.
+
+Otherwise, implement reliable configuration revalidation on relevant navigation, refresh and session boundaries.
+
+Do not depend exclusively on manual browser refresh or stale localStorage values.
+
+Ensure multiple users do not continue seeing conflicting availability states after an administrator saves a change.
+
+---
+
+## 12. Search, sitemap, SEO and public metadata
+
+Ensure unavailable public pages are not advertised through public discovery mechanisms.
+
+Audit:
+- Public site search.
+- Search autocomplete.
+- Sitemap generation.
+- Public navigation metadata.
+- Related page suggestions.
+- Public content feeds.
+- SEO page listings.
+- Structured data where applicable.
+
+When a page is disabled:
+- Exclude it from public navigation and public search results.
+- Remove it from automatically generated public sitemaps where appropriate.
+- Prevent public metadata from advertising unavailable functionality.
+- Apply appropriate indexing and HTTP response policies.
+
+Do not delete historical SEO configuration or page metadata.
+
+Restore the correct public behaviour when the page is enabled again.
+
+---
+
+## 13. Notifications, emails and automated workflows
+
+Audit existing notifications, email templates and automated workflows for links to disabled modules or pages.
+
+Examples:
+- Membership registration links.
+- Donation links.
+- Event registration links.
+- Store checkout links.
+- Contact and inquiry actions.
+- Community invitations.
+- Automated reminders.
+- Scheduled announcements.
+
+Ensure automated workflows do not send users to unavailable functionality.
+
+Where a feature is disabled:
+- Suppress or adjust new feature-dependent actions appropriately.
+- Preserve historical notifications and records.
+- Do not silently delete queued records.
+- Do not break unrelated email or notification services.
+- Apply appropriate fallback messaging.
+
+Ensure scheduled jobs and background tasks respect module availability when the task is dependent on public feature operation.
+
+Do not stop essential accounting, audit, security or data-maintenance jobs merely because a related public page is disabled.
+
+---
+
+## 14. Dashboard management interface
+
+Improve the existing Module & Page Management interface to make availability easy to understand.
+
+For each module/page, display:
+
+- Name.
+- Current availability.
+- Module/page type.
+- Public visibility where relevant.
+- Dependencies.
+- Related navigation locations.
+- Last updated timestamp.
+- Last updated by, where supported.
+
+Provide clear ON/OFF controls.
+
+Use meaningful labels such as:
+- Enabled.
+- Disabled.
+- Publicly available.
+- Not publicly available.
+- Restricted by dependency.
+- Requires attention.
+
+### Important controls
+
+- Toggle module availability.
+- Toggle public page availability.
+- Manage section availability.
+- View dependent features.
+- Preview affected public navigation where supported.
+- Confirm significant changes.
+- Restore previous availability.
+- View audit history.
+
+Keep the interface simple and professional.
+
+Do not combine module availability, public page visibility and RBAC into one ambiguous toggle.
+
+---
+
+## 15. Security, RBAC and audit trail
+
+Apply backend-enforced authorization.
+
+Only authorized users should change module/page availability.
+
+Separate permissions for:
+- Viewing availability settings.
+- Enabling modules.
+- Disabling modules.
+- Managing public page visibility.
+- Managing section visibility.
+- Managing dependency overrides.
+- Accessing protected system settings.
+
+Do not allow a frontend-only toggle to change application availability.
+
+Record every important change in the existing Global System Activity Centre or audit system.
+
+Capture:
+- Acting user.
+- Module/page affected.
+- Previous state.
+- New state.
+- Timestamp.
+- Reason, where provided.
+- Related dependencies affected.
+- Result of the operation.
+
+Never log credentials, session tokens or sensitive user data unnecessarily.
+
+Protect critical system and maintenance modules against accidental disabling. Use the existing Super Admin or system-level authorization model.
+
+---
+
+## 16. Data integrity and backward compatibility
+
+Preserve all existing data and functionality.
+
+Disabling a module/page must not:
+- Delete database tables.
+- Delete records.
+- Delete member information.
+- Delete financial transactions.
+- Delete reports.
+- Delete media.
+- Delete documents.
+- Delete historical activity.
+- Break unrelated foreign-key relationships.
+
+Existing data must remain available to appropriately authorized users and reporting services according to the defined business rules.
+
+Implement safe database migrations where necessary.
+
+Avoid creating duplicate module/page configuration records.
+
+Maintain backward compatibility with existing APIs and stored configuration where practical.
+
+---
+
+## 17. Performance and maintainability
+
+The centralized availability system must be efficient.
+
+Implement:
+- Reusable availability service.
+- Efficient dependency resolution.
+- Appropriate database indexes.
+- Safe caching.
+- Reliable cache invalidation.
+- Minimal unnecessary API calls.
+- Shared navigation configuration.
+- Consistent backend middleware.
+- Clear error handling.
+- No repeated expensive availability queries for every small component.
+
+Avoid excessive frontend conditionals and scattered hardcoded module identifiers.
+
+Do not introduce unnecessary architectural complexity.
+
+---
+
+## 18. Comprehensive testing and regression verification
+
+Perform real end-to-end testing.
+
+### Test 1: Public page disabling
+
+Choose an existing public page and disable it.
+
+Verify:
+- Header link disappears.
+- Footer link disappears.
+- Desktop navigation updates.
+- Mobile navigation updates.
+- Tablet navigation updates.
+- Dropdown references update.
+- Internal CTAs are handled appropriately.
+- Direct route access is blocked or handled correctly.
+- Public search excludes it.
+- Sitemap behaviour updates.
+- Related APIs enforce availability.
+- No empty layout containers remain.
+
+Enable it again and confirm its previously configured navigation and availability settings are restored.
+
+### Test 2: Module disabling
+
+Disable an existing module.
+
+Verify:
+- Dashboard navigation updates.
+- Public navigation updates where applicable.
+- Related widgets update.
+- Related buttons and CTAs update.
+- Relevant API operations are restricted.
+- Module-dependent public sections update.
+- Existing historical records remain preserved.
+- Unrelated modules remain functional.
+
+Re-enable the module and verify its expected functionality returns.
+
+### Test 3: Header and footer consistency
+
+For each relevant page/module, verify that:
+- Header reflects the current availability state.
+- Footer reflects the current availability state.
+- Mobile and desktop navigation match.
+- No stale links remain.
+- No duplicate navigation entries are created.
+- Previously configured ordering is preserved.
+
+### Test 4: Cross-module dependencies
+
+Test modules connected to:
+- Home.
+- About Us.
+- Our Impact.
+- Donate.
+- Membership.
+- Events.
+- Store.
+- Resources.
+- Community.
+- Accounting.
+- Other relevant application features.
+
+Verify that dependencies are handled according to their defined rules.
+
+### Test 5: Multiple sessions
+
+- Open the public website in one browser session.
+- Open the administrator dashboard in another session.
+- Change module/page availability.
+- Verify the public session receives or retrieves the correct updated configuration.
+- Verify stale caches do not retain the old state.
+
+### Test 6: Authorization and security
+
+- Attempt changes with unauthorized users.
+- Attempt direct API access.
+- Test missing permissions.
+- Test invalid module/page IDs.
+- Test concurrent updates.
+- Test failed database operations.
+- Confirm settings remain consistent after server restart.
+
+### Test 7: Regression
+
+Verify:
+- Login and logout.
+- User permissions.
+- Public registration.
+- Dashboard operation.
+- Theme selection.
+- Header and footer.
+- Existing content management.
+- Finance and accounting.
+- Reports and exports.
+- Notifications and emails.
+- Media Library.
+- Maintenance Mode.
+- Coming Soon Mode.
+
+---
+
+## 19. Final implementation and audit report
+
+After completing the work, provide a detailed implementation report.
+
+Include:
+
+1. Existing module/page management architecture audited.
+2. Centralized availability service implemented or improved.
+3. Database/configuration changes.
+4. Header synchronization.
+5. Footer synchronization.
+6. Dashboard sidebar synchronization.
+7. Public and private route enforcement.
+8. API availability enforcement.
+9. Cross-module dependency handling.
+10. Internal links, buttons and CTA audit.
+11. Search and sitemap synchronization.
+12. Email and notification workflow audit.
+13. Cache invalidation and multi-session verification.
+14. RBAC and security tests.
+15. Data preservation checks.
+16. Performance improvements.
+17. Files and components changed.
+18. Migrations and deployment requirements.
+19. Automated and manual test evidence.
+20. Outstanding issues and limitations.
+
+For each requirement, report:
+
+- PASS: Implemented and verified.
+- PARTIAL: Implemented but incomplete or not fully verified.
+- FAIL: Tested and not working.
+- BLOCKED: Could not be completed because of a documented dependency.
+- NOT APPLICABLE: Verified as not relevant.
+
+Conclude with:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Base the recommendation on actual implementation and test evidence, not assumptions.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+1. One authoritative module/page availability configuration.
+2. Every connected part of the application must respect it.
+3. Header and footer must automatically synchronize.
+4. Dashboard navigation and widgets must synchronize.
+5. All public and protected routes must enforce availability appropriately.
+6. Backend APIs must enforce availability independently of frontend visibility.
+7. Internal links, buttons, CTAs, search, reports and automated workflows must be audited.
+8. Dependency behaviour must be explicit and predictable.
+9. Disabling must never silently delete existing data.
+10. Existing RBAC must remain independent and enforced.
+11. Authorized administrators must always retain a safe path to re-enable disabled modules.
+12. Cache and multiple sessions must remain consistent.
+13. Preserve historical records and essential system operations.
+14. Do not introduce duplicate configuration systems.
+15. Test the complete application, not just the module-management screen.
+16. Do not report production readiness without evidence that critical functionality, security, data integrity and reliability requirements have passed.
+
+**Expected outcome:** An administrator changes a module or page availability setting once, and the entire Church App responds consistently everywhere that functionality is connected, without broken links, inaccessible navigation, stale content, unauthorized access or loss of existing data.
