@@ -1,0 +1,545 @@
+# MASTER IMPLEMENTATION PROMPT: Complete About Us CMS, Church Identity Management, Section Visibility Controls and Centralized Dashboard Integration
+
+## 1. Primary Objective
+
+Perform a complete architectural and functional review of the Church App's public **About Us** page and its connected dashboard management modules.
+
+Implement a comprehensive, centralized and professionally managed About Us experience that allows authorized administrators and designated authenticated content managers to control all church information displayed publicly.
+
+The About Us page must communicate the church's identity, beliefs, purpose, history, leadership, activities, achievements and contribution to the community and the Body of Christ.
+
+**Critical requirements:**
+
+- Include dedicated management for Church Mission, Vision, Core Values, Church Slogan or Theme, Church Statement, Statement of Faith and other essential church identity information.
+- Every About Us section must have an independent Show/Hide control.
+- Administrators must be able to choose exactly which sections appear publicly.
+- All content must be managed through the appropriate dashboard modules.
+- Reuse existing modules and authoritative records wherever available.
+- Avoid duplicate content, duplicate database records and competing CMS systems.
+- Changes must persist in the backend and reflect accurately on the public website.
+- Enforce role-based access control.
+- Preserve all existing content and working functionality.
+
+## 2. Complete Church Identity and About Us Content Management
+
+Create a professionally organized church identity and About Us content management experience.
+
+The following information must be independently manageable through the dashboard.
+
+### A. Church Identity and Introduction
+
+Provide management for:
+
+- Official church name.
+- Short church introduction.
+- Full church background and description.
+- Church slogan or tagline.
+- Church theme or annual/general church theme.
+- Church statement or identity statement.
+- Church motto, where applicable.
+- Church founding information.
+- Founding date, where applicable.
+- Church history.
+- Important historical milestones.
+- Church logo and associated branding imagery through existing Site Settings.
+
+Support both short and long descriptions where appropriate.
+
+Ensure the official church name and logo are retrieved from the existing centralized Site Settings rather than independently duplicated.
+
+### B. Church Mission
+
+Provide a dedicated Mission Statement management section.
+
+Allow authorized users to:
+
+- Create and edit the mission statement.
+- Format the content appropriately.
+- Add a supporting description where needed.
+- Add an optional supporting image.
+- Preview the mission section.
+- Show or hide the mission section independently.
+- Publish or unpublish changes.
+- Reorder its position on the About Us page.
+
+### C. Church Vision
+
+Provide a dedicated Vision Statement management section.
+
+Allow authorized users to:
+
+- Create and edit the church vision.
+- Add a supporting description.
+- Add optional imagery.
+- Preview the public presentation.
+- Independently show or hide the vision section.
+- Publish or unpublish changes.
+- Configure its display order.
+
+### D. Core Values
+
+Provide a dedicated Core Values management section.
+
+Allow administrators or authorized content managers to:
+
+- Add multiple core values.
+- Edit existing values.
+- Delete values with appropriate confirmation and safeguards.
+- Reorder values.
+- Add a value title.
+- Add a supporting explanation or description.
+- Optionally assign an appropriate icon or image.
+- Preview the values in the active website theme.
+- Independently show or hide the entire Core Values section.
+- Optionally control the visibility of individual values if supported by the design.
+
+Examples may include faith, love, integrity, prayer, service, holiness, unity, discipleship and compassion. These must be editable church content, not permanently hardcoded assumptions.
+
+### E. Church Slogan or Theme
+
+Create a dedicated management area for the church slogan, tagline or theme.
+
+Allow authorized users to:
+
+- Create and edit the slogan.
+- Create and edit the church theme.
+- Configure the applicable theme period or year where relevant.
+- Add an optional supporting explanation.
+- Select appropriate display placement within About Us.
+- Preview its presentation.
+- Show or hide the slogan/theme section independently.
+
+Do not confuse the church's official slogan with a temporary annual theme. Allow them to be managed separately.
+
+### F. Church Statement and Statement of Faith
+
+Provide dedicated management for:
+
+1. **Church Statement:** The church's official identity, purpose, declaration or institutional statement.
+2. **Statement of Faith / Beliefs:** The church's doctrinal beliefs and foundational Christian teachings.
+
+Allow authorized users to:
+
+- Create and edit each statement.
+- Format headings and content.
+- Organize long-form content into sections where appropriate.
+- Add optional supporting scripture references.
+- Preview the public presentation.
+- Show or hide each section independently.
+- Publish or unpublish changes.
+- Maintain version history where supported.
+
+Do not automatically invent or replace the church's doctrinal beliefs. All published statements must be based on content explicitly entered and approved by authorized church representatives.
+
+### G. Other Church Identity Information
+
+Support additional useful sections where appropriate:
+
+- Church objectives.
+- Church philosophy.
+- Church history and milestones.
+- Our commitment to the community.
+- Our commitment to the Body of Christ.
+- Evangelism and missions.
+- Discipleship and spiritual growth.
+- Family and youth ministry.
+- Community service.
+- Church achievements.
+
+Each independently presented section must have its own visibility setting.
+
+## 3. Complete About Us Page Section Management
+
+Create a centralized section management interface under:
+
+**Dashboard → Website Management → About Us**
+
+The administrator must be able to manage the complete public page from this location.
+
+Include all existing and newly required sections, such as:
+
+1. About Us Hero.
+2. Church Introduction.
+3. Church Background.
+4. Church Mission.
+5. Church Vision.
+6. Core Values.
+7. Church Slogan.
+8. Church Theme.
+9. Church Statement.
+10. Statement of Faith.
+11. Church History.
+12. Historical Milestones.
+13. Leadership and Pastoral Team.
+14. Church Branches.
+15. Ministries and Departments.
+16. Weekly Church Programme.
+17. Events and Activities.
+18. Our Impact.
+19. Church Projects.
+20. Community Testimonies.
+21. Partnerships.
+22. Certifications and Official Documents.
+23. Media and Gallery.
+24. Frequently Asked Questions, where applicable.
+25. Any other existing About Us section discovered during the audit.
+
+Do not assume this list replaces existing content. Inspect the actual About Us page and include every section currently implemented.
+
+## 4. Independent Show/Hide Controls for Every Section
+
+This is a critical requirement.
+
+Every About Us section must have an independent and persistent visibility toggle in the dashboard.
+
+Example:
+
+| About Us section | Dashboard control |
+|---|---|
+| Church Introduction | Show / Hide |
+| Mission | Show / Hide |
+| Vision | Show / Hide |
+| Core Values | Show / Hide |
+| Church Slogan | Show / Hide |
+| Church Theme | Show / Hide |
+| Church Statement | Show / Hide |
+| Statement of Faith | Show / Hide |
+| Church History | Show / Hide |
+| Leadership | Show / Hide |
+| Branches | Show / Hide |
+| Ministries | Show / Hide |
+| Weekly Programme | Show / Hide |
+| Events | Show / Hide |
+| Our Impact | Show / Hide |
+| Projects | Show / Hide |
+| Testimonies | Show / Hide |
+| Partnerships | Show / Hide |
+| Certifications | Show / Hide |
+| Media and Gallery | Show / Hide |
+
+### Visibility behaviour
+
+- Every section must have its own independent toggle.
+- Administrators can choose which sections are publicly displayed.
+- Turning a section OFF must immediately remove it from the public About Us page.
+- Turning a section ON must restore it when valid published content exists.
+- Hiding a section must never delete its content or database records.
+- Preserve its images, settings, relationships and historical data.
+- Visibility changes must persist after refresh, logout, application restart and deployment.
+- Changes must synchronize across public sessions through the existing cache invalidation or synchronization infrastructure.
+- Hidden sections must not leave empty headings, blank spaces, broken containers or unnecessary separators.
+- The page must automatically adjust its layout when sections are hidden or reordered.
+
+### Important distinction
+
+Keep the following settings independent:
+
+1. Module availability: whether the underlying dashboard module is enabled.
+2. Content publication: whether the content is published.
+3. About Us visibility: whether the content appears on About Us.
+4. Other page visibility: whether the same record appears on another page.
+5. User authorization: who is allowed to manage the information.
+
+For example:
+
+- Hiding Weekly Programme on About Us must not remove it from Plan Visit.
+- Hiding Partnerships on About Us must not automatically disable the global partner carousel.
+- Hiding Leadership on About Us must not delete leadership records.
+- Hiding Our Impact on About Us must not disable the separate Our Impact management module.
+
+## 5. Section Ordering and Presentation Management
+
+Allow authorized administrators to control the order in which About Us sections appear.
+
+Requirements:
+
+- Provide intuitive drag-and-drop ordering where supported.
+- Provide an accessible alternative for changing order.
+- Save the new order in the backend.
+- Preserve the order after refresh.
+- Apply the same order consistently to the public page.
+- Prevent hidden sections from creating layout gaps.
+- Support different content layouts where appropriate.
+- Respect the active public theme.
+- Provide a live preview before publication where supported.
+
+The administrator should be able to present the About Us page according to the church's communication priorities without needing developer intervention.
+
+## 6. Centralized Dashboard Module Integration – Avoid Duplicate Data
+
+Connect every About Us section to its existing authoritative management module.
+
+Use this mapping as a guide, but verify the actual application architecture before implementation.
+
+| About Us content | Authoritative management location |
+|---|---|
+| Church identity, introduction and background | Website Content / About Us |
+| Mission and vision | About Us Management |
+| Core values | About Us Management |
+| Slogan and church theme | About Us Management |
+| Church statement and statement of faith | About Us Management |
+| Church history and milestones | About Us Management |
+| Leadership | Leadership / Church Administration |
+| Branches | Church Branches Management |
+| Ministries | Ministries Management |
+| Weekly programme | Existing Weekly Programme Management |
+| Events | Events Management |
+| Our Impact | Existing Our Impact Management |
+| Projects | Existing Projects / Our Impact Management |
+| Testimonies | Existing Testimonies Management |
+| Partnerships | Existing Partnerships Management |
+| Partner carousel | Existing Global Partner Carousel Management |
+| Certifications | Existing Certifications Management |
+| Legal documents | Existing Legal & Policies Management |
+| Media and imagery | Existing Media Library / Gallery |
+| Church logo and official contact information | Centralized Site Settings |
+| Social channels | Existing Social & Digital Channels Management |
+
+If a section is already managed elsewhere, connect it to that existing module.
+
+Do not create another independent editor, database table or duplicated record collection for the same information.
+
+## 7. About Us Management Dashboard Interface
+
+Provide an organized management experience with:
+
+### Overview
+
+Display:
+
+- Total sections.
+- Visible sections.
+- Hidden sections.
+- Published sections.
+- Draft sections.
+- Sections missing required content.
+- Last updated information.
+- Management module links.
+
+### Section Editor
+
+For independently managed content, provide the appropriate:
+
+- Create and edit controls.
+- Rich text editor where required.
+- Image and media selection.
+- Content preview.
+- Draft and publication controls.
+- Visibility toggle.
+- Display ordering.
+- Save and cancel actions.
+- Version history where supported.
+
+### Shared Module Links
+
+For sections managed by other modules, display:
+
+- Section name.
+- Current visibility.
+- Publication status, where applicable.
+- Number of eligible published records, where appropriate.
+- Last update information.
+- Direct link to the authoritative dashboard module.
+
+Do not provide a second editor for these shared records.
+
+## 8. Role-Based Access and Authorized Users
+
+Allow authenticated users to manage About Us content according to their assigned permissions.
+
+Inspect the existing RBAC architecture and reuse existing roles and permissions.
+
+Suggested permissions include:
+
+- `about.view`
+- `about.create`
+- `about.edit`
+- `about.publish`
+- `about.unpublish`
+- `about.manage_visibility`
+- `about.reorder`
+- `about.manage_media`
+- `about.manage_identity`
+
+Use the application's existing naming conventions if different.
+
+Requirements:
+
+- Enforce permissions on the backend.
+- Do not rely solely on frontend button visibility.
+- Allow administrators to assign specific responsibilities.
+- Allow designated content managers to edit their authorized sections.
+- Restrict publication and global visibility changes to appropriately authorized users.
+- Preserve module-specific permissions for leadership, ministries, branches, projects and other connected modules.
+- Maintain audit records showing who created, edited, published, unpublished or changed visibility.
+
+## 9. Content Publication and Version Management
+
+Implement a consistent content lifecycle:
+
+- Draft.
+- Preview.
+- Publish.
+- Unpublish.
+- Schedule publication, if supported.
+- Restore previous versions, where supported.
+
+Ensure that unpublished changes do not unexpectedly replace live content.
+
+For important church identity information, such as mission, vision, statement of faith and official church statements, preserve previous versions and provide an appropriate audit trail.
+
+Never silently overwrite historical content.
+
+## 10. Media and Branding Integration
+
+Use the existing centralized Media Library and Site Settings.
+
+- Reuse existing church images.
+- Allow authorized users to select or upload images.
+- Support image replacement.
+- Preserve image proportions.
+- Optimize images for mobile and desktop.
+- Support alt text.
+- Avoid duplicate media records.
+- Use the latest configured church logo and official church identity.
+- Respect the seven existing public themes and light/dark modes.
+
+Do not use stock or AI-generated images as factual evidence of actual church events, achievements, projects or community activities.
+
+## 11. Public About Us Page Integration
+
+Connect the public page to the authoritative backend services.
+
+Requirements:
+
+- Display only published and publicly visible sections.
+- Respect every independent Show/Hide setting.
+- Respect the administrator's configured section order.
+- Render all available church identity information correctly.
+- Do not show empty headings when content is missing.
+- Do not show blank containers for hidden sections.
+- Maintain clean spacing between visible sections.
+- Preserve existing routes and navigation.
+- Ensure all section links work.
+- Support mobile, tablet and desktop.
+- Support all seven public website themes.
+- Respect light/dark appearance.
+- Maintain accessibility and SEO.
+- Ensure dashboard updates are reflected accurately on the public page.
+
+## 12. Backend, Database and Security
+
+Inspect the current backend and database architecture before making changes.
+
+Requirements:
+
+- Use the existing centralized CMS and settings architecture.
+- Persist all content and visibility settings in the database.
+- Use appropriate relationships and foreign keys.
+- Prevent duplicate authoritative records.
+- Use safe migrations.
+- Enforce server-side validation.
+- Enforce backend RBAC.
+- Use database transactions where appropriate.
+- Handle concurrent content updates safely.
+- Maintain audit logs.
+- Protect against XSS and unsafe HTML.
+- Prevent unauthorized access to drafts and restricted records.
+- Implement efficient queries and appropriate indexes.
+- Invalidate cached public content after relevant updates.
+
+Do not implement mock dashboard controls or frontend-only settings.
+
+## 13. Cross-Application Data Synchronization
+
+Verify that shared information remains consistent across:
+
+- Homepage.
+- About Us.
+- Our Impact.
+- Plan Visit.
+- Contact.
+- Leadership.
+- Branches.
+- Ministries.
+- Events.
+- Media and Gallery.
+- Weekly Programme.
+- Global Partner Carousel.
+- Legal and Certifications.
+- Other relevant public pages and dashboard modules.
+
+Maintain one authoritative record for shared entities.
+
+Ensure each page can independently control its presentation without duplicating the underlying content.
+
+## 14. Comprehensive Testing
+
+Test every About Us section.
+
+Verify:
+
+1. Mission can be created, edited, published and hidden independently.
+2. Vision can be created, edited, published and hidden independently.
+3. Core Values support multiple records and correct ordering.
+4. Slogan and church theme are independently manageable.
+5. Church Statement and Statement of Faith are separately manageable.
+6. Every existing About Us section has a working visibility toggle.
+7. Hidden sections disappear without losing content.
+8. Re-enabled sections return correctly.
+9. Section ordering persists.
+10. Draft content remains private.
+11. Published content appears publicly.
+12. Authorized users can manage their assigned sections.
+13. Unauthorized users cannot bypass permissions.
+14. Shared records are not duplicated.
+15. Weekly Programme remains synchronized with Plan Visit.
+16. Projects and testimonies remain connected to Our Impact.
+17. Partnerships remain synchronized with the global carousel according to independent visibility settings.
+18. Theme switching does not break section presentation.
+19. Mobile, tablet and desktop layouts work correctly.
+20. No console errors, broken images, blank sections or stale cached content occur.
+
+## 15. Final Implementation Report
+
+Provide:
+
+- Complete About Us section inventory.
+- Church identity features implemented.
+- Dashboard management locations.
+- Independent visibility controls implemented.
+- Section ordering results.
+- Existing modules reused.
+- Duplicate data identified and resolved.
+- Database and API changes.
+- RBAC permissions implemented.
+- Public website synchronization results.
+- Responsive and theme testing results.
+- Files modified.
+- Automated and manual test evidence.
+- Remaining issues.
+
+Classify every requirement as PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE.
+
+Provide an evidence-based release recommendation: GO, CONDITIONAL GO or NO-GO.
+
+# FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+1. Mission, Vision, Core Values, Church Slogan, Church Theme, Church Statement and Statement of Faith are properly manageable.
+2. Every About Us section has its own independent Show/Hide control.
+3. Administrators can choose exactly which sections are displayed publicly.
+4. Section ordering is configurable and persistent.
+5. All sections are linked to the correct dashboard management modules.
+6. Existing authoritative content is reused rather than duplicated.
+7. Authorized authenticated users can manage their assigned responsibilities.
+8. Backend authorization protects every management operation.
+9. Public content updates accurately and reliably.
+10. Hiding sections never deletes underlying information.
+11. All changes persist across sessions and application restarts.
+12. The page remains professional, responsive, accessible and consistent across all supported themes.
+
+**FINAL OBJECTIVE:** Deliver a complete, flexible and centrally managed About Us experience that allows the church to present its identity, beliefs, mission, vision, values, history and activities according to its preferences, with full control over every public section and no unnecessary duplication across the Church App.
+
+Do not rebuild working modules. Inspect, integrate, centralize, implement and verify the complete solution systematically.

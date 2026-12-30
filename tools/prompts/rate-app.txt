@@ -1,0 +1,347 @@
+# CHURCHOS — COMPLETE APPLICATION QUALITY AUDIT, PROFESSIONAL RATING & PRODUCTION READINESS ASSESSMENT
+
+## OBJECTIVE
+
+Conduct a complete, independent, evidence-based quality assessment of the entire ChurchOS application.
+
+The goal is to determine the actual quality, completeness, security, performance, reliability, usability, maintainability and production readiness of the application.
+
+Assess the entire system, not just the public website or dashboard.
+
+Inspect the real source code, database, backend, APIs, frontend, integrations, authentication, permissions, deployment configuration and actual user workflows.
+
+Do not assume that a feature works simply because its interface exists.
+
+Do not award points for mockups, placeholder data, hardcoded demonstrations or incomplete implementations.
+
+## 1. COMPLETE APPLICATION INVENTORY
+
+Identify and document every existing:
+
+- Public website page and feature.
+- Dashboard module and submodule.
+- User role and permission.
+- Backend API and route.
+- Database table, relationship and migration.
+- Background job and scheduled task.
+- External integration.
+- Financial and accounting workflow.
+- Document generation and reporting feature.
+- Real-time communication feature.
+- Configuration and system setting.
+
+Identify incomplete, duplicated, disconnected, inaccessible or unused functionality.
+
+Do not create duplicate features during the assessment.
+
+## 2. QUALITY SCORING FRAMEWORK
+
+Use the following weighted scoring model.
+
+| Assessment category | Weight |
+|---|---:|
+| Functionality and feature completeness | 20 |
+| Security, privacy and RBAC | 20 |
+| Performance and reliability | 15 |
+| UI/UX and accessibility | 10 |
+| Backend and database architecture | 10 |
+| Mobile and responsive design | 10 |
+| Integrations and synchronization | 5 |
+| Reporting, printing and exports | 5 |
+| Deployment and maintainability | 5 |
+| TOTAL | 100 |
+
+For each category:
+
+- Define measurable assessment criteria.
+- Run appropriate tests.
+- Record actual findings.
+- Assign a score based on evidence.
+- Explain why points were awarded or deducted.
+- Identify outstanding problems.
+- Provide recommended corrective actions.
+
+Do not award full marks without sufficient verification.
+
+Where a requirement cannot be tested, mark it NOT VERIFIED rather than assuming it passes.
+
+## 3. FUNCTIONALITY AUDIT
+
+Test all public website and dashboard modules.
+
+Verify complete workflows, including:
+
+- Create, view, edit and delete.
+- Save, publish and unpublish.
+- Search, sorting, filtering and pagination.
+- File uploads and downloads.
+- Forms and validation.
+- Notifications and confirmations.
+- Printing and exporting.
+- User authentication and account management.
+- Module and page enable/disable.
+- Theme and branding synchronization.
+- Cross-module relationships.
+- Data persistence after refresh and new sessions.
+
+Test both successful and unsuccessful scenarios.
+
+## 4. SECURITY AND PRIVACY AUDIT
+
+Conduct a serious security assessment.
+
+Inspect:
+
+- Authentication and authorization.
+- Server-side RBAC.
+- Direct API access.
+- IDOR/BOLA vulnerabilities.
+- Session handling and expiration.
+- Password security.
+- CSRF and XSS protection.
+- SQL injection prevention.
+- File upload validation.
+- Private document access.
+- WebSocket authentication and authorization.
+- Rate limiting.
+- Sensitive information exposure.
+- Audit logging.
+- Permission revocation.
+- Administrative privilege escalation.
+
+Verify that anonymous users, members, staff and administrators only access information and operations they are authorized to use.
+
+Do not expose passwords, tokens, private user details, financial information or confidential church records.
+
+Critical security findings must block production approval until resolved and retested.
+
+## 5. PERFORMANCE AND RELIABILITY
+
+Measure actual performance where possible.
+
+Assess:
+
+- Initial application loading.
+- Public page loading.
+- Dashboard loading.
+- API response times.
+- Database query efficiency.
+- Large datasets.
+- Image optimization.
+- Caching.
+- Memory and CPU usage.
+- Concurrent sessions.
+- Real-time synchronization.
+- Error recovery.
+- Application stability.
+- Network failure handling.
+
+Identify unnecessary rendering, excessive API calls, duplicate requests, memory leaks and inefficient database operations.
+
+Report actual measurements, test environment and limitations. Do not invent performance results.
+
+## 6. UI/UX AND RESPONSIVENESS
+
+Audit the entire application on:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Check navigation, typography, spacing, tables, forms, cards, modals, dropdowns, sidebars, buttons, notifications, charts, loading states and error messages.
+
+Test different screen widths, portrait and landscape orientations, keyboard navigation, accessibility and light/dark modes.
+
+Verify that all seven public website themes render correctly and that theme changes do not cause flashing, inconsistent styling or broken components.
+
+## 7. DATABASE AND BACKEND QUALITY
+
+Inspect:
+
+- Database schema.
+- Foreign keys and constraints.
+- Indexes.
+- Query safety.
+- Transaction handling.
+- Data validation.
+- Migration safety.
+- Duplicate records.
+- Data consistency.
+- Backup and restoration.
+- Error handling.
+- API consistency.
+- Business logic separation.
+
+Verify that related modules use authoritative shared data rather than duplicate records and conflicting settings.
+
+## 8. FINANCIAL AND ACCOUNTING ACCURACY
+
+Give special attention to:
+
+- Giving and donations.
+- Giving intentions and pledges.
+- Actual received contributions.
+- Multiple currencies.
+- Exchange rates.
+- Cash and bank accounts.
+- Income and expenses.
+- Double-entry accounting.
+- Financial reports.
+- Reconciliation.
+- Payment integrations.
+- Receipts and references.
+
+Verify that financial records are accurate, traceable and consistent.
+
+Never treat giving intentions as received income.
+
+Never allow a UI-only calculation to replace authoritative backend accounting.
+
+Financial data-integrity failures must block production approval.
+
+## 9. INTEGRATIONS AND SYNCHRONIZATION
+
+Test connected functionality, including:
+
+- Email notifications.
+- Payment providers.
+- Google authentication.
+- Real-time WebSockets.
+- Media Library.
+- Website CMS.
+- Global settings.
+- Branding and themes.
+- Reference number configuration.
+- Public website and dashboard synchronization.
+- Scheduled jobs.
+
+Identify disconnected features, stale caches, duplicate integrations and missing error recovery.
+
+## 10. MAINTAINABILITY AND DEPLOYMENT
+
+Assess:
+
+- Project structure.
+- Code readability.
+- Modularity.
+- Naming conventions.
+- Comments and documentation.
+- Environment variables.
+- Secrets management.
+- Build process.
+- Production configuration.
+- Database deployment.
+- Logging and monitoring.
+- Automated tests.
+- Backup and recovery.
+- Deployment documentation.
+- Future developer onboarding.
+
+Inspect the actual hosting requirements and deployment setup.
+
+Do not claim deployment readiness without verifying the required configuration.
+
+## 11. SCORING AND RATING
+
+Calculate the weighted total:
+
+Overall Score = Sum of (Category Score ÷ 100 × Category Weight).
+
+Use these rating bands:
+
+- 95–100: Excellent.
+- 90–94: Very Good.
+- 80–89: Good.
+- 70–79: Fair.
+- 60–69: Needs Improvement.
+- Below 60: Poor.
+
+Provide a separate confidence level for the assessment based on the coverage and quality of available evidence.
+
+Do not confuse untested functionality with working functionality.
+
+## 12. ISSUE PRIORITIZATION
+
+Classify findings:
+
+- CRITICAL: Immediate security, data-loss, financial integrity or system-wide failure risk.
+- HIGH: Major feature failure, significant security weakness or serious operational problem.
+- MEDIUM: Important usability, performance or functional deficiency.
+- LOW: Minor improvement or polish.
+
+For each issue provide:
+
+- Unique finding reference.
+- Affected module.
+- Description.
+- Reproduction steps.
+- Actual impact.
+- Root cause where established.
+- Recommended fix.
+- Verification test.
+- Status.
+
+## 13. CORRECTIVE IMPLEMENTATION
+
+After the initial assessment:
+
+1. Present the complete audit findings.
+2. Identify issues that can safely be corrected within the existing project.
+3. Fix verified critical and high-priority issues first.
+4. Address medium and low-priority issues according to impact.
+5. Preserve existing data and working functionality.
+6. Avoid unnecessary rebuilds and duplicate modules.
+7. Run regression tests after changes.
+8. Recalculate scores only after retesting.
+9. Keep unresolved issues visible.
+
+Do not silently change business rules, financial calculations or existing permissions.
+
+## 14. FINAL PROFESSIONAL QUALITY REPORT
+
+Generate a comprehensive report containing:
+
+- Application overview.
+- Complete feature inventory.
+- Assessment methodology.
+- Weighted scoring table.
+- Category-by-category results.
+- Actual test evidence.
+- Security findings.
+- Performance measurements.
+- Functional deficiencies.
+- Database and backend findings.
+- UI/UX and responsive findings.
+- Integration findings.
+- Deployment assessment.
+- Critical, high, medium and low issues.
+- Implemented corrections.
+- Retest results.
+- Remaining risks.
+- Final overall rating.
+- Assessment confidence level.
+
+Use PASS, PARTIAL, FAIL, BLOCKED and NOT VERIFIED statuses.
+
+Provide a final release recommendation:
+
+GO — Critical production-readiness gates pass and evidence supports release.
+
+CONDITIONAL GO — Only documented non-critical issues remain, with appropriate mitigation.
+
+NO-GO — Critical security, financial, data-integrity, reliability or functionality issues remain.
+
+## FINAL INSTRUCTION
+
+Perform a real technical audit, not a superficial checklist.
+
+Do not fabricate test results, scores, performance measurements or security claims.
+
+Do not mark features as complete merely because their frontend components exist.
+
+Do not declare the application production-ready without verifiable evidence.
+
+The final report must accurately show what works, what does not work, what has been fixed and what remains.
+
+The objective is to establish a trustworthy, measurable quality baseline for ChurchOS and a clear path to a secure, reliable, maintainable production release.

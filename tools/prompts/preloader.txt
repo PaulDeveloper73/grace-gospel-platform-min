@@ -1,0 +1,401 @@
+# Production Implementation: Dynamic Church Logo Preloader with Dashboard Controls, Animation and Light/Dark Mode
+
+## 1. Objective
+
+Implement a professional, lightweight and responsive application preloader that displays the church's officially configured logo with a smooth, user-friendly animation while the application initializes.
+
+The preloader must automatically retrieve and use the logo configured in the existing dashboard branding settings.
+
+**Critical requirement:** Never hardcode the church logo, image URL or church identity inside the preloader component. The preloader must always use the authoritative logo configuration managed through the existing system.
+
+Whenever an authorized administrator updates the church logo, the preloader must automatically display the new logo without requiring a developer to modify code.
+
+The feature must be centrally managed, secure, configurable, accessible and production-ready.
+
+## 2. Dashboard Preloader Management
+
+Create a dedicated configuration section within the existing dashboard settings.
+
+Suggested location:
+
+**Dashboard → System Settings → Appearance & Branding → Application Preloader**
+
+First inspect the existing settings structure and integrate into the most appropriate existing section rather than creating duplicate settings systems.
+
+Provide the following configuration options:
+
+### A. Enable or Disable Preloader
+
+- Enable Application Preloader.
+- Disable Application Preloader.
+
+When disabled:
+- The application should launch normally without displaying the animated preloader.
+- Do not display an empty overlay or unnecessary loading screen.
+- Preserve all other application loading and error-handling mechanisms.
+- Disabling the preloader must not disable actual application initialization or data loading.
+
+### B. Logo Source
+
+Use the existing centralized Church Logo and Wordmark configuration as the authoritative logo source.
+
+Support the appropriate existing logo variants:
+
+- Primary church logo.
+- Light-background logo.
+- Dark-background logo.
+- Alternative logo, where configured.
+
+Automatically select the correct logo based on the resolved light/dark appearance.
+
+Do not create an independent logo upload system or duplicate the existing branding configuration.
+
+When the administrator replaces or updates the church logo:
+- Update the preloader logo automatically.
+- Invalidate stale cached logo assets.
+- Use the latest successfully saved logo.
+- Preserve the previous valid logo if a replacement fails validation or upload.
+
+### C. Animation Settings
+
+Allow authorized administrators to configure:
+
+- Animation enabled/disabled.
+- Animation style from supported professional presets.
+- Animation speed.
+- Logo size.
+- Optional loading indicator.
+- Optional short loading message.
+- Optional church name display, using the current Site Settings name.
+
+Provide a live preview in the dashboard so administrators can see how the preloader looks before saving changes.
+
+Keep the default animation elegant, subtle and professional.
+
+Avoid excessive animations, distracting effects or unnecessary visual complexity.
+
+## 3. Preloader Visual Design
+
+Create a clean, modern and professional preloader.
+
+Recommended visual structure:
+
+1. Full-screen background.
+2. Centrally positioned church logo.
+3. Smooth logo entrance animation.
+4. Optional subtle loading indicator beneath the logo.
+5. Optional short, friendly loading message.
+
+Use a professional animation such as:
+
+- Gentle fade-in.
+- Slight scale-up.
+- Subtle breathing or pulse effect.
+- Smooth loading indicator.
+
+The logo must remain sharp, correctly proportioned and visually balanced.
+
+Do not stretch, crop or distort the logo.
+
+Use the original aspect ratio and appropriate responsive sizing.
+
+Avoid:
+- Excessive bouncing.
+- Flashing effects.
+- Fast spinning animations.
+- Large distracting gradients.
+- Unnecessary decorative elements.
+- Unprofessional loading percentages that do not represent actual progress.
+
+## 4. Light Mode and Dark Mode
+
+The preloader must automatically adapt to the application's resolved appearance mode.
+
+**Light mode:**
+- Use an appropriate light background.
+- Select the configured logo variant suitable for light backgrounds.
+- Maintain clear contrast between the logo, loading indicator and background.
+
+**Dark mode:**
+- Use an appropriate dark background.
+- Select the configured logo variant suitable for dark backgrounds.
+- Maintain sufficient contrast and visibility.
+
+Requirements:
+
+- Respect the existing global appearance settings.
+- Support system-preferred appearance where the application already supports it.
+- Prevent a light preloader from flashing before a dark application appears, or vice versa.
+- Resolve the appearance mode before displaying the preloader.
+- Do not independently override the user's saved appearance preference.
+- If only one valid logo variant exists, use it safely without breaking the layout.
+
+## 5. Responsive Design
+
+The preloader must work consistently across:
+
+- Small mobile phones.
+- Standard mobile phones.
+- Large mobile phones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+- Large desktop screens.
+
+Test at:
+
+320px, 360px, 375px, 390px, 414px, 430px, 600px, 768px, 834px, 1024px, 1280px, 1366px, 1440px and 1920px.
+
+Requirements:
+
+- Centre the logo horizontally and vertically.
+- Maintain appropriate spacing.
+- Prevent horizontal or vertical overflow.
+- Use responsive logo dimensions.
+- Respect mobile safe-area insets.
+- Avoid layout shifts.
+- Ensure the logo remains visible on landscape mobile screens.
+- Prevent the loading indicator from overlapping the logo.
+- Ensure the preloader covers the intended application viewport.
+
+## 6. Correct Loading Lifecycle and Integration
+
+This is a critical implementation requirement.
+
+Integrate the preloader with the actual application initialization lifecycle rather than using an arbitrary timer.
+
+Inspect the existing application entry point, React mounting process, authentication initialization, theme initialization, branding configuration, global contexts and route loading.
+
+The preloader should appear only while the application is performing genuine startup work that needs to finish before the interface is usable.
+
+Consider the following initialization stages where applicable:
+
+1. Application startup.
+2. Active theme resolution.
+3. Appearance mode resolution.
+4. Branding and logo configuration resolution.
+5. Authentication and session initialization.
+6. Essential application configuration loading.
+7. Required initial application data loading.
+8. Application readiness.
+
+Once the application is ready, remove the preloader smoothly and display the actual interface.
+
+**Important:**
+
+- Do not use a fixed delay such as three or five seconds just to keep the preloader visible.
+- Do not wait for unnecessary background requests before allowing the application to open.
+- Do not make the entire application depend on optional third-party services.
+- Do not leave users stuck indefinitely when an API request fails.
+- Handle slow connections, timeouts, retries and recoverable errors.
+- Do not display the preloader again unnecessarily during normal internal route navigation.
+- Avoid flickering when React mounts or when global contexts update.
+- Ensure the preloader does not interfere with authentication redirects or protected routes.
+
+The preloader must work with the previously required correct-theme-first-render behaviour. The active published theme and appearance mode must be resolved without temporarily showing an incorrect theme.
+
+## 7. Logo Loading and Caching
+
+Implement efficient logo asset handling.
+
+- Reuse the existing Media Library and branding asset management.
+- Preload the configured logo where practical.
+- Use appropriate image dimensions and formats.
+- Support existing valid image formats.
+- Preserve transparency when required.
+- Use cache-busting or asset versioning after logo updates.
+- Prevent stale browser caches from displaying an outdated logo.
+- Avoid repeatedly downloading the same logo.
+- Handle broken image URLs gracefully.
+- Provide a safe fallback that does not introduce a hardcoded old church identity.
+
+Do not allow an unavailable logo to prevent the application from starting.
+
+## 8. User and Administrator Permissions
+
+Implement appropriate access control.
+
+**Administrators:**
+- Authorized administrators can enable or disable the preloader.
+- Authorized administrators can change animation and display settings.
+- Authorized administrators can preview and save changes.
+- All changes must be persisted through the backend.
+- Record important configuration changes in the existing audit system.
+
+**Authenticated users:**
+- Authenticated users must be able to control the preloader only if the system explicitly grants them an appropriate personal appearance preference permission or the existing settings design supports user-level preferences.
+- Where personal preferences are supported, allow the user to enable or disable the preloader for their own experience without changing the global setting for everyone.
+- A user's personal preference must never override an administrator's mandatory global configuration or bypass security requirements.
+- Do not give ordinary authenticated users permission to modify global branding, logo assets or animation configuration.
+
+**Visitors:**
+- Public visitors receive the published global preloader configuration.
+- They must not be able to modify administrative settings.
+
+## 9. Global and Personal Settings Priority
+
+Implement a clear configuration hierarchy to prevent conflicts.
+
+Distinguish between:
+
+1. Global administrator preloader configuration.
+2. Authenticated user's personal preloader preference, where supported.
+3. System appearance mode.
+4. Published church branding configuration.
+
+Define and document the precedence rules.
+
+A recommended approach:
+
+- Global administrator setting determines whether the feature is available.
+- If globally disabled, the preloader does not display.
+- If globally enabled and personal preferences are permitted, the user's preference determines whether it displays for that user.
+- If personal preferences are not supported, the global setting applies consistently to everyone.
+- The logo always comes from the latest valid centralized branding configuration.
+- Appearance mode determines the correct background and logo variant.
+
+Never allow an individual preference to change the logo or global branding.
+
+## 10. Accessibility and User Experience
+
+Follow professional accessibility standards.
+
+- Respect `prefers-reduced-motion`.
+- Disable or simplify animation for users who prefer reduced motion.
+- Maintain appropriate contrast.
+- Ensure the preloader does not create unnecessary screen-reader announcements.
+- Provide an appropriate accessible loading status when useful.
+- Avoid repeatedly announcing loading messages.
+- Prevent background interactions while a genuine full-screen startup overlay is active.
+- Ensure keyboard and focus behaviour remains correct.
+- Do not create an inaccessible permanent overlay.
+
+## 11. Backend, Database and API Integration
+
+Inspect the existing database and configuration architecture before implementing persistence.
+
+Reuse existing centralized settings tables and services wherever possible.
+
+If additional settings are required, implement a proper migration rather than storing critical configuration only in frontend state or browser storage.
+
+Persist relevant settings, including:
+
+- Global preloader enabled state.
+- Animation enabled state.
+- Animation style.
+- Animation speed.
+- Logo size.
+- Loading indicator visibility.
+- Optional loading message.
+- Optional church name visibility.
+- User-level preference, if supported.
+
+Requirements:
+
+- Server-side validation.
+- Backend-enforced RBAC.
+- Secure configuration APIs.
+- Proper default values.
+- Database persistence.
+- Cache invalidation.
+- Safe migration and rollback strategy.
+- Audit logging.
+- Consistent configuration across sessions and devices.
+
+Do not create duplicate settings records or competing sources of truth.
+
+## 12. Performance and Reliability
+
+The preloader must improve perceived loading quality without slowing down actual application startup.
+
+- Keep the implementation lightweight.
+- Avoid unnecessary dependencies.
+- Avoid large animation libraries for simple effects.
+- Optimize logo loading.
+- Avoid blocking critical rendering unnecessarily.
+- Prevent memory leaks and duplicate event listeners.
+- Avoid repeated configuration requests.
+- Handle slow networks.
+- Handle logo failures.
+- Handle API failures.
+- Ensure the preloader cannot remain visible indefinitely.
+- Avoid causing layout shifts after removal.
+- Maintain good Core Web Vitals where applicable.
+
+## 13. Testing and Verification
+
+Perform actual implementation and testing.
+
+Verify the following scenarios:
+
+1. Preloader enabled by administrator.
+2. Preloader disabled by administrator.
+3. Logo updated through the dashboard.
+4. Logo replaced with a new image.
+5. Light mode startup.
+6. Dark mode startup.
+7. System-preferred appearance.
+8. All seven public themes.
+9. Authenticated user with personal preference, if supported.
+10. Anonymous visitor.
+11. Fresh browser session.
+12. Browser refresh.
+13. New browser tab.
+14. Slow network.
+15. Failed logo request.
+16. Failed configuration request.
+17. Authentication initialization.
+18. Internal route navigation.
+19. Mobile portrait and landscape.
+20. Tablet and desktop.
+21. Reduced-motion accessibility preference.
+22. Administrator changes settings while other sessions are active.
+
+Verify that:
+- The latest configured logo always appears.
+- No hardcoded logo is used.
+- The correct theme and appearance mode appear from the first visible frame.
+- The preloader disappears when the application is genuinely ready.
+- Disabling the preloader removes it completely.
+- Existing authentication and application workflows remain functional.
+
+## 14. Final Implementation Report
+
+Provide a detailed, evidence-based report containing:
+
+- Root architecture and components used.
+- Dashboard configuration location.
+- Database changes and migrations.
+- Backend APIs and permission enforcement.
+- Logo source and dynamic update mechanism.
+- Light/dark mode implementation.
+- Animation and accessibility behaviour.
+- Global versus personal preference behaviour.
+- Startup lifecycle integration.
+- Responsive test results.
+- Performance and reliability test results.
+- Files modified.
+- Any remaining limitations.
+
+Classify requirements as PASS, PARTIAL, FAIL or BLOCKED.
+
+Do not claim completion for functionality that has not actually been implemented and tested.
+
+## FINAL ACCEPTANCE CRITERIA
+
+The implementation is acceptable only when:
+
+1. A professional animated church logo preloader appears during genuine application initialization when enabled.
+2. The logo always comes from the existing centralized dashboard branding settings.
+3. Updating the church logo automatically updates the preloader.
+4. Light mode and dark mode are both supported correctly.
+5. The experience is responsive across mobile, tablet and desktop.
+6. Administrators can enable or disable the feature centrally.
+7. Authenticated users can control their own preference only where explicitly permitted.
+8. Theme initialization and preloader initialization work together without visual flashing.
+9. The preloader never blocks the application indefinitely.
+10. No existing application functionality, security or performance is compromised.
+
+**Final objective:** Deliver a polished, lightweight and centrally managed church-logo preloader that reinforces the church's identity, creates a welcoming first impression and gives visitors a consistent, trustworthy application startup experience.
+
+Important implementation distinction: The global administrator setting should remain authoritative, while any authenticated-user preference should be personal and must never change the experience for other visitors.

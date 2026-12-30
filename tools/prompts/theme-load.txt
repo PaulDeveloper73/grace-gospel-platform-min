@@ -1,0 +1,247 @@
+# Critical Production Fix: Eliminate Theme Flashing and Guarantee Correct Theme on Initial Application Load
+
+## 1. Problem Description
+
+The application currently displays an incorrect or different website theme briefly when the application first loads, before switching to the theme selected and saved by the administrator.
+
+This creates an inconsistent visual experience and makes the website appear unstable or poorly implemented.
+
+**Required outcome:** When anyone opens or refreshes the application, the website must load directly using the currently active, administrator-selected and published theme. No other theme should appear temporarily before the correct theme is applied.
+
+The active theme must be consistent from the first visible frame through the entire application lifecycle.
+
+## 2. Investigate and Identify the Root Cause
+
+Perform a complete investigation of the theme initialization and rendering lifecycle.
+
+Inspect:
+
+- Theme registry and available theme definitions.
+- The seven existing public website themes.
+- Active theme configuration and persistence.
+- `shared/publicThemes.ts` and related theme definitions.
+- `public_theme_configs`, `public_theme_state` and `public_theme_history` database structures.
+- `server/publicThemesService.ts`.
+- Relevant system governance and theme API routes.
+- Theme Studio and administrator theme activation workflow.
+- `AppContext.tsx` and other global application contexts.
+- React application entry point and root rendering process.
+- Theme providers and CSS variable initialization.
+- Local storage, session storage, IndexedDB and cached theme values, where used.
+- CSS imports, default theme classes and fallback styling.
+- Public website and dashboard initialization.
+- Theme synchronization through `/ws/community`, `public:sync`, BroadcastChannel and visibility-change listeners, where applicable.
+
+Investigate whether the flashing is caused by:
+
+1. Rendering a default theme before the saved theme is loaded.
+2. Incorrect initialization of React theme state.
+3. Asynchronous API requests that resolve after the first render.
+4. CSS default styles temporarily overriding the active theme.
+5. Conflicting theme classes or attributes on the root HTML element.
+6. Incorrect local storage or cached theme values.
+7. Server and client rendering inconsistencies, if applicable.
+8. Theme provider initialization occurring too late.
+9. Multiple theme synchronization mechanisms applying different values.
+10. Incorrect fallback behaviour when the saved theme is temporarily unavailable.
+
+Do not simply hide the flashing with CSS transitions or animation. Fix the actual initialization problem.
+
+## 3. Implement Correct Theme Initialization Before First Paint
+
+Implement a reliable theme initialization strategy so that the correct active theme is available before the user sees the application.
+
+Requirements:
+
+- Read the authoritative active theme configuration as early as technically possible.
+- Apply the correct theme identifier and theme tokens before the first visible application render.
+- Prevent React from initially rendering an unrelated default theme.
+- Ensure the root document element receives the correct theme class, attribute and CSS variables before the application becomes visible.
+- If the application uses client-side rendering, implement an early initialization mechanism before React mounts.
+- If server-side rendering or prerendering is used, ensure the initial HTML and client hydration agree on the active theme.
+- Avoid hydration mismatches and unnecessary re-rendering.
+- Ensure the correct theme is applied without a visible white flash, wrong-colour flash or intermediate theme.
+- Do not briefly display Grace Classic or another fallback theme when a different theme is already active.
+
+Use the existing architecture and theme registry. Do not introduce a second theme engine.
+
+## 4. Establish One Authoritative Active Theme
+
+The currently activated and published theme in the existing centralized theme management system must remain the authoritative source of truth.
+
+Support all seven existing themes:
+
+1. Grace Classic.
+2. Grace Royal.
+3. Grace Elegance.
+4. Grace Modern.
+5. Grace Worship.
+6. Grace Nature.
+7. Grace Heritage.
+
+Requirements:
+
+- Only the administrator-activated public theme should control the public website.
+- Saved but inactive themes must never be applied during normal public website loading.
+- Draft previews must not accidentally become the live public theme.
+- Theme Studio preview state must remain separate from the published active theme.
+- Administrator changes must be persisted successfully before being treated as the active published theme.
+- Failed activation or persistence must not leave the application in a partially updated theme state.
+- Preserve individual customizations for every theme.
+- Switching themes must not overwrite the customizations belonging to another theme.
+- Do not reset the active theme to a default on refresh, navigation or application restart.
+
+## 5. Correct Theme Loading Across the Entire Application
+
+Ensure the correct active theme applies consistently to:
+
+### Public website
+- Initial homepage load.
+- All public pages.
+- Header and navigation.
+- Dropdown menus.
+- Hero sections.
+- Buttons and links.
+- Cards and content sections.
+- Forms and inputs.
+- Modals and dialogs.
+- Galleries and carousels.
+- Footer.
+- Floating action buttons.
+- Loading, empty, error and confirmation states.
+- Public print and document interfaces where theme styling is intended.
+
+### Admin dashboard
+- Dashboard initial load.
+- Sidebar and navigation.
+- Dashboard header.
+- Cards, tables and charts.
+- Forms and dropdowns.
+- Modals and drawers.
+- Notifications and confirmation dialogs.
+- Theme Studio.
+- All other dashboard modules.
+
+Respect the existing distinction between public website themes and dashboard appearance settings. Do not accidentally force public theme settings to override independently configured dashboard preferences.
+
+## 6. Loading, Caching and Failure Handling
+
+Implement a reliable initialization and recovery strategy.
+
+**Loading behaviour:**
+
+- Show a minimal, theme-compatible loading screen only when necessary.
+- Avoid showing an incorrectly themed application while configuration is loading.
+- Keep the loading experience lightweight and fast.
+- Remove the loading state immediately once the correct theme is ready.
+
+**Caching behaviour:**
+
+- Use a safe cache for the last successfully published theme configuration if appropriate.
+- Associate cached configurations with a reliable version or revision.
+- Revalidate cached configuration against the authoritative server configuration.
+- Invalidate or update caches when an administrator publishes a new theme.
+- Prevent stale cached themes from overriding newer published configurations.
+- Handle multiple tabs and devices consistently.
+
+**Failure behaviour:**
+
+- If the theme API temporarily fails, use the last verified valid published theme where possible.
+- Do not randomly select another theme.
+- If no valid configuration exists, use the application's explicitly configured initial theme as a controlled fallback.
+- Validate theme identifiers and tokens before applying them.
+- Do not expose internal API errors or sensitive configuration details to visitors.
+- Recover automatically when the authoritative configuration becomes available.
+
+## 7. Real-Time Theme Updates
+
+When an administrator activates a different theme:
+
+- Persist the new active theme through the existing backend service.
+- Publish a successful activation event only after persistence.
+- Update the public website without requiring users to manually clear their browser cache.
+- Synchronize other open tabs and connected sessions.
+- Use the existing WebSocket, BroadcastChannel or synchronization infrastructure where appropriate.
+- Prevent race conditions between old and new theme events.
+- Ensure older events cannot overwrite a newer published theme.
+- Update all relevant CSS variables and theme attributes together.
+- Do not cause an intermediate flash of another theme during switching.
+
+The currently selected theme must remain consistent after refresh, route navigation, reconnecting and opening a new browser tab.
+
+## 8. Performance and Visual Stability
+
+Optimize theme initialization for professional production use.
+
+- Avoid unnecessary API requests and repeated theme calculations.
+- Prevent unnecessary React re-renders.
+- Avoid layout shifts caused by late theme application.
+- Ensure CSS variables are available before dependent components render.
+- Avoid blocking the application unnecessarily.
+- Keep initialization lightweight.
+- Prevent flash of unstyled content and flash of incorrect theme.
+- Ensure theme loading works on slow mobile networks as well as desktop connections.
+- Preserve existing application functionality and performance.
+
+Do not use arbitrary delays or `setTimeout` as a solution to theme initialization.
+
+## 9. Security and Configuration Integrity
+
+- Validate theme configuration on the backend.
+- Enforce administrator permissions for theme activation and publication.
+- Do not allow public visitors to modify the active theme configuration.
+- Keep draft preview permissions separate from live publication permissions.
+- Protect the active theme state from unauthorized API requests.
+- Avoid storing sensitive administrative configuration in publicly accessible browser storage.
+- Ensure invalid or manipulated theme identifiers cannot break the application.
+- Maintain appropriate audit records for theme activation, publication and restoration.
+
+## 10. Comprehensive Testing
+
+Test the application under the following conditions:
+
+1. First visit in a new browser session.
+2. Normal page refresh.
+3. Hard refresh.
+4. New browser tab.
+5. Direct navigation to an internal public page.
+6. Direct navigation to the admin dashboard.
+7. Slow network connection.
+8. Temporary theme API failure.
+9. Browser cache containing an older theme.
+10. Administrator changes the active theme.
+11. Multiple tabs are open while the active theme changes.
+12. Browser is closed and reopened.
+13. Application is restarted.
+14. User logs in and logs out.
+15. All seven themes are activated individually.
+16. Theme Studio draft preview is opened and closed without publishing.
+17. Invalid or unavailable theme configuration is returned.
+
+Test mobile, tablet and desktop viewports, including 320px, 375px, 390px, 414px, 768px, 1024px, 1366px and 1920px.
+
+Use browser performance tools, screenshots or automated visual regression tests where available to verify that the wrong theme never appears before the active theme.
+
+## 11. Final Verification and Implementation Report
+
+After implementation, provide a factual report containing:
+
+- Confirmed root cause of the theme flashing.
+- Exact initialization changes implemented.
+- Files and components modified.
+- How the active theme is resolved before the first visible render.
+- How caching and synchronization work.
+- How theme activation and draft preview are separated.
+- Results for all seven themes.
+- First-load and refresh test results.
+- Mobile, tablet and desktop results.
+- Performance and console error results.
+- Any outstanding issues.
+
+Classify each requirement as PASS, PARTIAL, FAIL or BLOCKED.
+
+**Release requirement:** Do not declare this issue resolved simply because the theme eventually changes to the correct one. It is resolved only when the correct published theme is displayed from the first visible frame, with no intermediate incorrect theme, and the behaviour remains consistent across refreshes, sessions, devices and theme changes.
+
+## FINAL OBJECTIVE
+
+Deliver a stable, professional and trustworthy theme initialization system. Every visitor must see the administrator-selected published website theme immediately when the application loads. No temporary default theme, no theme flashing, no inconsistent colours and no unexpected theme switching.

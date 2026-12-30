@@ -1,0 +1,739 @@
+# CHURCHOS UI/UX IMPROVEMENTS AND ROLE-BASED HELP & SUPPORT DESK + KNOWLEDGE BASE CMS
+
+**Priority:** High — Form Usability, Dynamic Slugs, Modal Behaviour, Data Privacy and Centralized User Support.
+
+Inspect the existing ChurchOS implementation and improve the following areas systematically. Preserve existing functionality, architecture, data and integrations. Implement real frontend and backend changes rather than visual demonstrations.
+
+# PART 1: CENTRALIZED LIVE SLUG GENERATION
+
+## 1. Improve the Add Centralized Category modal
+
+Under the existing **Add Centralized Category** modal, implement automatic, real-time slug generation based on the category title.
+
+Expected behaviour:
+
+1. When the user starts typing a category title, automatically generate its corresponding slug.
+2. Display the generated slug immediately below or beside the title field.
+3. Update the generated slug as the title changes.
+4. Allow the user to manually edit the generated slug before saving.
+5. Once the user manually edits the slug, do not unexpectedly overwrite their changes while they continue editing the title.
+6. Provide an option to regenerate the slug from the current title if needed.
+7. Validate the final slug before saving.
+
+Example:
+
+- Category title: `Prayer and Counselling`
+- Automatically generated slug: `prayer-and-counselling`
+
+If the user changes the title to `Prayer and Spiritual Counselling`, update the generated slug to:
+
+`prayer-and-spiritual-counselling`
+
+The user must remain free to customize the slug.
+
+## 2. Apply live slug generation throughout the application
+
+This must not be limited to the Add Centralized Category modal.
+
+Audit every existing and future form or modal that contains a slug, URL identifier or URL-friendly name generated from a title.
+
+Include applicable areas such as:
+
+- Centralized Categories.
+- Website pages.
+- Blog posts and articles.
+- Sermons.
+- Devotionals.
+- Events.
+- Ministries and departments.
+- Church branches.
+- Projects and activities.
+- Testimonials.
+- Resources.
+- Store products and categories.
+- Other CMS-managed content.
+- Any additional module using slug-based routing or public URLs.
+
+Use the actual modules and fields present in the application rather than introducing duplicate fields.
+
+## 3. Standard slug generation rules
+
+Implement a centralized, reusable slug-generation utility.
+
+It should:
+
+- Convert text to lowercase.
+- Remove unnecessary punctuation.
+- Replace spaces with hyphens.
+- Remove repeated hyphens.
+- Trim leading and trailing hyphens.
+- Handle accented characters appropriately.
+- Support valid international text where practical.
+- Avoid generating empty slugs.
+- Respect the application's maximum slug length.
+- Preserve manually customized slugs.
+- Prevent invalid URL characters.
+
+Examples:
+
+| Entered title | Generated slug |
+|---|---|
+| Prayer and Counselling | prayer-and-counselling |
+| Our Church Branches | our-church-branches |
+| Youth & Children Ministry | youth-children-ministry |
+| Sunday Service 2027 | sunday-service-2027 |
+| About Our Church! | about-our-church |
+
+## 4. Slug uniqueness and backend validation
+
+Frontend validation alone is insufficient.
+
+Before saving:
+
+- Check for duplicate slugs in the relevant resource scope.
+- Enforce uniqueness through appropriate database constraints.
+- Handle simultaneous submissions safely.
+- Provide clear messages when a slug is already in use.
+- Allow the user to edit the slug and try again.
+- Preserve existing URL compatibility when changing published slugs.
+- Implement redirects where appropriate to prevent broken links.
+- Validate slugs again on the backend.
+- Prevent unauthorized users from changing protected URL identifiers.
+
+Do not silently replace a user's custom slug without informing them.
+
+## 5. User-friendly slug interface
+
+Use clear labels such as:
+
+**Page Title**
+
+**URL Slug**
+
+Show a live URL preview where the actual route structure is known.
+
+Example:
+
+`https://churchwebsite.com/about/prayer-and-counselling`
+
+Do not invent or hardcode a route prefix. Use the actual module route.
+
+Add a small explanation:
+
+"This is the address people will use to open this page. You can change it before saving."
+
+Ensure the generated slug and preview update immediately without requiring page refresh.
+
+# PART 2: REMOVE UNNECESSARY INTERNAL IDS FROM USER INTERFACES
+
+## 6. Edit Prayer Request modal
+
+Under the existing **Edit Prayer Request** modal for record:
+
+`pry_my9sulm6_tbz3e`
+
+The internal ID currently appears unnecessarily at the top of the modal.
+
+Remove it from the visible user interface.
+
+Requirements:
+
+- Do not display the raw internal record ID in the modal header.
+- Show only information necessary for the editing task.
+- Maintain a clean, professional modal title.
+- Display relevant prayer request information using understandable labels.
+- Preserve the record ID internally for API requests, database operations and record identification.
+- Preserve existing permissions and security.
+- Do not remove useful reference numbers if they are intentionally designed for user-facing administrative tracking.
+
+Apply the same principle across all modules: internal database IDs, technical identifiers, debugging values and unnecessary metadata must not be exposed to ordinary users.
+
+Where an official reference number is genuinely useful, display it using an understandable label such as **Reference Number**.
+
+# PART 3: INTELLIGENT FORM AND MODAL NAVIGATION
+
+## 7. Church Branches Management — Add New Branch
+
+Under **Church Branches Management**, when an authorized user clicks **Add New Branch**, improve the interaction as follows:
+
+1. Automatically switch the relevant content area to the existing **Branches Directory** section or tab.
+2. Open the existing Add New Branch form.
+3. Automatically scroll to the form's first editable field.
+4. Set keyboard focus to the appropriate first input.
+5. Ensure the user can immediately begin entering branch information.
+6. Keep the form title and context visible.
+7. Do not force the user to manually scroll through unrelated content before entering information.
+
+Preserve the existing Branches Directory structure and avoid creating duplicate forms or tabs.
+
+## 8. New Private Note — Automatic focus
+
+When an authorized user clicks **New Private Note**:
+
+- Open the existing note creation interface.
+- Automatically scroll to the first editable field.
+- Set keyboard focus to the appropriate text input or note editor.
+- Allow the user to start typing immediately.
+- Preserve the existing private-note permissions.
+- Ensure private notes remain visible only to authorized users.
+
+If the form contains an initial required title field, focus that field. Otherwise, focus the main note editor.
+
+## 9. Apply intelligent scrolling and focus across all forms
+
+Make this a consistent application-wide behaviour.
+
+Whenever users initiate an action to create, add, edit or update information, the application should automatically position the relevant form or modal so that users can begin working immediately.
+
+Audit the following interactions:
+
+- Add New.
+- Create New.
+- New Private Note.
+- Add Member.
+- Add Branch.
+- Add Event.
+- Add Ministry.
+- Add Category.
+- Add Sermon.
+- Add Devotional.
+- Add Project.
+- Add Testimony.
+- Add Partner.
+- Add Product.
+- Add Resource.
+- Add Document.
+- Edit existing records.
+- Update existing settings.
+- Other applicable create and update workflows.
+
+Use the actual actions available in each module.
+
+### Expected behaviour for inline forms and page-based forms
+
+When a form appears lower down the page:
+
+- Automatically scroll to the form.
+- Bring its heading and first input into a comfortable visible position.
+- Focus the first appropriate editable field.
+- Ensure the page does not scroll behind or past the active form.
+- Avoid unnecessary jumps.
+
+### Expected behaviour for modals and dialogs
+
+When a modal opens:
+
+- Display the modal within the visible viewport.
+- Ensure its heading is visible.
+- Position the modal content appropriately.
+- Focus the first appropriate editable field after the modal has opened and its content is ready.
+- Ensure the field is not hidden behind a fixed header.
+- Allow the modal body to scroll independently if its contents are long.
+- Keep action buttons accessible.
+- Preserve keyboard accessibility.
+
+### Important interaction rules
+
+Do not automatically focus:
+
+- Disabled fields.
+- Hidden fields.
+- Read-only fields.
+- Dangerous destructive-action buttons.
+- Search fields when the user is entering a new record.
+- Fields that are not appropriate for the current workflow.
+
+For edit forms, prioritize the first editable field containing relevant information.
+
+For forms with a custom rich-text editor, ensure focus is applied using the editor's supported API.
+
+For mobile devices, prevent unnecessary virtual-keyboard and viewport jumps.
+
+Respect reduced-motion preferences and use smooth scrolling only where appropriate.
+
+## 10. Create reusable form-navigation behaviour
+
+Where appropriate, create shared utilities or components for:
+
+- Scrolling to newly opened forms.
+- Focusing the first eligible input.
+- Managing modal focus.
+- Handling page-based form navigation.
+- Returning focus to the initiating button when a modal closes.
+- Supporting keyboard accessibility.
+
+Do not implement separate inconsistent scrolling logic in every module.
+
+Avoid race conditions by waiting until the form or modal has mounted and become visible before focusing its field.
+
+Prevent repeated focus changes when a user is already interacting with the form.
+
+Ensure existing form validation, tab navigation and screen-reader behaviour continue working.
+
+# PART 4: CENTRALIZED HELP & SUPPORT DESK + KNOWLEDGE BASE CMS
+
+## 11. Main objective
+
+Audit the current system's features, modules, roles, permissions, public pages and existing support-related functionality.
+
+Implement or improve a centralized:
+
+**Help & Support Desk + Knowledge Base CMS**
+
+This must be a practical support centre that helps users understand and use the actual features available to them.
+
+It must be integrated into the existing ChurchOS architecture, not built as an unrelated help application.
+
+The support centre must be role-aware, permission-aware, module-aware and content-aware.
+
+Every user should only see help information relevant to their actual access level.
+
+## 12. Public website Help & Support
+
+For public visitors and guests, provide useful help covering only features available to them.
+
+Possible topics include:
+
+- How to navigate the church website.
+- How to plan a church visit.
+- How to contact the church.
+- How to view the weekly church programme.
+- How to find sermons and resources.
+- How to register for public events.
+- How to make a giving intention.
+- How to create an account.
+- How to sign in.
+- How to reset a password.
+- How to use other available public features.
+
+Do not expose internal dashboard instructions, staff-only procedures, financial administration guides or system configuration documentation to public visitors.
+
+If a help topic requires authentication, clearly explain that users must sign in before proceeding.
+
+## 13. Member Help & Support
+
+Authenticated members should see help articles relevant to their permitted member features.
+
+Examples:
+
+- How to update a member profile.
+- How to access member resources.
+- How to find community members.
+- How to use Community Chat.
+- How to view personal registrations.
+- How to access authorized giving records and receipts.
+- How to submit prayer requests.
+- How to contact church leadership.
+- How to manage account settings.
+
+Do not show members instructions for administrative functions they cannot access.
+
+## 14. Staff and ministry leader support
+
+Staff and ministry leaders should receive documentation relevant to their assigned responsibilities.
+
+Examples:
+
+- Managing ministry information.
+- Recording attendance.
+- Managing assigned activities.
+- Managing authorized event registrations.
+- Viewing relevant reports.
+- Updating permitted records.
+- Managing ministry communication.
+
+Access must follow the existing role and permission system.
+
+Do not assume every staff member has the same responsibilities.
+
+## 15. Administrator Help & Support
+
+Administrators should see documentation for the modules and administrative actions they are authorized to manage.
+
+Examples:
+
+- Managing members.
+- Managing users and permissions.
+- Managing events.
+- Managing church branches.
+- Managing website content.
+- Managing community activities.
+- Managing financial records.
+- Managing reports.
+- Managing legal documents.
+- Managing system settings.
+- Managing website appearance.
+- Managing module and page availability.
+
+Provide detailed instructions where appropriate, but only expose privileged documentation to authorized users.
+
+## 16. Knowledge Base CMS — Dashboard management
+
+Create or improve an existing dashboard area for managing help articles and support content.
+
+Suggested navigation:
+
+**Help & Support**
+
+- Support Overview.
+- Help Articles.
+- Categories.
+- Support Requests.
+- FAQs.
+- Content Settings.
+
+Use these labels only where the corresponding features are actually implemented.
+
+Authorized administrators should be able to:
+
+- Create articles.
+- Edit articles.
+- Publish articles.
+- Unpublish articles.
+- Archive articles.
+- Delete articles with appropriate confirmation.
+- Create and manage categories.
+- Add article images and attachments.
+- Reorder articles.
+- Set article visibility.
+- Assign articles to relevant roles.
+- Link articles to application modules.
+- Configure article status.
+- Manage publication and update dates.
+- Preview articles before publication.
+
+Support article statuses such as:
+
+- Draft.
+- Published.
+- Unpublished.
+- Archived.
+
+Maintain article version history and restore functionality where appropriate.
+
+## 17. Knowledge Base article structure
+
+Each article should support appropriate fields:
+
+- Article title.
+- URL slug.
+- Short description.
+- Main content.
+- Category.
+- Related module.
+- Intended audience.
+- Required permission.
+- Publication status.
+- Featured status.
+- Search keywords.
+- Cover image, where appropriate.
+- Attachments, where appropriate.
+- Author.
+- Created date.
+- Updated date.
+- Publication date.
+
+Support rich-text content with headings, lists, links, images, tables and other useful formatting.
+
+Use the centralized live slug-generation functionality described in Part 1.
+
+Ensure attachments and images are securely uploaded and served.
+
+## 18. Role-based and permission-based article visibility
+
+This is a critical requirement.
+
+Do not show all help articles to every user.
+
+Determine article visibility using the authenticated user's effective permissions and access level.
+
+Examples:
+
+| User type | Appropriate support content |
+|---|---|
+| Guest | Public website help |
+| Member | Authorized member features |
+| Ministry leader | Assigned ministry features |
+| Staff | Assigned responsibilities |
+| Accountant | Authorized finance instructions |
+| Content manager | Authorized content-management guides |
+| Administrator | Authorized administration guides |
+| Super administrator | Authorized system governance documentation |
+
+Do not rely on role names alone where the application uses granular permissions.
+
+Allow articles to be assigned to one or more appropriate audiences and permissions.
+
+An article intended for accounting administrators must not appear in a member's search results or be accessible through its direct URL.
+
+Enforce this in:
+
+- Frontend navigation.
+- Article listings.
+- Search results.
+- Article detail routes.
+- APIs.
+- Attachments.
+- Exports.
+
+Use default-deny access for restricted articles.
+
+## 19. Contextual Help across the application
+
+Where useful, integrate contextual help into existing modules.
+
+Examples:
+
+- A help icon beside the Members page title opens member-management help.
+- A help icon in Church Branches Management opens branch-management instructions.
+- A help icon in Accounting opens finance-related guidance.
+- A help icon in Website Appearance opens theme-management guidance.
+- A help icon in Community Management opens relevant community instructions.
+
+The help link should open the relevant existing knowledge base article or article category.
+
+Do not introduce unnecessary help icons on every field or screen.
+
+Only display contextual help where it genuinely helps users understand a task.
+
+Contextual help must respect the same access permissions as the underlying module.
+
+## 20. Support request and ticket management
+
+Inspect the existing contact and inquiry infrastructure before introducing a new support-request workflow.
+
+If an appropriate system already exists, extend it rather than creating duplicate inquiry or ticket systems.
+
+Where needed, provide a dedicated support-request workflow.
+
+Support requests should include:
+
+- Subject.
+- Request category.
+- Description.
+- Related module, where applicable.
+- Priority, where appropriate.
+- Attachments.
+- Submitted by.
+- Assigned support staff.
+- Status.
+- Responses.
+- Created and updated dates.
+
+Suggested statuses:
+
+- Open.
+- In Progress.
+- Waiting for Reply.
+- Resolved.
+- Closed.
+
+Allow users to view only their own support requests unless they have explicit administrative or support-team permissions.
+
+Support staff should only access requests within their assigned responsibilities.
+
+Administrators should be able to review and manage support requests according to RBAC.
+
+Provide secure replies, status updates and appropriate notifications.
+
+Do not expose private support conversations to other members.
+
+## 21. Knowledge Base search and discoverability
+
+Implement a useful search experience.
+
+Allow users to search available help articles by:
+
+- Article title.
+- Description.
+- Relevant keywords.
+- Category.
+- Related module.
+
+Search results must automatically respect user permissions.
+
+Do not reveal restricted article titles, snippets or attachments to unauthorized users.
+
+Provide useful empty states and related article suggestions.
+
+Do not return every article and filter the results only in the browser.
+
+## 22. Help & Support Centre user experience
+
+Provide a simple, clean and professional interface.
+
+Recommended sections:
+
+- Search for Help.
+- Popular Help Articles.
+- Browse by Category.
+- Help by Application Feature.
+- Frequently Asked Questions.
+- Contact Support.
+- My Support Requests, where available.
+
+Show only sections and content relevant to the current user.
+
+Avoid overwhelming users with unnecessary technical documentation.
+
+Use clear language and step-by-step instructions.
+
+Ensure responsive behaviour across desktop, tablet and mobile.
+
+Integrate with the existing seven public website themes and dashboard appearance system where applicable.
+
+## 23. Keep help documentation aligned with the actual application
+
+Do not create generic articles that describe features that do not exist.
+
+Before publishing help documentation:
+
+1. Inspect the actual module.
+2. Identify its available actions.
+3. Check the permissions required.
+4. Verify the current interface.
+5. Write instructions based on the real workflow.
+6. Test the documented steps.
+7. Update the article whenever the feature changes.
+
+Avoid publishing documentation for disabled, removed or unavailable features.
+
+When a module is disabled, its contextual help should not direct users to inaccessible workflows.
+
+Where appropriate, allow authorized administrators to review articles that have become outdated after module updates.
+
+## 24. Database, APIs and security
+
+Inspect the existing schema and create safe migrations only where necessary.
+
+Ensure appropriate backend support for:
+
+- Help categories.
+- Knowledge Base articles.
+- Article versions.
+- Article visibility and permissions.
+- Attachments.
+- Support requests.
+- Support responses.
+- Assignments.
+- Status changes.
+- Audit records.
+
+Use appropriate database indexes and relationships.
+
+Protect all management operations with backend-enforced RBAC.
+
+Validate inputs, sanitize rich-text content, protect file uploads and prevent unauthorized data access.
+
+Do not expose internal support records, private messages or administrative notes to public users.
+
+Maintain audit logs for important administrative changes.
+
+## 25. Documentation and developer maintainability
+
+Document the new functionality so future developers can easily extend it.
+
+Explain:
+
+- How articles are stored.
+- How article visibility works.
+- How roles and permissions are evaluated.
+- How contextual help is linked to modules.
+- How support requests are created and managed.
+- How attachments are secured.
+- How to add a new help category.
+- How to add a new help article.
+- How to introduce documentation for a new module.
+- How to remove or retire outdated articles.
+
+Reuse existing authentication, RBAC, CMS, file storage, notifications and audit services.
+
+Do not introduce duplicate systems unnecessarily.
+
+# PART 5: COMPLETE TESTING AND VERIFICATION
+
+## 26. Live slug testing
+
+Verify:
+
+- Slugs generate immediately while typing.
+- Slugs update when titles change.
+- Manual slug editing works.
+- Custom slugs are not overwritten unexpectedly.
+- Regeneration works.
+- Duplicate slugs are handled correctly.
+- Backend validation works.
+- Existing published URLs remain compatible where required.
+- Behaviour is consistent across every applicable form.
+
+## 27. Form and modal focus testing
+
+Verify:
+
+- Add New Branch automatically opens the correct section and focuses the first field.
+- New Private Note focuses the note editor.
+- Add Centralized Category focuses the category title field.
+- Edit Prayer Request hides the unnecessary internal ID.
+- Other create and edit forms behave consistently.
+- Long modals scroll internally.
+- Focus does not jump unexpectedly.
+- Mobile keyboards do not cause unusable layouts.
+- Keyboard navigation remains accessible.
+- Focus returns appropriately after closing modals.
+
+## 28. Help & Support role testing
+
+Test using actual accounts with different permissions:
+
+- Anonymous visitor.
+- Authenticated member.
+- Ministry leader.
+- Staff member.
+- Accountant.
+- Content manager.
+- Administrator.
+- Super administrator.
+
+Verify that:
+
+- Each user sees only appropriate articles.
+- Restricted article URLs cannot be accessed directly.
+- Search results do not expose restricted articles.
+- Private attachments remain protected.
+- Users cannot access other people's support requests.
+- Staff cannot access unrelated support records.
+- Administrative operations require the correct permissions.
+- Revoked permissions take effect correctly.
+- Disabled modules do not expose inaccessible help content.
+
+## 29. Final implementation report
+
+Provide a detailed report containing:
+
+- Root causes identified.
+- Slug-generation implementation.
+- Forms and modals improved.
+- Internal IDs removed from unnecessary UI locations.
+- Scrolling and focus behaviour improved.
+- Help & Support Desk implementation.
+- Knowledge Base CMS implementation.
+- Roles and permissions tested.
+- Database migrations.
+- API changes.
+- Files modified.
+- Automated and manual test results.
+- Remaining limitations.
+
+Classify every requirement as **PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE**.
+
+Recommend GO only when the implemented functionality has been verified, access controls are enforced server-side and existing application workflows remain functional.
+
+## FINAL REQUIREMENT
+
+Implement these improvements as one consistent, maintainable part of the existing ChurchOS application.
+
+Users should be able to enter information immediately without unnecessary scrolling, understand the information displayed to them, receive useful guidance for the features they can access and never see internal identifiers or support documentation that they are not authorized to view.
+
+Keep the implementation professional, secure, responsive, role-based and ready for future expansion.
+
+Important: The Help & Support Desk should be driven by the actual modules and permissions in ChurchOS, so a member sees member guidance while an accountant or administrator receives only the instructions relevant to their responsibilities.

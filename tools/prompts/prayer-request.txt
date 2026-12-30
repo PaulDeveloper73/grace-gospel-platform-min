@@ -1,0 +1,431 @@
+# CHURCHOS — PRAYER REQUEST CONTENT & DONATE PAGE INFORMATION MANAGEMENT AUDIT AND IMPLEMENTATION
+
+## Objective
+
+Conduct a comprehensive audit and implement a centralized, dashboard-managed content management solution for the following two areas of the public website:
+
+1. **Prayer Request page → “When We Pray Together” section.**
+2. **Public Donate page → All informational content displayed on the page.**
+
+The objective is to ensure administrators with the appropriate permissions can add, edit, update, reorder, publish, hide, or remove content whenever necessary without requiring code changes.
+
+This must integrate with the existing ChurchOS architecture and dashboard. Do not create duplicate features, modules, database tables, settings pages, content managers, or APIs where equivalent functionality already exists.
+
+**IMPORTANT: Reuse existing functionality and synchronize connected areas instead of creating duplicate systems.**
+
+---
+
+## PART 1: PRAYER REQUEST — “WHEN WE PRAY TOGETHER” SECTION
+
+### 1. Audit the existing public section
+
+Locate and inspect the complete “When We Pray Together” section on the public Prayer Request page.
+
+Identify:
+- Every heading and subtitle.
+- Introductory paragraphs and descriptions.
+- Prayer-related messages and supporting information.
+- Scripture references and displayed Bible verses, if present.
+- Icons, illustrations, images and other visual elements.
+- Any cards, content blocks, links, buttons or supporting information.
+- Existing hardcoded text, static arrays, frontend constants and database-backed content.
+
+Determine exactly where each item currently originates and how it is rendered.
+
+### 2. Dashboard content management
+
+Integrate the section into the existing Website Content Management system or the most appropriate existing dashboard module.
+
+The administrator should be able to:
+
+- Edit the section heading and subtitle.
+- Add, edit and remove content blocks.
+- Update descriptions and supporting messages.
+- Add, edit and remove Bible references and verse text.
+- Select suitable icons or images using the existing icon system and Media Library.
+- Reorder content blocks.
+- Publish or unpublish individual items where appropriate.
+- Show or hide the entire section.
+- Preview changes before publishing.
+- Save changes and see them reflected on the public Prayer Request page.
+- Restore previous content versions where existing version-history functionality supports it.
+
+Do not impose unnecessary content fields. Use an appropriate editor based on the actual content type.
+
+### 3. Visibility and content behaviour
+
+Implement a persistent dashboard-controlled visibility setting:
+
+**Show “When We Pray Together” on the public Prayer Request page: ON/OFF**
+
+Requirements:
+
+- OFF: Hide the complete section from public visitors.
+- ON: Display the published content in the configured order.
+- Hiding the section must not delete its content, images, settings or historical versions.
+- Hidden content must not leave empty headings, containers or unwanted spacing.
+- Changes must persist after refresh, logout, login and deployment.
+- Public visitors must only see published content.
+
+---
+
+## PART 2: DONATE PAGE — COMPLETE INFORMATION MANAGEMENT AUDIT
+
+### 1. Audit every informational element
+
+Inspect the complete public Donate page from top to bottom, including all sections, cards, information panels, messages, instructions and supporting content.
+
+Identify every item that administrators may reasonably need to change without editing application code.
+
+Audit, where present and applicable:
+
+- Page title and introductory heading.
+- Donation introduction and supporting descriptions.
+- Why We Give / Why Your Giving Matters.
+- Giving principles and stewardship messages.
+- Biblical encouragement and scripture references.
+- Giving instructions and payment explanations.
+- Available giving methods and payment information.
+- Bank transfer instructions and account information.
+- Mobile money instructions and supported payment details.
+- Fundraising and third-party donation provider descriptions.
+- Donation purpose and fund descriptions.
+- Giving categories and their explanations.
+- Recurring giving information.
+- Record Giving Intention explanatory text and instructions.
+- Donation confirmation and success messages.
+- Privacy, security and donor reassurance messages.
+- Frequently asked questions.
+- Contact and assistance information.
+- Images, icons, illustrations, banners and media.
+- Supporting links, buttons and calls to action.
+- Stewardship & Accountability Overview, where displayed.
+- Any other informational content currently visible on the Donate page.
+
+Do not assume that every listed section currently exists. Inspect the actual application and manage all relevant existing content without introducing unnecessary sections.
+
+### 2. Centralized dashboard management
+
+Connect all applicable Donate page informational content to the existing centralized Website Content Management or the appropriate existing module.
+
+Administrators with the correct permissions must be able to:
+
+- Add new informational sections and content blocks.
+- Edit existing headings, descriptions and instructions.
+- Remove content that is no longer required.
+- Reorder sections and individual content blocks.
+- Manage images, icons and supporting media through the existing Media Library.
+- Manage scripture references and supporting messages.
+- Manage FAQ entries.
+- Manage informational links and CTA labels and destinations.
+- Configure individual section visibility.
+- Publish, unpublish and preview content.
+- Save and restore previous versions where supported.
+- Update content without requiring a developer or deployment.
+
+Ensure all public content is loaded from the appropriate authoritative backend source, rather than hardcoded frontend content.
+
+### 3. Donation methods and financial information
+
+Carefully distinguish between informational content and actual financial/payment configuration.
+
+For example:
+
+- Giving instructions and explanatory text may be managed through the CMS.
+- Bank accounts, mobile money payment destinations, payment gateway credentials and other sensitive financial settings must remain under their existing secure financial/payment management modules.
+- Payment credentials and secrets must never be stored or exposed through public CMS content.
+- Donation methods displayed publicly must reflect their actual enabled and verified configurations.
+- Do not show payment methods that are disabled, unavailable or incorrectly configured.
+- Changes to explanatory content must not accidentally alter payment processing, accounting records or existing financial transactions.
+
+Where the Donate page displays information managed by another module, synchronize it with that module's authoritative data source.
+
+### 4. Stewardship & Accountability Overview
+
+Audit the existing Stewardship & Accountability Overview and its connection to the Donate page.
+
+If it already has a dashboard management module, reuse it.
+
+Ensure:
+- Its content and statistics come from their correct authoritative sources.
+- Administrators can manage approved explanatory content.
+- Existing visibility controls are respected.
+- Its Donate page visibility remains independent of its Our Impact page visibility, where both locations use the same underlying content.
+- Hiding it on one page must not unexpectedly hide it elsewhere.
+- Financial statistics must never be fabricated or manually presented as verified accounting results without proper authorization and clear identification.
+- Giving intentions and pledges must not be presented as actual received donations.
+
+---
+
+## PART 3: ELIMINATE DUPLICATE FEATURES AND MODULES
+
+Conduct a wider application audit to identify duplicate or overlapping functionality related to these two sections and their management.
+
+### 1. Inspect existing modules first
+
+Review the existing:
+
+- Website Content Management.
+- Prayer Request Management.
+- Donate and Giving Management.
+- Stewardship & Accountability Management.
+- Site Settings.
+- Media Library.
+- Weekly Programme Management.
+- Our Impact Management.
+- Social & Digital Channels.
+- Global Partner Carousel.
+- Other existing CMS, settings and content-management modules.
+
+Determine which module is the authoritative owner of each type of information.
+
+### 2. One feature, one authoritative source
+
+Apply this principle throughout the application:
+
+**If a feature, setting, content type, payment configuration or management capability already exists, reuse and synchronize it instead of creating another copy.**
+
+Examples:
+
+- Prayer request submissions must continue using the existing Prayer Request Management module.
+- The “When We Pray Together” informational section must use an appropriate existing CMS management capability.
+- Donation instructions must use centralized content management.
+- Actual donation records must remain in the existing Giving and Accounting modules.
+- Payment methods must use existing payment configuration.
+- Images must use the existing Media Library.
+- Church name, logo and brand colours must use Site Settings.
+- Global reference numbers must use the existing Reference Prefix Configuration.
+- Shared content displayed on multiple pages must reference the same authoritative records.
+
+### 3. Duplicate audit and safe consolidation
+
+Search for:
+
+- Duplicate dashboard menu items.
+- Duplicate modules performing the same function.
+- Duplicate forms and editors.
+- Duplicate settings for the same business rule.
+- Duplicate API endpoints and services.
+- Duplicate database tables or overlapping records.
+- Hardcoded content that conflicts with dashboard-managed content.
+- Separate content records for the same information displayed on different pages.
+- Multiple versions of the same visibility control.
+
+Where duplicates are discovered:
+
+1. Identify the authoritative implementation.
+2. Inspect dependencies and existing data relationships.
+3. Consolidate or redirect functionality safely.
+4. Migrate existing data where necessary.
+5. Preserve existing records, media, references, history and relationships.
+6. Update all affected frontend and backend integrations.
+7. Remove redundant functionality only after verifying it is no longer required.
+8. Confirm that existing user workflows continue working.
+
+Do not delete records or modules blindly.
+
+---
+
+## PART 4: CENTRALIZED CONTENT AND VISIBILITY ARCHITECTURE
+
+Implement this using the existing architecture and established conventions.
+
+### Required capabilities
+
+- Persistent backend content management.
+- Secure API endpoints.
+- Appropriate database relationships.
+- Content creation, editing, deletion and ordering.
+- Draft, published and unpublished states where supported.
+- Individual section visibility.
+- Page-level visibility where applicable.
+- Media Library integration.
+- Content validation and safe rendering.
+- Audit history.
+- Cache invalidation and synchronization.
+- Responsive public presentation.
+
+Maintain a clear distinction between:
+
+1. Module availability.
+2. Page availability.
+3. Individual section visibility.
+4. Content publication status.
+5. User permissions and authorization.
+
+These settings must not override one another unexpectedly.
+
+### Synchronization requirements
+
+When an authorized administrator changes content or visibility:
+
+- Persist the change in the backend.
+- Update the relevant public page.
+- Synchronize other locations that use the same authoritative content.
+- Refresh or invalidate relevant caches.
+- Update connected previews.
+- Ensure other active sessions receive the change through the existing synchronization architecture where supported.
+
+Never rely solely on frontend state or local storage for authoritative settings.
+
+---
+
+## PART 5: ADMINISTRATOR EXPERIENCE AND PERMISSIONS
+
+Ensure the management interface is easy to understand and consistent with the existing dashboard.
+
+Requirements:
+
+- Clear module and section labels.
+- Appropriate Add, Edit, Save, Publish, Hide and Delete actions.
+- Confirmation before destructive actions.
+- Clear success, warning and error messages.
+- Loading, empty and error states.
+- Live preview where supported.
+- Search and filtering where useful.
+- Responsive forms, editors and modals.
+- Accessible controls and keyboard navigation.
+
+Use existing RBAC and enforce permissions on the backend.
+
+Only authorized administrators should be able to manage these sections. Public visitors must never be able to access administrative content-management APIs.
+
+Record important actions in the existing Global System Activity Centre, including content creation, updates, publication, visibility changes and deletion.
+
+---
+
+## PART 6: DESIGN, RESPONSIVENESS AND BRANDING
+
+Preserve the existing professional design and ensure both sections work correctly across all seven public website themes.
+
+Support:
+- Light and dark modes.
+- Desktop, tablet and mobile layouts.
+- Existing typography and design tokens.
+- Theme-aware colours, cards, icons, buttons and backgrounds.
+- Proper spacing and responsive content ordering.
+- Accessible contrast and readable text.
+- No horizontal overflow, clipped text or broken images.
+
+Test mobile widths including 320px, 360px, 375px, 390px and 414px, as well as tablet and desktop sizes.
+
+Do not introduce a separate styling system for these sections.
+
+---
+
+## PART 7: SECURITY, DATA INTEGRITY AND PERFORMANCE
+
+Verify:
+
+- Server-side RBAC on every management API.
+- Input validation and sanitization.
+- XSS-safe content rendering.
+- Safe image and file handling.
+- Appropriate database constraints and transactions.
+- Protection against unauthorized content modification.
+- Correct public filtering of unpublished or hidden content.
+- No exposure of private payment credentials or financial records.
+- No loss of historical content or references.
+- Efficient queries and appropriate caching.
+- No unnecessary API calls or duplicate content requests.
+
+Do not break existing prayer submissions, donation forms, payment processing, giving intentions, accounting, reports or other connected workflows.
+
+---
+
+## PART 8: REQUIRED TESTING AND VERIFICATION
+
+Execute real implementation and regression tests.
+
+### Prayer Request tests
+
+- Update the section heading and description.
+- Add and edit content blocks.
+- Remove a content block.
+- Reorder content.
+- Update scripture information.
+- Hide and restore the complete section.
+- Confirm published content appears publicly.
+- Confirm unpublished content remains private.
+- Confirm changes survive refresh and new sessions.
+
+### Donate page tests
+
+- Audit and update each existing informational section.
+- Add and remove content.
+- Reorder sections.
+- Update images and links.
+- Manage FAQs.
+- Test individual visibility controls.
+- Confirm payment methods remain synchronized with their existing configuration.
+- Confirm donation submissions and giving intentions still work.
+- Confirm financial records and accounting are unaffected by CMS changes.
+- Confirm Stewardship & Accountability visibility behaves independently across Donate and Our Impact.
+
+### Application-wide integration tests
+
+- Check all connected dashboard modules.
+- Check public routes and API endpoints.
+- Check role and permission enforcement.
+- Check for duplicate navigation and management interfaces.
+- Check shared content synchronization.
+- Check theme and responsive behaviour.
+- Check cache invalidation and active-session updates.
+- Check existing features for regressions.
+
+Use automated tests and realistic end-to-end workflows where the current testing architecture supports them.
+
+---
+
+## PART 9: FINAL IMPLEMENTATION REPORT
+
+Do not finish with a general statement that everything is working.
+
+Provide a detailed, evidence-based report containing:
+
+1. Existing Prayer Request section audit.
+2. Prayer Request dashboard management implementation.
+3. Complete Donate page content inventory.
+4. Donate dashboard management implementation.
+5. Existing modules reused and synchronized.
+6. Duplicate features or content identified.
+7. Duplicate features safely consolidated.
+8. Database and migration changes.
+9. API and backend changes.
+10. RBAC and security verification.
+11. Public website synchronization results.
+12. Responsive and theme testing.
+13. Automated and manual test results.
+14. Files and components changed.
+15. Outstanding issues and limitations.
+
+Classify every major requirement as:
+
+- PASS — Implemented and verified.
+- PARTIAL — Implemented but not fully verified.
+- FAIL — Not working or not implemented.
+- BLOCKED — Requires an external dependency or missing configuration.
+- NOT APPLICABLE — Not relevant to the existing application.
+
+Provide a final release recommendation:
+
+- GO — All critical requirements pass.
+- CONDITIONAL GO — Only documented non-critical issues remain.
+- NO-GO — Critical functionality, security or data-integrity issues remain.
+
+## FINAL INSTRUCTION
+
+Implement the necessary changes directly in the existing ChurchOS codebase.
+
+Do not merely create a proposal, mockup, demonstration page or disconnected dashboard interface.
+
+Do not create duplicate modules to solve problems that existing modules can already handle.
+
+Do not hardcode content that administrators should manage from the dashboard.
+
+Do not delete working functionality or existing data.
+
+The final result must provide one consistent, secure and centralized management experience, with the Prayer Request and Donate public pages accurately reflecting their saved dashboard configurations.
+
+Prioritize maintainability, data integrity, security, performance, usability and reliable synchronization throughout the application.
+Expected outcome: The administrator should be able to manage both public sections from the dashboard, while ChurchOS continues using one authoritative management system for each feature instead of accumulating duplicate modules or conflicting settings.

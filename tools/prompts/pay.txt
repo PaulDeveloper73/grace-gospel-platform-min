@@ -1,0 +1,858 @@
+# CHURCHOS — ADVANCED DONATION PAYMENT METHODS, BANK DETAILS, MOBILE MONEY, PAYMENT GATEWAYS & DYNAMIC DONATE PAGE BANNER MANAGEMENT
+
+## 1. MAIN OBJECTIVE
+
+Enhance the existing ChurchOS Donate page and dashboard to provide a comprehensive, centralized and professionally managed donation payment information system.
+
+The church must be able to add, edit, update, reorder, enable, disable, show or hide its different payment methods directly from the dashboard at any time without requiring code changes or application redeployment.
+
+The system must support displaying church payment instructions for:
+
+1. Bank accounts and bank transfers.
+2. Mobile Money payment numbers.
+3. Other designated church payment phone numbers, including the account-holder or registered names.
+4. Visa and Mastercard payment options.
+5. Sendwave and other supported remittance services.
+6. International donation and fundraising platforms.
+7. Other manually configured payment methods.
+8. Actual integrated payment gateways where supported.
+
+Additionally, introduce a dynamic, administrator-managed donation payment banner immediately below the Donate page hero section.
+
+The final implementation must be secure, mobile-friendly, easy to manage and fully integrated with the existing ChurchOS architecture.
+
+**IMPORTANT:** Inspect the existing Donate, Giving, Accounting, Payment Gateway, Site Settings, Media Library and Website Content Management modules before making changes. Reuse existing functionality wherever available. Do not create duplicate modules or conflicting payment configurations.
+
+---
+
+# PART 1: CENTRALIZED PAYMENT METHODS MANAGEMENT
+
+## 2. DASHBOARD PAYMENT MANAGEMENT
+
+Integrate the functionality into the most appropriate existing dashboard module, preferably:
+
+**Dashboard → Giving & Donations → Payment Methods**
+
+If an equivalent payment configuration area already exists, enhance and reuse it rather than introducing another module.
+
+Create a professional management interface where authorized administrators can manage all church donation payment methods from one place.
+
+### Main dashboard capabilities
+
+Administrators with the appropriate permissions must be able to:
+
+- Add a new payment method.
+- Edit existing payment information.
+- Update payment instructions.
+- Upload or select payment icons.
+- Reorder payment methods.
+- Enable or disable payment methods.
+- Show or hide individual methods on the public Donate page.
+- Set a method as featured or recommended.
+- Add supporting descriptions and instructions.
+- Preview how each method will appear publicly.
+- Save changes immediately to the backend.
+- Delete a payment method after confirmation, subject to historical record and dependency checks.
+
+Provide a clear management table or responsive card layout showing:
+
+- Payment method name.
+- Category.
+- Icon or logo.
+- Display status.
+- Enabled status.
+- Featured status.
+- Display order.
+- Last updated.
+- Available actions.
+
+Use clear labels such as Active, Inactive, Visible and Hidden.
+
+---
+
+# PART 2: BANK ACCOUNT MANAGEMENT
+
+## 3. ADD AND MANAGE CHURCH BANK DETAILS
+
+Allow the church to add multiple bank accounts.
+
+Each bank account should support the following fields where applicable:
+
+- Bank name.
+- Account holder or beneficiary name.
+- Account number.
+- Account currency.
+- Branch name.
+- Branch address.
+- SWIFT/BIC code.
+- IBAN, where applicable.
+- Routing or other relevant international transfer information.
+- Payment reference instructions.
+- Short description.
+- Additional transfer instructions.
+- Optional bank logo or custom icon.
+- Display order.
+- Show on Donate page.
+- Active/inactive status.
+
+### Multiple bank accounts
+
+The church must be able to add different accounts for:
+
+- General church giving.
+- Tithes and offerings.
+- Missions.
+- Building and development.
+- Special projects.
+- Other approved giving purposes.
+
+Do not force the use of these categories. Allow administrators to configure appropriate labels.
+
+### Public display
+
+Only active and publicly visible accounts should appear on the Donate page.
+
+Display bank information in professional, readable cards.
+
+Provide a Copy button for appropriate fields such as:
+
+- Account number.
+- Account holder.
+- SWIFT/BIC.
+- IBAN.
+
+Show clear instructions explaining how the donor should complete the transfer and identify the intended donation purpose.
+
+Do not expose internal banking notes or confidential administrative information.
+
+---
+
+# PART 3: MOBILE MONEY MANAGEMENT
+
+## 4. ADD AND MANAGE MOBILE MONEY NUMBERS
+
+Allow administrators to configure multiple mobile money payment options.
+
+Support relevant services such as:
+
+- MTN Mobile Money.
+- Airtel Money.
+- Other locally or internationally supported mobile money services.
+
+Each record should support:
+
+- Provider name.
+- Registered account-holder name.
+- Mobile money phone number.
+- Country.
+- Country calling code.
+- Supported currency.
+- Payment instructions.
+- Optional transaction reference instructions.
+- Provider icon or custom uploaded logo.
+- Display order.
+- Active/inactive status.
+- Show/hide on Donate page.
+
+### Important phone number requirements
+
+The system must support international phone number formats.
+
+Do not hardcode a Ugandan country code for every payment method.
+
+Allow the administrator to configure the appropriate country and number.
+
+Display the registered account-holder name prominently so donors can confirm that they are sending money to the correct recipient.
+
+Where supported, provide:
+
+- Copy number.
+- Copy account name.
+- Tap-to-call, where appropriate.
+- WhatsApp contact link only when explicitly configured.
+
+Do not confuse a general church contact number with a registered mobile money payment destination.
+
+A payment number should only be presented as a mobile money destination when the church has explicitly configured and verified it for that purpose.
+
+---
+
+# PART 4: OTHER CHURCH PAYMENT PHONE NUMBERS
+
+## 5. CONTACT NUMBERS FOR DONATION ASSISTANCE
+
+Allow administrators to add designated phone numbers that donors can use to obtain payment assistance or donation guidance.
+
+Each record should support:
+
+- Contact person's name.
+- Phone number.
+- Country code.
+- Designation or role.
+- Provider or payment context.
+- Optional WhatsApp number.
+- Short instructions.
+- Icon or image.
+- Display order.
+- Active/inactive status.
+- Show/hide status.
+
+Examples may include:
+
+- Church Finance Office.
+- Church Treasurer.
+- Donation Assistance.
+- Mobile Money Support.
+
+Do not automatically treat these numbers as payment accounts.
+
+Keep payment destinations and general payment-assistance contacts distinguishable on the public page.
+
+---
+
+# PART 5: VISA, MASTERCARD, SENDWAVE AND OTHER PAYMENT OPTIONS
+
+## 6. CONFIGURABLE ADDITIONAL PAYMENT METHODS
+
+Allow the church to add and manage other donation payment methods, including:
+
+- Visa.
+- Mastercard.
+- Sendwave.
+- International remittance services.
+- Supported online donation platforms.
+- Bank transfer services.
+- Other approved payment providers.
+
+Do not assume every provider is a fully integrated payment gateway.
+
+Support two distinct configurations:
+
+### A. Informational payment method
+
+For providers where the church wants to display instructions, logos, links or details but does not have a direct payment integration.
+
+Fields should include:
+
+- Payment provider name.
+- Description.
+- Provider category.
+- Supported currencies, where verified.
+- Payment instructions.
+- Official website or payment destination URL.
+- Optional account or beneficiary details.
+- Custom icon or logo.
+- Display order.
+- Active/inactive.
+- Show/hide.
+
+### B. Integrated payment gateway
+
+For providers that are actually connected to the ChurchOS payment processing infrastructure.
+
+Support:
+
+- Provider configuration.
+- Integration status.
+- Supported currencies.
+- Payment environment.
+- Public payment availability.
+- Secure server-side credential management.
+- Webhook configuration.
+- Transaction verification.
+- Payment confirmation.
+- Reconciliation.
+
+Never display a provider as an integrated payment option simply because its logo has been uploaded.
+
+Only display actual card-payment functionality when a working, tested and authorized gateway integration exists.
+
+### Visa and Mastercard
+
+Allow administrators to show Visa and Mastercard as accepted payment brands when the church has an active compatible card-processing gateway.
+
+Where one gateway supports both, avoid creating misleading duplicate payment integrations.
+
+The public Donate page should clearly indicate the available card payment option and direct donors through the actual secure payment flow.
+
+Never collect or store raw card details through ordinary CMS forms or ChurchOS database fields.
+
+### Sendwave
+
+Allow administrators to configure Sendwave as an informational remittance option where the church has verified that it can receive donations through the service.
+
+Provide fields for:
+
+- Service name.
+- Verified recipient information.
+- Supported destination and currency information where applicable.
+- Instructions for sending.
+- Official payment or service link where appropriate.
+- Optional provider icon.
+
+Do not invent recipient details or claim that Sendwave supports a particular transaction flow without verification.
+
+---
+
+# PART 6: CUSTOM PAYMENT ICONS AND LOGOS
+
+## 7. VISUAL ICON MANAGEMENT
+
+Every payment method must have a clear visual identity.
+
+Provide an icon/logo selection system supporting:
+
+1. Existing system icon library.
+2. Existing Media Library.
+3. Direct image upload from the administrator's device.
+4. Optional external image URL only if safely supported by the existing architecture.
+
+### Icon configuration
+
+Allow administrators to:
+
+- Select an existing icon.
+- Upload their own logo or icon.
+- Browse existing Media Library assets.
+- Replace an uploaded image.
+- Preview the icon.
+- Remove an optional custom image.
+- Restore a suitable system default icon.
+- Adjust display size where appropriate.
+
+### Image handling
+
+Support common image formats such as PNG, JPG, JPEG, SVG and WebP only where safe processing is supported.
+
+Requirements:
+
+- Validate uploads.
+- Sanitize or safely process SVG files.
+- Preserve aspect ratio.
+- Optimize large images.
+- Prevent broken image displays.
+- Provide appropriate fallback icons.
+- Maintain visual consistency across all payment cards.
+- Ensure icons render correctly on mobile and desktop.
+
+Use existing Media Library storage and asset-management infrastructure instead of building a duplicate image storage system.
+
+Do not distort official bank or payment provider logos.
+
+---
+
+# PART 7: DYNAMIC DONATION PAYMENT BANNER
+
+## 8. ADD A NEW DYNAMIC BANNER BELOW THE DONATE HERO
+
+Introduce a professionally designed, dashboard-managed donation payment banner immediately after the Donate page hero section and before the following main Donate content.
+
+This section should only appear when the administrator has enabled it and the required published content or valid banner image is available.
+
+### Banner purpose
+
+The banner should allow the church to visually communicate its available donation payment methods in a clear and attractive way.
+
+The administrator may want to create a banner showing:
+
+- Bank transfer availability.
+- MTN Mobile Money.
+- Airtel Money.
+- Visa.
+- Mastercard.
+- Sendwave.
+- Other configured payment options.
+
+The banner should make it easy for visitors to recognize how they can support the church.
+
+### Dashboard banner management
+
+Integrate the banner into the existing Donate page content-management area.
+
+Suggested location:
+
+**Dashboard → Website Management → Donate Page → Payment Banner**
+
+If the existing CMS already has an appropriate banner or section manager, reuse it.
+
+Provide the following controls:
+
+**General settings**
+
+- Enable/disable payment banner.
+- Show/hide on public Donate page.
+- Banner title.
+- Optional subtitle.
+- Optional supporting description.
+- Display order, with default placement immediately below the hero.
+- Optional CTA text.
+- Optional CTA destination.
+- Publication status.
+
+**Banner image**
+
+Allow the administrator to:
+
+- Upload a banner image directly from their device.
+- Browse and select an existing image from the Media Library.
+- Replace an existing image.
+- Remove the image.
+- Preview the selected image.
+- Configure appropriate image positioning and fit.
+
+The uploaded image should be the preferred option for a visually designed banner containing multiple payment methods.
+
+**Banner design**
+
+Provide suitable configuration for:
+
+- Desktop banner image.
+- Mobile banner image, optional.
+- Image aspect ratio.
+- Image positioning.
+- Container width.
+- Border radius.
+- Background colour where no image is used.
+- Text alignment where applicable.
+- Overlay settings only where supported.
+- Responsive behaviour.
+
+Use existing brand and theme tokens.
+
+### Banner visibility rules
+
+- If the global banner is disabled, do not display it.
+- If the banner is hidden, do not display it publicly.
+- If there is no published banner content or valid image, do not render an empty section.
+- If the administrator replaces the banner, show the latest published version.
+- Preserve previous media assets when required by existing versioning or historical records.
+- Do not delete the banner image when merely hiding the section.
+
+### Dynamic payment option banner
+
+Where appropriate, provide an optional mode that automatically displays the icons of active and publicly visible payment methods.
+
+The administrator should be able to choose between:
+
+1. Custom uploaded banner image.
+2. Automatically generated payment-method display using configured payment logos.
+3. A supported combination of both.
+
+Ensure the automatically generated option only displays active and publicly visible methods.
+
+Do not create a banner that advertises disabled or unavailable payment providers.
+
+### Banner interaction
+
+Where the banner represents an actual available payment method, clicking it should lead to the appropriate Donate page payment details or valid secure payment flow.
+
+Do not make the banner appear clickable when it has no configured destination.
+
+---
+
+# PART 8: PUBLIC DONATE PAGE PRESENTATION
+
+## 9. PROFESSIONAL PAYMENT METHOD DISPLAY
+
+Reorganize the Donate page to display the configured payment information in a clear and trustworthy manner.
+
+Suggested presentation:
+
+1. Existing Donate hero.
+2. New dynamic payment banner.
+3. Donation introduction.
+4. Available donation payment methods.
+5. Relevant giving instructions.
+6. Existing Record Giving Intention form.
+7. Existing Stewardship & Accountability Overview where enabled.
+8. Other existing Donate sections according to configured order.
+
+Preserve existing Donate page content and functionality unless a verified improvement is necessary.
+
+### Payment method cards
+
+Display each active and publicly visible payment method in a consistent card layout.
+
+Each card should show, where applicable:
+
+- Provider icon or logo.
+- Payment method name.
+- Registered account-holder or beneficiary name.
+- Relevant account or phone number.
+- Supported currency.
+- Short payment instructions.
+- Copy actions.
+- Appropriate payment link or secure payment action.
+
+Use category labels such as:
+
+- Bank Transfer.
+- Mobile Money.
+- Card Payment.
+- International Transfer.
+- Other Payment Options.
+
+Do not display empty fields or internal administrative metadata.
+
+### Payment method ordering
+
+Allow administrators to configure the display order.
+
+Support featured payment options where appropriate.
+
+Do not automatically give a provider priority merely because it is a card-payment service.
+
+---
+
+# PART 9: PAYMENT METHOD VISIBILITY AND LIFECYCLE
+
+## 10. INDIVIDUAL AND GLOBAL CONTROLS
+
+Provide independent visibility and availability controls.
+
+Each payment method should support:
+
+- Active/inactive.
+- Show/hide on Donate page.
+- Featured/not featured.
+- Display order.
+
+The overall payment information section should have its own global visibility setting.
+
+The payment banner should have its own independent visibility setting.
+
+### Important behaviour
+
+Disabling or hiding a payment method must not:
+
+- Delete its configuration.
+- Delete related historical transactions.
+- Change old receipts.
+- Delete accounting records.
+- Break historical reports.
+- Delete provider credentials.
+- Affect unrelated payment methods.
+
+If a gateway has pending transactions or other dependencies, do not disable or remove it silently.
+
+Show appropriate warnings and require authorized confirmation.
+
+Historical transaction records must retain the actual payment method and relevant transaction details used at the time of payment.
+
+---
+
+# PART 10: CURRENCY AND FINANCIAL INTEGRATION
+
+## 11. CURRENCY HANDLING
+
+Integrate with the existing centralized currency configuration.
+
+Support appropriate currencies based on each payment provider's verified capabilities.
+
+Distinguish between:
+
+- Church operating currency.
+- Payment method currency.
+- Donor-selected currency.
+- Payment gateway currency.
+- Transaction currency.
+- Settlement currency.
+
+Do not assume that every payment method supports every currency.
+
+Do not automatically convert or relabel an amount as USD simply because the provider is international.
+
+Where currency conversion is required, use the existing centralized exchange-rate and accounting architecture.
+
+Preserve the original transaction currency, amount, exchange rate and settlement details.
+
+---
+
+# PART 11: BACKEND, DATABASE AND API INTEGRATION
+
+## 12. IMPLEMENTATION ARCHITECTURE
+
+Inspect the actual ChurchOS architecture before implementing.
+
+Reuse the existing:
+
+- Giving and Donations module.
+- Payment Gateway services.
+- Site Settings.
+- Website CMS.
+- Media Library.
+- Reference Prefix Configuration.
+- Accounting services.
+- RBAC.
+- Audit Centre.
+- Notification system.
+
+Introduce only the database fields or records that are genuinely necessary.
+
+Potential payment configuration records may include:
+
+- Payment method identity.
+- Category.
+- Provider.
+- Public display information.
+- Private configuration.
+- Icon or media reference.
+- Supported currency configuration.
+- Visibility.
+- Active status.
+- Display order.
+- Audit metadata.
+
+Keep sensitive payment configuration separate from public content.
+
+### Backend requirements
+
+- Server-side validation.
+- Secure CRUD APIs.
+- Proper authorization.
+- Database constraints.
+- Safe migrations.
+- Transaction handling.
+- Duplicate prevention where appropriate.
+- Efficient queries.
+- Cache invalidation.
+- Correct public serialization.
+- Safe media references.
+
+The public Donate page must retrieve only approved public information.
+
+Never expose payment gateway secrets, private credentials, webhook signing keys or internal financial settings through public APIs.
+
+---
+
+# PART 12: SECURITY, PERMISSIONS AND AUDIT
+
+## 13. ADMINISTRATIVE SECURITY
+
+Use the existing role-based permission system.
+
+Define appropriate permissions for:
+
+- Viewing payment configuration.
+- Adding payment methods.
+- Editing payment methods.
+- Changing visibility.
+- Managing payment banner.
+- Uploading and replacing logos.
+- Managing actual gateway integrations.
+- Disabling or removing payment methods.
+
+Do not grant every authenticated dashboard user access to sensitive banking or payment configuration.
+
+Sensitive operations must be protected by backend authorization.
+
+Record important administrative actions in the existing Global System Activity Centre.
+
+Include:
+
+- Payment method created.
+- Payment information updated.
+- Payment method activated or disabled.
+- Public visibility changed.
+- Payment banner updated.
+- Payment icon replaced.
+- Gateway configuration changed.
+- Payment method removed.
+
+Avoid recording private gateway secrets in audit logs.
+
+---
+
+# PART 13: RESPONSIVE DESIGN AND ACCESSIBILITY
+
+## 14. MOBILE-FIRST DONATE PAGE
+
+The Donate page is especially important on mobile devices.
+
+Ensure:
+
+- Payment cards fit small screens.
+- Account names wrap correctly.
+- Long account numbers remain readable.
+- Copy buttons are easy to tap.
+- Provider logos remain proportional.
+- Banner images scale correctly.
+- Mobile banner images can be configured separately.
+- Payment instructions are readable.
+- No horizontal overflow.
+- No clipped payment details.
+- Clear visual separation between payment categories.
+
+Test:
+
+320px, 360px, 375px, 390px, 414px, 430px, 600px, 768px, 1024px, 1280px and 1920px.
+
+Ensure compatibility with all seven public website themes and light/dark modes.
+
+Use the existing centralized design tokens and component conventions.
+
+---
+
+# PART 14: DUPLICATE FEATURE PREVENTION
+
+## 15. REUSE EXISTING PAYMENT AND CONTENT FEATURES
+
+Before creating any new module or database structure, search the entire codebase for existing equivalent functionality.
+
+Ensure:
+
+- There is one authoritative payment-method management system.
+- There is one authoritative payment gateway configuration system.
+- There is one authoritative media-management system.
+- There is one authoritative currency configuration system.
+- There is one authoritative giving and accounting engine.
+- The Donate page reads from the appropriate existing data sources.
+
+Do not duplicate payment settings inside both Site Settings and Donate Management.
+
+Do not create separate bank account records for display and accounting where the existing architecture can securely reference one authoritative configuration.
+
+Where information needs to appear in multiple places, reuse the same underlying record with appropriate visibility and access controls.
+
+Do not duplicate payment records, transaction records or provider configurations.
+
+---
+
+# PART 15: TESTING AND VERIFICATION
+
+## 16. REQUIRED END-TO-END TESTS
+
+Test the complete functionality.
+
+### Bank accounts
+
+- Add multiple bank accounts.
+- Edit bank details.
+- Change currency.
+- Change beneficiary name.
+- Upload a bank logo.
+- Hide and restore individual accounts.
+- Confirm correct public presentation.
+- Confirm Copy actions work.
+
+### Mobile Money
+
+- Add MTN Mobile Money.
+- Add Airtel Money.
+- Add another configured provider.
+- Set registered account-holder names.
+- Update phone numbers.
+- Hide and restore individual numbers.
+- Confirm public details are accurate.
+
+### Other contacts
+
+- Add a payment assistance contact.
+- Update the contact's name and phone.
+- Hide and restore the contact.
+- Verify that contact information is not misrepresented as a payment destination.
+
+### Visa, Mastercard and Sendwave
+
+- Configure informational payment options.
+- Configure actual gateways only where integration exists.
+- Verify provider status.
+- Verify supported currencies.
+- Confirm public display accurately reflects availability.
+- Test actual payment flow where configured.
+
+### Icons and logos
+
+- Select system icon.
+- Upload custom logo.
+- Browse Media Library.
+- Replace an image.
+- Remove an image.
+- Verify fallback behaviour.
+- Verify responsive rendering.
+
+### Dynamic banner
+
+- Upload a banner.
+- Select an image from Media Library.
+- Enable and disable it.
+- Hide and restore it.
+- Replace the image.
+- Preview changes.
+- Verify it appears immediately below the Donate hero.
+- Test custom and dynamically generated payment banners.
+- Confirm no empty space when hidden.
+
+### Security and synchronization
+
+- Test permissions.
+- Test unauthorized API requests.
+- Confirm private payment credentials are not exposed.
+- Confirm public visibility settings are respected.
+- Confirm changes persist after refresh and new sessions.
+- Confirm existing giving and accounting workflows remain functional.
+
+---
+
+# PART 16: FINAL IMPLEMENTATION REPORT
+
+## 17. REQUIRED REPORT
+
+After implementation, provide an evidence-based report covering:
+
+1. Existing payment configuration audit.
+2. Bank account management.
+3. Mobile Money management.
+4. Church payment assistance contacts.
+5. Visa and Mastercard configuration.
+6. Sendwave and other payment services.
+7. Custom icon and logo management.
+8. Dynamic Donate payment banner.
+9. Public Donate page presentation.
+10. Currency integration.
+11. Backend and database changes.
+12. Security and RBAC.
+13. Existing modules reused.
+14. Duplicate features prevented or consolidated.
+15. Responsive testing.
+16. Payment workflow testing.
+17. Files and components changed.
+18. Outstanding issues and dependencies.
+
+Use:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT VERIFIED.
+
+Provide a final recommendation:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not claim a payment method is operational until its actual payment flow has been verified.
+
+---
+
+# FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+Implement this functionality directly in the existing ChurchOS application.
+
+The church must be able to manage its bank accounts, Mobile Money details, registered payment phone numbers, payment provider information, payment logos and Donate page banner from the dashboard.
+
+Changes must be saved persistently and reflected correctly on the public Donate page without requiring code modifications or redeployment.
+
+The new dynamic payment banner must appear immediately below the Donate hero section whenever enabled and valid published content is available.
+
+Every payment method must have an appropriate visual icon or administrator-uploaded image.
+
+Keep informational payment instructions separate from actual gateway integrations and sensitive financial configuration.
+
+Protect payment information, maintain financial integrity, preserve historical transactions and reuse existing ChurchOS modules.
+
+Deliver a professional, intuitive, secure, responsive and maintainable payment information management experience suitable for real church operations.
+
+Important design decision: The uploaded payment banner and the automatically generated payment-method display should be two selectable presentation modes. This gives the church flexibility to advertise its payment options with a professionally designed image or let ChurchOS automatically display its currently enabled payment methods.

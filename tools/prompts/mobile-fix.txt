@@ -1,0 +1,176 @@
+# Production-Quality Modal UI Fixes – Mobile Close Buttons and Inquiry Form Background
+
+Inspect and correct the following modal issues throughout the Church App. Prioritize the mobile-specific problems described below, but audit all other modals to ensure consistent, professional behaviour across mobile, tablet and desktop.
+
+## 1. Sermon Detail Modal – Remove Duplicate Close Button on Mobile
+
+**Current issue:** When opening a particular sermon on a mobile device, the sermon detail modal displays two close buttons at the top. One is the normal modal close icon, while another appears inline with the Print button.
+
+**Required implementation:**
+
+1. Inspect the sermon detail modal component and identify why two close controls are being rendered.
+2. On mobile devices, display exactly **one close icon** in the modal header.
+3. Remove the additional close button positioned inline with the Print button.
+4. Keep the Print button fully functional and correctly positioned.
+5. Place the single close icon in the appropriate top-right position of the modal header, following standard professional modal design.
+6. Ensure the close icon:
+   - Is visually clear and appropriately sized.
+   - Has an accessible label such as `Close`.
+   - Works with touch interaction.
+   - Closes the modal without triggering unintended actions.
+7. Preserve the existing sermon image, title, metadata, content, printing functionality and other actions.
+8. Do not introduce another close button through a shared component, responsive layout or conditional rendering.
+
+**Expected mobile layout:**
+
+- One modal header.
+- One close icon.
+- Sermon title and relevant metadata.
+- Print button in its appropriate action position.
+- No duplicated close controls or unnecessary spacing.
+
+## 2. Inquiry Modal – Fix Inconsistent White Background on Mobile and Other Devices
+
+**Current issue:** When an administrator clicks **Log Inquiry**, the modal opens, but the white background only covers approximately half of the modal. The remaining fields at the bottom appear against a transparent background, making the form look broken and unprofessional.
+
+**Required implementation:**
+
+1. Inspect the complete Log Inquiry modal, including its parent container, modal content wrapper, form container, body, footer and nested components.
+2. Identify the actual cause of the partial white background.
+3. Ensure the modal has one consistent background covering the entire visible modal content, including:
+   - Modal header.
+   - All form fields.
+   - Labels and input controls.
+   - Textareas and dropdowns.
+   - Validation messages.
+   - Action buttons.
+   - Modal footer.
+4. Ensure no lower form fields or sections become transparent unless transparency is an intentional part of the established design.
+5. Apply the correct background using the existing theme and design tokens rather than introducing arbitrary hardcoded colours.
+6. Ensure the modal background, text, borders, inputs and buttons remain visually consistent in both light and dark modes.
+7. Check nested containers for conflicting background, opacity, height, overflow, positioning or stacking styles.
+8. Ensure the background stretches naturally to cover the complete modal regardless of the number of fields, validation messages or content length.
+9. Preserve all existing form functionality, validation, submission, cancellation and backend integration.
+
+## 3. Audit All Other Modals and Dialogs
+
+Do not limit the investigation to the Sermon Detail and Log Inquiry modals.
+
+Audit all existing public-facing and dashboard modals, dialogs, drawers and detail views for similar problems.
+
+Include, where applicable:
+
+- Sermons and sermon details.
+- Posts and articles.
+- Devotionals.
+- Events and registrations.
+- Log Inquiry and inquiry details.
+- Prayer requests.
+- Membership and member details.
+- Plan Visit.
+- Giving intentions and donations.
+- Accounting and finance forms.
+- Store products, orders and payments.
+- Ministries and departments.
+- Church branches.
+- Projects, testimonies and partnerships.
+- Legal documents and certificates.
+- Community posts and conversations.
+- User profiles and account settings.
+- Website content management.
+- System settings and configuration.
+- Any other modal currently implemented in the application.
+
+For each modal, verify:
+
+- Exactly one primary close control where a close control is required.
+- No duplicated close icons.
+- Consistent background across the entire modal.
+- No transparent or incorrectly coloured sections.
+- Correct header, body and footer structure.
+- No clipped content or hidden action buttons.
+- No horizontal overflow.
+- Proper scrolling for long content.
+- Correct responsive sizing and positioning.
+- Functional Save, Submit, Cancel, Print and Close actions.
+- Correct theme and light/dark mode behaviour.
+
+Do not blindly remove legitimate secondary actions or controls. Remove only duplicate or unnecessary close controls.
+
+## 4. Responsive Design Requirements
+
+Test the affected modals at these viewport widths:
+
+- Mobile: 320px, 360px, 375px, 390px, 414px and 430px.
+- Tablet: 600px, 768px, 834px and 1024px.
+- Desktop: 1280px, 1366px, 1440px and 1920px.
+
+**Mobile requirements:**
+- Modal must fit within the available viewport.
+- Header must use available width efficiently.
+- Close icon and action buttons must remain visible and accessible.
+- Form backgrounds must cover all content.
+- Long forms must scroll within the appropriate modal content area.
+- Header and footer should remain properly structured.
+- Respect mobile safe areas and virtual keyboard behaviour.
+- No buttons, inputs, labels or fields should be cut off.
+
+**Tablet and desktop requirements:**
+- Preserve the existing professional layout and alignment.
+- Maintain consistent modal backgrounds.
+- Prevent unnecessary changes to working desktop layouts.
+- Ensure long content remains usable.
+
+## 5. Shared Modal Component and Styling Review
+
+Inspect whether the application uses shared modal or dialog components.
+
+Where appropriate, fix the issue at the shared component level so that all affected modules benefit from the correction.
+
+However:
+
+- Do not unnecessarily rebuild the modal system.
+- Do not force every modal into an identical layout.
+- Preserve module-specific functionality and presentation.
+- Avoid conflicting CSS overrides and excessive `!important` declarations.
+- Use the existing design system, theme tokens and responsive breakpoints.
+- Ensure conditional mobile and desktop rendering does not accidentally produce duplicate controls.
+- Avoid regressions in existing modal behaviour.
+
+## 6. Testing and Verification
+
+Perform actual implementation and verification, not just recommendations.
+
+Test the following:
+
+1. Open a sermon on mobile and confirm exactly one close icon is displayed.
+2. Confirm the Print button remains visible and functional.
+3. Open Log Inquiry on mobile and verify the entire modal has a uniform background.
+4. Complete the form and verify all fields remain visible and usable while scrolling.
+5. Submit an inquiry and verify the existing backend workflow still works.
+6. Open and close modals repeatedly to check for duplicate controls or layout inconsistencies.
+7. Test light mode and dark mode.
+8. Test the application's supported public themes.
+9. Verify desktop and tablet layouts have not regressed.
+10. Check browser console and network logs for new errors.
+
+Add or update automated responsive and component tests where the existing test infrastructure supports them.
+
+## 7. Final Implementation Report
+
+After completing the work, provide:
+
+- Root cause of the duplicate sermon close buttons.
+- Root cause of the Log Inquiry background problem.
+- Other modals audited.
+- Components and files modified.
+- Responsive viewport sizes tested.
+- Light/dark and theme verification results.
+- Functional and regression test results.
+- Any remaining issues that could not be resolved.
+
+Classify each result as **PASS, PARTIAL, FAIL or BLOCKED**.
+
+Only recommend release when the affected workflows work correctly, no critical or high-severity issues remain, and the changes have been verified.
+
+**Final objective:** Deliver clean, consistent and professional modal behaviour throughout the Church App, with particular attention to the mobile experience, exactly one appropriate close control per modal, and complete, uniform modal backgrounds on every supported device.

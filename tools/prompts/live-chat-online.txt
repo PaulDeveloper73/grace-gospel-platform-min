@@ -1,0 +1,743 @@
+# CHURCHOS — COMPLETE REAL-TIME LIVE CHAT ENHANCEMENT, FLOATING CHAT MODAL, USER PRESENCE, FILE ATTACHMENTS, EMOJI SUPPORT & MOBILE-FIRST EXPERIENCE
+
+## 1. MAIN OBJECTIVE
+
+Conduct a complete technical audit, enhancement and implementation of the existing ChurchOS Live Chat system across the entire application.
+
+The goal is to provide authenticated users with a professional, modern, secure and fully responsive real-time messaging experience.
+
+The enhancement MUST cover both:
+
+1. **Floating Live Chat Modal:** The small chat interface that opens when a user clicks the floating Live Chat icon anywhere it is displayed across the public website or other authorized application areas.
+2. **Full Live Chat Page:** The complete messaging interface accessed through Community Hub or the existing Live Chat navigation.
+
+Both interfaces must use the same messaging backend, conversations, user presence, messages, notifications, attachments, emoji functionality and permissions.
+
+Do not create separate messaging systems for the floating modal and full Live Chat page.
+
+**MOBILE-FIRST PRIORITY:** Most ChurchOS users will access the application through mobile devices. The floating chat modal and full chat page must therefore be optimized for phones first, followed by tablets and desktops.
+
+Inspect the actual application architecture and enhance existing functionality instead of rebuilding or duplicating working features.
+
+---
+
+# PART 1: FLOATING LIVE CHAT MODAL
+
+## 2. AUDIT AND ENHANCE THE EXISTING FLOATING CHAT ICON
+
+Locate the existing floating Live Chat icon across the application.
+
+When a user clicks this icon, the existing chat modal must open and provide a fully functional messaging experience rather than simply displaying a basic contact form or static interface.
+
+Preserve its existing position, appearance, visibility settings and integration with the centralized Floating Action Icons management system.
+
+The floating chat icon must continue respecting existing dashboard visibility settings, module availability, user authentication and permissions.
+
+### Floating modal requirements
+
+When opened, the modal should display:
+
+- Live Chat heading.
+- User's own authenticated identity where appropriate.
+- Conversation list or available eligible members.
+- Recipient profile image or avatar.
+- Recipient display name.
+- Real-time Online or Offline indicator.
+- Last-seen information where privacy settings permit.
+- Typing indicator when the recipient is composing a message.
+- Unread message indicators.
+- Message history.
+- Message composer.
+- Send button.
+- Emoji picker.
+- File attachment button.
+- Appropriate close and expand controls.
+
+Do not overcrowd the modal.
+
+Use a clean, professional layout with appropriate spacing and clear interaction feedback.
+
+### Modal interaction behaviour
+
+Users should be able to:
+
+1. Open the floating chat modal.
+2. Select an existing conversation.
+3. Start a conversation with an eligible member.
+4. See the recipient's current presence.
+5. Read existing messages.
+6. Send and receive messages in real time.
+7. See typing indicators.
+8. Insert emojis.
+9. Attach and send supported files.
+10. See message delivery and read states.
+11. Switch conversations.
+12. Minimize or close the modal without losing conversation history.
+13. Reopen the modal and continue the same conversation.
+14. Expand into the full Live Chat page when appropriate.
+
+The modal must use the same conversation IDs and backend records as the full Live Chat page.
+
+Closing or minimizing the modal must never delete messages or terminate the underlying conversation.
+
+### Modal state persistence
+
+Preserve the relevant conversation context when:
+
+- The modal is minimized.
+- The modal is closed and reopened.
+- The user navigates to another application page.
+- A new message arrives.
+- The application temporarily loses connectivity.
+
+Only persist non-sensitive interface state where appropriate. All authoritative conversation and message information must remain on the backend.
+
+---
+
+# PART 2: REAL-TIME USER PRESENCE
+
+## 3. ONLINE, OFFLINE AND LAST-SEEN INDICATORS
+
+Implement reliable server-authoritative presence tracking.
+
+Users must be able to know whether another eligible user is:
+
+- Online.
+- Offline.
+- Typing.
+- Recently active, where privacy settings permit.
+
+Display the appropriate presence indicators in:
+
+- Floating chat modal.
+- Full Live Chat page.
+- Conversation list.
+- Member directory where authorized.
+- Conversation headers.
+- Other relevant existing chat entry points.
+
+### Online behaviour
+
+Show Online when the user has at least one valid authenticated active connection.
+
+Use the existing WebSocket infrastructure or the appropriate established real-time technology.
+
+Implement:
+
+- Authenticated connection registration.
+- Heartbeats or equivalent connection-health monitoring.
+- Multiple tabs and devices.
+- Reconnection handling.
+- Connection expiry.
+- Server-side cleanup.
+- Accurate presence synchronization.
+
+### Offline behaviour
+
+When no valid authenticated connection remains:
+
+- Update the user's presence to Offline.
+- Synchronize the change with authorized connected users.
+- Remove stale online indicators.
+- Update conversation headers and lists.
+
+Do not mark a user Offline merely because one browser tab closes while another valid connection remains active.
+
+### Last seen
+
+Where permitted by user privacy settings, show suitable last-seen information.
+
+Do not expose private activity information when the user has disabled its visibility.
+
+---
+
+# PART 3: REAL-TIME TYPING INDICATORS
+
+## 4. LIVE TYPING STATUS
+
+Implement real-time typing indicators in both the floating modal and full Live Chat page.
+
+When a recipient begins typing, the other participant should immediately see a suitable message such as:
+
+- "Paul is typing..."
+- "Typing..."
+- "Several people are typing..." where group messaging is supported.
+
+Requirements:
+
+1. Detect meaningful text input.
+2. Broadcast typing events only to authorized conversation participants.
+3. Display the indicator in the conversation header or an appropriate area.
+4. Clear the indicator when the user stops typing.
+5. Clear it when the message is sent.
+6. Clear it when the user leaves the conversation.
+7. Clear it when the connection expires.
+8. Prevent excessive event broadcasting using throttling or debouncing.
+9. Support multiple users typing simultaneously where group messaging exists.
+
+Typing indicators must work consistently regardless of whether the user is using the floating modal or full Live Chat page.
+
+Typing information must never expose the actual unsent message content.
+
+---
+
+# PART 4: MESSAGE COMPOSER AND EMOJI SUPPORT
+
+## 5. PROFESSIONAL MESSAGE INPUT EXPERIENCE
+
+Enhance the message composer in both chat interfaces.
+
+Provide:
+
+- Responsive message input.
+- Send button.
+- Emoji picker.
+- File attachment button.
+- Clear sending status.
+- Appropriate keyboard interactions.
+- Accessible input labels.
+
+The composer should feel intuitive and familiar to users of modern messaging applications.
+
+### Emoji functionality
+
+Implement a proper emoji picker integrated into the existing message composer.
+
+Users must be able to:
+
+- Open the emoji picker.
+- Browse and select emojis.
+- Insert selected emojis into the current message.
+- Continue typing before or after inserted emojis.
+- Send messages containing one or multiple emojis.
+- Receive and display emojis correctly.
+- View emojis correctly on different devices and operating systems.
+
+Requirements:
+
+- Use a maintained and compatible emoji component or library where appropriate.
+- Avoid creating a large unnecessary emoji dependency.
+- Ensure the picker fits inside the available modal or viewport.
+- Close the picker appropriately after selection or when the user clicks outside.
+- Support keyboard navigation and accessibility.
+- Preserve the current message draft when the picker opens or closes.
+- Ensure emoji insertion does not cause the mobile keyboard or composer to behave incorrectly.
+
+Do not introduce decorative emoji icons that are not functional.
+
+---
+
+# PART 5: FILE ATTACHMENTS AND MEDIA SHARING
+
+## 6. ATTACH FILES DIRECTLY FROM THE CHAT
+
+Add a properly integrated file attachment feature to both the floating chat modal and the full Live Chat interface.
+
+The attachment button should allow users to select supported files from their device.
+
+Support appropriate file types based on actual application requirements, such as:
+
+- Images: JPG, JPEG, PNG and WebP.
+- Documents: PDF and other approved document formats.
+- Other file types only where there is a clear business requirement and secure support.
+
+### Attachment interaction
+
+The user should be able to:
+
+1. Click or tap the attachment icon.
+2. Select a file from the device.
+3. See the selected filename and preview where appropriate.
+4. Remove or replace the attachment before sending.
+5. Add an optional message with the attachment.
+6. Send the attachment.
+7. See upload progress where appropriate.
+8. See successful delivery or a clear failure message.
+9. Retry a failed upload without unintentionally creating duplicate messages.
+
+### Attachment display
+
+Recipients should be able to:
+
+- View supported image previews.
+- Open approved documents.
+- Download authorized attachments.
+- See filenames and file types.
+- View file size where appropriate.
+
+Images must be responsive and must not overflow message bubbles or the viewport.
+
+### Attachment security
+
+Implement server-side:
+
+- File-type verification.
+- MIME-type validation.
+- File-size restrictions.
+- Safe filename handling.
+- Unique storage identifiers.
+- Access authorization.
+- Malicious file protection appropriate to the available infrastructure.
+- Safe download handling.
+- Upload rate limits.
+- Storage cleanup policies for abandoned uploads.
+
+Do not trust file extensions alone.
+
+Never expose confidential attachments through unrestricted public URLs.
+
+Only conversation participants and authorized administrators should access protected chat attachments.
+
+Do not claim that attachments are scanned for malware unless actual scanning infrastructure exists.
+
+---
+
+# PART 6: MESSAGE DELIVERY AND READ RECEIPTS
+
+## 7. MESSAGE STATUS
+
+Implement consistent message states in both interfaces:
+
+- Sending.
+- Sent.
+- Delivered.
+- Read.
+- Failed.
+
+The status must accurately reflect the actual server and recipient acknowledgement state.
+
+### Requirements
+
+- Unique message IDs.
+- Server-authoritative timestamps.
+- Persistent backend records.
+- Idempotent submission.
+- Duplicate prevention.
+- Correct chronological ordering.
+- Reliable retries.
+- Delivery acknowledgements.
+- Read-position tracking.
+- Unread counters.
+
+Do not mark a message as Read simply because the recipient is Online.
+
+Ensure the floating modal and full chat page always display consistent message states.
+
+---
+
+# PART 7: FULL LIVE CHAT PAGE
+
+## 8. ENHANCE THE COMPLETE LIVE CHAT EXPERIENCE
+
+Audit and enhance the existing full Live Chat page.
+
+Maintain a professional split-screen experience on larger devices:
+
+- Conversation list on the left.
+- Active conversation on the right.
+
+On mobile, use a dedicated conversation-list view and a dedicated active-conversation view with clear back navigation.
+
+Ensure the full chat page includes all relevant functionality available in the floating modal:
+
+- Online/offline indicators.
+- Last-seen information where permitted.
+- Typing indicators.
+- Emoji picker.
+- File attachments.
+- Message history.
+- Message delivery states.
+- Read receipts.
+- Unread message counts.
+- Notifications.
+- Reconnection handling.
+
+Both interfaces must remain synchronized in real time.
+
+---
+
+# PART 8: MOBILE-FIRST RESPONSIVENESS
+
+## 9. FLOATING CHAT MODAL ON MOBILE
+
+This is one of the highest-priority requirements.
+
+On mobile devices, the floating chat modal must not behave like a desktop popup squeezed into a small screen.
+
+Use an appropriate responsive design, such as a near-full-screen or full-screen chat panel on narrow screens.
+
+Requirements:
+
+- Respect device safe areas.
+- Use the available viewport height and width correctly.
+- Keep the conversation header visible.
+- Keep the message composer accessible.
+- Ensure the Send button is fully visible.
+- Ensure attachment and emoji buttons remain accessible.
+- Allow messages to scroll independently.
+- Prevent horizontal overflow.
+- Prevent the keyboard from covering the composer.
+- Ensure the modal can be closed or minimized easily.
+- Preserve conversation context when switching between modal and full page.
+
+### Mobile keyboard behaviour
+
+When the mobile keyboard opens:
+
+- The composer should remain visible above the keyboard.
+- The active conversation should retain its correct scroll position.
+- The message input should remain usable.
+- The Send button must never be clipped.
+- The emoji picker and attachment interface must not appear outside the visible viewport.
+- The conversation header should remain accessible where practical.
+
+Test real mobile browsers rather than relying exclusively on desktop browser resizing.
+
+## 10. FULL LIVE CHAT MOBILE LAYOUT
+
+Ensure:
+
+- No two-column squeezing on narrow screens.
+- Clear conversation navigation.
+- Readable message bubbles.
+- Proper text wrapping.
+- Responsive profile images.
+- Proper timestamps.
+- Accessible message actions.
+- A usable bottom composer.
+- Smooth scrolling.
+- No clipped buttons.
+- No horizontal scrolling.
+
+### Required screen testing
+
+Test:
+
+320px, 360px, 375px, 390px, 414px, 430px, 600px, 768px, 834px, 1024px, 1280px, 1366px and 1920px.
+
+Test portrait and landscape orientations, keyboard open and closed, and both light and dark modes.
+
+---
+
+# PART 9: CONVERSATION AND USER MANAGEMENT
+
+## 11. AUTHENTICATED USER-TO-USER CHAT
+
+Only eligible authenticated users should access private conversations.
+
+Ensure users can:
+
+- Find eligible members.
+- Start a private chat.
+- Continue existing chats.
+- View approved profile information.
+- Search conversations.
+- Receive messages.
+- Manage their chat preferences.
+
+Prevent unauthorized conversation access through direct URLs, API calls or manipulated IDs.
+
+Respect the existing Community Members privacy rules.
+
+### User privacy controls
+
+Where supported, allow users to manage:
+
+- Chat availability.
+- Directory visibility.
+- Online status visibility.
+- Last-seen visibility.
+- Notification preferences.
+- Muted conversations.
+- Blocked users.
+
+Enforce privacy and blocking on the backend, not merely by hiding interface elements.
+
+---
+
+# PART 10: NOTIFICATIONS AND UNREAD MESSAGES
+
+## 12. CENTRALIZED MESSAGE NOTIFICATIONS
+
+Integrate chat notifications with the existing ChurchOS notification system.
+
+When a new message arrives:
+
+- Update the unread count.
+- Update the conversation preview.
+- Show an appropriate in-app notification.
+- Update relevant notification badges.
+- Support optional notification sounds.
+- Support browser notifications where permission and infrastructure allow.
+
+Ensure that opening and reading the relevant conversation updates unread status correctly.
+
+Avoid duplicate notifications when the user is actively viewing the same conversation.
+
+Respect notification preferences and privacy.
+
+---
+
+# PART 11: BACKEND, WEBSOCKET AND DATABASE ARCHITECTURE
+
+## 13. SINGLE AUTHORITATIVE MESSAGING SYSTEM
+
+Inspect the existing Express backend, WebSocket infrastructure, Community Hub, authentication, database and chat components.
+
+Reuse existing services and tables where appropriate.
+
+Both the floating modal and full Live Chat page must share:
+
+- The same conversation service.
+- The same message service.
+- The same presence service.
+- The same attachment service.
+- The same notification integration.
+- The same permission enforcement.
+- The same authoritative database records.
+
+Do not create separate chat databases or duplicate messaging APIs.
+
+### Real-time events
+
+Implement or improve appropriate authenticated events for:
+
+- Connection established.
+- Connection lost.
+- Presence changed.
+- Typing started.
+- Typing stopped.
+- Message sent.
+- Message received.
+- Message delivered.
+- Message read.
+- Attachment uploaded.
+- Conversation updated.
+- Unread count updated.
+
+All private events must be scoped to authorized participants.
+
+### Multiple devices
+
+Support multiple authenticated connections for the same user.
+
+Disconnecting one device must not incorrectly mark the user offline while another valid connection remains active.
+
+If multiple server instances are used, implement suitable shared real-time infrastructure for presence and event synchronization. Document any infrastructure dependency that is not currently available.
+
+---
+
+# PART 12: SECURITY AND DATA PROTECTION
+
+## 14. COMPLETE CHAT SECURITY AUDIT
+
+Verify:
+
+- Authenticated access.
+- Conversation membership checks.
+- Server-side authorization.
+- Secure WebSocket authentication.
+- Protected attachments.
+- Input validation.
+- XSS-safe message rendering.
+- Rate limiting.
+- Spam protection.
+- Blocking enforcement.
+- Session expiration.
+- Unauthorized event subscription prevention.
+- Private message protection.
+- Safe file handling.
+- Appropriate audit logging.
+
+Protect against IDOR/BOLA, impersonation, message injection, malicious uploads and unauthorized conversation access.
+
+Never expose passwords, tokens, session cookies, private contact details or internal permission data.
+
+Do not automatically log users out because of ordinary network errors or server failures.
+
+---
+
+# PART 13: PERFORMANCE AND RELIABILITY
+
+## 15. OPTIMIZE FOR MOBILE NETWORKS
+
+Ensure the chat system remains usable on unstable or low-bandwidth connections.
+
+Implement:
+
+- Efficient WebSocket events.
+- Message pagination.
+- Lazy loading where appropriate.
+- Optimized image uploads and previews.
+- Controlled reconnection.
+- Duplicate prevention.
+- Minimal unnecessary requests.
+- Efficient rendering.
+- Appropriate caching.
+- Clear connection status.
+- Retry handling.
+
+Preserve unsent message drafts where appropriate.
+
+Clearly distinguish pending, sent and failed messages.
+
+Do not silently lose user messages.
+
+---
+
+# PART 14: REAL-WORLD END-TO-END TESTING
+
+## 16. REQUIRED TEST SCENARIOS
+
+Use at least two authenticated test accounts on separate devices or browser sessions.
+
+### Test A — Floating chat modal
+
+1. Sign in as User A.
+2. Click the floating Live Chat icon.
+3. Confirm the modal opens correctly.
+4. Select User B.
+5. Confirm their presence is displayed.
+6. Send a message.
+7. Confirm User B receives it without refreshing.
+8. Reply from User B.
+9. Confirm User A receives the reply.
+10. Close and reopen the modal.
+11. Confirm the same conversation and history are available.
+
+### Test B — Real-time presence
+
+1. Both users sign in.
+2. Confirm each can see the other's Online status.
+3. Disconnect one user.
+4. Confirm the other sees Offline.
+5. Reconnect.
+6. Confirm Online is restored.
+7. Repeat using multiple tabs and devices.
+
+### Test C — Typing
+
+1. User A opens a conversation.
+2. User B begins typing.
+3. User A sees the typing indicator.
+4. User B stops typing.
+5. The indicator disappears.
+6. User B sends the message.
+7. Confirm the indicator disappears and the message arrives.
+
+### Test D — Emoji
+
+1. Open the floating chat modal.
+2. Open the emoji picker.
+3. Select several emojis.
+4. Add normal text.
+5. Send the message.
+6. Verify correct rendering in both interfaces.
+
+### Test E — File attachment
+
+1. Open the floating chat modal.
+2. Select an approved image.
+3. Preview it.
+4. Send it.
+5. Verify upload progress and delivery.
+6. Open the same conversation in the full Live Chat page.
+7. Verify the attachment appears correctly.
+8. Test a supported document.
+9. Test an invalid or oversized file and confirm safe rejection.
+
+### Test F — Mobile responsiveness
+
+1. Open ChurchOS on a real mobile browser.
+2. Click the floating Live Chat icon.
+3. Open a conversation.
+4. Open the keyboard.
+5. Type a long message.
+6. Insert an emoji.
+7. Attach a file.
+8. Send the message.
+9. Receive another message.
+10. Switch conversations.
+11. Close and reopen the modal.
+12. Verify no clipping, hidden buttons, broken scrolling or horizontal overflow.
+
+### Test G — Synchronization
+
+1. Open the same conversation in the floating modal and full chat page using authorized sessions.
+2. Send messages from each interface.
+3. Verify both show consistent message history and statuses.
+4. Change presence.
+5. Verify both interfaces update.
+6. Verify unread counts and read receipts remain consistent.
+
+### Test H — Security
+
+Test unauthorized conversation IDs, private WebSocket subscriptions, blocked users, unauthorized attachment access and expired sessions.
+
+All unauthorized actions must be rejected by the backend.
+
+---
+
+# PART 15: FINAL IMPLEMENTATION REPORT
+
+## 17. PROVIDE REAL EVIDENCE
+
+After implementation, provide a detailed report covering:
+
+1. Existing floating chat modal audit.
+2. Floating chat modal enhancements.
+3. Full Live Chat page enhancements.
+4. Real-time online/offline implementation.
+5. Typing indicators.
+6. Emoji functionality.
+7. File attachment functionality.
+8. Message delivery and read receipts.
+9. Notifications and unread counters.
+10. Mobile responsiveness.
+11. Desktop and tablet verification.
+12. Backend and WebSocket changes.
+13. Database changes and migrations.
+14. Security and privacy verification.
+15. Performance improvements.
+16. Cross-interface synchronization.
+17. Files and components changed.
+18. Automated and manual test results.
+19. Remaining issues and dependencies.
+
+Use these statuses:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT VERIFIED.
+
+Provide a final recommendation:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not claim complete implementation without actual verification.
+
+---
+
+# FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+Implement the enhancements directly within the existing ChurchOS application.
+
+Both the floating Live Chat modal and full Live Chat page must provide a consistent, fully functional messaging experience.
+
+The floating chat modal is not optional or secondary: it must support real conversations, online/offline indicators, typing status, emoji insertion, secure file attachments, message delivery and reliable synchronization.
+
+Prioritize mobile usability, especially the message composer, Send button, attachment picker, emoji picker, keyboard behaviour and conversation navigation.
+
+Do not introduce duplicate chat modules, duplicate user records, disconnected APIs or separate message storage.
+
+Preserve existing authentication, Community Hub functionality, member privacy, dashboard settings and historical conversations.
+
+The final experience should be intuitive enough for ordinary church members to use without technical assistance and reliable enough for regular daily communication.
+
+Target a secure, maintainable, high-performance production implementation. Do not declare production readiness until critical functionality, security, data integrity and mobile usability have been tested and verified.
+
+Key requirement: The floating chat modal and the full Live Chat page must behave as two interfaces to the same messaging system. A message, typing indicator, online status, attachment or read receipt updated in one must immediately reflect in the other.
