@@ -1,0 +1,709 @@
+# MASTER SECURITY IMPLEMENTATION: Application-Wide Authentication, Authorization, Privacy, RBAC and Secure Feature Visibility
+
+**Priority: Critical — Entire Church Management System**
+
+Conduct a complete security and privacy audit of the entire Church App / ChurchOS and implement the necessary improvements to ensure every visitor, guest, authenticated member, staff member and administrator can only access information, pages, features, actions and data they are legitimately permitted to access.
+
+The objective is to build a secure, privacy-conscious, professionally governed application where every user sees only the features and information relevant to their access level and responsibilities.
+
+**Do not treat this as a frontend visibility exercise. Implement genuine security enforcement throughout the frontend, backend, APIs, database queries, authentication middleware, real-time connections, file access and all application services.**
+
+Do not assume the current implementation is secure. Inspect the actual repository, identify vulnerabilities, fix the root causes and verify the results.
+
+## 1. Establish a centralized access-control architecture
+
+Inspect the existing authentication, authorization, user, membership, roles and permissions architecture.
+
+Create or improve a centralized access-control system that acts as the authoritative source for:
+
+- Authentication requirements.
+- User identity and account status.
+- Role assignments.
+- Individual permissions.
+- Module access.
+- Page and route access.
+- Feature and action access.
+- Data ownership and visibility.
+- Public and private information.
+- Administrative privileges.
+- Organization and branch-level restrictions, where supported.
+
+Reuse the existing RBAC architecture where available. Do not introduce competing permission systems or duplicate authorization logic.
+
+Every protected action must be authorized on the server, regardless of whether its corresponding button or link is visible in the frontend.
+
+## 2. Define the correct access levels
+
+Implement a clear distinction between the following user categories.
+
+### A. Public visitors and guests
+
+Users who have not authenticated should only access intentionally published public website content.
+
+Examples include:
+
+- Public homepage.
+- Approved About Us information.
+- Published Our Impact content.
+- Published church programmes.
+- Public events and announcements.
+- Published sermons and media.
+- Public resources configured for guest access.
+- Public contact information.
+- Publicly available church locations and branches.
+- Publicly accessible policies and legal documents.
+- Public giving and donation information.
+- Other explicitly approved public pages.
+
+Guests must not automatically gain access to:
+
+- Community Members directory.
+- Private member profiles.
+- Private community conversations.
+- Member-only resources.
+- Private event or programme information.
+- Personal records.
+- Dashboard modules.
+- Administrative information.
+- Internal reports.
+- Financial records.
+- Private media and documents.
+- Internal APIs or application data.
+
+Public forms must expose only the fields and functionality necessary for their intended purpose.
+
+Do not expose internal IDs, database structures, audit records, administrative metadata or unnecessary technical information.
+
+### B. Authenticated church members
+
+Authenticated members should only access features explicitly granted to their account or role.
+
+Depending on permissions, this may include:
+
+- Member dashboard.
+- Their own profile.
+- Approved community member directory.
+- Community discussions.
+- Authorized private messaging.
+- Their own registrations.
+- Their own giving records and receipts.
+- Member-only resources.
+- Their own submitted inquiries or prayer requests, where supported.
+- Other authorized member services.
+
+A logged-in user must not automatically receive access to every authenticated feature.
+
+### C. Ministry leaders and staff
+
+Staff and ministry leaders must receive access according to their assigned responsibilities.
+
+For example:
+
+- Ministry-specific membership.
+- Assigned ministry activities.
+- Authorized attendance information.
+- Assigned programme management.
+- Approved ministry reports.
+- Relevant member records.
+
+They must not automatically access unrelated departments, private financial information, system settings or other administrative functions.
+
+### D. Administrators and privileged users
+
+Administrators must receive access based on explicitly assigned permissions.
+
+Separate privileges such as:
+
+- User management.
+- Role and permission management.
+- Membership administration.
+- Community moderation.
+- Event management.
+- Accounting.
+- Giving management.
+- Reports.
+- Content management.
+- Website settings.
+- System configuration.
+- Security and audit management.
+
+Do not assume every administrator should automatically have unrestricted access to every module.
+
+Implement appropriate super-administrator protection and privileged-action controls.
+
+## 3. Protect every route, page and feature
+
+Perform a complete route and navigation audit.
+
+Cover:
+
+- Public website routes.
+- Member portal routes.
+- Dashboard routes.
+- Administrative routes.
+- Nested routes.
+- Dynamic routes.
+- Detail pages.
+- Edit and create pages.
+- Reports and export routes.
+- File and media access routes.
+- Authentication and account-management routes.
+- Community and messaging routes.
+- Real-time WebSocket channels.
+
+For every route, establish:
+
+1. Is authentication required?
+2. Which roles are permitted?
+3. Which specific permission is required?
+4. Is the user permitted to access the requested record?
+5. Is the feature currently enabled?
+6. Is the content publicly published or privately restricted?
+7. Are there additional ownership or branch restrictions?
+
+Do not allow users to access protected pages simply by entering a URL, bookmarking it or receiving a shared link.
+
+Implement route guards in the frontend for user experience, but always enforce access independently in the backend.
+
+## 4. Prevent direct-link and URL manipulation attacks
+
+This is a critical requirement.
+
+A user must not gain access simply because they possess a link.
+
+Protect against:
+
+- Direct URL access.
+- Modified route parameters.
+- Modified record IDs.
+- Guessable sequential IDs.
+- Unauthorized query parameters.
+- Accessing another member's profile.
+- Accessing another user's giving record.
+- Viewing another user's inquiry or prayer request.
+- Downloading private documents through copied URLs.
+- Accessing disabled modules through old bookmarks.
+- Calling protected APIs directly.
+- Manipulating browser requests.
+- Changing user IDs or role information in request payloads.
+
+Implement server-side authorization for every requested resource.
+
+Apply ownership and permission checks before returning data or performing actions.
+
+Use secure resource access patterns and avoid relying on hidden frontend links or unpredictable identifiers as security controls.
+
+## 5. Implement comprehensive backend authorization
+
+Audit every Express route, controller, service and database operation.
+
+For each protected endpoint:
+
+- Authenticate the session or token.
+- Confirm the account is active.
+- Validate the user's permissions.
+- Verify access to the specific resource.
+- Apply ownership and organizational restrictions.
+- Validate the requested operation.
+- Return only authorized data.
+- Log relevant security events.
+
+Ensure that authorization is applied consistently to:
+
+- GET requests.
+- POST requests.
+- PUT and PATCH requests.
+- DELETE requests.
+- File downloads.
+- Exports.
+- Bulk actions.
+- Search endpoints.
+- Background operations.
+- WebSocket connections and events.
+
+Never trust frontend-supplied user IDs, role names, permissions, branch IDs or ownership claims without server-side verification.
+
+Do not permit a user to escalate privileges by modifying request payloads, local storage, cookies or browser state.
+
+## 6. Prevent unnecessary information exposure
+
+Review every public and authenticated response.
+
+Only return the fields required by the requesting user's permitted task.
+
+Apply data minimization to:
+
+- User records.
+- Member profiles.
+- Financial information.
+- Giving records.
+- Inquiries.
+- Prayer requests.
+- Contact submissions.
+- Community conversations.
+- Event registrations.
+- Administrative information.
+- System settings.
+- Audit records.
+- Reports and exports.
+
+Never expose:
+
+- Passwords or password hashes.
+- Authentication tokens.
+- Session identifiers.
+- Private contact information without authorization.
+- Internal permissions and security metadata.
+- Database credentials.
+- API secrets.
+- Private administrative notes.
+- Unpublished content.
+- Private attachments.
+- Sensitive system configuration.
+
+Use dedicated response serializers or DTOs instead of returning complete database records.
+
+Ensure public APIs cannot reveal sensitive information through unnecessary fields, nested relationships, error messages or metadata.
+
+## 7. Make public pages useful without exposing internal features
+
+Audit the complete public website.
+
+Every public page should contain only information that provides genuine value to public visitors.
+
+Remove or restrict:
+
+- Unnecessary dashboard links.
+- Administrative shortcuts.
+- Internal management controls.
+- Unpublished sections.
+- Private member information.
+- Internal statistics.
+- Unnecessary system metadata.
+- Duplicate navigation links.
+- Features intended only for authenticated users.
+
+Keep public navigation simple, relevant and purposeful.
+
+If a feature requires login, communicate that clearly and offer the existing sign-in process where appropriate.
+
+Do not show users irrelevant buttons or controls that they cannot use.
+
+Ensure disabled or unavailable features do not appear as accessible public functionality.
+
+## 8. Dashboard personalization and permission-aware interfaces
+
+The dashboard must display only modules, navigation items, actions, widgets, reports and information relevant to the authenticated user's actual permissions.
+
+Implement permission-aware rendering for:
+
+- Sidebar navigation.
+- Dashboard widgets.
+- Cards and summaries.
+- Quick actions.
+- Search results.
+- Module menus.
+- Tables and action columns.
+- Create, edit and delete buttons.
+- Export and print actions.
+- Reports.
+- Settings.
+- Notifications.
+- Context menus.
+- Detail pages.
+- Bulk operations.
+
+Examples:
+
+- A user without accounting permissions must not see confidential accounting dashboards or access their APIs.
+- A ministry leader should not see unrelated administrative modules.
+- A member should not see administrative user-management controls.
+- A user without export permission should not receive export actions or access export endpoints.
+- A user who can view records but cannot edit them should not receive edit controls.
+- A user who can manage events should not automatically receive permission to manage financial records.
+
+Do not merely hide the sidebar menu while leaving the corresponding route and API accessible.
+
+Ensure the entire dashboard responds to actual permission assignments.
+
+## 9. Centralized permission management
+
+Inspect and improve the existing dashboard role and permission management system.
+
+Administrators with the appropriate privilege should be able to:
+
+- Create and manage roles.
+- Assign permissions.
+- Remove permissions.
+- Assign roles to users.
+- Review effective permissions.
+- Restrict access to specific modules.
+- Configure view, create, edit, delete, approve, publish, export and manage privileges.
+- Review relevant access history.
+
+Use granular permissions rather than broad role-name checks wherever practical.
+
+Example permission structure:
+
+```text
+members.view
+members.create
+members.edit
+members.delete
+members.export
+
+community.members.view
+community.chat.access
+community.chat.send
+community.moderate
+
+events.view
+events.create
+events.edit
+events.delete
+events.manage_registrations
+
+finance.view
+finance.create
+finance.edit
+finance.approve
+finance.export
+
+reports.view
+reports.export
+
+settings.view
+settings.manage
+
+users.view
+users.manage
+
+roles.view
+roles.manage
+```
+
+Adapt the naming and structure to the existing application's conventions.
+
+Implement safe default-deny behaviour: if a permission is missing, invalid or cannot be verified, deny the protected action.
+
+Protect role and permission management from unauthorized modification.
+
+## 10. Synchronize permissions throughout the application
+
+When a user's permissions or role assignments change:
+
+- Update their effective permissions.
+- Invalidate stale authorization caches.
+- Refresh relevant active sessions or authorization state.
+- Prevent old sessions from retaining revoked privileges.
+- Update dashboard navigation and visible features.
+- Revalidate access to open pages.
+- Enforce changes on subsequent API requests.
+- Update WebSocket permissions and protected subscriptions.
+
+When an administrator disables a module or public page, ensure its access rules are enforced consistently.
+
+Distinguish clearly between:
+
+1. Module availability.
+2. Public page visibility.
+3. Section visibility.
+4. User authorization.
+5. Record ownership.
+6. Maintenance and Coming Soon modes.
+
+One setting must not silently override another.
+
+Disabling a module must never delete its existing records or historical information.
+
+## 11. Secure authentication and session management
+
+Audit the entire authentication lifecycle:
+
+- Sign in.
+- Registration.
+- Email verification, where supported.
+- Password reset.
+- Password change.
+- Sign out.
+- Session expiration.
+- Session renewal.
+- Google authentication, if enabled.
+- Account activation and deactivation.
+
+Implement:
+
+- Secure password hashing using established password-hashing practices.
+- Secure cookie configuration where cookies are used.
+- HttpOnly, Secure and appropriate SameSite settings.
+- CSRF protection where applicable.
+- Session expiration and revocation.
+- Protection against session fixation.
+- Rate limiting for sensitive authentication endpoints.
+- Brute-force and credential-stuffing protections.
+- Safe authentication error messages.
+- Appropriate account lockout or throttling policies.
+- Reauthentication for sensitive operations where appropriate.
+
+Do not store privileged authentication credentials or trusted role information in frontend-accessible storage as the source of authorization truth.
+
+## 12. Secure files, media and document downloads
+
+Audit all document, image, media and attachment access.
+
+Ensure:
+
+- Public files are intentionally published.
+- Private files require authorization.
+- File access is checked on every request.
+- Private download URLs cannot bypass permissions.
+- Uploads are validated by file type, size and content.
+- Sensitive files are stored outside publicly accessible paths where appropriate.
+- File names and paths are safely handled.
+- Unauthorized users cannot access private reports, certificates, receipts, member documents or attachments.
+
+Apply the same rules to PDF, Excel, CSV, Word documents and browser-print data.
+
+## 13. Secure community, chat and real-time functionality
+
+Audit Community Members, Community Hub, Live Chat and all real-time communication.
+
+Ensure:
+
+- Anonymous visitors cannot access protected member directories.
+- Only eligible authenticated users can view approved community profiles.
+- Users cannot read conversations they do not belong to.
+- Users cannot send messages as another account.
+- Private presence information is not exposed to unauthorized visitors.
+- WebSocket connections require appropriate authentication.
+- Every protected real-time event checks authorization.
+- Permission revocation affects active real-time connections.
+- Attachments are protected.
+- Moderation restrictions are enforced.
+
+Do not assume a successful WebSocket connection automatically authorizes every event.
+
+## 14. Database-level privacy and access protection
+
+Review database queries and data relationships.
+
+Ensure:
+
+- Queries retrieve only authorized records.
+- Ownership restrictions are applied server-side.
+- Branch and ministry boundaries are respected where applicable.
+- Sensitive fields are excluded from ordinary queries.
+- Database operations use parameterized statements.
+- Administrative queries require appropriate permissions.
+- Database credentials are not exposed to the browser.
+- Database errors do not reveal schema or internal infrastructure.
+- Migrations preserve existing records and relationships.
+
+Do not depend on frontend filtering to protect confidential records.
+
+## 15. Security logging and monitoring
+
+Implement or improve centralized security auditing.
+
+Record appropriate events such as:
+
+- Failed authentication attempts.
+- Unauthorized access attempts.
+- Permission denials.
+- Privilege changes.
+- Role assignments and removals.
+- Sensitive record access where justified.
+- Administrative configuration changes.
+- File-access violations.
+- Suspicious request patterns.
+- Session revocation.
+- Account deactivation.
+
+Audit logs must be accessible only to authorized personnel.
+
+Do not log passwords, tokens, cookies, secret keys or unnecessary private user content.
+
+Provide clear and safe user-facing error messages without revealing internal system details.
+
+## 16. Protect against common application vulnerabilities
+
+Perform a security assessment covering relevant OWASP risks, including:
+
+- Broken access control.
+- IDOR and BOLA vulnerabilities.
+- Authentication weaknesses.
+- Privilege escalation.
+- SQL injection.
+- Cross-site scripting.
+- CSRF.
+- Insecure file uploads.
+- Path traversal.
+- Sensitive information exposure.
+- Rate-limit bypass.
+- Session-management weaknesses.
+- Misconfigured CORS.
+- Insecure WebSocket authorization.
+- Server-side request forgery where applicable.
+- Security misconfiguration.
+- Dependency vulnerabilities.
+
+Use appropriate security headers, input validation, output encoding, safe database queries, request limits and secure error handling.
+
+Do not introduce security controls that break legitimate existing workflows without verifying compatibility.
+
+## 17. User-friendly access-denied experience
+
+Provide clear, professional messages.
+
+Examples:
+
+**Authentication required:**
+
+"Please sign in to access this feature."
+
+**Permission denied:**
+
+"You do not have permission to access this feature."
+
+**Page unavailable:**
+
+"This page is currently unavailable."
+
+**Account inactive:**
+
+"Your account is currently inactive. Please contact the church office for assistance."
+
+**Session expired:**
+
+"Your session has expired. Please sign in again to continue."
+
+**Restricted record:**
+
+"You do not have permission to view this information."
+
+Provide appropriate navigation back to an accessible page.
+
+Do not reveal whether a sensitive record exists when the requester is not authorized to know that information.
+
+Avoid automatically signing users out because of unrelated errors such as 403, 404, 422, 429, 500 or temporary network failures. Follow the established authentication contract and revoke sessions only when genuinely required.
+
+## 18. Automated security and access-control testing
+
+Create a comprehensive permission test matrix.
+
+Test each relevant role against:
+
+- Public pages.
+- Authenticated member pages.
+- Dashboard routes.
+- Individual modules.
+- API endpoints.
+- Record details.
+- Create and edit operations.
+- Delete operations.
+- Exports and downloads.
+- WebSocket events.
+- Administrative settings.
+
+Verify these scenarios:
+
+1. Guest attempts to access a protected page.
+2. Guest calls a protected API directly.
+3. Member attempts to access another member's private information.
+4. Member modifies a record ID in the URL.
+5. Member attempts an administrative action.
+6. Staff member attempts to access an unrelated department.
+7. User without export permission calls an export endpoint.
+8. User attempts to access a disabled module through an old link.
+9. User attempts to download a private file.
+10. User attempts to access another user's chat.
+11. Administrator revokes a permission while the user has an active session.
+12. Inactive account attempts authentication.
+13. User attempts privilege escalation by manipulating browser storage or request payloads.
+14. Unauthenticated user attempts to subscribe to protected WebSocket events.
+15. Unauthorized user attempts bulk actions.
+
+For every scenario, verify both the frontend experience and the backend response.
+
+Include negative tests. A security test must demonstrate that unauthorized access is actually denied, not merely that the relevant button is hidden.
+
+## 19. Performance and maintainability
+
+Implement security without making the application unnecessarily slow.
+
+- Reuse centralized authorization middleware.
+- Avoid duplicate permission queries.
+- Use appropriate caching with reliable invalidation.
+- Optimize database queries.
+- Avoid unnecessary user-data loading.
+- Use pagination.
+- Keep API responses minimal.
+- Prevent repeated authentication checks from causing inefficient rendering.
+- Maintain clear and reusable permission definitions.
+- Document the access-control architecture.
+
+Do not weaken authorization for performance.
+
+## 20. Final application-wide security audit report
+
+After implementation, provide a detailed evidence-based report covering:
+
+| Audit area | Required result |
+|---|---|
+| Public website privacy | Only approved public information exposed |
+| Guest access | Public features only |
+| Member access | Authenticated and authorized features only |
+| Staff access | Responsibility-based permissions |
+| Admin access | Explicitly assigned administrative permissions |
+| Frontend route protection | Verified |
+| Backend/API authorization | Verified |
+| Direct URL protection | Verified |
+| IDOR/BOLA protection | Verified |
+| Database query authorization | Verified |
+| File and export security | Verified |
+| Chat and WebSocket security | Verified |
+| Session management | Verified |
+| Permission revocation | Verified |
+| Audit logging | Verified |
+| Responsive user experience | Verified |
+| Existing functionality | Regression-tested |
+
+For each item, classify the result as:
+
+- PASS
+- PARTIAL
+- FAIL
+- BLOCKED
+- NOT APPLICABLE
+
+List:
+
+- Vulnerabilities identified.
+- Root causes.
+- Fixes implemented.
+- Files and components changed.
+- Database migrations.
+- APIs and routes secured.
+- Automated tests executed.
+- Remaining risks.
+- Any unresolved critical or high-severity issues.
+
+### Final release criteria
+
+Recommend:
+
+- **GO:** Required security controls are implemented and verified, with no unresolved critical or high-severity access-control vulnerabilities.
+- **CONDITIONAL GO:** Only documented lower-risk issues remain with appropriate mitigations and owners.
+- **NO-GO:** Critical or high-severity vulnerabilities, unauthorized data exposure, privilege escalation or unprotected backend functionality remain.
+
+## FINAL NON-NEGOTIABLE REQUIREMENT
+
+Every user must only see and access the information, pages, features and actions that are relevant and authorized for their account.
+
+A public visitor must never receive private member or administrative information. An authenticated member must never automatically gain administrative privileges. A staff member must never access unrelated responsibilities. An administrator must only receive privileges explicitly assigned to their role.
+
+**Possessing a URL, knowing a record ID, seeing a hidden button, modifying a browser request or manipulating frontend state must never be sufficient to bypass authentication, authorization or privacy restrictions.**
+
+Enforce security at every layer, especially the backend. Make the entire application secure by design, privacy-conscious, efficient, maintainable and ready for a properly verified production release.
+
+Preserve existing legitimate functionality, user records, financial history, conversations, documents and configurations throughout the implementation. Do not delete or unnecessarily rebuild working systems.

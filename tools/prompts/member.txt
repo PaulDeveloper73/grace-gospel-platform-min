@@ -1,0 +1,280 @@
+# Production Implementation: Login-Protected Community Members Directory with Real-Time Online/Offline Presence
+
+**Location:** Public Website → Community → Community Members → Members Tab
+
+**Priority:** High — Authentication, Privacy, Community Interaction and Real-Time Presence.
+
+Implement and thoroughly test the Community Members directory so that visitors must sign in before accessing the available community chat members. Authenticated users should be able to discover eligible community members and clearly see whether each member is currently online or offline.
+
+Do not implement this as a frontend-only login check or a visual mockup. All authentication, access control, member visibility and online presence must be properly implemented and enforced by the backend.
+
+## 1. Community Members access and authentication
+
+Under the public website:
+
+`Community → Community Members → Members`
+
+Implement the following behaviour:
+
+- When an anonymous visitor opens the Members tab, do not display the member directory or private member information.
+- Display a friendly login-required message explaining that signing in is necessary to view community members and participate in conversations.
+- Provide clear **Sign In** and **Create Account** actions using the existing authentication system.
+- If the user is not logged in and clicks a member-related action, redirect them to the existing sign-in page.
+- After successful authentication, return the user to the Community Members tab they originally wanted to access.
+- Preserve the intended destination safely without allowing open redirects.
+- If a user signs out while viewing the directory, immediately remove access to protected member information.
+- If a session expires, handle it gracefully and request authentication again without crashing the application.
+
+Do not create duplicate authentication pages, login systems or registration workflows. Reuse the existing authentication infrastructure.
+
+## 2. Authenticated community member directory
+
+After successful login, display eligible community members in a clean, professional, responsive directory.
+
+Each member card or row should support:
+
+- Approved profile photograph or avatar.
+- Display name.
+- Approved public profile information, where configured.
+- Online/offline presence indicator.
+- Availability status label.
+- A **Start Chat** action where the current user is permitted to initiate a conversation.
+
+Keep the directory clean and easy to navigate.
+
+Provide appropriate loading, empty, error and retry states.
+
+Do not expose all registered system accounts automatically. The directory must use the appropriate approved community-member records and visibility rules.
+
+## 3. Real-time online/offline indicators
+
+Implement genuine real-time presence tracking.
+
+**Online status:**
+- Show a clearly visible green indicator when a member has an active authenticated session and a valid presence connection.
+- Update other authenticated community members when someone comes online.
+- Reflect presence changes without requiring a browser refresh.
+
+**Offline status:**
+- Show a neutral grey indicator when a member is no longer considered active.
+- Automatically update the directory when a user signs out, disconnects or becomes inactive according to the configured presence rules.
+
+**Presence reliability:**
+
+Implement:
+
+- WebSocket-based presence using the existing real-time infrastructure, if available.
+- Heartbeats or equivalent connection-health checks.
+- Server-side last-seen tracking.
+- Graceful handling of lost connections.
+- Reconnection handling.
+- Multiple browser tabs and devices.
+- Correct handling of expired authentication sessions.
+- Stale-presence cleanup.
+- Server-authoritative presence state.
+
+Do not mark a user online simply because their account exists, their profile is visible or they have visited the website previously.
+
+Avoid false online indicators caused by abandoned browser tabs or disconnected devices.
+
+If a user has multiple active authenticated connections, their overall status should remain online until their last valid connection is closed or expires.
+
+Optionally display a friendly last-seen value only where permitted by privacy settings.
+
+## 4. Privacy and member visibility settings
+
+Introduce or reuse appropriate privacy settings to control member discoverability.
+
+Support:
+
+- Allow my profile to appear in the Community Members directory.
+- Allow other authenticated members to start a chat with me.
+- Control visibility of selected profile information.
+- Optional last-seen visibility.
+- Appropriate blocking or restricted-interaction behaviour where the existing chat system supports it.
+
+Respect these settings across the directory, member search, profile details, chat initiation and real-time events.
+
+A member who opts out of directory visibility must not appear in the public community member listing, even if their account is active.
+
+Do not expose private system-user information, including:
+
+- Passwords or password hashes.
+- Authentication tokens or session identifiers.
+- Private email addresses.
+- Private phone numbers.
+- Internal administrative roles and permissions.
+- Recovery and security information.
+- Internal audit metadata.
+- Unapproved personal profile information.
+
+Never rely solely on hiding information in the frontend. Enforce privacy rules through backend queries, API authorization and response serialization.
+
+## 5. Secure chat initiation
+
+When an authenticated user clicks **Start Chat**:
+
+- Verify the current user's authenticated session.
+- Verify both users are eligible for community chat.
+- Check directory visibility and chat privacy preferences.
+- Apply existing blocking and moderation restrictions.
+- Open the existing Community Hub or Live Chat conversation interface.
+- Reuse an existing conversation where the current conversation rules require it.
+- Otherwise create a conversation through the existing backend workflow.
+- Prevent duplicate conversations where applicable.
+- Preserve existing message history and conversation permissions.
+
+Anonymous visitors must never be able to initiate conversations or access protected chat histories.
+
+Ensure users cannot access another person's conversations by modifying a URL, conversation ID or API request.
+
+## 6. Member search and filtering
+
+For authenticated users, provide practical directory tools:
+
+- Search by approved display name.
+- Filter by online or offline status.
+- Sort by available directory criteria.
+- Paginate larger member lists.
+- Show useful empty states when no members match.
+
+Apply privacy and visibility restrictions before returning search results. Do not retrieve every system account and merely hide restricted users in the browser.
+
+## 7. Dashboard administration
+
+Integrate the functionality with the existing dashboard and Community Management architecture.
+
+Authorized administrators should be able to:
+
+- Enable or disable the Community Members directory.
+- Manage member directory visibility.
+- Review appropriate member participation information.
+- Configure relevant community privacy defaults.
+- Manage moderation and access restrictions.
+- Review presence-system health where appropriate.
+
+All controls must respect existing server-side RBAC.
+
+Disabling the directory must not delete member accounts, profile information, conversations or message history.
+
+Preserve existing module and page availability settings and ensure public navigation responds correctly when the feature is disabled.
+
+## 8. Backend, database and API implementation
+
+Inspect the existing database and backend before implementing changes.
+
+Reuse existing member, user, community, chat, session and WebSocket tables or services wherever appropriate.
+
+Implement any required migrations safely.
+
+Ensure:
+
+- Proper database relationships and constraints.
+- Indexed member-directory queries.
+- Efficient presence updates.
+- Server-side authentication and authorization.
+- Secure API response filtering.
+- Rate limiting where appropriate.
+- Input validation.
+- Safe error handling.
+- Consistent timestamps.
+- Proper cleanup of expired presence connections.
+- Audit logging for administrative changes.
+
+Do not store unnecessary sensitive presence information.
+
+## 9. Responsive user experience
+
+Ensure the Members tab works properly on desktop, tablet and mobile.
+
+Test at:
+
+`320px, 360px, 375px, 390px, 414px, 430px, 600px, 768px, 834px, 1024px, 1280px, 1366px and 1920px`.
+
+Ensure:
+
+- Member cards adapt naturally to available width.
+- Profile photos maintain their proportions.
+- Status indicators remain visible.
+- Search and filters are usable on small screens.
+- Chat actions are accessible.
+- No horizontal overflow or clipped buttons.
+- Modals and chat interfaces work properly on mobile.
+- Light and dark themes remain consistent.
+
+## 10. Notifications and user-friendly messages
+
+Use simple, friendly wording throughout.
+
+Examples:
+
+**Anonymous visitor:**
+
+"Please sign in to view community members and connect with others."
+
+**No members available:**
+
+"No community members are available right now."
+
+**Online:**
+
+"Online"
+
+**Offline:**
+
+"Offline"
+
+**Authentication expired:**
+
+"Your session has expired. Please sign in again to continue."
+
+**Chat unavailable:**
+
+"This member is currently unavailable for chat."
+
+Avoid technical error messages, confusing wording and unnecessary system details in public-facing notifications.
+
+## 11. Testing and security verification
+
+Test the complete workflow using real application accounts.
+
+Verify:
+
+1. Anonymous visitors cannot access the Members directory.
+2. Anonymous API requests cannot retrieve protected member information.
+3. Sign-in successfully returns users to the Members tab.
+4. Authenticated users see only eligible community members.
+5. Online indicators update in real time.
+6. Offline indicators update after logout or genuine disconnection.
+7. Multiple devices and browser tabs do not produce false offline statuses.
+8. Expired sessions cannot retain protected access.
+9. Private member details remain protected.
+10. Members who disable directory visibility are excluded.
+11. Chat initiation respects permissions and restrictions.
+12. Existing conversations and message histories remain secure.
+13. Search and filtering respect privacy.
+14. The feature works across all supported devices.
+15. Existing Community Hub, Live Chat, authentication and dashboard features remain functional.
+
+Include automated tests for authentication, authorization, privacy, presence transitions, multiple connections, WebSocket access and chat initiation wherever supported.
+
+## 12. Final implementation report
+
+Provide a clear report containing:
+
+- Root cause of any existing access or presence issues.
+- Components, APIs, services and database changes.
+- Authentication and authorization verification.
+- Real-time online/offline testing results.
+- Privacy and security testing results.
+- Responsive testing results.
+- Regression testing results.
+- Any remaining limitations.
+
+Classify each requirement as **PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE**.
+
+**Release acceptance:** Recommend GO only after anonymous access is properly restricted, authenticated member visibility works correctly, online/offline indicators reflect genuine server-verified presence, chat access is protected, and the complete experience works without critical or high-severity regressions.
+
+**Important:** Preserve the existing Community Members page, Community Hub, Live Chat, authentication system and established application architecture. Improve and integrate the existing implementation rather than creating duplicate systems.
+
+This also ensures the member directory does not accidentally expose administrator accounts or private registered-user information.

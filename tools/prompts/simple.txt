@@ -1,0 +1,518 @@
+# MASTER APPLICATION-WIDE USER-FRIENDLY LANGUAGE AND TERMINOLOGY STANDARDIZATION
+
+**Scope:** Entire Church App / ChurchOS — Public Website, Member Portal, Dashboard, Sidebar, Pages, Forms, Tables, Modals, Notifications, Reports and All User Interfaces.
+
+**Priority:** High — User Experience, Accessibility, Consistency and Professional Product Quality.
+
+## 1. Main objective
+
+Conduct a comprehensive review and improvement of all user-facing language throughout the entire application.
+
+Ensure that every title, heading, menu item, sidebar label, page name, button, form field, description, instruction, notification, confirmation, warning, error message and other interface text is written in simple, natural and professional language.
+
+The application should be so easy to understand that a first-time visitor, ordinary church member, ministry leader, staff member or administrator can confidently use it without requiring someone to explain what each feature means.
+
+**The guiding principle: Use everyday language that communicates exactly what a feature does.**
+
+Do not use complicated technical terminology, unnecessarily formal expressions, confusing abbreviations, internal development language or sophisticated words simply to make the system sound professional.
+
+A professional application is not one that uses complicated words. It is one that makes every task clear and easy to complete.
+
+## 2. Audit the entire application
+
+Inspect every user-facing text element across the following areas.
+
+### A. Public website
+
+Review all public pages, including:
+
+- Home.
+- About Us.
+- Our Impact.
+- Church Leadership.
+- Church Branches.
+- Plan Your Visit.
+- Weekly Church Programme.
+- Events and Activities.
+- Sermons.
+- Devotionals.
+- Media and Gallery.
+- Resources.
+- Community.
+- Community Members.
+- Donate and Giving.
+- Contact Us.
+- Membership.
+- Church Store.
+- Privacy Policy.
+- Terms of Use.
+- Certificates and Documents.
+- Login, Registration and Password Recovery.
+- Every other enabled public page.
+
+Make headings, descriptions, navigation labels and calls to action understandable to visitors who may have no technical knowledge.
+
+### B. Dashboard sidebar and navigation
+
+Review every sidebar group, menu item, submenu, navigation title, tooltip and breadcrumb.
+
+Use short, familiar labels that clearly communicate the purpose of each section.
+
+Examples of preferred terminology:
+
+| Avoid complicated wording | Use simple wording |
+|---|---|
+| User Administration | Users |
+| Membership Management | Members |
+| Financial Management | Finances |
+| Financial Reconciliation | Match Payments |
+| System Governance | System Settings |
+| Content Governance | Website Content |
+| Communication Centre | Messages |
+| Analytics and Insights | Reports |
+| Organizational Structure | Departments and Branches |
+| Asset Management | Church Property |
+| Access Control Configuration | Roles and Permissions |
+| Activity Monitoring | Activity History |
+| Document Repository | Documents |
+| Event Registration Management | Event Registrations |
+| Public Theme Configuration | Website Appearance |
+| Notification Preferences | Notification Settings |
+| Data Export Management | Export Data |
+| Inquiry Management | Messages and Inquiries |
+| Resource Distribution | Share Resources |
+
+These are examples, not mandatory replacements. Inspect the actual meaning of each feature before selecting the appropriate label.
+
+### C. Dashboard pages and modules
+
+Review:
+
+- Page titles.
+- Section headings.
+- Dashboard summary cards.
+- Tables and column headings.
+- Search placeholders.
+- Filters.
+- Dropdown options.
+- Action buttons.
+- Detail views.
+- Form labels.
+- Status indicators.
+- Empty states.
+- Help text.
+- Confirmation messages.
+- Report descriptions.
+- Export options.
+- Settings descriptions.
+
+Every label must accurately describe the information or action presented.
+
+### D. Forms and user interactions
+
+Review every public and dashboard form.
+
+Ensure users understand:
+
+- What information they need to provide.
+- Why the information is requested, where necessary.
+- Which fields are required.
+- Which fields are optional.
+- What happens after submission.
+- Whether an action can be reversed.
+- Whether information will be published or kept private.
+
+Use clear field labels rather than technical database terminology.
+
+For example:
+
+- `Enter your full name`
+- `Email address`
+- `Phone number (optional)`
+- `Choose a date`
+- `Select a ministry`
+- `Write your message`
+- `Upload a document`
+
+Use clear validation messages that explain what needs to be corrected.
+
+## 3. Apply simple, consistent language standards
+
+Adopt these standards throughout the application.
+
+**Simple language:** Prefer common words used in everyday communication.
+
+**Clear meaning:** Every title and button should communicate its purpose without requiring explanation.
+
+**Short wording:** Avoid unnecessarily long labels and descriptions.
+
+**Natural tone:** Use friendly, respectful and professional language.
+
+**Consistency:** Use the same term for the same feature throughout the application.
+
+**Accuracy:** Never replace a label with a simpler term that changes the actual meaning of the feature.
+
+**Audience awareness:** Public visitors, church members and administrators should receive language appropriate to their tasks.
+
+**No unnecessary jargon:** Avoid developer terms, database terminology and internal technical expressions in user-facing interfaces.
+
+## 4. Standardize common action buttons
+
+Use familiar and consistent action wording.
+
+| Avoid | Preferred wording |
+|---|---|
+| Execute | Run |
+| Initiate | Start |
+| Terminate | End |
+| Modify | Edit |
+| Remove Permanently | Delete |
+| Submit Request | Send |
+| Proceed | Continue |
+| Acknowledge | OK |
+| Dismiss | Close |
+| Retrieve | View |
+| Generate Document | Create Document |
+| Download File | Download |
+| Print Document | Print |
+| Update Configuration | Save Changes |
+| Create New Record | Add New |
+| Activate | Enable |
+| Deactivate | Disable |
+| Return to Previous Screen | Back |
+
+Use context-sensitive wording where necessary. For example, use **Publish** when publishing website content and **Send** when sending a message.
+
+Do not change an action's meaning merely to shorten its label.
+
+## 5. Make all notifications understandable
+
+Audit every notification, alert, toast, confirmation, warning, success message and error message.
+
+Rewrite complicated system-generated messages into clear language.
+
+Examples:
+
+**Successful save**
+
+"Your changes have been saved."
+
+**Successful submission**
+
+"Your message has been sent successfully."
+
+**Delete confirmation**
+
+"Are you sure you want to delete this item? This action cannot be undone."
+
+**Login required**
+
+"Please sign in to continue."
+
+**Access denied**
+
+"You do not have permission to access this page."
+
+**Session expired**
+
+"Your session has expired. Please sign in again."
+
+**Connection problem**
+
+"We could not connect. Please check your internet connection and try again."
+
+**No records found**
+
+"No information found."
+
+**No upcoming events**
+
+"There are no upcoming events at the moment."
+
+**Loading**
+
+"Loading, please wait..."
+
+**Empty member list**
+
+"No members are available right now."
+
+Ensure that users understand what happened, what they can do next and whether their information was saved.
+
+Never display raw SQL errors, stack traces, server messages, API errors or internal technical details to ordinary users.
+
+## 6. Improve page titles and section descriptions
+
+Every page must have:
+
+- A clear page title.
+- A short explanation of what the page is for, where helpful.
+- Clearly named sections.
+- Understandable actions.
+- Consistent navigation labels.
+
+Avoid unnecessary technical descriptions.
+
+For example:
+
+Instead of:
+
+"Configure the parameters governing public-facing organizational content."
+
+Use:
+
+"Manage the information displayed on your church website."
+
+Instead of:
+
+"Review the current status of organizational financial activities."
+
+Use:
+
+"View your church's income, expenses and balances."
+
+Avoid adding descriptions everywhere simply for decoration. Only include them when they help users understand the page or complete a task.
+
+## 7. Standardize terminology across connected features
+
+Identify features that share the same functionality but currently use different names.
+
+Create one approved terminology reference for the application.
+
+Examples:
+
+- Use **Members** consistently for the church membership directory.
+- Use **Users** for registered system accounts.
+- Use **Messages** for communication received through the website.
+- Use **Community Chat** for member conversations.
+- Use **Events** consistently for church events.
+- Use **Church Programme** for the weekly service and activity schedule.
+- Use **Giving** for contributions and donations where appropriate.
+- Use **Finances** for the broader accounting and financial area.
+- Use **Website Content** for managing public website information.
+- Use **Roles and Permissions** for controlling user access.
+
+Important: Do not confuse church members with system users. Keep these entities clearly distinguished wherever they appear.
+
+Ensure labels remain consistent across:
+
+- Public website.
+- Dashboard.
+- Sidebar.
+- Mobile navigation.
+- Modals.
+- Forms.
+- Notifications.
+- Reports.
+- Print layouts.
+- Emails.
+- Search results.
+
+## 8. Improve search, filters and table terminology
+
+Make search and filtering understandable.
+
+Use familiar placeholders such as:
+
+- Search members...
+- Search events...
+- Search messages...
+- Search documents...
+- Choose status...
+- Select date range...
+- Filter by ministry...
+
+Use clear table headings, for example:
+
+- Name.
+- Date.
+- Amount.
+- Status.
+- Created By.
+- Last Updated.
+- Actions.
+
+Avoid exposing internal field names, database column names, technical codes or unnecessary IDs as ordinary user-facing labels.
+
+Where a reference number is useful, display it with a clear label such as **Reference Number**.
+
+## 9. Improve mobile and desktop usability
+
+Ensure all labels and titles remain readable across:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phone.
+
+Test different screen widths and orientations.
+
+Ensure:
+
+- No titles are cut off unnecessarily.
+- Buttons remain understandable.
+- Sidebar labels are clear when expanded.
+- Collapsed sidebar icons have meaningful accessible tooltips.
+- Navigation labels do not overlap.
+- Modal headings fit correctly.
+- Long descriptions wrap naturally.
+- Text remains readable at different zoom levels.
+- Important information is not hidden behind responsive layouts.
+
+Preserve the established design system, branding and responsive behaviour.
+
+## 10. Accessibility and inclusive communication
+
+Ensure language is understandable to users with different levels of digital experience.
+
+Implement:
+
+- Clear form labels.
+- Meaningful button names.
+- Descriptive accessible labels for icons.
+- Understandable validation messages.
+- Keyboard-accessible navigation.
+- Appropriate colour contrast.
+- Clear status indicators that do not rely on colour alone.
+- Consistent focus and interaction feedback.
+- Readable font sizes and line spacing.
+
+Avoid unexplained abbreviations. Where an abbreviation is necessary, introduce its full meaning the first time it appears.
+
+## 11. Centralize terminology where appropriate
+
+Inspect the existing application architecture.
+
+Where appropriate, use centralized translation or UI terminology dictionaries for repeated labels and shared messages.
+
+Ensure:
+
+- Shared navigation uses consistent labels.
+- Shared buttons use consistent wording.
+- Common notifications use standardized messages.
+- Changes to shared terminology propagate correctly.
+- Module-specific terminology remains accurate.
+- Existing localization or language settings are preserved.
+
+Do not introduce a second translation or content-management system unnecessarily.
+
+Do not blindly replace matching words across the entire source code. Distinguish between user-facing text, database values, API contracts, permissions, identifiers, code comments and internal technical names.
+
+**Important:** Never rename database columns, API fields, permission keys, routes or programmatic identifiers just to simplify the words displayed to users. Change the presentation layer safely unless a separately planned and tested migration is genuinely required.
+
+## 12. Protect existing functionality
+
+During the terminology cleanup:
+
+- Preserve existing routes.
+- Preserve API contracts.
+- Preserve permission identifiers.
+- Preserve database records.
+- Preserve integrations.
+- Preserve form submission behaviour.
+- Preserve existing workflows.
+- Preserve reference numbers and historical documents.
+- Preserve theme configurations.
+- Preserve authentication and authorization.
+- Preserve all existing business rules.
+
+Do not break any feature while changing its displayed wording.
+
+Ensure simplified wording does not misrepresent financial, legal, security or administrative actions.
+
+## 13. Conduct a complete application-wide text audit
+
+Search the entire codebase for user-facing text, including:
+
+- React components.
+- Shared components.
+- Navigation configuration.
+- Forms.
+- Modal components.
+- Toast and notification services.
+- Validation schemas and messages.
+- Error boundaries.
+- Email templates.
+- PDF and document templates.
+- Reports.
+- Public website sections.
+- Dashboard modules.
+- Mobile layouts.
+- Dynamic database-managed labels.
+- CMS content.
+- Accessibility labels.
+- Tooltips.
+
+Identify:
+
+- Complicated wording.
+- Unexplained abbreviations.
+- Inconsistent terminology.
+- Unnecessarily technical language.
+- Duplicate labels.
+- Misleading headings.
+- Unclear buttons.
+- Raw technical errors.
+- Poorly written empty states.
+- Unnecessary descriptions.
+
+Review actual rendered text, not just source files. Dynamic content and database-managed labels must also be included.
+
+## 14. Testing and final verification
+
+Test the revised application with realistic user journeys.
+
+Include:
+
+1. A first-time public visitor navigating the website.
+2. A guest submitting a contact form.
+3. A member accessing the member portal.
+4. A member using Community Members and Community Chat.
+5. A ministry leader managing authorized activities.
+6. An administrator managing members and events.
+7. An accountant working with financial records.
+8. An administrator managing website content.
+9. A user receiving validation and error messages.
+10. A user navigating the dashboard on mobile.
+11. A user printing or downloading reports.
+12. A user switching between available website themes.
+
+Verify that users can understand the purpose of each page and action without needing technical assistance.
+
+Confirm that all labels accurately represent the underlying permissions and functionality.
+
+## 15. Final implementation report
+
+Provide:
+
+- Total areas reviewed.
+- Complicated or inconsistent terms identified.
+- Important wording improvements implemented.
+- Shared components updated.
+- Pages and modules reviewed.
+- Dynamic CMS labels reviewed.
+- Notifications and error messages improved.
+- Accessibility improvements.
+- Desktop, tablet and mobile verification.
+- Regression test results.
+- Any remaining confusing or unresolved wording.
+
+Classify results as **PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE**.
+
+### Final acceptance criteria
+
+The application should communicate in clear, simple, natural and professional language throughout.
+
+A first-time visitor should understand the public website.
+
+A church member should understand the member portal.
+
+A staff member should understand their assigned dashboard features.
+
+An administrator should understand system management without having to interpret unnecessary technical terminology.
+
+**Final instruction:** Do not simply replace a few complicated words. Conduct a systematic application-wide language and usability improvement, preserve the meaning of every feature, maintain consistent terminology and verify the actual user experience before declaring the work complete.
+
+Recommend GO only when the reviewed user-facing interfaces are clear, consistent, accessible and free from critical wording or usability problems.
+
+The key is to make the system simple for users without simplifying away important functionality, security or professional controls.

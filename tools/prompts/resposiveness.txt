@@ -1,0 +1,692 @@
+# MASTER MOBILE-FIRST RESPONSIVENESS AUDIT & IMPLEMENTATION
+## Complete Church Management System — Public Website, Dashboard, All Routes, Modules, Modals, Tables and Components
+
+Act as a senior frontend architect, full-stack engineer, responsive UI/UX specialist, accessibility engineer and QA automation specialist.
+
+Your task is to conduct a complete end-to-end mobile responsiveness audit and implement all necessary improvements throughout the entire Church Management System.
+
+## PRIMARY OBJECTIVE
+
+The application is primarily intended for users accessing it through mobile phones. Therefore, mobile usability must be treated as the highest design priority across the entire application.
+
+Every page, route, module, modal, dialog, table, form, card, navigation menu, dashboard section, floating action, notification and interactive component must work professionally on mobile devices.
+
+Do not simply make the desktop interface smaller. Redesign individual components appropriately for mobile interaction while preserving the existing desktop and tablet experience.
+
+**The objective is to make the entire application genuinely mobile-first, responsive, intuitive, fast and production-ready.**
+
+Do not stop at identifying issues. Inspect the actual codebase, implement fixes, test the results and provide an evidence-based completion report.
+
+# 1. COMPLETE APPLICATION-WIDE AUDIT
+
+Inspect every existing route, page, module, component and connected workflow.
+
+### A. Public website
+
+Audit all public-facing pages, including:
+
+- Home.
+- About Us and all its subpages.
+- Our Impact.
+- Plan Visit.
+- Donate and giving forms.
+- Contact.
+- Events and programmes.
+- Sermons.
+- Devotionals.
+- Media and gallery.
+- Resources.
+- Membership.
+- Community.
+- Church Store.
+- Legal documents and certifications.
+- Login and registration.
+- Password recovery.
+- All other configured public pages.
+
+### B. Administrator dashboard
+
+Audit every dashboard module and route, including:
+
+- Dashboard overview.
+- Members and users.
+- Membership management.
+- Attendance.
+- Ministries and departments.
+- Events and programmes.
+- Sermons and devotionals.
+- Media and gallery.
+- Projects and testimonies.
+- Partnerships.
+- Our Impact management.
+- Social & Digital Channels.
+- Accounting and financial management.
+- Giving and donations.
+- Banking and reconciliation.
+- Reports and exports.
+- Store and orders.
+- Legal documents and certifications.
+- Contact and inquiries.
+- Prayer requests.
+- Community and Live Chat.
+- Site Settings.
+- Theme Studio.
+- Module and page management.
+- All remaining modules and administrative sections.
+
+### C. Shared components
+
+Audit all reusable components and shared interface elements, including:
+
+- Headers.
+- Footers.
+- Navigation bars.
+- Dashboard sidebars.
+- Dropdown menus.
+- Search interfaces.
+- Notification panels.
+- Profile menus.
+- Cards.
+- Tables.
+- Modals.
+- Dialogs.
+- Drawers.
+- Forms.
+- Pagination.
+- Tabs.
+- Accordions.
+- Carousels.
+- Image viewers.
+- Charts.
+- Floating action buttons.
+- Toast notifications.
+- Confirmation prompts.
+- Empty states.
+- Loading states.
+- Error states.
+
+Do not overlook components simply because they are reused across several modules.
+
+# 2. MODAL AND DIALOG RESPONSIVENESS — HIGHEST PRIORITY
+
+A number of existing modals have headers that do not adapt correctly to mobile screens.
+
+Conduct a complete audit of every modal, dialog and drawer across the public website and dashboard.
+
+Do not fix only the modal examples mentioned in this prompt. Inspect and correct the entire modal system.
+
+## 2.1 Modal header redesign
+
+Ensure every modal header adapts correctly to mobile screen widths.
+
+Review the positioning and behaviour of:
+
+- Modal title.
+- Subtitle or description where necessary.
+- Close button.
+- Image or thumbnail.
+- Metadata.
+- Status badges.
+- Print button.
+- Download button.
+- Other contextual actions.
+
+Common mobile problems to eliminate:
+
+- Titles extending outside the modal.
+- Close buttons overlapping titles.
+- Print buttons being pushed outside the screen.
+- Header actions disappearing.
+- Images taking excessive space.
+- Metadata wrapping incorrectly.
+- Buttons becoming too small.
+- Excessive horizontal padding.
+- Header content being clipped.
+- Unnecessary empty space.
+- Modal headers occupying too much vertical space.
+
+Use a responsive layout appropriate to the content.
+
+For example:
+- On desktop, preserve the existing horizontal header arrangement where it works correctly.
+- On mobile, allow titles and metadata to wrap naturally.
+- Place secondary actions on a separate row when necessary.
+- Keep important controls visible and easy to tap.
+- Ensure the close button remains accessible.
+- Prevent overlapping elements.
+
+Do not force every modal to use an identical header layout. Use reusable responsive patterns while preserving the specific requirements of each module.
+
+## 2.2 Modal body
+
+Ensure:
+- Content fits within the available screen.
+- Long content scrolls vertically.
+- Images scale appropriately.
+- Tables and media do not overflow.
+- Text remains readable.
+- Form controls fit the available width.
+- No content is hidden behind fixed headers or footers.
+- Nested content remains usable.
+
+## 2.3 Modal footer
+
+Ensure:
+- Primary actions remain visible.
+- Buttons fit smaller screens.
+- Multiple buttons wrap or stack appropriately.
+- Destructive actions remain clearly distinguishable.
+- Buttons are not clipped by the viewport.
+- Footer actions remain accessible when the keyboard is open.
+
+## 2.4 Modal behaviour
+
+Verify:
+- Correct opening and closing.
+- Close button functionality.
+- Escape-key behaviour where appropriate.
+- Backdrop interaction.
+- Focus management.
+- Keyboard navigation.
+- Scroll locking.
+- Background scroll behaviour.
+- Nested modal behaviour.
+- Correct z-index and stacking.
+- Mobile safe-area spacing.
+
+Use full-screen or near-full-screen modal layouts on mobile where appropriate, particularly for complex forms, detail views and administrative workflows.
+
+Do not unnecessarily change desktop modal dimensions where the existing design already works.
+
+# 3. RESPONSIVE TABLES AND ACTION CONTROLS
+
+Audit every table throughout the application.
+
+Tables must remain usable on small screens without hiding important information or actions.
+
+Implement the most appropriate responsive approach for each table:
+
+- Controlled horizontal scrolling.
+- Responsive card presentation.
+- Priority columns.
+- Expandable row details.
+- Accessible action menus.
+- Responsive column visibility.
+- Appropriate wrapping.
+
+Audit every table action, including:
+
+- View.
+- Edit.
+- Delete.
+- Print.
+- Download.
+- Approve.
+- Reject.
+- Publish.
+- Unpublish.
+- Activate.
+- Deactivate.
+- Archive.
+- Restore.
+- More actions.
+- Bulk selection and bulk operations.
+
+Ensure action buttons are visible, reachable and easy to tap.
+
+Do not allow action menus to open outside the viewport.
+
+Preserve:
+- Sorting.
+- Search.
+- Filters.
+- Pagination.
+- Bulk actions.
+- Selection.
+- Record details.
+- RBAC permissions.
+
+Avoid shrinking tables until the text and controls become unreadable.
+
+# 4. MOBILE NAVIGATION AND DASHBOARD SIDEBAR
+
+Audit all navigation systems.
+
+### Public website
+
+Ensure:
+- Mobile navigation opens and closes correctly.
+- Menus fit the viewport.
+- Dropdowns do not extend outside the screen.
+- Navigation labels are readable.
+- Links have appropriate touch areas.
+- Active page indicators work correctly.
+- Header actions remain accessible.
+- Donate and other important CTAs remain usable.
+- Footer navigation is properly arranged.
+
+Preserve the existing navigation structure and avoid duplicate menu items or routes.
+
+### Dashboard
+
+Ensure:
+- Sidebar opens and closes properly on mobile.
+- Menu items remain accessible.
+- Nested menus work correctly.
+- The active module is identifiable.
+- Sidebar scrolling works independently where necessary.
+- Opening the sidebar does not create horizontal overflow.
+- Main content adjusts appropriately.
+- Sidebar overlays do not obstruct critical controls.
+- Search, notifications and profile actions remain usable.
+
+Preserve desktop sidebar behaviour.
+
+# 5. RESPONSIVE FORMS AND INPUT CONTROLS
+
+Audit every form on the public website and dashboard.
+
+Review:
+- Text fields.
+- Textareas.
+- Select menus.
+- Date pickers.
+- Time pickers.
+- Checkboxes.
+- Radio buttons.
+- File uploads.
+- Image uploads.
+- Currency inputs.
+- Phone number inputs.
+- Search fields.
+- Rich-text editors.
+- Multi-step forms.
+- Form action buttons.
+
+Ensure:
+- Inputs use available screen width.
+- Labels are readable.
+- Fields do not overflow.
+- Select menus are usable.
+- Date pickers fit the viewport.
+- Validation messages wrap correctly.
+- Required and optional fields are clear.
+- Submit and cancel buttons remain visible.
+- Multi-column forms become appropriately stacked on mobile.
+- Keyboard interaction does not hide important controls.
+
+Preserve existing form validation, backend integration and data persistence.
+
+# 6. MOBILE RESPONSIVENESS FOR ALL DASHBOARD MODULES
+
+Do not assume that fixing shared components automatically fixes every module.
+
+Inspect each module individually.
+
+Verify:
+- Dashboard summary cards.
+- Charts and analytics.
+- Statistics.
+- Filters.
+- Search.
+- Tables.
+- Detail views.
+- Edit forms.
+- Action menus.
+- Modals.
+- Reports.
+- Print and export controls.
+- Module-specific navigation.
+
+Ensure financial dashboards, accounting books, giving records, banking interfaces and reports are especially readable and usable on mobile.
+
+Financial figures must not become truncated or misleading.
+
+Preserve currency formatting, decimal precision, totals and accounting accuracy.
+
+# 7. MOBILE RESPONSIVENESS FOR ALL PUBLIC CONTENT SECTIONS
+
+Audit every public website section.
+
+Pay particular attention to:
+
+- Hero sections.
+- Text and image layouts.
+- Statistics sections.
+- Project cards.
+- Testimony carousels.
+- Partner logos.
+- Events.
+- Sermon cards.
+- Media galleries.
+- Video players.
+- Image lightboxes.
+- Forms.
+- Calls to action.
+- Footer sections.
+
+Ensure text wraps naturally, images scale correctly and content does not become excessively tall or difficult to navigate.
+
+Carousels must support touch gestures and accessible navigation.
+
+Do not allow images, cards or buttons to create horizontal page overflow.
+
+# 8. LIVE CHAT AND COMMUNITY MOBILE EXPERIENCE
+
+Audit the complete Live Chat experience.
+
+Ensure:
+- Conversation lists fit mobile screens.
+- Message bubbles remain readable.
+- Message timestamps are properly positioned.
+- Composer input is visible.
+- Send button is fully visible.
+- Attachment and emoji controls remain accessible.
+- The mobile keyboard does not hide the composer.
+- Conversation switching works.
+- Message history scrolls correctly.
+- Online/offline indicators are visible.
+- Loading and error states are clear.
+
+Fix the existing issue where the full Live Chat route displays the input field but truncates or hides the Send button.
+
+Preserve real-time messaging, authentication and permissions.
+
+# 9. RESPONSIVE CARDS, GRIDS AND CONTENT SECTIONS
+
+Audit all cards, grids, dashboard widgets and content sections.
+
+Ensure:
+- Grid columns adapt to available width.
+- Cards do not become excessively narrow.
+- Text remains readable.
+- Buttons do not overflow.
+- Images maintain correct proportions.
+- Equal-height layouts do not create unnecessary blank space.
+- Section padding adapts to mobile.
+- Nested cards remain usable.
+- Dashboard widgets rearrange appropriately.
+
+Use appropriate responsive layouts rather than forcing every section into the same grid structure.
+
+# 10. RESPONSIVE CHARTS, REPORTS AND DATA VISUALIZATIONS
+
+Audit all charts and reporting components.
+
+Ensure:
+- Charts resize correctly.
+- Labels remain readable.
+- Legends do not overlap.
+- Tooltips remain accessible.
+- Long category names are handled properly.
+- Financial totals remain visible.
+- Chart containers do not cause horizontal page overflow.
+
+For complex reports, use an appropriate responsive presentation rather than compressing everything into an unreadable layout.
+
+Preserve all existing calculations and data.
+
+# 11. RESPONSIVE PRINT, DOWNLOAD AND EXPORT CONTROLS
+
+Ensure print, PDF, Excel, CSV and download controls remain accessible on mobile.
+
+Review:
+- Report action bars.
+- Date range controls.
+- Filters.
+- Export menus.
+- Print buttons.
+- Document preview modals.
+
+Do not break existing document layouts or dynamically configured church branding.
+
+Remember that browser printing may use a different layout from the on-screen mobile view. Preserve professional print formatting while ensuring the controls that initiate printing are accessible.
+
+# 12. MOBILE SPACING, TYPOGRAPHY AND TOUCH USABILITY
+
+Standardize mobile spacing and typography across the application.
+
+Audit:
+- Page margins.
+- Section padding.
+- Card spacing.
+- Heading sizes.
+- Body text.
+- Button sizes.
+- Icon sizes.
+- Line heights.
+- Input heights.
+- Modal padding.
+- Table density.
+
+Ensure touch targets are appropriately sized, generally around 44px where practical.
+
+Avoid:
+- Tiny icons.
+- Closely packed buttons.
+- Excessive whitespace.
+- Oversized headings.
+- Long unbroken text.
+- Fixed widths that exceed the screen.
+- Excessive border radii.
+- Unnecessary animations.
+
+Maintain the existing visual identity and design system.
+
+# 13. MOBILE SAFE AREAS AND KEYBOARD HANDLING
+
+Account for mobile browser behaviour.
+
+Ensure important interface elements respect:
+- Top safe areas.
+- Bottom safe areas.
+- Mobile browser interface changes.
+- Virtual keyboard appearance.
+- Viewport height changes.
+- Orientation changes.
+
+Pay particular attention to:
+- Modals.
+- Forms.
+- Live Chat.
+- Fixed bottom navigation.
+- Floating action buttons.
+- Sticky headers.
+- Fixed action bars.
+
+Ensure no important control is hidden behind the mobile keyboard or device navigation area.
+
+# 14. RESPONSIVE DESIGN ARCHITECTURE
+
+Inspect the existing styling framework, breakpoints and shared component architecture.
+
+Use the application's established responsive design conventions.
+
+Implement reusable responsive components where appropriate, including:
+- Modal layouts.
+- Modal headers and footers.
+- Responsive tables.
+- Responsive action menus.
+- Mobile navigation.
+- Form layouts.
+- Responsive cards.
+- Empty states.
+- Page containers.
+
+Use flexible layouts, suitable breakpoints, responsive typography and appropriate container sizing.
+
+Avoid:
+- Arbitrary fixed widths.
+- Excessive CSS overrides.
+- Unnecessary `!important`.
+- Duplicated responsive styles.
+- Global changes that break unrelated components.
+- One-size-fits-all redesigns.
+
+Do not introduce a new styling framework unless there is a genuine architectural requirement.
+
+# 15. RESPONSIVE TESTING REQUIREMENTS
+
+Test the complete application at the following viewport widths:
+
+| Device category | Width |
+|---|---:|
+| Small mobile | 320px |
+| Mobile | 360px |
+| Mobile | 375px |
+| Mobile | 390px |
+| Mobile | 414px |
+| Large mobile | 430px |
+| Small tablet | 600px |
+| Tablet | 768px |
+| Large tablet | 1024px |
+| Laptop | 1280px |
+| Desktop | 1366px |
+| Large desktop | 1920px |
+
+Also test:
+- Portrait orientation.
+- Landscape orientation.
+- Different mobile browser sizes.
+- Browser zoom where practical.
+- Virtual keyboard interaction.
+- Touch gestures.
+- Long content.
+- Empty content.
+- Large datasets.
+- Slow network conditions.
+
+Test real workflows rather than only loading each page.
+
+# 16. ACCESSIBILITY AND PERFORMANCE
+
+Ensure:
+- Keyboard navigation works.
+- Focus indicators are visible.
+- Screen readers can identify controls.
+- Buttons have meaningful accessible names.
+- Forms have proper labels.
+- Colour contrast is sufficient.
+- Information is not communicated by colour alone.
+- Reduced-motion preferences are respected.
+- Images have appropriate alternative text.
+- Loading states are accessible.
+
+Maintain performance through:
+- Optimized responsive images.
+- Lazy loading.
+- Efficient rendering.
+- Appropriate pagination.
+- Avoiding unnecessary API requests.
+- Preventing layout shifts.
+- Avoiding excessive JavaScript and CSS.
+- Reusing components appropriately.
+
+# 17. REGRESSION AND FUNCTIONAL TESTING
+
+After implementing responsiveness improvements, verify that existing functionality remains intact.
+
+Test:
+- Authentication.
+- Dashboard navigation.
+- Public navigation.
+- CRUD operations.
+- Forms.
+- Table actions.
+- Modals.
+- Confirmation dialogs.
+- Search and filters.
+- Pagination.
+- Uploads.
+- Downloads.
+- Printing.
+- Charts.
+- Live Chat.
+- Theme switching.
+- Light and dark modes.
+- RBAC.
+- Public content visibility.
+- Database persistence.
+
+Test all seven existing public website themes.
+
+Do not allow responsive changes to introduce authentication, navigation, permission, data or functionality regressions.
+
+# 18. IMPLEMENTATION PRIORITY
+
+Prioritize work in this order:
+
+1. Critical mobile layout failures affecting usability.
+2. All modal headers, bodies and footers.
+3. Tables and their action controls.
+4. Public and dashboard navigation.
+5. Forms and input controls.
+6. Dashboard modules and widgets.
+7. Public content sections.
+8. Live Chat.
+9. Charts and reporting.
+10. Remaining shared components and visual refinements.
+
+However, do not ignore any component simply because it appears later in the priority list.
+
+# 19. FINAL RESPONSIVENESS AUDIT REPORT
+
+Provide a detailed implementation report showing:
+
+- Total routes inspected.
+- Total pages inspected.
+- Total modules inspected.
+- Total modals and dialogs inspected.
+- Total tables inspected.
+- Total forms inspected.
+- Shared components updated.
+- Critical mobile issues discovered.
+- Root causes identified.
+- Components and files changed.
+- Responsive improvements implemented.
+- Modal header and footer results.
+- Table and action-control results.
+- Public website results.
+- Dashboard results.
+- Live Chat results.
+- Accessibility results.
+- Performance results.
+- Regression test results.
+- Outstanding issues.
+
+For each area, report:
+
+- PASS.
+- PARTIAL.
+- FAIL.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Provide actual evidence, not assumptions.
+
+Clearly distinguish between automated tests and manual visual verification.
+
+Final release recommendation:
+
+- **GO:** All critical and high-priority mobile issues resolved and required tests passed.
+- **CONDITIONAL GO:** Only documented acceptable limitations remain.
+- **NO-GO:** Critical usability, security, functionality or responsive issues remain.
+
+# FINAL NON-NEGOTIABLE REQUIREMENTS
+
+1. Every public page must be mobile-friendly.
+2. Every dashboard module must be mobile-friendly.
+3. Every modal and dialog must have a responsive header, body and footer.
+4. Every table must remain usable on mobile, including all action controls.
+5. Every form must be accessible and easy to complete on a mobile phone.
+6. Every navigation menu must work properly on touch devices.
+7. No important buttons or controls may be truncated, hidden or inaccessible.
+8. No page should have unintended horizontal overflow.
+9. Existing desktop and tablet functionality must be preserved.
+10. All seven public themes must remain visually consistent and responsive.
+11. All backend functionality, authentication, RBAC and database integrity must remain intact.
+12. Do not mark work complete without testing the actual implementation.
+
+**The final experience must be mobile-first throughout the entire application, not just on the homepage or selected dashboard screens. Build an interface that visitors, church members and administrators can comfortably use from their mobile phones without struggling with navigation, clipped modal headers, hidden buttons, unreadable tables, overflowing forms or poorly arranged content.**
+
+The target is a polished, accessible, fast and reliable production application, with no unresolved critical or high-severity mobile usability issues.

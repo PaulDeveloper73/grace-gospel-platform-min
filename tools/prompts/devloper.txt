@@ -1,0 +1,916 @@
+# MASTER CODEBASE REFACTORING, DOCUMENTATION & LONG-TERM MAINTAINABILITY
+
+**Project:** Church App / ChurchOS  
+**Priority:** High — Application Architecture, Developer Experience, Code Quality, Extensibility and Production Maintenance.
+
+## 1. Main objective
+
+Conduct a complete application-wide code quality, architecture and maintainability audit.
+
+The goal is to ensure that the entire application is professionally structured, clearly documented, modular, consistent and easy for both current and future developers to understand and maintain.
+
+A developer joining this project in the future should be able to understand:
+
+- How the application is structured.
+- How the frontend communicates with the backend.
+- How authentication and authorization work.
+- How database tables and relationships are organized.
+- How individual modules operate.
+- Where to add new features.
+- How to modify existing functionality.
+- How to safely disable or remove features.
+- How to test changes.
+- How to deploy and maintain the application.
+
+The code should communicate its purpose clearly without requiring the original developer to explain every component.
+
+**Important:** Do not merely add comments everywhere. Build a genuinely maintainable architecture with meaningful documentation, clear naming, reusable components, centralized configuration and well-defined module boundaries.
+
+## 2. Begin with a complete architecture audit
+
+Before making changes, inspect the actual repository and understand its existing architecture.
+
+Review:
+
+- Frontend structure.
+- Backend structure.
+- Database architecture.
+- API routes.
+- Controllers.
+- Services.
+- Middleware.
+- Authentication.
+- RBAC and permissions.
+- Shared components.
+- Context providers and state management.
+- Real-time communication.
+- File and media management.
+- Reports and document generation.
+- Email and notification services.
+- Background jobs.
+- Configuration and environment variables.
+- Database migrations.
+- Deployment configuration.
+- Testing infrastructure.
+
+Identify:
+
+- Duplicated code.
+- Oversized components.
+- Unnecessarily complicated functions.
+- Unclear file and variable names.
+- Hardcoded values.
+- Tightly coupled modules.
+- Circular dependencies.
+- Repeated business logic.
+- Inconsistent API patterns.
+- Missing validation.
+- Missing error handling.
+- Poorly documented functionality.
+- Unused code.
+- Dead routes and components.
+- Fragile integrations.
+- Features that cannot be safely enabled or disabled.
+
+Create an architecture assessment before undertaking major refactoring.
+
+Do not assume that the existing project needs to be rebuilt.
+
+## 3. Establish clear and consistent project organization
+
+Improve the project structure where necessary so developers can easily locate related functionality.
+
+Organize code according to actual responsibilities and existing architectural conventions.
+
+A suitable conceptual structure could be:
+
+```text
+project/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       │   ├── common/
+│       │   ├── layout/
+│       │   ├── forms/
+│       │   └── shared/
+│       │
+│       ├── modules/
+│       │   ├── members/
+│       │   ├── community/
+│       │   ├── events/
+│       │   ├── finance/
+│       │   ├── media/
+│       │   └── reports/
+│       │
+│       ├── pages/
+│       ├── routes/
+│       ├── hooks/
+│       ├── contexts/
+│       ├── services/
+│       ├── utilities/
+│       ├── types/
+│       ├── constants/
+│       └── styles/
+│
+├── server/
+│   ├── modules/
+│   │   ├── members/
+│   │   ├── community/
+│   │   ├── events/
+│   │   ├── finance/
+│   │   └── reports/
+│   │
+│   ├── middleware/
+│   ├── services/
+│   ├── database/
+│   ├── routes/
+│   ├── utilities/
+│   ├── configuration/
+│   └── integrations/
+│
+├── shared/
+│   ├── types/
+│   ├── constants/
+│   ├── schemas/
+│   └── utilities/
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── documentation/
+│
+├── docs/
+│   ├── README.md
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API_REFERENCE.md
+│   ├── AUTHENTICATION_AND_RBAC.md
+│   ├── MODULE_GUIDE.md
+│   ├── CONFIGURATION.md
+│   ├── DEPLOYMENT.md
+│   ├── TESTING.md
+│   ├── TROUBLESHOOTING.md
+│   └── CHANGELOG.md
+│
+└── tests/
+```
+
+This is a structural guide, not an instruction to force the repository into this exact arrangement.
+
+Preserve the existing framework, build system, conventions and working functionality. Only reorganize where there is a clear maintenance benefit.
+
+## 4. Add meaningful code comments where necessary
+
+Review the entire codebase and add clear, useful comments to explain important functionality.
+
+Comments should explain:
+
+- What a complex function is responsible for.
+- Why a particular implementation decision was made.
+- How important business rules work.
+- How modules interact.
+- Why certain security checks are required.
+- How important calculations are performed.
+- How data flows between components and services.
+- How background tasks operate.
+- What future developers must consider before changing sensitive functionality.
+
+### Examples of useful comments
+
+**Backend service:**
+
+```ts
+/**
+ * Handles the creation of a new church member.
+ *
+ * Responsibilities:
+ * - Validate the submitted member information.
+ * - Generate a unique member reference.
+ * - Save the member record.
+ * - Record the relevant audit activity.
+ *
+ * Keep member-reference generation in the centralized
+ * reference service to prevent duplicate numbering logic.
+ */
+```
+
+**Authorization middleware:**
+
+```ts
+/**
+ * Checks whether the authenticated user has the required permission.
+ *
+ * Authorization must be enforced on the server.
+ * Do not rely on frontend navigation visibility as a security control.
+ */
+```
+
+**Database operation:**
+
+```ts
+/**
+ * Retrieves members visible to the requesting user.
+ *
+ * Apply ownership, role and organizational restrictions
+ * before returning records to the API response.
+ */
+```
+
+**Frontend component:**
+
+```tsx
+/**
+ * Displays the community member directory.
+ *
+ * Uses the existing authenticated community API.
+ * Member visibility and access permissions are enforced
+ * by the backend.
+ */
+```
+
+### Commenting standards
+
+- Use clear, professional English.
+- Explain purpose and important decisions.
+- Document complex business rules.
+- Document security-sensitive operations.
+- Document non-obvious dependencies.
+- Explain important integration requirements.
+- Add JSDoc or the appropriate documentation format where useful.
+- Keep comments accurate when code changes.
+- Avoid unnecessary comments that simply repeat what the code already says.
+- Never use comments as a substitute for clear code.
+- Never leave misleading, outdated or contradictory comments.
+
+## 5. Make every module independently understandable and maintainable
+
+Organize the application into clearly defined functional modules.
+
+Each module should have a clear responsibility, documented dependencies and predictable integration points.
+
+Review all existing modules, including:
+
+- Membership.
+- Users and roles.
+- Community.
+- Community Members.
+- Live Chat.
+- Ministries and departments.
+- Events and registrations.
+- Church programmes.
+- Sermons and devotionals.
+- Media and gallery.
+- Website content.
+- Our Impact.
+- Donations and giving.
+- Accounting and finance.
+- Banking.
+- Reports.
+- Church Store.
+- Legal documents and certificates.
+- Contact and inquiries.
+- Prayer requests.
+- Notifications.
+- Themes and appearance.
+- Site settings.
+- System governance.
+- Module and page management.
+
+For each module, document:
+
+1. Its purpose.
+2. Its main components.
+3. Its backend routes.
+4. Its services.
+5. Its database tables.
+6. Its permissions.
+7. Its dependencies.
+8. Its configuration.
+9. Its integrations.
+10. Its tests.
+11. How to extend it.
+12. How to disable it safely.
+13. What other modules depend on it.
+
+Do not create unnecessary abstraction layers or duplicate services simply to make the architecture look modular.
+
+## 6. Implement flexible feature and module management
+
+Ensure the architecture makes it straightforward to add, configure, enable, disable or safely retire features.
+
+Reuse the existing centralized Module & Page Availability Management system.
+
+Every module should have clearly defined metadata where applicable:
+
+- Unique module identifier.
+- Display name.
+- Description.
+- Category.
+- Version.
+- Enabled or disabled status.
+- Required permissions.
+- Dependencies.
+- Related routes.
+- API endpoints.
+- Navigation entries.
+- Configuration settings.
+- Database requirements.
+- Background services.
+- Public visibility requirements.
+
+Establish a documented feature-registration approach so developers understand where new modules and features must be registered.
+
+### Adding a new feature
+
+A developer should be able to:
+
+1. Create the feature in the appropriate module.
+2. Define its backend services.
+3. Define its API routes.
+4. Define its permissions.
+5. Add its database migration if required.
+6. Register its frontend route.
+7. Add its dashboard or public navigation entry.
+8. Connect its configuration.
+9. Add its tests.
+10. Enable it through the appropriate system settings.
+
+Avoid manually editing the same feature registration in many unrelated locations.
+
+### Disabling a feature
+
+When a feature is disabled:
+
+- Hide its relevant navigation entries.
+- Prevent unauthorized access to its routes.
+- Enforce API restrictions.
+- Stop only feature-specific background tasks where appropriate.
+- Preserve historical records and user information.
+- Preserve configuration.
+- Maintain required dependencies.
+- Provide an appropriate unavailable message.
+- Allow authorized administrators to enable it again.
+
+Do not delete data merely because a module has been disabled.
+
+### Removing a feature permanently
+
+Provide a documented, controlled retirement process.
+
+Before removing a module, identify:
+
+- Dependent modules.
+- Database relationships.
+- API consumers.
+- Navigation references.
+- Background tasks.
+- Reports and exports.
+- Existing user data.
+- Integrations.
+- Scheduled jobs.
+
+Require explicit authorization and appropriate backup or migration procedures before destructive database changes.
+
+Never allow removing one optional feature to unexpectedly break unrelated application functionality.
+
+## 7. Centralize shared functionality
+
+Identify duplicated services and establish reusable implementations where appropriate.
+
+Consider centralized services for:
+
+- Authentication.
+- Authorization.
+- User and member identity.
+- Reference-number generation.
+- Branding.
+- Currency and financial calculations.
+- Date and time handling.
+- Notifications.
+- Email.
+- File and media management.
+- Document generation.
+- Audit logging.
+- Error handling.
+- API response formatting.
+- Input validation.
+- Configuration.
+- Feature availability.
+
+For example, all report modules should use the same appropriate document-generation and branding services rather than maintaining different implementations of the same functionality.
+
+Avoid circular dependencies and uncontrolled shared global state.
+
+Ensure shared services have clear interfaces and documented responsibilities.
+
+## 8. Improve naming and code readability
+
+Use descriptive and consistent names throughout the codebase.
+
+Avoid:
+
+- Unclear abbreviations.
+- Generic names such as `data1`, `temp`, `handleThing` or `processStuff`.
+- Excessively long functions.
+- Unclear Boolean variables.
+- Inconsistent naming conventions.
+- Duplicate names with different meanings.
+
+Prefer names that explain their purpose.
+
+Examples:
+
+```ts
+// Unclear
+const d = await getData();
+const flag = true;
+
+// Clear
+const memberRecords = await getMembers();
+const isModuleEnabled = true;
+```
+
+Use the established language conventions:
+
+- Components: PascalCase.
+- Functions and variables: camelCase.
+- Constants: appropriate uppercase naming where established.
+- Types and interfaces: descriptive names.
+- Database naming: consistent with the existing schema.
+- API endpoints: predictable and consistent.
+
+Do not rename public APIs, database fields or permission identifiers without a compatibility plan.
+
+## 9. Establish clear backend architecture
+
+Ensure backend responsibilities are separated appropriately.
+
+Use predictable patterns for:
+
+- Routes: defining HTTP endpoints.
+- Controllers: handling HTTP requests and responses.
+- Services: implementing business rules.
+- Repositories or database access layers: handling data persistence where appropriate.
+- Middleware: authentication, authorization and request processing.
+- Schemas: validating incoming data.
+- Types: defining data structures.
+- Utilities: reusable supporting operations.
+
+Avoid placing the entire business process inside route handlers or frontend components.
+
+Controllers should not contain unnecessary database logic.
+
+Database access should not be scattered throughout unrelated modules.
+
+Business rules should be centralized where appropriate and reusable.
+
+Document the responsibility of each layer.
+
+## 10. Database documentation and safe migrations
+
+Ensure future developers can understand the database without guessing.
+
+Create or improve database documentation covering:
+
+- Tables.
+- Columns.
+- Relationships.
+- Primary and foreign keys.
+- Unique constraints.
+- Indexes.
+- Important business rules.
+- Data ownership.
+- Historical records.
+- Reference-number generation.
+- Financial relationships.
+- Migration procedures.
+
+Every database migration should:
+
+- Have a clear purpose.
+- Be version controlled.
+- Be safely repeatable where practical.
+- Preserve existing information.
+- Handle existing installations.
+- Include rollback or recovery guidance where feasible.
+- Avoid destructive changes without explicit justification.
+
+Document the existing SQLite implementation and any supported PostgreSQL compatibility strategy without introducing unnecessary database abstraction.
+
+Never silently modify historical financial records or reference numbers during refactoring.
+
+## 11. API documentation and integration standards
+
+Document every important API module.
+
+For each endpoint, explain:
+
+- HTTP method.
+- URL.
+- Purpose.
+- Authentication requirement.
+- Required permissions.
+- Request parameters.
+- Request body.
+- Validation rules.
+- Response structure.
+- Error responses.
+- Relevant dependencies.
+
+Maintain consistent API response structures and error-handling conventions.
+
+Use shared validation schemas where appropriate.
+
+Do not expose private backend implementation details in public API responses.
+
+Document breaking changes and maintain compatibility where required.
+
+## 12. Configuration and environment management
+
+Centralize application configuration.
+
+Review:
+
+- Environment variables.
+- Application settings.
+- Database configuration.
+- Authentication settings.
+- Email configuration.
+- File storage.
+- Payment integrations.
+- External API configuration.
+- Feature flags.
+- Deployment-specific settings.
+
+Provide a complete and updated `.env.example` without real secrets.
+
+Ensure:
+
+- No secrets are hardcoded.
+- No credentials are committed.
+- Environment-specific values are separated.
+- Configuration is validated at startup.
+- Missing required configuration produces clear developer-facing errors.
+- Default values are safe.
+- Production and development configurations are clearly distinguished.
+
+Document what each environment variable does and when it is required.
+
+## 13. Standardize error handling and logging
+
+Implement consistent error-handling patterns across the frontend and backend.
+
+Ensure:
+
+- Errors are handled centrally where appropriate.
+- User-facing messages remain simple.
+- Developer logs contain useful debugging information.
+- Sensitive information is never exposed in logs.
+- Database errors are handled safely.
+- API failures do not unnecessarily crash the application.
+- Background task failures are logged and handled.
+- Important operations have appropriate audit records.
+
+Document how developers can trace errors from the frontend request through backend services to the database.
+
+## 14. Establish code quality and development standards
+
+Introduce or improve:
+
+- TypeScript strictness where practical.
+- ESLint.
+- Prettier or the existing formatting standard.
+- Consistent import organization.
+- Reusable types.
+- Shared validation schemas.
+- Automated linting.
+- Type checking.
+- Build verification.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+
+Reduce:
+
+- Unnecessary `any` usage.
+- Unsafe type assertions.
+- Duplicate code.
+- Unused imports.
+- Dead code.
+- Unreachable logic.
+- Unnecessary dependencies.
+- Circular imports.
+- Uncontrolled side effects.
+
+Do not introduce unnecessary tooling or conflicting configurations.
+
+Use the existing package manager and respect its lockfile.
+
+## 15. Testing and safe future development
+
+Create clear testing standards for every module.
+
+Developers should understand:
+
+- Where tests belong.
+- How to run individual tests.
+- How to run the full test suite.
+- How to test backend APIs.
+- How to test permissions.
+- How to test database changes.
+- How to test frontend components.
+- How to test integrations.
+- How to test complete workflows.
+
+Every new feature should include appropriate tests.
+
+Every bug fix should include a regression test where practical.
+
+Every change to shared functionality must be checked against dependent modules.
+
+Ensure developers can work on one module without unexpectedly breaking unrelated features.
+
+## 16. Create professional developer documentation
+
+Create or update the following documents based on the actual implementation.
+
+### README.md
+Explain:
+
+- What ChurchOS does.
+- Main system capabilities.
+- Technology stack.
+- Requirements.
+- Installation.
+- Development startup.
+- Production build.
+- Testing.
+- Links to detailed documentation.
+
+### ARCHITECTURE.md
+Explain:
+
+- Overall system architecture.
+- Frontend structure.
+- Backend structure.
+- Data flow.
+- Module organization.
+- Shared services.
+- Integration boundaries.
+
+### DATABASE.md
+Explain:
+
+- Database structure.
+- Important tables.
+- Relationships.
+- Migrations.
+- Backups.
+- Restoration.
+- Database maintenance.
+
+### MODULE_GUIDE.md
+Explain:
+
+- Available modules.
+- Their responsibilities.
+- Dependencies.
+- How modules communicate.
+- How to add a new module.
+- How to disable a module.
+- How to safely retire a module.
+
+### AUTHENTICATION_AND_RBAC.md
+Explain:
+
+- Login and session architecture.
+- User roles.
+- Permissions.
+- Route protection.
+- API authorization.
+- How to add permissions.
+- How to test access restrictions.
+
+### API_REFERENCE.md
+Document the important API endpoints and their requirements.
+
+### CONFIGURATION.md
+Explain application settings and environment variables.
+
+### DEPLOYMENT.md
+Explain development and production deployment, including the actual supported hosting configuration.
+
+### TESTING.md
+Explain the test environment, commands and verification procedures.
+
+### TROUBLESHOOTING.md
+Document common developer issues and their solutions.
+
+### CHANGELOG.md
+Maintain a record of important application changes, improvements, migrations and breaking changes.
+
+Only document functionality that actually exists. Clearly identify planned or unsupported functionality instead of presenting it as implemented.
+
+## 17. Create a practical guide for future developers
+
+Add a dedicated document:
+
+`docs/DEVELOPER_ONBOARDING.md`
+
+A new developer should be able to follow it step by step.
+
+Include:
+
+1. How to obtain and open the project.
+2. How to install dependencies.
+3. How to configure environment variables.
+4. How to prepare the database.
+5. How to start the backend.
+6. How to start the frontend.
+7. How to access the application.
+8. How to understand the project folders.
+9. How authentication works.
+10. How permissions work.
+11. How the dashboard is organized.
+12. How to find an existing module.
+13. How to add a new feature.
+14. How to add a new API endpoint.
+15. How to create a database migration.
+16. How to add a new permission.
+17. How to add a frontend page.
+18. How to add navigation safely.
+19. How to write tests.
+20. How to build and deploy changes.
+21. How to investigate and resolve bugs.
+
+Include real commands and real file paths from the repository.
+
+Avoid generic documentation that does not match the actual project.
+
+## 18. Add a safe feature development and removal checklist
+
+Create:
+
+`docs/FEATURE_LIFECYCLE.md`
+
+Document the full lifecycle:
+
+**Before development**
+- Identify the relevant module.
+- Review dependencies.
+- Review permissions.
+- Review existing services.
+- Define database changes.
+- Define expected behaviour.
+
+**During development**
+- Follow existing conventions.
+- Reuse shared components.
+- Implement backend authorization.
+- Add validation.
+- Document important logic.
+- Add tests.
+
+**Before release**
+- Run type checks.
+- Run linting.
+- Run tests.
+- Verify migrations.
+- Check dependent modules.
+- Check public and dashboard access.
+- Review security.
+- Update documentation.
+
+**When disabling**
+- Disable through the approved feature-management system.
+- Preserve data.
+- Check dependent functionality.
+- Verify navigation and API access.
+
+**When removing**
+- Check all dependencies.
+- Back up affected information.
+- Plan data migration or archival.
+- Remove obsolete code and registrations.
+- Update documentation.
+- Run regression tests.
+
+## 19. Ensure the codebase remains maintainable over time
+
+Establish rules that prevent the codebase from gradually becoming difficult to understand.
+
+Require future changes to:
+
+- Follow existing architecture.
+- Use clear names.
+- Document complex logic.
+- Include relevant tests.
+- Update affected documentation.
+- Preserve API and database compatibility where required.
+- Maintain security and permissions.
+- Avoid unnecessary duplication.
+- Avoid introducing unrelated dependencies.
+- Respect module boundaries.
+
+Where a developer makes an architectural decision that future developers need to understand, document it using an appropriate Architecture Decision Record in:
+
+`docs/decisions/`
+
+Include the reason for the decision, alternatives considered and consequences.
+
+## 20. Performance and production reliability
+
+Improve maintainability without sacrificing application performance.
+
+Ensure:
+
+- No unnecessary database queries.
+- No excessive API requests.
+- Efficient frontend rendering.
+- Efficient backend services.
+- Proper pagination.
+- Appropriate caching.
+- Safe background task handling.
+- Reliable error recovery.
+- No unnecessary application startup overhead.
+- No performance regressions caused by excessive abstraction.
+
+Maintain the existing security, RBAC, financial integrity and data privacy standards.
+
+## 21. Refactoring safety requirements
+
+This is an existing working application.
+
+Therefore:
+
+- Do not rebuild the application from scratch.
+- Do not replace working architecture without evidence of necessity.
+- Do not remove features because their code appears complicated.
+- Do not delete historical data.
+- Do not change business rules accidentally.
+- Do not break integrations.
+- Do not silently rename database fields.
+- Do not introduce duplicate services.
+- Do not add comments that misrepresent functionality.
+- Do not claim a module is complete without testing it.
+
+Implement changes incrementally and verify each affected area.
+
+If a major restructuring is necessary, plan it in stages with clear migration and rollback procedures.
+
+## 22. Final implementation and maintainability audit
+
+After completing the work, provide a professional report containing:
+
+| Area | Verification |
+|---|---|
+| Project structure | Clear and consistent |
+| Frontend organization | Maintainable |
+| Backend architecture | Maintainable |
+| Module separation | Verified |
+| Code comments | Meaningful and accurate |
+| Naming conventions | Consistent |
+| Database documentation | Updated |
+| API documentation | Updated |
+| Authentication documentation | Updated |
+| RBAC documentation | Updated |
+| Feature registration | Documented |
+| Feature disabling | Safe and tested |
+| Feature retirement | Documented |
+| Environment configuration | Documented |
+| Developer onboarding | Complete |
+| Testing standards | Documented |
+| Deployment documentation | Updated |
+| Security | Preserved and tested |
+| Performance | No critical regression |
+| Existing functionality | Regression-tested |
+
+Also provide:
+
+- Files and directories reorganized.
+- Important refactoring completed.
+- Shared services introduced or improved.
+- Duplicate logic removed.
+- Documentation created or updated.
+- Database changes and migration status.
+- Tests executed and results.
+- Known technical debt.
+- Remaining maintenance risks.
+- Recommendations for future development.
+
+Classify each item as **PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE**.
+
+## FINAL ACCEPTANCE CRITERIA
+
+The finished application must be understandable and maintainable by another competent developer who was not involved in its original development.
+
+A future developer should be able to locate an existing feature, understand its purpose, identify its dependencies, make a change, test the result and safely deploy it without relying on undocumented knowledge from the original developer.
+
+Adding or disabling a feature should follow a clear, predictable process without unnecessarily affecting unrelated modules.
+
+All important backend logic should have meaningful documentation and comments where necessary. The architecture, database, APIs, permissions and development workflows must be documented accurately.
+
+**Final instruction:** Treat maintainability as a permanent engineering standard, not a one-time documentation exercise. Build the system so that future development, maintenance, troubleshooting, expansion and controlled feature removal remain straightforward, secure and professionally manageable.
+
+Recommend GO only after the actual implementation, documentation, builds and relevant regression tests have been verified.

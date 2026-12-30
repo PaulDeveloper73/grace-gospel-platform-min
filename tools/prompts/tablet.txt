@@ -1,0 +1,189 @@
+# TABLET DASHBOARD SIDEBAR COLLAPSE — COMPLETE RESPONSIVE FIX
+
+Act as a senior frontend engineer and responsive UI/UX specialist. Investigate and fix the dashboard sidebar collapse behaviour on tablet devices.
+
+## 1. Current issue
+
+When using the dashboard on a tablet and clicking the sidebar collapse/expand icon, the sidebar content may collapse, but its outer wrapper or container retains its original width.
+
+This leaves unnecessary blank space beside the dashboard content and prevents the main content area from expanding correctly.
+
+The sidebar must behave professionally and consistently across tablet and desktop devices.
+
+## 2. Expected behaviour
+
+When the user clicks the sidebar collapse icon on a tablet:
+
+**Expanded state:**
+- Display the full sidebar at its normal expanded width.
+- Show navigation icons and labels.
+- Position the main dashboard content correctly beside the sidebar.
+
+**Collapsed state:**
+- Reduce the actual sidebar width to the configured collapsed width.
+- Ensure the outer sidebar wrapper also reduces to the same width.
+- Remove unnecessary reserved horizontal space.
+- Allow the main dashboard content to expand into the released space.
+- Display navigation icons correctly.
+- Hide or appropriately manage navigation labels, descriptions and secondary text.
+- Preserve tooltips or accessible labels so users can identify navigation items.
+- Keep the collapse/expand control visible and usable.
+
+The sidebar wrapper, sidebar content, parent layout and main content must all respond together.
+
+## 3. Investigate the actual root cause
+
+Inspect the complete sidebar layout implementation, including:
+
+- Sidebar component.
+- Sidebar outer wrapper.
+- Parent dashboard layout.
+- Main content container.
+- Header layout.
+- Flexbox or CSS Grid configuration.
+- Width and min-width rules.
+- Fixed and sticky positioning.
+- Responsive breakpoints.
+- Sidebar state management.
+- CSS transitions.
+- Any duplicated or conflicting width declarations.
+
+Check for issues such as:
+- Fixed width remaining on the parent wrapper.
+- `min-width` preventing the sidebar from shrinking.
+- Main content retaining a fixed left margin.
+- Grid columns not updating.
+- Flex children not shrinking correctly.
+- Width changes applied only to the inner sidebar.
+- Responsive CSS overriding collapsed state.
+- Incorrect state synchronization between sidebar and parent layout.
+
+Do not apply a superficial CSS workaround without identifying the actual cause.
+
+## 4. Synchronize the entire dashboard layout
+
+When sidebar state changes, synchronize:
+
+1. Sidebar inner container.
+2. Sidebar outer wrapper.
+3. Sidebar parent layout.
+4. Dashboard main content.
+5. Dashboard header.
+6. Main content padding and margins.
+7. Sidebar toggle position.
+
+Ensure there is no blank reserved space after collapsing.
+
+The main dashboard content must automatically use the available horizontal space.
+
+## 5. Preserve desktop behaviour
+
+The existing desktop sidebar collapse behaviour should continue working correctly.
+
+Do not introduce regressions to:
+- Desktop sidebar widths.
+- Expanded and collapsed navigation.
+- Navigation links.
+- Active menu indicators.
+- Nested menu items.
+- Tooltips.
+- Dashboard header alignment.
+- Main content positioning.
+
+Reuse the existing sidebar state and layout architecture wherever possible.
+
+## 6. Tablet-specific responsive behaviour
+
+Test the sidebar on common tablet widths, including:
+
+- 600px.
+- 768px.
+- 800px.
+- 834px.
+- 912px.
+- 1024px.
+- 1180px.
+
+Test both portrait and landscape orientations.
+
+Ensure that the collapse control behaves consistently across these sizes.
+
+Where tablet layout uses a different sidebar mode, ensure the correct behaviour is intentional and consistent. Do not allow desktop collapse styles and mobile overlay styles to conflict.
+
+## 7. Mobile behaviour must remain intact
+
+Do not break the existing mobile sidebar or navigation drawer.
+
+On mobile:
+- Preserve the appropriate open/close behaviour.
+- Ensure the sidebar does not leave unnecessary horizontal space.
+- Ensure the page remains usable when the sidebar is open.
+- Preserve overlay and backdrop behaviour where implemented.
+- Maintain touch-friendly controls.
+
+Desktop, tablet and mobile may use different presentation modes, but each must work correctly.
+
+## 8. Animation and interaction
+
+Ensure the sidebar transition is smooth and synchronized with the main content.
+
+Avoid:
+- Sudden layout jumps.
+- Delayed wrapper resizing.
+- Content overlapping the sidebar.
+- Horizontal scrolling.
+- Flickering.
+- Incorrect toggle icons.
+- Sidebar state becoming inconsistent after navigation.
+
+Respect reduced-motion preferences.
+
+## 9. State persistence
+
+Inspect existing sidebar preference persistence.
+
+If the application already remembers sidebar state, ensure the corrected behaviour respects that implementation.
+
+The sidebar must not become stuck in an incorrect state after:
+- Refreshing the dashboard.
+- Navigating between modules.
+- Resizing the browser.
+- Changing orientation.
+- Signing out and signing back in.
+
+Do not introduce unnecessary persistence mechanisms or interfere with existing user preferences.
+
+## 10. Testing and verification
+
+Verify the following:
+
+1. Open the dashboard on a tablet.
+2. Click the collapse icon.
+3. Confirm the sidebar wrapper actually becomes narrower.
+4. Confirm the main content expands into the released space.
+5. Expand the sidebar again.
+6. Confirm the original layout is restored.
+7. Navigate between dashboard modules while collapsed.
+8. Refresh the page and verify expected state behaviour.
+9. Resize between tablet and desktop widths.
+10. Test portrait and landscape orientations.
+11. Verify that mobile navigation remains functional.
+12. Confirm that no horizontal overflow or blank reserved sidebar area remains.
+
+Use browser developer tools and inspect the actual computed widths of the sidebar, wrapper and main content to verify the fix.
+
+## 11. Final implementation report
+
+Report:
+- Root cause identified.
+- Components and styles updated.
+- Sidebar wrapper behaviour before and after.
+- Main content layout improvements.
+- Desktop verification.
+- Tablet verification.
+- Mobile regression results.
+- Remaining issues, if any.
+
+Use PASS, PARTIAL, FAIL or BLOCKED for the test results.
+
+**Final requirement:** When the tablet user collapses the dashboard sidebar, the entire sidebar structure, including its outer wrapper and reserved layout space, must collapse correctly. The main dashboard content must expand naturally, just as it does on desktop. Do not consider the task complete if only the sidebar's inner content becomes narrow while the wrapper retains its original width.

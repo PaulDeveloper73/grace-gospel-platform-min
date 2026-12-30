@@ -1,0 +1,463 @@
+# OUR IMPACT — COMPLETE DASHBOARD-TO-PUBLIC WEBSITE CONTENT SYNCHRONIZATION & DISPLAY AUDIT
+
+Act as a senior full-stack software architect, CMS engineer, frontend developer, backend developer and UI/UX specialist.
+
+Conduct a comprehensive audit and fix the entire Our Impact functionality to ensure that all content, features, sections and configurations managed through the dashboard are correctly retrieved, synchronized and displayed on the public website under:
+
+**About Us → Our Impact**
+
+## 1. Primary problem to investigate
+
+The Our Impact management and settings area in the dashboard is already available, and content can be configured there. However, when visiting the public Our Impact page, some expected content and features, particularly Community Testimonies and other related sections, are not appearing.
+
+Investigate the actual root cause and fix the complete implementation.
+
+Do not assume the problem is only frontend rendering. Audit the entire data flow:
+
+1. Dashboard management interface.
+2. Form submissions and validation.
+3. Backend API endpoints.
+4. Controllers and service functions.
+5. Database tables and relationships.
+6. Content publication and visibility status.
+7. Public API responses.
+8. Frontend data fetching.
+9. Public Our Impact page components.
+10. Conditional rendering and section visibility.
+11. Theme-specific rendering.
+12. Caching and real-time content synchronization.
+
+Identify why saved content is missing and implement the correct solution.
+
+**Important:** Do not create duplicate content records, another CMS or a separate Our Impact data source. Reuse the existing Our Impact management architecture and its authoritative database records.
+
+## 2. Complete Our Impact public page content requirements
+
+Audit the intended Our Impact page and ensure it supports all relevant sections below.
+
+Each section must be managed from the dashboard and displayed on the public page when it is published and enabled.
+
+### A. Our Impact hero section
+
+Display:
+- Compelling heading.
+- Meaningful introductory description.
+- Appropriate church/community imagery.
+- Optional background image or video where supported.
+- Relevant call-to-action buttons.
+- Theme-consistent styling.
+
+Content and imagery must be editable through the dashboard.
+
+### B. Impact introduction
+
+Explain the church's contribution to:
+- The surrounding community.
+- Families and individuals.
+- The Body of Christ.
+- Evangelism and discipleship.
+- Youth and children.
+- Education and development.
+- Supporting vulnerable people.
+- Community outreach.
+- Missions and partnerships.
+- Spiritual growth and transformation.
+
+Ensure the content is meaningful, natural, welcoming and easy for visitors to understand.
+
+Do not display internal CMS instructions or technical administrative explanations.
+
+### C. Impact statistics and achievements
+
+Display approved statistics where configured, such as:
+- People reached.
+- Families supported.
+- Community outreach activities.
+- Completed projects.
+- Active initiatives.
+- People served.
+- Other meaningful impact measurements.
+
+Requirements:
+- Dashboard-managed values.
+- Editable titles, descriptions and numbers.
+- Optional icons and images.
+- Display ordering.
+- Individual show/hide controls.
+- Appropriate number formatting and animations.
+- Responsive layouts.
+
+Never fabricate statistics or automatically calculate public impact figures from unrelated financial or membership records.
+
+Only display verified, approved figures.
+
+### D. Projects and community initiatives
+
+Ensure all published and enabled projects appear on the public Our Impact page.
+
+Support:
+- Project title.
+- Project description.
+- Category.
+- Location.
+- Project image and gallery.
+- Start date.
+- Completion date where applicable.
+- Project status.
+- Achievements and outcomes.
+- Beneficiaries where appropriate and authorized.
+- Related activities.
+- Optional project-specific call to action.
+
+Support project statuses such as:
+- Planned.
+- Ongoing.
+- Completed.
+- On Hold.
+- Archived.
+
+Only display projects according to their publication and visibility settings.
+
+Provide an attractive project presentation with responsive cards and appropriate detail views.
+
+### E. Community Testimonies — Critical Fix
+
+Investigate specifically why testimonies configured under Our Impact management are not appearing on the public page.
+
+Ensure that the dashboard-managed testimonies are correctly connected to the public Our Impact page.
+
+Support:
+- Testimony title.
+- Testimony content.
+- Person's display name or anonymous attribution.
+- Optional photograph.
+- Related project or activity.
+- Testimony category.
+- Date.
+- Publication status.
+- Display order.
+- Featured testimony option.
+- Individual visibility settings.
+
+Public display should support an attractive testimony carousel or responsive layout.
+
+Ensure:
+- Published and enabled testimonies appear automatically.
+- Draft testimonies remain private.
+- Unpublished testimonies are not displayed.
+- Hidden testimonies remain stored.
+- Archived testimonies follow the configured visibility rules.
+- Anonymous testimonies do not expose private identities.
+- Images load correctly.
+- Long testimony text is presented neatly.
+- Carousel navigation works on desktop, tablet and mobile.
+
+**Do not use hardcoded demonstration testimonies as substitutes for actual dashboard-managed content.**
+
+If no testimony has been published, show a clean, appropriate empty state or hide the section according to its configured visibility.
+
+### F. Impact gallery and activity photographs
+
+Ensure the public page displays dashboard-managed photographs and videos related to actual church activities and community projects.
+
+Support:
+- Multiple photographs.
+- Video content where supported.
+- Gallery titles and descriptions.
+- Image captions.
+- Related projects.
+- Display ordering.
+- Featured images.
+- Responsive carousel/gallery layouts.
+- Image lightbox or zoom functionality where appropriate.
+
+Use the existing Media Library and media-management architecture.
+
+Ensure uploaded media is properly stored, validated, optimized and retrieved.
+
+Do not present stock or AI-generated imagery as photographic evidence of actual church activities.
+
+### G. Community outreach and activities
+
+Support dedicated content for:
+- Evangelism.
+- Missions.
+- Charity and compassion activities.
+- Youth empowerment.
+- Children's ministry.
+- Family support.
+- Community development.
+- Discipleship.
+- Other church initiatives.
+
+Allow administrators to manage titles, descriptions, images, dates, categories and publication status.
+
+Display relevant activities in an attractive and easy-to-browse layout.
+
+### H. Partnerships and collaboration
+
+Ensure relevant partnership content is connected correctly to the existing Partnerships module.
+
+Avoid duplicating the global partner-logo carousel immediately before the public website footer.
+
+Where appropriate, display genuine partnership stories, collaborative activities and project-related information without unnecessarily repeating partner logos.
+
+Respect the existing global partner carousel configuration and visibility settings.
+
+### I. Get involved / Call to action
+
+Provide appropriate opportunities for visitors to participate, such as:
+- Volunteer.
+- Support a project.
+- Partner with the church.
+- Participate in community activities.
+- Contact the church.
+- Learn more about ongoing initiatives.
+
+All links and buttons must connect to existing valid routes and workflows.
+
+Do not create duplicate pages or unnecessary navigation options.
+
+## 3. Audit all dashboard visibility and publication settings
+
+Inspect every setting available under Dashboard → Our Impact.
+
+Ensure the public page respects the actual configuration.
+
+Audit:
+- Main Our Impact page publication status.
+- Individual section visibility.
+- Individual content visibility.
+- Draft and published status.
+- Featured content.
+- Display ordering.
+- Project visibility.
+- Testimony visibility.
+- Statistics visibility.
+- Gallery visibility.
+- Outreach activities visibility.
+- Related content settings.
+- Scheduled publication where supported.
+
+Distinguish between:
+
+1. Whether the main Our Impact page is enabled.
+2. Whether an individual section is enabled.
+3. Whether an individual record is published.
+4. Whether an individual record is hidden or archived.
+
+These settings must not conflict.
+
+Hiding a section must never delete its records, images, statistics or configuration.
+
+When a section is disabled, preserve its content so an authorized administrator can enable it again without recreating anything.
+
+## 4. Ensure the frontend renders every configured section correctly
+
+Audit the public Our Impact page implementation.
+
+Check whether:
+- All expected sections are included.
+- Section components are imported correctly.
+- API responses contain the required information.
+- Frontend data mappings match the backend response.
+- Conditional rendering is correct.
+- Visibility flags use the correct values.
+- Publication status is interpreted correctly.
+- Empty states are handled correctly.
+- Images use valid paths.
+- Carousel components receive the correct records.
+- Data is not accidentally filtered out.
+- Theme styles do not hide content.
+- Responsive layouts do not clip sections.
+- API failures do not silently remove entire sections.
+
+Do not hide a section simply because one optional field is missing.
+
+For example, a testimony without a photograph should still display its text and attribution if the remaining required information is valid.
+
+Use safe fallbacks for optional fields without inventing content.
+
+## 5. Dashboard-to-frontend synchronization
+
+Ensure changes made in the dashboard are reflected correctly on the public website.
+
+Test the following operations:
+
+- Create a new testimony.
+- Edit an existing testimony.
+- Publish a testimony.
+- Unpublish a testimony.
+- Hide and show a testimony.
+- Delete a testimony where authorized.
+- Add a project.
+- Update project information.
+- Change project status.
+- Upload or replace project photographs.
+- Add gallery images.
+- Edit impact statistics.
+- Change section visibility.
+- Reorder sections.
+- Update the hero section.
+
+Changes should become visible according to the application's existing publishing and caching architecture.
+
+Implement proper cache invalidation or revalidation.
+
+Where the application supports live synchronization, reuse the existing synchronization mechanism.
+
+Do not require users to clear their browser cache manually to see newly published content.
+
+Ensure public APIs only expose information that is approved for public display.
+
+## 6. Theme compatibility and professional presentation
+
+Ensure the complete Our Impact page works correctly across all seven existing public website themes.
+
+Respect each theme's:
+- Typography.
+- Colours.
+- Backgrounds.
+- Cards.
+- Buttons.
+- Section spacing.
+- Image presentation.
+- Carousel styling.
+- Header and footer.
+- Responsive layout.
+
+Do not introduce a separate theme system.
+
+Ensure the page remains attractive and readable in supported light and dark modes.
+
+Use real, relevant church and community imagery from the configured Media Library.
+
+## 7. Mobile-first responsiveness
+
+Test the complete Our Impact page on:
+
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 414px.
+- 430px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1366px.
+- 1920px.
+
+Verify:
+- Hero section.
+- Statistics.
+- Project cards.
+- Testimony carousel.
+- Image galleries.
+- Video content.
+- Buttons.
+- Text wrapping.
+- Section spacing.
+- Modal and detail views.
+- Navigation.
+
+Ensure no section, image, text, button or carousel is clipped or hidden unintentionally.
+
+## 8. Database and API integrity
+
+Inspect existing database tables and relationships before making changes.
+
+Confirm that:
+- Dashboard-managed content is actually persisted.
+- Public APIs retrieve the correct records.
+- Content relationships are correct.
+- IDs and references are valid.
+- Publication and visibility settings are stored correctly.
+- Database queries are efficient.
+- Deleted or archived content is handled correctly.
+- Existing records are preserved.
+
+If schema changes are necessary, create safe, reversible migrations consistent with the existing architecture.
+
+Do not create duplicate tables or redundant data sources if the existing schema already supports the functionality.
+
+## 9. SEO, accessibility and performance
+
+Ensure the public page includes:
+- Appropriate page title.
+- Meaningful meta description.
+- Correct heading hierarchy.
+- Descriptive image alt text.
+- Accessible carousel controls.
+- Keyboard navigation.
+- Readable contrast.
+- Optimized images.
+- Lazy loading where appropriate.
+- Efficient API requests.
+- Appropriate loading and error states.
+
+Ensure content is accessible to search engines where public visibility allows it.
+
+## 10. Comprehensive testing
+
+Do not consider this task complete until the following workflows have been verified:
+
+1. Create a testimony in the dashboard and confirm it appears publicly.
+2. Edit the testimony and confirm the changes appear.
+3. Publish and unpublish it and verify the correct public behaviour.
+4. Hide and show the testimony and verify visibility.
+5. Create and publish a project and confirm public display.
+6. Update statistics and verify public values.
+7. Upload gallery photographs and verify they appear.
+8. Disable and re-enable each supported section.
+9. Reorder sections and verify the public layout.
+10. Test missing optional images and other optional fields.
+11. Test empty states.
+12. Test all seven themes.
+13. Test mobile, tablet and desktop.
+14. Test anonymous access and ensure unpublished/private content is not exposed.
+15. Verify that dashboard changes synchronize without stale cached content.
+
+Use automated tests where available and manually verify the actual public website.
+
+## 11. Final implementation report
+
+Provide a detailed report containing:
+
+- Root cause of the missing testimonies and other content.
+- All issues discovered.
+- Backend fixes.
+- Database changes.
+- API changes.
+- Frontend changes.
+- Dashboard management improvements.
+- Sections successfully synchronized.
+- Publication and visibility behaviour.
+- Theme compatibility.
+- Mobile responsiveness.
+- Security and access-control results.
+- Test evidence.
+- Files changed.
+- Any remaining limitations.
+
+Assign each area PASS, PARTIAL, FAIL, BLOCKED or NOT APPLICABLE.
+
+Final release recommendation:
+
+- GO.
+- CONDITIONAL GO.
+- NO-GO.
+
+Do not claim that a section works unless it has actually been tested.
+
+## FINAL NON-NEGOTIABLE REQUIREMENT
+
+The public Our Impact page must accurately reflect the content and configuration managed through the dashboard.
+
+If an administrator has created and published a testimony, project, gallery, achievement, statistic or other supported impact content, and its relevant visibility settings allow public display, the visitor must be able to see it.
+
+Do not leave dashboard features that appear functional but have no working connection to the public website.
+
+Do not hardcode content to hide integration problems.
+
+**Deliver a complete, professional, synchronized Our Impact experience that genuinely communicates the church's achievements, community service, testimonies and positive contribution to the Body of Christ and surrounding community.**
