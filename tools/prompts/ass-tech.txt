@@ -1,0 +1,675 @@
+# MASTER IMPLEMENTATION PROMPT: COMPLETE ACCESSIBILITY, ASSISTIVE TECHNOLOGY SUPPORT & HELP AND SUPPORT DOCUMENTATION
+
+## PROJECT OBJECTIVE
+
+Conduct a comprehensive accessibility audit, implementation and documentation enhancement across the entire ChurchOS application.
+
+The goal is to ensure that every user, including people who rely on assistive technologies, can access, understand, navigate and use the application independently, comfortably, efficiently and confidently.
+
+Accessibility must be integrated into the actual application architecture, user interfaces, navigation, forms, interactions, content, settings and Help & Support resources.
+
+Target **WCAG 2.2 Level AA** as the minimum accessibility standard.
+
+The implementation must cover:
+
+- Public church website.
+- Admin dashboard.
+- Member portal.
+- Authentication and account management.
+- Every module, page and route.
+- All navigation menus and interactive components.
+- Forms, tables, reports, charts and dashboards.
+- Modals, dialogs, drawers and notifications.
+- Live Chat and other real-time features.
+- Existing Help & Support module and its documentation.
+
+Do not simply identify accessibility problems. Implement appropriate fixes, verify them and update the Help & Support module with accurate, practical instructions that reflect the actual features available in the application.
+
+---
+
+# PART A: COMPLETE APPLICATION ACCESSIBILITY IMPLEMENTATION
+
+## 1. Audit the Entire Application
+
+First inspect the existing architecture and identify every user-facing page, module and component.
+
+Create an inventory covering:
+
+- All public website pages.
+- All dashboard modules.
+- All member portal pages.
+- Every application route.
+- Header, footer and sidebar.
+- Navigation menus and dropdowns.
+- Forms and input fields.
+- Tables and data grids.
+- Modals and confirmation dialogs.
+- Buttons, links and interactive icons.
+- Media players, sermons and galleries.
+- Charts, analytics and reports.
+- Search, filtering and pagination.
+- Notifications and alerts.
+- Authentication and account recovery.
+- Loading states and error messages.
+- Mobile and tablet navigation.
+
+Audit each route and interaction individually. Do not assume that fixing a shared component automatically resolves every accessibility issue.
+
+## 2. Screen Reader Compatibility
+
+Ensure compatibility with commonly used assistive technologies, including:
+
+- NVDA.
+- JAWS.
+- VoiceOver.
+- TalkBack.
+- Other supported browser and operating-system accessibility tools.
+
+Implementation requirements:
+
+- Use semantic HTML correctly.
+- Maintain logical heading structures.
+- Provide meaningful page titles.
+- Associate form fields with proper labels.
+- Give buttons and interactive icons accessible names.
+- Provide meaningful alternative text for informative images.
+- Hide purely decorative elements from screen readers.
+- Use appropriate navigation and main-content landmarks.
+- Communicate the purpose, state and available actions of interactive controls.
+- Use ARIA only where necessary and correctly.
+- Avoid duplicate or excessive announcements.
+
+Ensure that users can understand the structure and purpose of every important page without relying on visual presentation.
+
+## 3. Keyboard-Only Navigation
+
+Every essential application feature must be usable without a mouse or touchscreen.
+
+Ensure users can:
+
+- Navigate using Tab and Shift + Tab.
+- Activate appropriate controls using Enter and Space.
+- Operate dropdowns and menus.
+- Navigate dialogs and drawers.
+- Complete forms.
+- Access tables and row actions.
+- Operate search, filters and pagination.
+- Use dashboard navigation.
+- Access member portal features.
+- Operate Live Chat.
+
+Mandatory requirements:
+
+- Visible keyboard focus indicators.
+- Logical focus order.
+- No keyboard traps.
+- Skip-to-main-content functionality.
+- Appropriate Escape behaviour for dismissible dialogs and menus.
+- Correct focus placement when dialogs open.
+- Focus restoration when dialogs close.
+- No focused content hidden behind sticky interface elements.
+
+## 4. Accessible Forms and Validation
+
+Audit all public and administrative forms, including:
+
+- Contact and inquiry forms.
+- Prayer requests.
+- Giving and donation forms.
+- Plan Your Visit.
+- Membership registration.
+- Event registration.
+- Login and account recovery.
+- Accounting and finance.
+- Media uploads.
+- Dashboard settings.
+
+Ensure:
+
+- Every field has a meaningful label.
+- Placeholders are not used as the only labels.
+- Required and optional fields are clearly identified.
+- Accepted input formats are explained.
+- Validation messages identify the affected field.
+- Errors are announced appropriately to screen readers.
+- Correctly entered information is preserved after validation failures.
+- Submission progress and confirmation messages are accessible.
+- Custom controls and date pickers are keyboard accessible.
+
+## 5. Accessible Modals and Dialogs
+
+Review every modal, popup, drawer and confirmation dialog.
+
+Implement:
+
+- Correct dialog semantics.
+- Accessible titles and descriptions.
+- Focus movement into the dialog.
+- Appropriate focus containment.
+- Focus restoration after closing.
+- Accessible close controls.
+- Keyboard operation.
+- Appropriate background interaction restrictions.
+- Mobile scrolling without inaccessible content.
+- No confusing nested dialog behaviour.
+
+## 6. Visual Accessibility and Readability
+
+Ensure the application is comfortable for users with low vision, colour-vision deficiencies and reading difficulties.
+
+Requirements:
+
+- Meet WCAG AA contrast ratios.
+- Normal text: 4.5:1 minimum.
+- Large text: 3:1 minimum.
+- Relevant interface components and graphical indicators: 3:1 minimum.
+- Never rely on colour alone to communicate information.
+- Maintain readable font sizes and line spacing.
+- Ensure clear content hierarchy.
+- Support browser zoom up to 200% without losing essential functionality.
+- Support responsive reflow at narrow viewport widths, including 320 CSS pixels.
+- Maintain visible focus indicators.
+- Avoid clipped text and inaccessible low-contrast controls.
+
+Check all seven existing public themes individually.
+
+## 7. Accessibility Preferences
+
+Support appropriate user preferences, including:
+
+- Browser zoom.
+- Increased text size.
+- Reduced motion.
+- High-contrast and forced-colour modes.
+- Text spacing adjustments.
+- Other appropriate reading and display preferences.
+
+If an application-level accessibility preferences panel is introduced:
+
+- Integrate it into the existing application settings or accessibility interface.
+- Avoid creating duplicate settings modules.
+- Use clear, understandable labels.
+- Allow users to restore defaults.
+- Persist appropriate preferences.
+- Ensure preferences do not break application functionality.
+- Respect operating-system preferences.
+
+Do not introduce unnecessary accessibility overlays or toolbars.
+
+## 8. Motor and Touch Accessibility
+
+Ensure the application is usable by people with limited motor control.
+
+- Meet WCAG 2.2 target-size requirements.
+- Prefer approximately 44 × 44 CSS pixels for frequently used touch controls.
+- Provide adequate spacing between neighbouring actions.
+- Avoid precision-dependent interactions.
+- Provide keyboard alternatives for drag-and-drop.
+- Avoid unnecessary time-sensitive interactions.
+- Ensure floating controls do not obstruct essential content.
+- Ensure mobile menus, dialogs and forms are practical to operate.
+
+## 9. Accessible Tables, Reports and Charts
+
+Ensure dashboard information remains understandable through assistive technology.
+
+- Use semantic tables.
+- Associate table headers with data cells.
+- Provide captions or descriptions where appropriate.
+- Communicate sorting state.
+- Make pagination and filtering accessible.
+- Give row actions meaningful labels.
+- Provide accessible loading, empty and error states.
+- Provide textual or tabular alternatives for charts.
+- Do not make essential financial or administrative information available only through visual graphics.
+
+## 10. Accessible Media and Church Content
+
+Review sermons, videos, audio, images and galleries.
+
+- Provide meaningful image alternative text.
+- Use empty alternative text for decorative images.
+- Provide captions for prerecorded video where required.
+- Provide transcripts for audio and video where available and appropriate.
+- Make media controls keyboard accessible.
+- Avoid automatically playing audio.
+- Ensure galleries and carousels are keyboard accessible.
+- Provide accessible pause and stop controls for moving content.
+- Respect reduced-motion preferences.
+
+Do not fabricate captions, transcripts or image descriptions.
+
+## 11. Accessible Live Chat
+
+Audit both the floating Live Chat window and the full Live Chat page.
+
+Ensure:
+
+- Accessible chat launch and close buttons.
+- Keyboard-operable message composer.
+- Accessible attachments and emoji controls.
+- Readable sender information and timestamps.
+- Appropriate announcements of incoming messages.
+- Accessible delivery and failure states.
+- Understandable typing and online status information.
+- Correct focus management.
+- No excessive screen-reader announcements.
+
+Both interfaces must continue using the same existing messaging backend and conversation data.
+
+## 12. Accessible Navigation and Application Structure
+
+Ensure:
+
+- Meaningful navigation labels.
+- Consistent menu structures.
+- Accessible active-page indicators.
+- Logical breadcrumbs where appropriate.
+- Descriptive links.
+- Unique element IDs.
+- Correct heading hierarchy.
+- Meaningful page titles.
+- Properly hidden disabled or unavailable content.
+
+Preserve the existing centralized module and public-page availability system. Disabled modules must not leave inaccessible or misleading navigation entries.
+
+## 13. Motion and Time-Based Content
+
+Implement:
+
+- `prefers-reduced-motion`.
+- Reduced or removed unnecessary animations.
+- No flashing content.
+- No unnecessary automatic scrolling.
+- Appropriate pause, stop or hide controls for moving content.
+- Accessible loading indicators.
+- Appropriate time-limit warnings and extensions where applicable.
+
+## 14. Accessible Authentication and Security
+
+Ensure login and account management remain accessible without weakening security.
+
+- Accessible login fields.
+- Accessible password visibility controls.
+- Understandable password validation.
+- Accessible login and recovery errors.
+- Keyboard-accessible account recovery.
+- Accessible multi-factor authentication alternatives where applicable.
+
+Preserve authentication security, session management and backend-enforced RBAC.
+
+## 15. Responsive Accessibility
+
+Test across mobile phones, tablets, laptops and desktop monitors, in portrait and landscape orientations.
+
+Ensure navigation, focus, text, tables, modals, forms, reports and floating controls remain accessible.
+
+Accessibility must work across all seven themes and all supported screen sizes.
+
+---
+
+# PART B: HELP & SUPPORT MODULE ACCESSIBILITY GUIDANCE
+
+## 16. Update the Existing Help & Support Module
+
+This is a mandatory part of the implementation.
+
+Inspect the existing Help & Support module and enhance it to include a dedicated, professionally organized section titled:
+
+**Accessibility & Assistive Technology Guide**
+
+Do not create a separate duplicate Help & Support module.
+
+The guide must be accessible from the existing Help & Support interface and easy to find for both public website users and authenticated dashboard/member portal users, according to the existing support architecture.
+
+The content must be written in simple, friendly language that ordinary users can understand without technical knowledge.
+
+Avoid complicated terminology unless it is explained.
+
+## 17. Required Help & Support Guide Structure
+
+Create the following documentation sections.
+
+### A. Getting Started with Accessibility
+
+Explain:
+
+- What accessibility means.
+- Why ChurchOS supports accessibility.
+- Who can benefit.
+- How users can access the available accessibility features.
+- How users can adjust their device or browser accessibility settings.
+
+Use a welcoming and respectful tone. Do not make users feel that accessibility features are only for people with disabilities.
+
+### B. Using ChurchOS with a Screen Reader
+
+Provide practical instructions for:
+
+- Understanding page headings.
+- Navigating page landmarks.
+- Reading menus and navigation.
+- Identifying buttons and links.
+- Completing forms.
+- Understanding error and confirmation messages.
+- Navigating dashboard tables.
+- Using Live Chat.
+
+Explain that users may use supported screen readers such as NVDA, JAWS, VoiceOver or TalkBack, depending on their device.
+
+Do not claim that a particular screen reader feature has been verified unless actual compatibility testing has been completed.
+
+### C. Using the Website Without a Mouse
+
+Explain:
+
+- How to move between controls using Tab.
+- How to move backwards using Shift + Tab.
+- How to activate buttons.
+- How to open and close menus.
+- How to navigate dialogs.
+- How to submit forms.
+- How to identify the currently focused element.
+
+Include practical keyboard instructions based on the actual implemented interactions.
+
+### D. Improving Text Visibility and Readability
+
+Explain:
+
+- How to zoom in and out using the browser.
+- How to increase text visibility.
+- How to use high-contrast or forced-colour settings.
+- How to enable reduced motion.
+- How to adjust supported application accessibility preferences.
+
+Use instructions appropriate to supported browsers and devices.
+
+### E. Using ChurchOS on Mobile Devices
+
+Explain:
+
+- How to navigate the mobile menu.
+- How to use accessible buttons and controls.
+- How to navigate forms.
+- How to use TalkBack or VoiceOver.
+- How to zoom and adjust text.
+- How to access Live Chat.
+- How to navigate dashboard and member portal interfaces.
+
+### F. Accessible Forms and Online Services
+
+Provide clear guidance for:
+
+- Submitting prayer requests.
+- Completing contact forms.
+- Giving and donation forms.
+- Plan Your Visit.
+- Event registration.
+- Membership forms.
+- Login and password recovery.
+
+Explain how required fields, validation messages and submission confirmations work.
+
+### G. Accessible Live Chat
+
+Explain:
+
+- Opening and closing the chat.
+- Typing and sending messages.
+- Reading incoming messages.
+- Using attachments where supported.
+- Understanding message delivery and failure indicators.
+- Keyboard and screen-reader navigation.
+
+### H. Common Accessibility Questions
+
+Include practical answers to questions such as:
+
+- Can I use ChurchOS without a mouse?
+- Can I use a screen reader?
+- How do I increase the text size?
+- How do I reduce animations?
+- What should I do if I cannot access a button?
+- What if a form error is difficult to understand?
+- How can I report an accessibility problem?
+- Can I receive assistance when using the website?
+
+Answers must reflect actual implemented capabilities.
+
+### I. Reporting an Accessibility Problem
+
+Provide a clear route for users to report accessibility difficulties.
+
+Where the existing support module permits, include a support request category:
+
+**Accessibility Assistance**
+
+Allow users to describe:
+
+- The page or module where the issue occurred.
+- What they were trying to do.
+- What happened.
+- The device and browser they were using, if known.
+- The assistive technology involved, if applicable.
+- Any additional information they choose to provide.
+
+Keep optional fields optional where possible.
+
+Do not require users to disclose a medical condition or disability to receive support.
+
+Route these requests through the existing Help & Support workflow and ensure they can be tracked by authorized support personnel.
+
+Protect submitted information using existing privacy, access-control and retention policies.
+
+---
+
+## 18. Make Help & Support Documentation Manageable from the Dashboard
+
+Inspect the existing Help & Support management interface.
+
+Where the current architecture supports administrator-managed documentation, add the Accessibility & Assistive Technology Guide using the existing content-management functionality.
+
+Authorized administrators should be able to:
+
+- Create and update guide articles.
+- Edit article titles and descriptions.
+- Organize articles into categories.
+- Control article publication.
+- Control article visibility.
+- Reorder articles.
+- Update screenshots or instructional media where supported.
+- Preview content before publishing.
+- Search and manage accessibility documentation.
+
+Use the existing CMS, Help & Support storage and permission system.
+
+Do not create a duplicate documentation database, help centre or content-management module.
+
+### Documentation Accuracy Requirements
+
+The Help & Support guide must describe the actual application behaviour.
+
+- Do not document controls that have not been implemented.
+- Do not promise screen-reader compatibility that has not been tested.
+- Do not publish outdated keyboard instructions.
+- Do not use invented screenshots.
+- Do not publish unfinished implementation notes to users.
+- Update relevant guide articles whenever accessibility functionality changes.
+
+Where a feature is not yet supported, explain its current limitation honestly and provide an appropriate support contact or alternative where available.
+
+## 19. Help & Support User Experience
+
+Ensure the accessibility guide itself is accessible.
+
+- Use semantic headings.
+- Provide a logical reading order.
+- Make the search function keyboard accessible.
+- Ensure category navigation is accessible.
+- Provide descriptive links.
+- Use readable font sizes and sufficient contrast.
+- Make expandable FAQ sections keyboard accessible.
+- Ensure screenshots have meaningful descriptions.
+- Provide accessible media alternatives.
+- Ensure the guide works on mobile, tablet and desktop.
+- Avoid unnecessary animations.
+- Ensure users can easily return to the main Help & Support page.
+
+The guide must be usable with the same assistive technologies it explains.
+
+## 20. Synchronize Documentation with Implemented Features
+
+Establish a clear relationship between implemented accessibility features and their corresponding Help & Support articles.
+
+Whenever an accessibility feature is added, removed or significantly changed:
+
+1. Identify the related help article.
+2. Update the instructions.
+3. Verify the instructions against the real interface.
+4. Publish the updated documentation after review.
+5. Keep obsolete instructions from misleading users.
+
+Avoid duplicating the same instructions across multiple articles unnecessarily.
+
+---
+
+# PART C: TESTING, SECURITY AND PRODUCTION READINESS
+
+## 21. Accessibility Testing
+
+Use appropriate automated and manual testing methods.
+
+Where compatible, use:
+
+- axe-core.
+- Lighthouse accessibility audits.
+- Playwright accessibility testing.
+- Browser accessibility inspection tools.
+- Keyboard-only testing.
+- NVDA.
+- JAWS.
+- VoiceOver.
+- TalkBack.
+
+Test complete user journeys, including:
+
+1. Visiting the public homepage.
+2. Navigating the public website using a keyboard.
+3. Finding and reading a sermon.
+4. Submitting a prayer request.
+5. Completing a giving form.
+6. Registering for an event.
+7. Logging into the dashboard.
+8. Managing members.
+9. Managing inquiries.
+10. Using tables and reports.
+11. Using Live Chat.
+12. Opening the Help & Support module.
+13. Reading the Accessibility & Assistive Technology Guide.
+14. Submitting an accessibility support request.
+
+Automated scans alone must not be treated as proof of accessibility.
+
+## 22. Security, Permissions and Data Integrity
+
+Ensure:
+
+- Accessibility settings follow existing authorization rules.
+- Help article management is restricted to authorized administrators.
+- Public guide content does not expose internal system information.
+- Support requests are protected by existing RBAC.
+- User-submitted information is validated and protected.
+- Existing authentication and privacy controls remain intact.
+- Changes are recorded in the Global System Activity Centre where appropriate.
+- Existing records are preserved.
+- Database changes use safe migrations.
+
+Maintain SQLite compatibility and PostgreSQL migration readiness.
+
+## 23. Performance and Reliability
+
+Accessibility improvements must not unnecessarily slow down the application.
+
+- Avoid unnecessary JavaScript libraries.
+- Avoid excessive live-region announcements.
+- Prevent duplicated event listeners.
+- Keep accessible components lightweight.
+- Optimize media and images.
+- Prevent overlays from blocking application interaction.
+- Maintain responsive keyboard behaviour.
+- Avoid unnecessary API requests.
+- Preserve existing application performance.
+
+## 24. Final Accessibility Report
+
+Provide a detailed report covering:
+
+- Total pages and modules audited.
+- Components assessed.
+- Accessibility issues discovered.
+- Issues resolved.
+- Outstanding issues.
+- WCAG criteria affected.
+- Severity of each issue.
+- Screen-reader testing results.
+- Keyboard testing results.
+- Colour-contrast testing results.
+- Mobile accessibility results.
+- Help & Support documentation updates.
+- Accessibility support workflow verification.
+- Files and components changed.
+
+Classify issues as:
+
+- Critical: blocks access to essential functionality.
+- High: significantly affects independent use.
+- Medium: causes difficulty or confusion.
+- Low: recommended improvement.
+
+Do not claim tests were performed when they were not.
+
+## 25. Final Release Acceptance Criteria
+
+The application must not be declared accessibility-ready merely because automated scans pass.
+
+Verify that:
+
+- Essential features can be operated using a keyboard.
+- Important content can be understood using screen readers.
+- Forms and validation are accessible.
+- Modals and menus manage focus correctly.
+- Colour contrast meets applicable WCAG AA requirements.
+- Text remains usable at high zoom.
+- Reduced-motion preferences are respected.
+- Mobile interfaces remain accessible.
+- All seven themes have been checked.
+- Help & Support contains the published Accessibility & Assistive Technology Guide.
+- Documentation matches the actual implemented features.
+- Accessibility support requests reach the correct existing support workflow.
+- Existing security and functionality remain intact.
+- No critical accessibility barriers remain.
+
+Provide one final status:
+
+**GO:** Acceptance criteria met and supported by testing evidence.
+
+**CONDITIONAL GO:** Remaining documented issues do not block essential accessible use.
+
+**NO-GO:** Critical barriers or significant unresolved accessibility failures remain.
+
+---
+
+# FINAL EXPECTATION
+
+Deliver a professionally inclusive ChurchOS application that users can navigate and operate regardless of whether they use a mouse, keyboard, screen reader, magnification, voice input or other assistive technology.
+
+The Help & Support module must serve as a practical accessibility learning and assistance centre, not merely contain a generic accessibility statement.
+
+Users must be able to understand what accessibility features are available, learn how to use them, find assistance and report difficulties without unnecessary complexity.
+
+Implement the actual accessibility improvements, update the relevant documentation, test the complete experience and provide honest evidence of the results.
+
+**Do not declare the application 100% production-ready without completing the required implementation, verification and release checks.**
+
+This makes accessibility part of both the actual ChurchOS experience and the support users receive when they need help using it.

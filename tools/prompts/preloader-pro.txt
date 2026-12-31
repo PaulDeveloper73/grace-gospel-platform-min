@@ -1,0 +1,455 @@
+# MASTER IMPLEMENTATION PROMPT: DUAL LIGHT/DARK MODE LOGO MANAGEMENT WITH AUTOMATIC FALLBACK FOR SYSTEM BRANDING AND PRELOADER
+
+## 1. OBJECTIVE
+
+Professionally enhance the existing ChurchOS Branding and Site Settings system to support separate logo uploads for Light Mode and Dark Mode.
+
+The functionality must apply consistently to:
+
+1. Main application and website logo.
+2. Application preloader/loading-screen logo.
+
+Administrators must have the option to upload:
+
+- A logo specifically for Light Mode.
+- A logo specifically for Dark Mode.
+
+However, uploading two separate logos must not be compulsory.
+
+**If the administrator uploads only one logo, the system must automatically use that logo in both Light Mode and Dark Mode. If both logos are uploaded, the system must automatically display the correct logo according to the currently active theme.**
+
+Apply exactly the same logic independently to the preloader logo.
+
+The implementation must be centralized, persistent, theme-aware, responsive and consistent throughout the application.
+
+## 2. DASHBOARD BRANDING MANAGEMENT
+
+Inspect the existing Site Settings, Branding and Appearance configuration before implementing anything.
+
+Extend the existing branding management interface rather than creating a duplicate settings module.
+
+Organize the logo configuration into two clearly separated sections.
+
+### A. Main Application and Website Logo
+
+Provide the following upload controls:
+
+**Light Mode Logo**
+- Upload logo for light backgrounds.
+- Preview the selected logo.
+- Replace the current logo.
+- Remove the uploaded logo.
+- Display supported file formats and recommended dimensions.
+
+**Dark Mode Logo**
+- Upload logo for dark backgrounds.
+- Preview the selected logo.
+- Replace the current logo.
+- Remove the uploaded logo.
+- Display supported file formats and recommended dimensions.
+
+Include a clear explanation:
+
+"If you upload only one logo, it will automatically be used in both Light Mode and Dark Mode. Upload separate logos if you want different versions for each theme."
+
+### B. Application Preloader Logo
+
+Provide the same independent upload controls:
+
+**Light Mode Preloader Logo**
+- Upload.
+- Preview.
+- Replace.
+- Remove.
+
+**Dark Mode Preloader Logo**
+- Upload.
+- Preview.
+- Replace.
+- Remove.
+
+Display this explanation:
+
+"If only one preloader logo is uploaded, it will automatically be used in both themes. If separate logos are uploaded, the system will display the appropriate version for the active theme."
+
+The preloader logo settings must be independent of the main application logo settings.
+
+Do not automatically overwrite one logo category when the other is changed.
+
+## 3. AUTOMATIC LOGO SELECTION AND FALLBACK LOGIC
+
+Implement one centralized and predictable logo-resolution mechanism.
+
+For both the main logo and preloader logo, use the following behaviour:
+
+| Light logo | Dark logo | Light Mode displays | Dark Mode displays |
+|---|---|---|---|
+| Uploaded | Uploaded | Light logo | Dark logo |
+| Uploaded | Empty | Light logo | Light logo |
+| Empty | Uploaded | Dark logo | Dark logo |
+| Empty | Empty | Existing system default or appropriate fallback | Existing system default or appropriate fallback |
+
+Apply this independently to:
+
+- Main logo.
+- Preloader logo.
+
+The fallback must be based on actual saved assets. Do not reference nonexistent image paths or display broken image icons.
+
+If neither variant is uploaded, preserve the existing default branding behaviour or use a valid existing fallback.
+
+## 4. CENTRALIZED THEME-AWARE LOGO RESOLUTION
+
+Create or improve a reusable logo-resolution utility in the existing application architecture.
+
+For example, the application should conceptually support functions such as:
+
+- `getActiveBrandLogo(theme)`
+- `getActivePreloaderLogo(theme)`
+
+Use the actual naming conventions and architecture already present in the codebase.
+
+The resolver must:
+
+1. Identify the currently active theme.
+2. Determine whether the active theme is Light Mode or Dark Mode.
+3. Select the matching uploaded logo when available.
+4. Fall back to the other uploaded variant when the matching variant is unavailable.
+5. Fall back to the existing default asset when neither variant is available.
+6. Return a valid image source consistently to all consuming components.
+
+Do not implement separate, conflicting logo-selection conditions in individual components.
+
+All relevant components must use the same authoritative logo resolver.
+
+## 5. APPLY THE MAIN LOGO THROUGHOUT THE APPLICATION
+
+Audit every place where the church or application logo is displayed.
+
+Ensure the correct theme-specific logo appears in:
+
+### Public website
+- Desktop header.
+- Mobile header.
+- Mobile navigation drawer.
+- Footer, where applicable.
+- Login and registration interfaces.
+- Public forms and branded confirmation screens where the logo is displayed.
+- Relevant branded website sections.
+
+### Dashboard
+- Desktop sidebar.
+- Collapsed sidebar.
+- Mobile sidebar drawer.
+- Dashboard header, where applicable.
+- Authentication screens.
+- Profile or account interfaces where the church logo is used.
+- Other existing branded application components.
+
+### Member portal
+- Member portal header.
+- Mobile navigation.
+- Login and registration screens.
+- Other relevant branded screens.
+
+Do not replace user profile avatars or unrelated images with the church logo.
+
+Preserve existing responsive logo sizing, layout and alignment while ensuring the correct logo is selected.
+
+## 6. APPLY THE PRELOADER LOGO THROUGHOUT THE APPLICATION
+
+The preloader must independently resolve and display the correct logo for the active theme.
+
+Audit every loading state where the application's branding preloader is displayed, including:
+
+- Initial application startup.
+- Public website loading screens.
+- Dashboard initialization.
+- Member portal initialization.
+- Route-level loading screens where the branded preloader is used.
+- Other existing global loading interfaces.
+
+Requirements:
+
+- Use the correct Light Mode preloader logo in Light Mode.
+- Use the correct Dark Mode preloader logo in Dark Mode.
+- If only one preloader logo exists, use it in both modes.
+- Never accidentally use the main logo when a valid preloader logo has been configured.
+- Preserve the existing preloader animation and loading behaviour unless improvements are necessary.
+- Ensure logo aspect ratio is preserved.
+- Avoid stretching or cropping.
+- Provide appropriate maximum dimensions.
+- Ensure the preloader background and logo have sufficient contrast.
+
+Do not create multiple competing preloader implementations.
+
+## 7. PREVENT THE WRONG LOGO FROM FLASHING DURING INITIAL LOAD
+
+This is particularly important.
+
+When the application starts, the correct theme and logo must be resolved before the first visible branded render wherever the existing architecture allows.
+
+Do not allow:
+
+1. Light Mode logo to flash briefly.
+2. Dark Mode logo to appear incorrectly.
+3. Default logo to appear before the configured logo loads.
+4. One theme's logo to flash before the saved theme is applied.
+5. Preloader logo to change unexpectedly during startup.
+
+Inspect the existing theme initialization and logo-loading sequence.
+
+Use the existing persisted theme configuration and appropriate initialization strategy to determine the active theme before rendering the relevant branded interface.
+
+Where image loading is asynchronous:
+
+- Preload the selected logo when appropriate.
+- Preserve a stable layout.
+- Use a valid fallback while loading.
+- Avoid unnecessary layout shifts.
+- Handle failed image loading gracefully.
+
+Do not introduce a second independent theme state that conflicts with the existing Theme Studio or AppContext implementation.
+
+## 8. LIVE THEME SWITCHING
+
+When the active theme changes from Light Mode to Dark Mode or vice versa:
+
+- Update the main logo immediately.
+- Update the preloader logo selection immediately.
+- Apply the change across relevant mounted components.
+- Ensure navigation and headers update correctly.
+- Preserve the current page and user session.
+- Avoid unnecessary full-page reloads.
+- Avoid inconsistent branding during the transition.
+
+Use the existing theme state, persistence and synchronization mechanisms.
+
+Ensure that changes remain consistent across public website and dashboard interfaces wherever they share the same branding configuration.
+
+## 9. IMAGE UPLOAD AND VALIDATION
+
+Implement secure and reliable image management.
+
+Support appropriate image formats such as:
+
+- PNG.
+- JPG/JPEG.
+- WebP.
+- SVG only where safe SVG sanitization is implemented.
+
+Requirements:
+
+- Validate file type on the frontend and backend.
+- Validate file size.
+- Reject invalid or unsafe uploads.
+- Sanitize SVG files where supported.
+- Preserve image transparency.
+- Preserve aspect ratio.
+- Avoid destructive image compression that reduces logo quality.
+- Store uploaded assets using the existing Media Library or centralized asset-management architecture.
+- Avoid duplicate file uploads unnecessarily.
+- Ensure old assets are not deleted while still referenced elsewhere.
+- Handle upload and replacement failures gracefully.
+
+Where appropriate, allow selecting an existing asset from the Media Library instead of uploading the same image again.
+
+Do not store sensitive or permanent file paths in frontend-only local state.
+
+## 10. LOGO PREVIEW AND ADMINISTRATOR EXPERIENCE
+
+The Branding settings interface must make it easy to understand which logo will appear in each theme.
+
+Display separate previews for:
+
+- Main Logo – Light Mode.
+- Main Logo – Dark Mode.
+- Preloader Logo – Light Mode.
+- Preloader Logo – Dark Mode.
+
+Provide a preview background matching the intended theme so administrators can assess logo visibility.
+
+Where useful, include a small live preview showing the selected logo against both light and dark backgrounds.
+
+Display clear status information:
+
+- Uploaded.
+- Using shared fallback.
+- Using default logo.
+- Upload failed.
+
+Ensure administrators can immediately identify whether two separate logo files have been configured or one shared logo is being used.
+
+Provide save confirmation only after the backend confirms successful persistence.
+
+## 11. DATABASE AND PERSISTENCE
+
+Inspect the current Site Settings, branding configuration and Media Library data structures.
+
+Extend the existing configuration without creating duplicate branding tables or unnecessary storage mechanisms.
+
+Store separate references for:
+
+- Main Light Mode Logo.
+- Main Dark Mode Logo.
+- Preloader Light Mode Logo.
+- Preloader Dark Mode Logo.
+
+Use the existing database conventions and actual architecture.
+
+Requirements:
+
+- Persist changes in the backend.
+- Retrieve saved settings on application startup.
+- Maintain existing settings.
+- Avoid overwriting unrelated branding configuration.
+- Use safe database migrations where required.
+- Preserve existing logo assets and references.
+- Maintain compatibility with the current SQLite implementation and PostgreSQL migration strategy.
+- Validate permissions before allowing configuration changes.
+
+The frontend must never be the sole source of truth for saved branding.
+
+## 12. PERMISSIONS AND AUDIT LOGGING
+
+Only appropriately authorized administrators should manage system branding.
+
+Enforce permission checks on the backend, not just by hiding the settings interface.
+
+Record important changes in the Global System Activity Centre, including:
+
+- Logo uploaded.
+- Logo replaced.
+- Logo removed.
+- Light Mode logo changed.
+- Dark Mode logo changed.
+- Preloader logo changed.
+
+Do not expose internal file storage details or administrative configuration through public APIs unnecessarily.
+
+## 13. RESPONSIVE AND THEME COMPATIBILITY
+
+Verify the correct logo on:
+
+- Small mobile devices.
+- Standard mobile devices.
+- Large mobile devices.
+- Tablets.
+- Laptops.
+- Desktop screens.
+- High-resolution displays.
+
+Ensure:
+
+- Logos remain sharp.
+- No distortion occurs.
+- No unwanted cropping occurs.
+- Logos do not overflow their containers.
+- Mobile headers remain compact.
+- Sidebar logos remain properly aligned.
+- Dark Mode logos remain visible on dark backgrounds.
+- Light Mode logos remain visible on light backgrounds.
+
+Test all seven existing public themes and all relevant application theme modes.
+
+Do not hardcode theme-specific image URLs into individual pages.
+
+## 14. TESTING AND ACCEPTANCE CRITERIA
+
+Perform actual implementation and verification.
+
+Test these scenarios:
+
+**Scenario 1: Both main logos uploaded**
+- Upload a Light Mode logo.
+- Upload a Dark Mode logo.
+- Activate Light Mode.
+- Verify the Light Mode logo appears everywhere.
+- Activate Dark Mode.
+- Verify the Dark Mode logo appears everywhere.
+
+**Scenario 2: Only Light Mode main logo uploaded**
+- Upload only the Light Mode logo.
+- Verify Light Mode uses it.
+- Verify Dark Mode automatically uses the same logo.
+
+**Scenario 3: Only Dark Mode main logo uploaded**
+- Upload only the Dark Mode logo.
+- Verify Dark Mode uses it.
+- Verify Light Mode automatically uses the same logo.
+
+**Scenario 4: Both preloader logos uploaded**
+- Verify each theme displays its corresponding preloader logo.
+
+**Scenario 5: Only one preloader logo uploaded**
+- Verify that logo is automatically used in both themes.
+
+**Scenario 6: Main logo and preloader logo differ**
+- Verify the main application uses the main logo.
+- Verify all branded preloaders use the configured preloader logo.
+- Confirm neither setting overwrites the other.
+
+**Scenario 7: Replace or remove a logo**
+- Replace a Light Mode logo.
+- Verify all relevant components update.
+- Remove a Dark Mode logo.
+- Verify the remaining Light Mode logo becomes the fallback.
+- Confirm historical settings and unrelated assets remain intact.
+
+**Scenario 8: Application restart**
+- Save all four logo settings.
+- Refresh the browser.
+- Restart the application.
+- Verify all settings persist.
+- Confirm the correct logo appears on the first visible branded render.
+
+**Scenario 9: Mobile and desktop**
+- Repeat theme-switching tests on mobile, tablet and desktop.
+- Verify sizing, alignment, image quality and theme correctness.
+
+**Scenario 10: Security and failure handling**
+- Test invalid file uploads.
+- Test unauthorized branding changes.
+- Test upload failures.
+- Test missing or unavailable image assets.
+- Verify graceful fallback behaviour.
+
+## 15. FINAL DELIVERY REPORT
+
+After implementation, provide:
+
+1. Files and components inspected.
+2. Files and components modified.
+3. Database or configuration changes.
+4. New shared logo-resolution utility, if introduced.
+5. All locations where the main logo was synchronized.
+6. All locations where the preloader logo was synchronized.
+7. Theme initialization improvements.
+8. Upload and validation improvements.
+9. Security and permission checks.
+10. Actual testing results for every acceptance scenario.
+11. Any outstanding issues.
+
+Final release classification:
+
+- GO: All critical logo-selection, persistence, theme and startup behaviours verified.
+- CONDITIONAL GO: Core behaviour works, with documented non-critical issues.
+- NO-GO: Incorrect logos, persistence failures, broken startup branding or security problems remain.
+
+# FINAL EXPECTATION
+
+The administrator should have complete control over the main application logo and preloader logo through the existing dashboard branding settings.
+
+Each must support separate Light Mode and Dark Mode uploads, but uploading two files must never be compulsory.
+
+**One uploaded logo = automatically used in both modes.**
+
+**Two uploaded logos = automatically use the correct logo for the active mode.**
+
+Apply this behaviour independently to the main logo and preloader logo.
+
+Implement this as a centralized, secure, persistent and theme-aware branding solution across the entire ChurchOS application.
+
+Do not fix only the settings screen. Ensure the actual public website, dashboard, member portal, authentication screens and all relevant preloader instances use the correct saved logo.
+
+Do not claim completion until the actual theme-switching, upload, fallback, persistence and application-startup scenarios have been tested successfully.

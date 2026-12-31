@@ -1,0 +1,818 @@
+# CHURCHOS MASTER PRODUCTION READINESS CHECKLIST
+## Complete Application-Wide Functional, Security, Performance, Reliability, Database and Deployment Audit
+
+### PRIMARY OBJECTIVE
+
+Conduct a complete, systematic and professional production-readiness audit of the entire ChurchOS application.
+
+The objective is to ensure that every module, route, page, component, API, database operation, integration and user workflow is fully implemented, reliable, secure, efficient, responsive and ready for real-world church operations.
+
+This is not a visual review or a code inspection exercise alone.
+
+You must inspect the actual implementation, execute real tests, identify weaknesses, fix discovered problems, retest the affected functionality and provide verifiable evidence.
+
+**Audit and improve every module independently while also verifying that all modules work together as one integrated application.**
+
+Do not declare the application production-ready simply because it builds successfully or because the homepage and dashboard load.
+
+A production-ready system must work correctly from the user interface through the backend, database, integrations and deployment environment.
+
+---
+
+# PHASE 1: COMPLETE APPLICATION INVENTORY
+
+## 1.1 Public website checklist
+
+- [ ] Homepage loads correctly.
+- [ ] About Us works correctly.
+- [ ] Mission, Vision and Core Values display correctly.
+- [ ] Church history and related content work.
+- [ ] Our Impact displays actual published information.
+- [ ] Projects and activities work.
+- [ ] Branches and locations work.
+- [ ] Ministries and departments work.
+- [ ] Events and programmes work.
+- [ ] Event registration works.
+- [ ] Sermons and sermon details work.
+- [ ] Media Library content displays correctly.
+- [ ] Gallery and video features work.
+- [ ] Testimonies work.
+- [ ] Partnerships work.
+- [ ] Donate and Giving pages work.
+- [ ] Prayer Request works.
+- [ ] Contact Us works.
+- [ ] Plan Your Visit works.
+- [ ] Newsletter subscription works.
+- [ ] Online Store works.
+- [ ] Product details work.
+- [ ] Cart and checkout work.
+- [ ] Authentication pages work.
+- [ ] Privacy Policy and Terms work.
+- [ ] Help and Support work.
+- [ ] All other enabled public pages work.
+
+## 1.2 Dashboard module checklist
+
+Inspect every existing dashboard module, including:
+
+- [ ] Dashboard overview.
+- [ ] Members.
+- [ ] Visitors.
+- [ ] Prayer Requests.
+- [ ] Inquiries and Contact Messages.
+- [ ] Giving and Donations.
+- [ ] Giving Intentions and Pledges.
+- [ ] Accounting and Finance.
+- [ ] Payment Methods.
+- [ ] Events and Registrations.
+- [ ] Sermons.
+- [ ] Media Library.
+- [ ] Website CMS.
+- [ ] About Us management.
+- [ ] Our Impact management.
+- [ ] Branches.
+- [ ] Ministries.
+- [ ] Partnerships.
+- [ ] Testimonies.
+- [ ] Subscribers.
+- [ ] Store and Orders.
+- [ ] Community Hub.
+- [ ] Live Chat.
+- [ ] User Management.
+- [ ] Roles and Permissions.
+- [ ] Reports and Analytics.
+- [ ] Legal Documents.
+- [ ] Theme Studio.
+- [ ] Branding and Site Settings.
+- [ ] Global System Activity Centre.
+- [ ] Help and Support.
+- [ ] All other existing modules.
+
+## 1.3 User portals and roles
+
+- [ ] Member portal works.
+- [ ] Member profile works.
+- [ ] User account settings work.
+- [ ] Member directory respects privacy.
+- [ ] User notifications work.
+- [ ] User messaging works.
+- [ ] User permissions are enforced.
+- [ ] Role-specific navigation works.
+- [ ] Restricted pages cannot be accessed through direct URLs.
+- [ ] Unauthenticated users cannot access protected records.
+
+Create a complete inventory of actual routes and modules before testing. Do not omit hidden, nested or less frequently used routes.
+
+---
+
+# PHASE 2: FUNCTIONAL COMPLETENESS
+
+For every module, perform the following checklist.
+
+## 2.1 Core functionality
+
+- [ ] Module loads without errors.
+- [ ] All expected features are implemented.
+- [ ] No placeholder functionality remains in production workflows.
+- [ ] No mock data is used where real database data is required.
+- [ ] All buttons perform their advertised actions.
+- [ ] All links navigate to valid destinations.
+- [ ] All tabs work.
+- [ ] All dropdowns work.
+- [ ] All modals work.
+- [ ] All forms work.
+- [ ] All search functions work.
+- [ ] All filters work.
+- [ ] Sorting works.
+- [ ] Pagination works.
+- [ ] Record creation works.
+- [ ] Record viewing works.
+- [ ] Record editing works.
+- [ ] Record deletion or archiving works according to business rules.
+- [ ] Bulk operations work where supported.
+- [ ] Status changes persist.
+- [ ] Data remains correct after refreshing.
+- [ ] Data remains correct after logging out and back in.
+- [ ] Errors are handled gracefully.
+- [ ] Empty states are informative.
+- [ ] Loading states are implemented.
+- [ ] Success and failure messages are understandable.
+
+## 2.2 Module-specific business logic
+
+Verify that each module performs its intended business operations correctly.
+
+Examples:
+
+**Members**
+- [ ] Member registration and creation work.
+- [ ] Member codes are generated correctly using configured prefixes.
+- [ ] Duplicate records are handled appropriately.
+- [ ] Member details and status persist.
+- [ ] Member privacy is enforced.
+
+**Prayer Requests**
+- [ ] Public submissions are captured completely.
+- [ ] All submitted fields appear in the dashboard.
+- [ ] Confidentiality settings are respected.
+- [ ] Status and follow-up management work.
+- [ ] Printing and exports contain the correct information.
+
+**Giving and Finance**
+- [ ] Giving records are accurate.
+- [ ] Payment references are handled correctly.
+- [ ] Original transaction currencies are preserved.
+- [ ] Giving intentions are not treated as received income.
+- [ ] Payment status is verified.
+- [ ] Accounting balances and reports are consistent.
+
+**Events**
+- [ ] Event creation and publication work.
+- [ ] Registration records are correctly associated with events.
+- [ ] Registration limits and statuses work where supported.
+- [ ] Event information displays consistently on public and dashboard interfaces.
+
+Apply equivalent business-specific checks to every other module.
+
+---
+
+# PHASE 3: FRONTEND, BACKEND AND DATABASE INTEGRITY
+
+## 3.1 End-to-end data flow
+
+For every module, verify:
+
+- [ ] Frontend fields match the intended data contract.
+- [ ] Request payloads contain the correct fields.
+- [ ] Backend validation accepts valid information.
+- [ ] Invalid data is rejected.
+- [ ] Controllers process information correctly.
+- [ ] Database inserts work.
+- [ ] Database updates work.
+- [ ] Database retrieval works.
+- [ ] Related records are correctly associated.
+- [ ] Database relationships remain valid.
+- [ ] API responses contain the required information.
+- [ ] Dashboard tables show the correct values.
+- [ ] Individual record details show complete information.
+- [ ] Reports use accurate database values.
+- [ ] Exports contain correct records.
+- [ ] Historical records remain accessible.
+
+## 3.2 Forms and data capture
+
+- [ ] Every public form has been compared with its dashboard module.
+- [ ] Missing fields have been identified and corrected.
+- [ ] Unnecessary fields have been reviewed.
+- [ ] Optional and required fields are correctly configured.
+- [ ] Data is not silently discarded.
+- [ ] Form validation exists on both frontend and backend.
+- [ ] Duplicate submissions are appropriately prevented.
+- [ ] File uploads work securely.
+- [ ] Submission confirmations are accurate.
+- [ ] All data is persisted correctly.
+
+## 3.3 Database health
+
+- [ ] Database schema is consistent.
+- [ ] Required columns exist.
+- [ ] Data types are appropriate.
+- [ ] Nullability is correct.
+- [ ] Foreign keys are enforced.
+- [ ] Unique constraints are appropriate.
+- [ ] Indexes support important queries.
+- [ ] No unnecessary duplicate tables exist.
+- [ ] No orphaned records are introduced.
+- [ ] Transactions are used where appropriate.
+- [ ] Database migrations are safe.
+- [ ] Existing records are preserved.
+- [ ] Backup and restoration procedures are verified.
+
+Preserve the existing SQLite architecture, including its established WAL, foreign-key and prepared-statement practices, while maintaining PostgreSQL migration readiness.
+
+Do not replace the existing database architecture without a justified technical reason.
+
+---
+
+# PHASE 4: SECURITY AND PRIVACY AUDIT
+
+<badge color="danger">Release-blocking priority</badge>
+
+Perform a complete security review of the frontend, backend, APIs, database, authentication, integrations and deployment configuration.
+
+## 4.1 Authentication
+
+- [ ] Passwords are securely hashed.
+- [ ] Login works correctly.
+- [ ] Logout invalidates the appropriate session.
+- [ ] Password reset works securely.
+- [ ] Session expiration is enforced.
+- [ ] Session cookies use appropriate security settings.
+- [ ] Session fixation protections are implemented.
+- [ ] Authentication errors do not expose sensitive details.
+- [ ] Brute-force protections exist.
+- [ ] Rate limiting is applied to sensitive endpoints.
+- [ ] Inactive or expired sessions are handled correctly.
+
+## 4.2 Authorization and RBAC
+
+- [ ] RBAC is enforced on the backend.
+- [ ] Every protected API checks authorization.
+- [ ] Frontend visibility is not treated as security.
+- [ ] Users cannot access unauthorized routes directly.
+- [ ] Users cannot retrieve unauthorized records by changing IDs.
+- [ ] Role changes take effect appropriately.
+- [ ] Permission changes are persisted.
+- [ ] Administrative actions are restricted.
+- [ ] Sensitive financial actions have appropriate permissions.
+- [ ] Member and visitor information is protected.
+- [ ] Internal notes never leak through public endpoints.
+
+Test horizontal and vertical privilege escalation.
+
+## 4.3 Application security
+
+- [ ] SQL injection protections exist.
+- [ ] XSS protections exist.
+- [ ] CSRF protections are appropriate.
+- [ ] Input validation is enforced server-side.
+- [ ] Output encoding is correct.
+- [ ] File uploads are restricted and validated.
+- [ ] Unsafe SVG files are rejected or sanitized.
+- [ ] Path traversal protections exist.
+- [ ] Sensitive endpoints have appropriate rate limits.
+- [ ] Security headers are configured.
+- [ ] CORS policies are restrictive and correct.
+- [ ] Error responses do not expose stack traces.
+- [ ] Secrets are not committed to source control.
+- [ ] Sensitive information is not exposed in frontend bundles.
+- [ ] API endpoints do not expose unnecessary internal fields.
+
+## 4.4 Financial and payment security
+
+- [ ] Payment gateway secrets are stored securely.
+- [ ] Webhook signatures are verified.
+- [ ] Duplicate payment notifications are handled safely.
+- [ ] Payment status comes from trusted verification.
+- [ ] Unverified frontend responses cannot mark payments successful.
+- [ ] Payment references are unique where required.
+- [ ] Transaction records cannot be silently altered.
+- [ ] Financial permissions are enforced.
+- [ ] Refund workflows are controlled where supported.
+- [ ] Raw card details are never stored unnecessarily.
+- [ ] Payment methods are not presented as integrated gateways unless actual integration exists.
+
+## 4.5 Privacy and compliance
+
+- [ ] Privacy settings are respected.
+- [ ] Data access is role-appropriate.
+- [ ] Confidential prayer requests are protected.
+- [ ] Member directory privacy works.
+- [ ] Personal contact information is protected.
+- [ ] File downloads require appropriate authorization.
+- [ ] Retention and deletion rules are defined.
+- [ ] Audit trails exist for sensitive changes.
+- [ ] Public APIs return only information intended for public consumption.
+
+---
+
+# PHASE 5: PERFORMANCE AND SPEED OPTIMIZATION
+
+## 5.1 Initial loading performance
+
+- [ ] Application starts reliably.
+- [ ] Correct theme loads before the first visible branded render where feasible.
+- [ ] Correct configured logo appears without theme flashing.
+- [ ] Preloader uses the appropriate saved logo.
+- [ ] Unnecessary loading delays are removed.
+- [ ] Large JavaScript bundles are reviewed.
+- [ ] Unused dependencies are removed where safe.
+- [ ] Critical assets load efficiently.
+- [ ] Fonts are optimized.
+- [ ] Images are optimized.
+- [ ] Layout shifts are minimized.
+- [ ] Initial API requests are optimized.
+
+## 5.2 Frontend performance
+
+- [ ] Unnecessary component re-renders are reduced.
+- [ ] Expensive calculations are optimized.
+- [ ] Large lists are virtualized where appropriate.
+- [ ] Route-level code splitting is implemented where beneficial.
+- [ ] Lazy loading is used appropriately.
+- [ ] Images use appropriate responsive sizes.
+- [ ] Charts do not block critical rendering.
+- [ ] Animations remain smooth.
+- [ ] No memory leaks are introduced.
+- [ ] Event listeners are cleaned up.
+- [ ] Duplicate network requests are reduced.
+
+## 5.3 Backend performance
+
+- [ ] Database queries are efficient.
+- [ ] Appropriate indexes exist.
+- [ ] N+1 query problems are addressed.
+- [ ] Large queries use pagination.
+- [ ] Search is efficient.
+- [ ] API responses avoid unnecessary data.
+- [ ] Expensive tasks do not block critical requests unnecessarily.
+- [ ] File processing is efficient.
+- [ ] WebSocket connections are managed properly.
+- [ ] Repeated requests are handled efficiently.
+- [ ] Appropriate caching is used where safe.
+
+## 5.4 Performance measurement
+
+Measure actual performance using appropriate tools.
+
+Where applicable, assess:
+
+- Lighthouse performance.
+- Core Web Vitals.
+- Largest Contentful Paint.
+- Interaction to Next Paint.
+- Cumulative Layout Shift.
+- API response time.
+- Database query performance.
+- Initial bundle size.
+- Time to interactive.
+- Mobile network performance.
+
+Use realistic mobile network and device conditions.
+
+Record actual baseline and post-fix measurements. Do not invent scores or promise universal loading times.
+
+Set measurable targets based on the application architecture and actual deployment environment.
+
+---
+
+# PHASE 6: MOBILE, TABLET AND DESKTOP RESPONSIVENESS
+
+- [ ] Every public page has been tested on mobile.
+- [ ] Every dashboard route has been tested on mobile.
+- [ ] All member portal routes have been tested.
+- [ ] Header works on mobile.
+- [ ] Footer works on mobile.
+- [ ] Navigation drawer works.
+- [ ] Dashboard sidebar works.
+- [ ] Tables remain usable.
+- [ ] Forms remain usable.
+- [ ] Modals fit the viewport.
+- [ ] Dropdowns remain visible.
+- [ ] Date pickers work.
+- [ ] Charts remain readable.
+- [ ] Carousels work with touch.
+- [ ] Floating actions do not overlap.
+- [ ] Live Chat works on mobile.
+- [ ] Keyboard interactions work.
+- [ ] No unnecessary horizontal overflow exists.
+- [ ] Safe-area spacing is respected.
+- [ ] Tablet layouts are properly optimized.
+- [ ] Desktop layouts remain professional.
+
+Test at representative viewport widths from 320px to 1920px.
+
+Do not merely shrink desktop layouts. Use appropriate mobile interaction patterns.
+
+---
+
+# PHASE 7: CENTRALIZED CONFIGURATION AND SYSTEM SYNCHRONIZATION
+
+Inspect every setting that controls multiple modules or public components.
+
+- [ ] Module enable/disable settings work.
+- [ ] Public page enable/disable settings work.
+- [ ] Section visibility settings work.
+- [ ] Navigation reflects enabled pages.
+- [ ] Footer reflects enabled pages and sections.
+- [ ] Disabled modules cannot be accessed through unauthorized direct routes.
+- [ ] Theme changes synchronize correctly.
+- [ ] Light and Dark Mode logos work.
+- [ ] Preloader logos use the correct theme.
+- [ ] Branding changes synchronize.
+- [ ] Church identity is loaded dynamically.
+- [ ] Payment methods synchronize with the public Donate page.
+- [ ] Website CMS changes persist.
+- [ ] Media Library assets are correctly referenced.
+- [ ] Reference prefixes are centrally managed.
+- [ ] Report and export branding is consistent.
+- [ ] Currency configuration is consistent.
+- [ ] Existing real-time synchronization works.
+
+Use one authoritative source for each shared configuration.
+
+Do not introduce competing state stores or duplicated settings.
+
+Ensure configuration changes do not delete underlying records.
+
+---
+
+# PHASE 8: REAL-TIME FEATURES AND INTEGRATIONS
+
+## 8.1 Live Chat and Community
+
+- [ ] Authenticated connections work.
+- [ ] Online/offline presence is accurate.
+- [ ] Typing indicators work.
+- [ ] Message delivery works.
+- [ ] Read status works appropriately.
+- [ ] Attachments work securely.
+- [ ] Notifications work.
+- [ ] Reconnection works.
+- [ ] Multiple tabs/devices are handled correctly.
+- [ ] Private messages respect permissions.
+- [ ] Mobile chat interfaces work.
+
+## 8.2 External integrations
+
+Inspect all configured integrations.
+
+- [ ] Email delivery works.
+- [ ] SMTP settings are valid.
+- [ ] Payment integrations work.
+- [ ] Webhooks are verified.
+- [ ] File storage works.
+- [ ] Media processing works.
+- [ ] Social media links work.
+- [ ] Any other active third-party integrations work.
+
+Do not claim an integration is operational simply because configuration fields exist.
+
+Verify actual connectivity and real workflow behaviour where safe.
+
+Document unavailable or unconfigured integrations clearly.
+
+---
+
+# PHASE 9: REPORTING, PRINTING AND EXPORTS
+
+- [ ] Reports use actual database data.
+- [ ] Dashboard figures match underlying records.
+- [ ] Filters affect report results correctly.
+- [ ] Date ranges work.
+- [ ] Currency values are accurate.
+- [ ] Financial calculations are verified.
+- [ ] PDF exports work.
+- [ ] Excel exports work where supported.
+- [ ] CSV exports work where supported.
+- [ ] Printing works.
+- [ ] Printed pages are formatted correctly.
+- [ ] Church name and logo are dynamic.
+- [ ] Reference numbers are generated correctly.
+- [ ] Export filenames are meaningful and safe.
+- [ ] Confidential information is excluded from unauthorized exports.
+- [ ] Large exports do not crash the application.
+
+Verify that reporting calculations reconcile with the relevant source records.
+
+---
+
+# PHASE 10: RELIABILITY, ERROR HANDLING AND RECOVERY
+
+- [ ] No unhandled application errors.
+- [ ] No unhandled promise rejections.
+- [ ] No critical console errors.
+- [ ] No broken application routes.
+- [ ] No dead links.
+- [ ] No duplicate submissions caused by retries.
+- [ ] No silent data loss.
+- [ ] API failures are handled.
+- [ ] Network interruptions are handled.
+- [ ] Database failures are handled safely.
+- [ ] File upload failures are handled.
+- [ ] Payment failures are handled correctly.
+- [ ] WebSocket disconnections are handled.
+- [ ] Loading states do not remain stuck.
+- [ ] Error messages are user-friendly.
+- [ ] Application logs are useful and safe.
+- [ ] Critical failures can be investigated.
+- [ ] Backups are available.
+- [ ] Restoration has been tested.
+
+Do not hide genuine failures with generic success messages.
+
+Do not log passwords, tokens, sensitive payment information or unnecessary personal information.
+
+---
+
+# PHASE 11: ACCESSIBILITY AND USER EXPERIENCE
+
+- [ ] Navigation is understandable.
+- [ ] Buttons have clear labels.
+- [ ] Forms have visible labels.
+- [ ] Validation messages are understandable.
+- [ ] Keyboard navigation works.
+- [ ] Focus states are visible.
+- [ ] Colour contrast is adequate.
+- [ ] Modals manage focus correctly.
+- [ ] Loading indicators are meaningful.
+- [ ] Empty states explain what users can do next.
+- [ ] Confirmation dialogs are clear.
+- [ ] Destructive actions require appropriate confirmation.
+- [ ] Language is consistent across the public site and dashboard.
+- [ ] No unnecessary technical terminology is shown to ordinary users.
+- [ ] No misleading success messages exist.
+- [ ] All seven public themes remain visually consistent.
+
+Prioritize clarity, confidence and ease of use.
+
+---
+
+# PHASE 12: CODE QUALITY AND MAINTAINABILITY
+
+- [ ] No unnecessary duplicate components.
+- [ ] No duplicate API implementations.
+- [ ] No duplicate database storage.
+- [ ] No unused critical code.
+- [ ] No unnecessary dependencies.
+- [ ] No abandoned experimental implementations.
+- [ ] No hardcoded business values that should be configurable.
+- [ ] No inconsistent naming.
+- [ ] TypeScript types are accurate.
+- [ ] API contracts are consistent.
+- [ ] Validation logic is reusable where appropriate.
+- [ ] Error handling is standardized.
+- [ ] Shared components are maintainable.
+- [ ] Important services have clear responsibilities.
+- [ ] Database migrations are documented.
+- [ ] Critical business logic has automated tests.
+- [ ] README and deployment documentation are current.
+
+Do not perform large architectural rewrites unless necessary to resolve a verified problem.
+
+Preserve existing working features and data.
+
+---
+
+# PHASE 13: AUTOMATED TESTING AND REGRESSION TESTING
+
+Execute the existing test suite and improve coverage where necessary.
+
+- [ ] TypeScript checks pass.
+- [ ] Lint checks pass.
+- [ ] Production build succeeds.
+- [ ] Unit tests pass.
+- [ ] Integration tests pass.
+- [ ] API tests pass.
+- [ ] Database tests pass.
+- [ ] Authentication tests pass.
+- [ ] RBAC tests pass.
+- [ ] Form submission tests pass.
+- [ ] CRUD tests pass.
+- [ ] Payment workflow tests pass where applicable.
+- [ ] Responsive tests pass.
+- [ ] End-to-end tests pass.
+- [ ] Regression tests pass.
+
+For every critical workflow, test the complete path:
+
+**User interface → API → backend validation → database → API response → dashboard display → subsequent update → persisted result.**
+
+Test using multiple user accounts with different roles.
+
+Include negative tests and unauthorized access attempts.
+
+Do not mark tests as passed if they were skipped or merely assumed to work.
+
+---
+
+# PHASE 14: DEPLOYMENT AND PRODUCTION ENVIRONMENT
+
+Inspect the actual hosting and deployment configuration.
+
+For the existing Node.js and cPanel deployment environment, verify the following where applicable:
+
+- [ ] Supported Node.js runtime is selected.
+- [ ] Production build is correct.
+- [ ] Start command is correct.
+- [ ] Environment variables are configured.
+- [ ] Secrets are not exposed.
+- [ ] Database path and permissions are correct.
+- [ ] Persistent file storage is configured.
+- [ ] Upload directories are protected.
+- [ ] HTTPS is enabled.
+- [ ] Secure cookies work behind the hosting proxy.
+- [ ] Reverse proxy configuration is correct.
+- [ ] WebSocket support is verified.
+- [ ] CORS is configured correctly.
+- [ ] Error logging works.
+- [ ] Database backups are scheduled.
+- [ ] Restore procedures are documented.
+- [ ] Application restart behaviour is reliable.
+- [ ] Health checks work.
+- [ ] Deployment and rollback instructions exist.
+
+Do not assume a development environment behaves identically to production.
+
+Test using a production-like environment without exposing real user data.
+
+---
+
+# PHASE 15: DISASTER RECOVERY AND OPERATIONAL READINESS
+
+- [ ] Database backup process is documented.
+- [ ] Backup files are protected.
+- [ ] Restoration has been tested.
+- [ ] Important uploaded files are backed up.
+- [ ] Application configuration can be recovered.
+- [ ] Database migration rollback or recovery procedures exist.
+- [ ] Administrative access recovery is documented.
+- [ ] Critical operational failures can be diagnosed.
+- [ ] Data loss prevention procedures exist.
+- [ ] Deployment rollback procedure is documented.
+
+The application must not depend on a single unverified backup.
+
+---
+
+# PHASE 16: FINAL MODULE-BY-MODULE SCORECARD
+
+Create a separate scorecard for every module.
+
+Use the following weighted scoring framework:
+
+| Audit category | Weight |
+|---|---:|
+| Functional completeness | 20% |
+| Security and privacy | 20% |
+| Performance and reliability | 15% |
+| UI/UX and accessibility | 10% |
+| Database and data integrity | 10% |
+| Mobile and responsive quality | 10% |
+| Integrations and synchronization | 5% |
+| Reports, printing and exports | 5% |
+| Maintainability and deployment | 5% |
+| **Total** | **100%** |
+
+Score each category using actual evidence.
+
+Do not assign high scores simply because a feature exists visually.
+
+Suggested rating:
+
+- 95–100: Excellent.
+- 90–94: Very Good.
+- 80–89: Good.
+- 70–79: Fair.
+- 60–69: Needs Improvement.
+- Below 60: Poor.
+
+A module cannot be declared production-ready merely because its weighted score is high.
+
+Any unresolved critical security, data loss, financial integrity, authentication or essential workflow issue must block its release.
+
+## Required module report format
+
+For every module, provide:
+
+1. Module name.
+2. Routes inspected.
+3. Features tested.
+4. Issues identified.
+5. Severity of each issue.
+6. Files modified.
+7. Database changes.
+8. Fixes implemented.
+9. Tests performed.
+10. Actual test results.
+11. Score out of 100.
+12. Outstanding issues.
+13. Final module status.
+
+Use these statuses:
+
+- [ ] PASS — Verified and ready.
+- [ ] CONDITIONAL — Operational with documented non-critical issues.
+- [ ] FAIL — Critical problems remain.
+- [ ] NOT VERIFIED — Insufficient evidence.
+
+---
+
+# PHASE 17: MASTER RELEASE GATE
+
+Before approving production deployment, confirm:
+
+- [ ] Every enabled public page has been audited.
+- [ ] Every dashboard module has been audited.
+- [ ] Every important route has been tested.
+- [ ] Every critical user workflow has been verified.
+- [ ] No critical or high-severity security issue remains.
+- [ ] No known critical data integrity issue remains.
+- [ ] Authentication and authorization work.
+- [ ] Database operations are reliable.
+- [ ] Forms capture and persist complete information.
+- [ ] Financial workflows have been reconciled and verified.
+- [ ] Public and dashboard information synchronizes correctly.
+- [ ] Mobile experience is usable throughout.
+- [ ] Desktop and tablet layouts remain correct.
+- [ ] Performance has been measured.
+- [ ] Backup and restoration have been tested.
+- [ ] Production configuration has been reviewed.
+- [ ] Critical automated tests pass.
+- [ ] Outstanding limitations are documented.
+- [ ] Deployment and rollback procedures are ready.
+
+## FINAL RELEASE DECISION
+
+Use one of the following:
+
+**GO — PRODUCTION READY**
+
+Only when all critical workflows have been verified, no unresolved critical or high-severity issues remain, and the production deployment requirements have been satisfied.
+
+**CONDITIONAL GO — LIMITED RELEASE**
+
+Only when core workflows are verified and remaining issues are non-critical, documented, accepted and have appropriate workarounds.
+
+**NO-GO — NOT READY**
+
+When critical security, data integrity, financial, authentication, performance or operational issues remain.
+
+Do not allow a high average score to override a critical failure.
+
+---
+
+# IMPORTANT IMPLEMENTATION INSTRUCTIONS
+
+1. Inspect the actual source code and current application architecture before making changes.
+2. Build a complete inventory before declaring audit coverage.
+3. Work module by module and maintain a central issue register.
+4. Fix verified problems instead of merely reporting them.
+5. Preserve all existing working functionality.
+6. Preserve existing records and use safe database migrations.
+7. Avoid duplicate modules, services, APIs and database tables.
+8. Enforce security at the backend.
+9. Use real persisted data, not mock implementations.
+10. Test every fix after implementation.
+11. Retest connected modules whenever a shared component or service is changed.
+12. Do not disable existing functionality to make tests pass.
+13. Do not suppress errors instead of correcting their causes.
+14. Do not invent successful test results.
+15. Do not claim 100% readiness without sufficient evidence.
+16. Do not leave known critical issues unresolved while reporting success.
+
+# FINAL EXPECTATION
+
+I want ChurchOS to become a dependable, professional church management platform suitable for real daily operations.
+
+It must be:
+
+- Fast to load.
+- Efficient in resource usage.
+- Secure from end to end.
+- Reliable under normal operating conditions.
+- Mobile-first and responsive.
+- Consistent across all modules.
+- Accurate in financial and administrative operations.
+- Properly synchronized.
+- Easy for administrators and ordinary users.
+- Maintainable and scalable.
+- Ready for controlled production deployment.
+
+**The most important requirement is that every module must work correctly, not merely look complete.**
+
+Audit the entire application, implement the necessary corrections, run the tests, verify the results and provide a transparent module-by-module production readiness report.
+
+Do not stop at the first successful build. Continue until every identified critical issue has been resolved and retested.
+
+**Final deliverable: A genuinely tested, secure, efficient and professionally production-ready ChurchOS application, with clear evidence supporting every release decision.**

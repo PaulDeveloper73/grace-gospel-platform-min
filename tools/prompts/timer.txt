@@ -1,0 +1,195 @@
+# PRODUCTION IMPLEMENTATION PROMPT: SMART PRELOADER DURATION, READINESS DETECTION & ADMIN CONFIGURATION
+
+Enhance the existing ChurchOS preloader system by introducing an intelligent, configurable display duration. The preloader must remain visible until the necessary application resources and critical background tasks are ready, while also respecting a minimum display duration configured by the administrator.
+
+This must be implemented systematically across the public website, admin dashboard, authentication pages and member portal without introducing duplicate loading systems or disrupting existing functionality.
+
+## 1. Inspect the Existing Preloader Architecture
+
+Before making changes:
+
+- Inspect the current preloader component, loading states, theme initialization, logo configuration and application startup sequence.
+- Identify all critical resources required before the application can be presented to users.
+- Inspect how the public website, dashboard and member portal initialize and load their data.
+- Reuse the existing preloader and branding settings rather than creating a separate preloader system.
+- Preserve the existing light-mode and dark-mode logo configurations and their fallback behaviour.
+
+## 2. Introduce Configurable Preloader Duration
+
+Add a new setting under the existing dashboard **Site Settings → Branding & Appearance → Preloader Settings** section.
+
+Setting name: **Minimum Preloader Display Time**
+
+Recommended default value: **1,500 milliseconds (1.5 seconds).**
+
+Allow an authorized administrator to modify the duration.
+
+Suggested configuration:
+
+- Default: 1,500 ms.
+- Minimum: 0 ms.
+- Maximum: 10,000 ms.
+- Input: numeric field with milliseconds and seconds clearly displayed.
+- Include a simple explanation: "Choose the minimum time the preloader stays visible while the application prepares to load."
+- Provide a preview button so the administrator can test the configured duration.
+- Provide a Restore Default option.
+
+Persist this setting in the existing centralized settings storage. It must survive page refreshes, application restarts and deployments.
+
+Do not hardcode the duration in multiple components.
+
+## 3. Implement Intelligent Readiness Detection
+
+The preloader must not disappear simply because its configured time has elapsed.
+
+It should wait for the minimum display duration AND the required application readiness conditions.
+
+Identify and monitor the following where applicable:
+
+- Application initialization completed.
+- Active theme successfully resolved and applied.
+- Correct church logo and preloader logo resolved.
+- Essential application configuration loaded.
+- Authentication state checked.
+- Required route or page shell initialized.
+- Critical API requests completed successfully or reached a controlled failure state.
+- Essential fonts and branding assets loaded where necessary.
+- Required dashboard or portal initial data loaded before presenting the relevant interface.
+
+Do not wait for every background operation in the application.
+
+Non-essential tasks such as analytics, optional recommendations, secondary widgets, social embeds and non-critical media must not unnecessarily delay the preloader.
+
+## 4. Define the Correct Preloader Exit Logic
+
+Implement a centralized readiness controller.
+
+The preloader should disappear only when:
+
+1. The configured minimum display duration has elapsed.
+2. All required critical initialization tasks have completed.
+3. The application is ready to present a usable interface.
+
+Use the following conceptual logic:
+
+`Preloader Complete = Minimum Duration Elapsed AND Critical Resources Ready`
+
+Important:
+
+- If resources are ready before the minimum duration, keep the preloader visible until the minimum duration expires.
+- If the minimum duration expires before resources are ready, keep the preloader visible until readiness is achieved.
+- Never hide the preloader simply because a timer has completed.
+- Never keep users waiting for optional background operations.
+- Avoid flickering, repeated mounting and premature removal.
+
+## 5. Handle Slow Networks and Failed Requests
+
+Implement controlled timeout and failure handling.
+
+- Display a suitable loading message when critical resources take longer than expected.
+- If a critical request fails, provide a graceful recovery or retry mechanism where appropriate.
+- Avoid an infinite loading screen caused by a failed API request.
+- Distinguish between recoverable and unrecoverable initialization failures.
+- If the application can safely operate with a fallback configuration, allow it to load with a clear, user-friendly notification.
+- Never silently present a broken interface as fully loaded.
+- Do not expose technical stack traces, API secrets or internal server errors to users.
+
+## 6. Maintain Consistent Branding and Theme Initialization
+
+The preloader must respect the existing centralized theme and branding system.
+
+- Resolve the active theme before displaying the branded application interface.
+- Display the correct light-mode or dark-mode preloader logo.
+- Use the configured preloader background and brand colours.
+- Prevent the wrong theme or logo from appearing briefly during startup.
+- Ensure the preloader and application interface transition smoothly.
+- Respect all seven existing public themes and the dashboard's supported appearance settings.
+- Ensure theme switching does not cause unnecessary full-page reloads or loading screens.
+
+## 7. Support Different Application Entry Points
+
+Apply the same centralized readiness and timing logic to:
+
+- Public website initial loading.
+- Admin dashboard initial loading.
+- Member portal initial loading.
+- Authentication and login pages where applicable.
+- Direct navigation to protected routes.
+- Browser refresh and restored sessions.
+
+Do not show the full application preloader unnecessarily during every internal navigation or lightweight component update.
+
+Use existing route-level loading indicators for ordinary navigation where appropriate.
+
+## 8. Dashboard Configuration and Preview
+
+The administrator must be able to:
+
+- View the currently configured minimum duration.
+- Change the duration.
+- Save changes.
+- Preview the preloader using the actual configured branding.
+- Restore the default duration.
+- See clear confirmation when settings are successfully saved.
+- Receive understandable validation messages for invalid values.
+
+The preview must demonstrate the actual minimum duration and readiness behaviour as closely as possible without affecting the real application startup state.
+
+Only authorized administrators with the appropriate settings permission may modify this configuration. Enforce permissions on the backend, not only by hiding dashboard controls.
+
+## 9. Performance and Technical Requirements
+
+- Avoid unnecessary JavaScript timers and duplicated readiness listeners.
+- Clean up timers, event listeners and subscriptions.
+- Prevent race conditions between initialization tasks.
+- Prevent repeated preloader completion events.
+- Avoid blocking the main thread.
+- Avoid unnecessary API requests.
+- Keep the preloader lightweight and responsive.
+- Maintain compatibility with the existing application architecture and deployment environment.
+- Use the existing database and settings service with safe migrations if required.
+- Preserve SQLite compatibility and PostgreSQL migration readiness.
+- Record configuration changes in the Global System Activity Centre where applicable.
+
+## 10. Testing and Acceptance Criteria
+
+Test all the following scenarios:
+
+1. Resources load quickly, but the configured minimum duration has not elapsed.
+2. Resources load quickly and the minimum duration has elapsed.
+3. Resources take longer than the configured duration.
+4. A critical API request fails.
+5. A non-essential background request is delayed.
+6. The administrator sets the duration to zero.
+7. The administrator changes the default duration.
+8. The administrator restores the default duration.
+9. The browser is refreshed.
+10. The user opens a protected dashboard route directly.
+11. The application starts in light mode.
+12. The application starts in dark mode.
+13. Only one logo variant is configured.
+14. Both logo variants are configured.
+15. The application is opened on a slow mobile network.
+16. Multiple startup requests complete in different orders.
+17. The user navigates between internal application pages.
+
+Verify that the preloader never disappears before critical readiness and never remains visible unnecessarily after readiness.
+
+## 11. Final Delivery Requirements
+
+After implementation:
+
+- Provide the exact files and components modified.
+- Explain how readiness is determined.
+- Explain how the minimum duration is configured and persisted.
+- Confirm the default duration.
+- Document the critical resources monitored.
+- Document timeout and failure handling.
+- Provide test results for the scenarios above.
+- Confirm backend authorization and audit logging.
+- Confirm that existing branding, themes and application functionality remain intact.
+- Identify any unresolved issues honestly.
+
+**Definition of Done:** The preloader must provide a consistent, professional startup experience. It must respect the administrator's configured minimum display duration while intelligently waiting for essential application resources to become ready. It must never depend on a fixed timer alone, and it must never unnecessarily delay users once the application is ready.
+
+Important implementation distinction: The configured duration should be a minimum, not a fixed total loading time. This ensures users see a consistent startup experience without being sent into an interface whose essential resources are still loading.
