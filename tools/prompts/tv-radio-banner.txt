@@ -1,0 +1,173 @@
+# ADDITIONAL IMPLEMENTATION REQUIREMENT: CUSTOM PROMOTIONAL BANNER & INFORMATION SECTION
+
+Extend the previously specified **Church TV & Radio Stations Management System** with an additional independently managed promotional content section on the public TV & Radio Stations page.
+
+This section must appear **immediately after the main TV & Radio Stations content**, including the station listings and relevant station information, and before the page's footer.
+
+Use the existing Donate page's custom banner/content management functionality as the architectural reference. Inspect how the Donate page allows administrators to upload, manage, publish and display custom promotional content, then reuse the same infrastructure and design patterns wherever possible.
+
+## 1. PUBLIC PAGE POSITION
+
+The public page should follow this general structure:
+
+1. Page introduction and hero section.
+2. TV Stations section.
+3. Radio Stations section.
+4. Individual station information and relevant actions.
+5. **Custom Promotional Banner & Information Section.**
+6. Existing public footer.
+
+The additional section must be visually distinct, attractive and professionally integrated with the active website theme.
+
+## 2. DASHBOARD MANAGEMENT
+
+Under:
+
+**Dashboard → About Us → TVs & Radio Stations → Custom Promotional Banner & Information**
+
+Provide an authenticated, permission-controlled management interface.
+
+Administrators should be able to:
+
+- Upload a custom banner image directly from their computer.
+- Select an existing image from the Media Library.
+- Replace an uploaded banner.
+- Remove an existing banner.
+- Add a custom heading.
+- Add a supporting description.
+- Add optional additional information.
+- Configure a call-to-action button label.
+- Configure the call-to-action destination URL.
+- Enable or disable the button.
+- Configure the section's background and presentation using existing theme and branding options.
+- Preview the section before publishing.
+- Save changes.
+- Publish or unpublish the section.
+- Control its display order if the existing content architecture supports ordering.
+
+Allow the administrator to provide relevant additional information about church broadcasting, special programmes, viewing opportunities, listening information, broadcast announcements or other related promotional messages.
+
+Do not restrict the section to one predefined promotional message.
+
+## 3. AUTOMATIC VISIBILITY LOGIC — IMPORTANT
+
+Implement intelligent automatic visibility.
+
+**When the section is empty:**
+- Automatically hide the entire section from the public page.
+- Do not leave empty containers, blank backgrounds, unnecessary spacing or broken image placeholders.
+- Do not display an empty section heading or action button.
+
+**When a valid custom banner image or supported published promotional content is saved:**
+- Automatically make the section visible on the public page.
+- Display the configured content using the saved information.
+- Ensure the image and text render correctly.
+- Respect the administrator's publication and visibility settings.
+
+The section must not require the administrator to manually activate an additional visibility switch simply to make newly uploaded content appear, provided the section is published and enabled.
+
+Use the following visibility logic:
+
+- Feature/page disabled = hidden.
+- Section explicitly unpublished = hidden.
+- No valid banner image and no meaningful published content = hidden.
+- Valid published banner image or meaningful published content = automatically visible.
+- Explicitly disabled section = hidden.
+
+An empty heading, whitespace or incomplete record must not cause an empty promotional section to appear.
+
+## 4. BANNER IMAGE PRESENTATION
+
+The uploaded banner must:
+
+- Preserve its original aspect ratio.
+- Render responsively on mobile, tablet and desktop.
+- Avoid distortion and unnecessary cropping.
+- Have appropriate image optimization and lazy loading.
+- Use a suitable responsive image container.
+- Maintain sufficient visual quality.
+- Work with all seven existing public themes.
+
+Where a call-to-action is configured, position it professionally without obscuring important image content.
+
+Ensure text remains readable and accessible.
+
+Provide appropriate image alternative text for accessibility.
+
+## 5. CUSTOM CONTENT AND CALL-TO-ACTION
+
+Allow the administrator to configure optional text and an action button.
+
+For example, the administrator may publish:
+
+- A special church broadcasting announcement.
+- A new television programme announcement.
+- A radio ministry promotional message.
+- A special live broadcast invitation.
+- A message encouraging visitors to download a broadcasting application.
+- Another relevant church communication.
+
+The call-to-action should support an appropriate internal or external destination.
+
+Validate URLs and prevent unsafe destinations.
+
+Do not display empty buttons or placeholder text when fields are not configured.
+
+## 6. PUBLIC PRESENTATION
+
+Make the section visually engaging without competing with the main TV and Radio Stations content.
+
+Use:
+
+- A professional banner layout.
+- Responsive image presentation.
+- Optional heading and description.
+- Optional action button.
+- Appropriate spacing.
+- Existing theme-aware colors and typography.
+
+On mobile devices, ensure the section remains readable, properly sized and free from horizontal overflow.
+
+Do not create excessive animation or distracting effects.
+
+## 7. PERSISTENCE, SECURITY AND INTEGRATION
+
+Reuse the existing Donate page banner/content management infrastructure where appropriate.
+
+Do not create a duplicate media upload system or a separate CMS.
+
+Ensure:
+
+- All content persists in the database.
+- Uploaded images use existing secure media storage.
+- Authorized dashboard users control management.
+- Backend RBAC is enforced.
+- Public APIs expose only published and enabled content.
+- Deleting or replacing an image is handled safely.
+- Cached public content updates after changes.
+- Existing Donate page functionality remains untouched.
+- Existing TV and Radio station records and settings remain intact.
+
+Integrate important administrative actions with the existing Global System Activity Centre.
+
+## 8. TESTING AND ACCEPTANCE
+
+Verify the following:
+
+1. Open the TV & Radio Stations page when no custom banner exists. Confirm the section is completely hidden.
+2. Upload a banner from a computer. Confirm the section appears automatically after successful saving and publishing.
+3. Select a banner from Media Library. Confirm it works correctly.
+4. Add a heading and description. Confirm they display correctly.
+5. Add a call-to-action. Confirm it opens the correct destination.
+6. Remove the banner and clear its associated content. Confirm the section automatically disappears when no meaningful published content remains.
+7. Unpublish or disable the section. Confirm it disappears.
+8. Disable the entire TV & Radio Stations page. Confirm the section cannot appear independently.
+9. Test all seven themes.
+10. Test mobile, tablet and desktop.
+11. Verify image loading, accessibility, permissions and persistence.
+12. Confirm no regression to the existing Donate page or other public pages.
+
+**FINAL ACCEPTANCE REQUIREMENT:** The additional custom promotional section must be centrally managed from the dashboard, positioned after the TV & Radio Stations content, and automatically hidden when empty or automatically displayed when valid published promotional content is available. It must follow the same reliable content-management principles already established on the Donate page.
+
+
+This keeps the main broadcasting banner above the top bar separate from the additional promotional banner below the station content, giving the church two independent ways to communicate with visitors.

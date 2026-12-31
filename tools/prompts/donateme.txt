@@ -1,0 +1,540 @@
+# MASTER IMPLEMENTATION PROMPT: SMART THIRD-PARTY GIVING INTEGRATION, AUTOMATIC OFFLINE PAYMENT CONTROL & GOOGLE AUTHENTICATION VERIFICATION
+
+## PROJECT OBJECTIVE
+
+Enhance the existing ChurchOS Giving and Authentication systems to intelligently detect configured third-party integrations and display only the appropriate payment and authentication options to users.
+
+This implementation must cover:
+
+1. Third-party giving integrations: Donorbox, GoFundMe and DonorMe.
+2. Automatic control of offline Mobile Money and Bank Transfer giving intentions.
+3. Google Sign-In and Google account registration.
+4. Secure, fast and reliable login, registration, session management and logout.
+5. Centralized dashboard configuration and real-time frontend synchronization.
+
+**Critical requirement:** Do not rely on an administrator manually enabling or disabling related frontend options. The application must automatically determine which options should be available based on the actual saved, validated and operational integration configuration.
+
+Inspect the existing architecture and reuse existing Giving, Payment Gateway, Authentication, Site Settings, RBAC and Activity Centre functionality. Do not introduce duplicate modules, settings stores, APIs or authentication systems.
+
+---
+
+# PART A: THIRD-PARTY GIVING INTEGRATION
+
+## 1. Audit Existing Giving and Payment Configuration
+
+Inspect the existing dashboard and public Give page.
+
+Identify:
+
+- Existing third-party payment provider settings.
+- Donorbox integration.
+- GoFundMe integration.
+- DonorMe integration.
+- Existing embedded checkout implementation.
+- Existing Mobile Money payment instructions.
+- Existing bank transfer instructions.
+- Offline giving intention form.
+- Existing payment gateway configuration.
+- Payment method visibility controls.
+- Giving records and transaction management.
+- Webhook and payment verification handling.
+
+Determine which integrations are actually implemented and supported by the existing application.
+
+Do not assume that a provider is operational simply because its name, URL or configuration record exists.
+
+## 2. Introduce Intelligent Provider Readiness Detection
+
+Create a centralized provider-readiness resolver using the existing payment integration architecture.
+
+For each supported provider, distinguish between:
+
+- Not configured.
+- Partially configured.
+- Configured but not verified.
+- Active and verified.
+- Temporarily unavailable.
+- Disabled by an authorized administrator.
+- Configuration error.
+
+A provider must only be treated as live when all required configuration and validation conditions for that specific integration have been satisfied.
+
+Where provider APIs, credentials or webhooks require verification, implement the appropriate verification process.
+
+Do not expose API keys, private tokens, client secrets or webhook secrets to the frontend.
+
+Do not treat a successful database save as proof that an integration is operational.
+
+## 3. Automatic Public Give Page Behaviour
+
+Implement the following rules.
+
+### Scenario A: A Supported Third-Party Provider Is Live
+
+If Donorbox, GoFundMe or DonorMe is configured, enabled and verified as operational:
+
+- Display the active provider's embedded checkout as the default giving experience.
+- Load the correct provider checkout using its supported integration method.
+- Clearly identify the provider.
+- Preserve the existing church branding around the embedded experience where supported.
+- Ensure the checkout is responsive and mobile-friendly.
+- Provide a clear loading, success, failure and unavailable state.
+- Automatically hide or disable the secondary offline giving intention option.
+
+**Important:** When a live third-party giving provider is available, visitors must not see an unnecessary offline Mobile Money or Bank Transfer intention form as a competing primary payment method.
+
+The public page should guide visitors directly toward the configured third-party checkout.
+
+### Scenario B: No Third-Party Provider Is Live
+
+If none of the supported third-party giving providers is configured and operational:
+
+- Display the existing offline giving option.
+- Allow visitors to log their giving intentions.
+- Display the available Mobile Money and Bank Transfer instructions.
+- Use the existing Giving module and payment information configuration.
+- Preserve the current giving workflow.
+
+### Scenario C: Provider Temporarily Becomes Unavailable
+
+If a previously operational provider becomes unavailable:
+
+- Do not continue presenting a broken checkout as operational.
+- Detect the failure using appropriate integration health checks.
+- Show a friendly, understandable message.
+- Re-evaluate whether the existing offline giving option should be made available as a fallback.
+- Avoid silently switching payment methods while a visitor is completing a transaction.
+- Preserve transaction references and prevent duplicate submissions.
+
+The fallback must be based on verified provider availability and safe transaction-state handling.
+
+## 4. Handle Multiple Configured Providers
+
+If more than one supported provider is configured and operational:
+
+- Use an administrator-configured primary provider where that setting already exists.
+- If no primary provider is configured, provide a clear and consistent selection mechanism.
+- Do not display multiple competing embedded checkouts simultaneously.
+- Allow authorized administrators to change the preferred provider.
+- Ensure only verified, enabled providers can be selected.
+
+If an existing provider configuration supports only an external checkout link rather than an embeddable checkout, use its supported redirect or checkout-launch method instead of forcing an unsupported iframe.
+
+Do not claim that all providers support identical embedding functionality.
+
+## 5. Dashboard Configuration and Provider Status
+
+Under the existing Giving or Payment Gateway settings, provide clear provider configuration and operational status.
+
+For each provider, display:
+
+- Provider name.
+- Configuration status.
+- Enabled/disabled state.
+- Verification status.
+- Last successful health check where supported.
+- Primary provider designation where applicable.
+- Clear error information when configuration fails.
+- Appropriate setup and testing instructions.
+
+Provide appropriate controls for authorized administrators to:
+
+- Configure a provider.
+- Update credentials or checkout configuration.
+- Validate the integration.
+- Enable or disable the provider.
+- Select the preferred provider.
+- Review integration status.
+
+Enforce all permissions on the backend.
+
+Do not expose sensitive provider credentials in dashboard API responses.
+
+## 6. Offline Giving Control
+
+Implement automatic visibility and availability rules for the offline giving intention option.
+
+| Integration state | Public Give page behaviour |
+|---|---|
+| One provider live and verified | Show provider checkout; hide offline intention form |
+| Multiple providers live | Show the selected provider or provider selector; hide offline intention form |
+| No provider live | Show offline Mobile Money and Bank Transfer intention form |
+| Provider disabled | Re-evaluate other live providers; show offline option if none remain |
+| Provider unavailable | Show a controlled fallback according to safe transaction-state rules |
+| Provider misconfigured | Do not treat it as live; use another verified provider or offline option |
+
+Do not delete or modify existing offline giving records when the public form becomes hidden.
+
+Historical giving records must remain available in the dashboard.
+
+If a user has already started an offline giving process, do not invalidate their existing record merely because an administrator activates a third-party provider.
+
+## 7. Payment Integrity and Security
+
+Implement:
+
+- Server-side validation.
+- Secure provider configuration.
+- Verified payment callbacks and webhooks.
+- Signature verification where supported.
+- Idempotent payment processing.
+- Duplicate transaction protection.
+- Secure transaction references.
+- Proper payment status transitions.
+- Currency validation based on actual provider support.
+- Secure return and cancellation handling.
+- Appropriate audit logging.
+
+Do not mark a donation as received merely because a visitor opens an embedded checkout or submits a giving intention.
+
+Only record confirmed payments as received after the appropriate verification process.
+
+Preserve original transaction currency and amounts.
+
+Do not assume every provider supports UGX, USD or the same settlement currencies. Verify the actual provider capabilities before displaying currency options.
+
+---
+
+# PART B: GOOGLE SIGN-IN AND REGISTRATION
+
+## 8. Audit Existing Google Authentication
+
+Inspect the complete authentication implementation.
+
+Determine:
+
+- Whether Google OAuth is implemented.
+- Whether Google client credentials are configured.
+- Whether callback URLs are correct.
+- Whether the configured Google project is operational.
+- Whether backend token verification is implemented.
+- Whether Google Sign-In is enabled in the authentication settings.
+- Whether registration and login forms support Google authentication.
+- Whether the frontend incorrectly hides or displays the Google option.
+- Whether session creation works after successful authentication.
+
+Do not assume Google Sign-In is configured simply because a Google logo or button exists.
+
+## 9. Automatically Display Google Sign-In When Operational
+
+If Google authentication is fully configured, enabled and verified:
+
+Automatically display a clearly labelled **Continue with Google** option on the applicable:
+
+- Login form.
+- Registration form.
+- Other supported authentication entry points.
+
+Do not require the administrator to separately activate Google buttons on individual forms.
+
+The visibility of the Google option must be derived from the authoritative Google authentication configuration.
+
+If Google authentication is not configured, disabled or unavailable:
+
+- Hide the Google Sign-In option.
+- Do not display a non-functional button.
+- Keep the existing email/password authentication available.
+- Do not disrupt existing users.
+
+Use a professional, recognizable Google sign-in presentation that complies with applicable Google branding requirements.
+
+## 10. Google OAuth Configuration Verification
+
+Validate the complete Google OAuth integration.
+
+Check:
+
+- Client ID.
+- Client secret.
+- Authorized redirect URI.
+- Authorized JavaScript origins where applicable.
+- OAuth consent configuration.
+- Allowed authentication domains where configured.
+- Token verification.
+- Issuer validation.
+- Audience validation.
+- Token expiry.
+- State parameter validation.
+- Nonce validation where applicable.
+- Secure callback handling.
+
+Never expose the Google client secret to frontend JavaScript.
+
+Do not trust a user profile or email address supplied by the browser without server-side verification of the Google identity token or OAuth response.
+
+## 11. Secure Account Linking and Registration
+
+Handle existing and new users correctly.
+
+### New Google User
+
+- Verify the Google identity securely.
+- Create an account only after successful verification.
+- Populate only appropriate verified profile information.
+- Apply existing registration and approval rules.
+- Assign the correct default role.
+- Never automatically grant administrator or privileged permissions.
+- Follow existing membership and onboarding workflows.
+
+### Existing User
+
+If a Google-authenticated email matches an existing account:
+
+- Apply the application's secure account-linking policy.
+- Do not automatically take over an existing account based only on an unverified email claim.
+- Require an appropriate verified authentication or account-linking process.
+- Preserve the user's existing roles, permissions and records.
+- Avoid duplicate accounts.
+
+### Disabled or Restricted Accounts
+
+- Respect existing account status.
+- Do not bypass suspension, approval or access restrictions.
+- Do not grant access simply because Google authentication succeeds.
+
+---
+
+# PART C: FAST, SECURE LOGIN, REGISTRATION AND LOGOUT
+
+## 12. Improve Authentication Performance
+
+Optimize login and registration without weakening security.
+
+Requirements:
+
+- Avoid unnecessary authentication API requests.
+- Avoid repeated session checks.
+- Load authentication configuration efficiently.
+- Avoid unnecessary redirects.
+- Avoid duplicated OAuth initialization.
+- Avoid repeated user-profile retrieval.
+- Prevent unnecessary full-page reloads.
+- Keep authentication state synchronized.
+- Ensure proper loading indicators.
+- Prevent duplicate form submissions.
+- Handle network failures gracefully.
+
+The authentication interface must remain responsive on mobile devices and slower networks.
+
+## 13. Secure Session Management
+
+Inspect and improve the existing session architecture.
+
+Where appropriate:
+
+- Use secure, HTTP-only cookies.
+- Apply appropriate Secure and SameSite cookie attributes.
+- Protect against CSRF where applicable.
+- Rotate session identifiers after authentication.
+- Enforce appropriate session expiration.
+- Invalidate sessions after confirmed logout.
+- Handle expired sessions gracefully.
+- Prevent session fixation.
+- Apply rate limiting to sensitive authentication endpoints.
+- Maintain secure password hashing.
+- Preserve backend-enforced RBAC.
+
+Do not store sensitive authentication tokens in insecure browser storage.
+
+Do not weaken session security to make login appear faster.
+
+## 14. Correct Logout Behaviour
+
+Ensure logout works consistently for:
+
+- Email/password users.
+- Google-authenticated users.
+- Dashboard users.
+- Member portal users.
+
+When a user logs out:
+
+- Invalidate the application's session securely.
+- Clear appropriate authentication state.
+- Remove sensitive session data from the client.
+- Prevent access to protected routes.
+- Redirect to the appropriate public or login page.
+- Prevent protected cached pages from being exposed after logout.
+- Ensure browser back navigation does not reveal authenticated content.
+
+Handle Google provider logout carefully. Distinguish between ending the ChurchOS session and signing the user out of their entire Google account. Do not unexpectedly log users out of unrelated Google services.
+
+## 15. Fix Authentication State Synchronization
+
+Ensure that:
+
+- Login updates the interface immediately after successful authentication.
+- Logout updates the interface immediately.
+- The public header reflects the correct signed-in state.
+- Member portal access is synchronized.
+- Dashboard access follows existing RBAC.
+- Browser refresh restores valid sessions correctly.
+- Expired sessions are handled without unnecessary redirects.
+- Google and email/password authentication use the same authoritative application session management.
+
+Do not allow stale client-side authentication state to grant access.
+
+---
+
+# PART D: CENTRALIZED CONFIGURATION AND FRONTEND SYNCHRONIZATION
+
+## 16. Implement One Authoritative Integration Readiness Service
+
+Create or extend a centralized backend service responsible for resolving integration availability.
+
+It should provide safe, non-sensitive frontend information such as:
+
+- Supported provider availability.
+- Active giving provider.
+- Whether offline giving intentions should be displayed.
+- Whether Google Sign-In should be displayed.
+- Relevant integration status.
+- User-facing availability information.
+
+The frontend must not independently guess provider readiness based on the existence of a URL, button or database record.
+
+Use the existing application settings and integration architecture.
+
+## 17. Synchronize Public Website and Dashboard
+
+Ensure integration changes are reflected consistently.
+
+When an authorized administrator changes a provider configuration:
+
+1. Validate the configuration on the backend.
+2. Persist the change.
+3. Recalculate provider readiness.
+4. Invalidate relevant caches.
+5. Synchronize the updated public configuration.
+6. Update the public Give page or authentication interface.
+7. Record the administrative change in the Global System Activity Centre where appropriate.
+
+Ensure browser refresh retrieves the latest authoritative state.
+
+Do not expose credentials or internal verification details in public configuration responses.
+
+---
+
+# PART E: TESTING AND ACCEPTANCE CRITERIA
+
+## 18. Giving Integration Tests
+
+Test these scenarios:
+
+1. No third-party provider configured.
+2. Donorbox configured and verified.
+3. GoFundMe configured and verified.
+4. DonorMe configured and verified.
+5. Provider configured but not verified.
+6. Provider configured but disabled.
+7. Provider credentials invalid.
+8. Provider temporarily unavailable.
+9. Two providers operational.
+10. Primary provider changed.
+11. Primary provider becomes unavailable.
+12. Offline giving form visibility changes.
+13. Existing offline giving records remain accessible.
+14. Visitor starts giving before provider availability changes.
+15. Checkout succeeds.
+16. Checkout is cancelled.
+17. Checkout fails.
+18. Duplicate payment callbacks arrive.
+19. Mobile checkout experience.
+20. Supported currencies and transaction references are preserved.
+
+## 19. Google Authentication Tests
+
+Test:
+
+1. Google not configured.
+2. Google configured and verified.
+3. Google disabled.
+4. Invalid Google credentials.
+5. Incorrect redirect URI.
+6. Expired identity token.
+7. Invalid token audience.
+8. New Google user registration.
+9. Existing account with matching email.
+10. Account linking.
+11. Suspended user.
+12. Restricted user.
+13. Successful login.
+14. Failed login.
+15. Session expiration.
+16. Logout.
+17. Browser refresh.
+18. Mobile authentication.
+19. Multiple browser tabs.
+20. Network interruption during authentication.
+
+## 20. Security and Regression Tests
+
+Verify:
+
+- No client-side secret exposure.
+- No unauthorized integration configuration changes.
+- No insecure OAuth callbacks.
+- No account takeover through unsafe email matching.
+- No duplicate user creation.
+- No duplicate payment records.
+- No unverified payments marked as received.
+- No authentication bypass.
+- No session leakage after logout.
+- No regressions in existing email/password login.
+- No disruption to existing giving records.
+- No unauthorized access to financial information.
+
+Use automated tests and manual end-to-end testing.
+
+---
+
+# PART F: FINAL DELIVERY AND PRODUCTION READINESS
+
+## 21. Required Implementation Report
+
+Provide:
+
+- Root cause of any existing integration problems.
+- Existing providers discovered.
+- Actual supported integration methods for each provider.
+- Providers successfully configured and verified.
+- Provider readiness logic implemented.
+- Offline giving visibility rules implemented.
+- Google OAuth verification results.
+- Authentication improvements.
+- Session and logout security improvements.
+- Backend APIs and database changes.
+- Files and components modified.
+- Automated and manual test results.
+- Any remaining limitations.
+
+Do not claim an integration is live unless its operational status has been genuinely verified.
+
+## 22. Final Acceptance Criteria
+
+The implementation is complete only when:
+
+- The public Give page automatically identifies operational third-party providers.
+- A verified live provider becomes the default giving experience.
+- Offline giving intentions are automatically hidden when a live provider is available.
+- Offline giving remains available when no supported provider is live.
+- Provider failure is handled safely.
+- Existing giving records are preserved.
+- Google Sign-In appears automatically when its integration is genuinely configured, enabled and operational.
+- Google Sign-In is available on applicable login and registration forms.
+- Unavailable or misconfigured Google authentication is not presented as functional.
+- Existing users and roles are protected.
+- Login, registration and logout work reliably.
+- Authentication remains secure and responsive.
+- All changes are reflected consistently across the public website and dashboard.
+
+**FINAL INSTRUCTION**
+
+Implement this as a centralized, secure and intelligent integration system. Do not create separate manual switches that can become inconsistent with the actual provider configuration.
+
+The dashboard must remain the authoritative place for integration configuration, while the backend determines verified operational readiness and the frontend displays the appropriate user experience automatically.
+
+Preserve existing data, existing authentication workflows, RBAC, payment security and application architecture.
+
+Do not declare production readiness without completing the required integration verification, security checks and end-to-end tests.
+Important: GoFundMe, Donorbox and DonorMe may have different integration capabilities. The implementation must inspect each provider's actual supported checkout method rather than assume all three can be embedded in the same way.

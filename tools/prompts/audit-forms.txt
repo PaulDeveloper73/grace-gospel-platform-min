@@ -1,0 +1,544 @@
+# MASTER IMPLEMENTATION PROMPT: COMPLETE PUBLIC WEBSITE & DASHBOARD FORM FIELD AUDIT, DATA CAPTURE AND SYNCHRONIZATION
+
+## 1. Main objective
+
+Perform a comprehensive, application-wide audit and corrective implementation of every form on the public church website and its corresponding dashboard management module.
+
+The goal is to ensure that every form captures, validates, submits, stores, retrieves, displays, edits, exports and manages all the correct information consistently across the entire system.
+
+I have identified a specific problem with the **Public Prayer Request form**: when comparing its fields with the Prayer Requests management route on the dashboard, some fields appear to be missing or inconsistent.
+
+Do not fix Prayer Requests alone. Use this as the starting point for a complete audit of every public form and every corresponding dashboard module.
+
+**Do not simply compare visible form labels. Audit the complete data flow, including frontend fields, API payloads, validation schemas, backend controllers, database tables, relationships, dashboard forms, management table columns, details views, reports, printing and exports.**
+
+Implement all necessary corrections rather than providing recommendations only.
+---------
+Important implementation principle: The dashboard should not necessarily have exactly the same fields as the public form. It should have all the submitted information plus any legitimate administrative fields. The objective is complete data capture and correct workflow management—not forcing identical interfaces.
+--------
+
+## 2. Conduct a complete system inventory
+
+First, inspect the existing codebase and identify every public-facing form and its corresponding dashboard management module.
+
+Include, but do not limit the audit to:
+
+### A. Public website forms
+
+- Prayer Request.
+- Contact Us.
+- Plan Your Visit.
+- Give / Donate.
+- Record Giving Intention.
+- Event and programme registration.
+- Sermon or ministry-related registration forms, where available.
+- Newsletter and subscription forms.
+- General enquiries.
+- Testimony submissions.
+- Partnership enquiries.
+- Volunteer and ministry participation forms.
+- Member registration and membership applications.
+- Online store orders and checkout forms.
+- Any other public form discovered in the application.
+
+### B. Dashboard management forms
+
+Inspect all corresponding dashboard routes and forms, including:
+
+- Prayer Requests.
+- Inquiries and Contact Messages.
+- Visitors and Plan Your Visit.
+- Giving and Donations.
+- Giving Intentions and Pledges.
+- Events and Registrations.
+- Members and Membership Applications.
+- Subscribers.
+- Testimonies.
+- Partnerships.
+- Volunteers and Ministry Registrations.
+- Store Orders and Customer Records.
+- Any other module that receives, creates or manages submitted information.
+
+Also inspect dashboard-created records. Some information may originate from administrators rather than the public website, and those workflows must remain complete.
+
+## 3. Build a field-by-field comparison
+
+For every form, establish a complete comparison between:
+
+1. Public frontend form fields.
+2. Dashboard create/edit form fields.
+3. Frontend request payload.
+4. API request and response schemas.
+5. Backend validation and processing.
+6. Database table columns.
+7. Related tables and foreign-key relationships.
+8. Dashboard management table columns.
+9. Individual record details and viewing screens.
+10. Search, filters, reports, printing and exports.
+
+Create an internal audit matrix similar to this:
+
+| Module | Public field | Dashboard field | API field | Database column | Table/detail visibility | Action |
+|---|---|---|---|---|---|---|
+| Prayer Request | Name | Name | name | name | Yes | Keep |
+| Prayer Request | Phone | Missing | phone | phone | Missing | Add |
+| Prayer Request | Prayer category | Category | category | category | Yes | Verify |
+| Contact | Subject | Subject | subject | subject | Yes | Keep |
+| Visit | Visit date | Missing | visit_date | visit_date | Missing | Add |
+
+Use actual field names from the application. The examples above are illustrative, not assumptions about the current schema.
+
+Identify:
+
+- Fields present on the public website but missing on the dashboard.
+- Fields present on the dashboard but missing from the public form.
+- Fields submitted by the frontend but discarded by the backend.
+- Fields accepted by the backend but not persisted.
+- Database columns that are not being populated.
+- Stored information missing from dashboard tables.
+- Fields visible in tables but missing from record details.
+- Fields available in record details but missing from editing forms.
+- Fields omitted from reports, exports or printable records.
+- Duplicate, obsolete or conflicting fields.
+- Fields with inconsistent naming or incompatible data types.
+- Required fields that are incorrectly optional, and optional fields that are incorrectly required.
+
+## 4. Establish one consistent data structure per workflow
+
+For each module, establish an authoritative data contract that all relevant interfaces use.
+
+For example, the Prayer Request module must have one consistent understanding of a prayer request across:
+
+- Public Prayer Request form.
+- Dashboard Prayer Request creation.
+- Prayer Request API.
+- Backend validation.
+- Database storage.
+- Dashboard Prayer Request list.
+- Prayer Request detail view.
+- Prayer Request editing.
+- Prayer Request status management.
+- Prayer Request printing and exports.
+
+The same principle must apply to every other module.
+
+Where appropriate, use shared TypeScript types, Zod schemas, validation utilities, API contracts and reusable form components.
+
+Do not create separate, conflicting definitions of the same record for the public website and dashboard.
+
+However, do not force unrelated workflows into one generic schema. Each module must retain its appropriate business requirements.
+
+## 5. Correct missing and inconsistent fields
+
+For every discrepancy discovered, determine the correct action.
+
+### Add missing fields
+
+Where a field is necessary for the workflow and already exists on one side, add the corresponding support on the other side.
+
+Ensure that the field is:
+
+- Correctly labelled.
+- Given an appropriate input type.
+- Properly validated.
+- Included in the submitted payload.
+- Accepted by the backend.
+- Persisted in the correct database column.
+- Retrieved by the API.
+- Displayed in the appropriate dashboard screen.
+- Available during editing when permitted.
+- Included in relevant reports and exports.
+
+### Remove unnecessary fields
+
+Where a field is redundant, obsolete, misleading or no longer required, remove it systematically.
+
+Before removing a field, verify whether it is used by:
+
+- Existing records.
+- Other modules.
+- Reports.
+- Integrations.
+- API consumers.
+- Historical records.
+- Automated workflows.
+
+Do not delete historical information or break existing functionality.
+
+Where a field is no longer required for new submissions but is important historically, retain its stored value and handle it appropriately in the UI.
+
+### Improve fields where necessary
+
+Standardize:
+
+- Field names and labels.
+- Date and time formats.
+- Phone number formats.
+- Email validation.
+- Currency and amount handling.
+- Dropdown options.
+- Multi-select fields.
+- File and image uploads.
+- Text areas and descriptions.
+- Consent and privacy fields.
+- Status and priority values.
+- Reference numbers.
+- Optional and required field behaviour.
+
+Do not make every dashboard field publicly editable or expose internal administrative fields to visitors.
+
+## 6. Public forms must capture the correct information
+
+Review every public form to ensure it asks for all information genuinely required to complete its intended workflow.
+
+Apply these rules:
+
+- Do not ask visitors for unnecessary information.
+- Keep optional fields optional.
+- Clearly indicate required fields.
+- Use appropriate placeholders and helpful descriptions.
+- Use dropdowns where they improve data consistency.
+- Use accessible labels and validation messages.
+- Preserve entered information when validation fails.
+- Prevent accidental duplicate submissions.
+- Show clear success and error messages.
+- Ensure forms work on mobile, tablet and desktop.
+- Make sure no field is hidden, clipped or inaccessible.
+- Ensure submitted values are not silently discarded.
+
+Public forms should not expose administrative-only fields such as internal notes, assignment controls, staff-only comments or confidential processing information.
+
+## 7. Dashboard management forms must be complete
+
+The dashboard must provide administrators with the correct information needed to manage every submitted record.
+
+For each module, ensure administrators can:
+
+- View every relevant submitted field.
+- Open a complete individual record.
+- Edit permitted fields.
+- Update status.
+- Assign records to appropriate staff where supported.
+- Add internal notes without exposing them publicly.
+- Search and filter using relevant fields.
+- Sort records appropriately.
+- Print and export complete information.
+- View submission date and relevant timestamps.
+- Identify the source of a submission where available.
+
+Where the dashboard supports creating records manually, ensure its create form captures all information required by that workflow.
+
+Where a field is only applicable to administrators, keep it available in the dashboard without unnecessarily adding it to the public form.
+
+## 8. Audit and improve management table columns
+
+This is a critical part of the task.
+
+Do not stop after synchronizing the forms.
+
+Inspect every dashboard management table and verify that it displays the information administrators actually need.
+
+For each module:
+
+- Add missing useful columns.
+- Remove unnecessary duplicate columns.
+- Rename unclear headings.
+- Ensure displayed values come from the correct database fields.
+- Ensure related records are joined correctly.
+- Add appropriate status indicators.
+- Display dates and amounts consistently.
+- Ensure long text does not break the layout.
+- Add responsive handling for smaller screens.
+- Provide a way to access complete record information without overcrowding the table.
+
+Do not attempt to display every database column in every table. Use a sensible summary view with a complete individual record/details screen.
+
+Provide appropriate column visibility or customization where useful.
+
+Verify that table filters, sorting, pagination, search and exports use the correct fields.
+
+## 9. Individual record details must be complete
+
+For every module, inspect its individual record view or details modal.
+
+Ensure that information captured from the public website is not missing when an administrator opens a record.
+
+Group information logically, for example:
+
+- Personal/contact information.
+- Submission details.
+- Request or enquiry information.
+- Related event or ministry information.
+- Financial information, where applicable.
+- Administrative processing information.
+- Status and history.
+- Attachments.
+- Internal notes.
+
+Do not display empty fields unnecessarily. Clearly distinguish between information not supplied, information not applicable and information unavailable because of a system issue.
+
+## 10. Database and backend synchronization
+
+Inspect all related database tables and backend processing.
+
+For every identified field:
+
+- Verify that the database column exists where required.
+- Verify the data type and nullability.
+- Verify the API-to-database mapping.
+- Verify inserts and updates.
+- Verify retrieval queries and joins.
+- Verify that field values are not overwritten accidentally.
+- Verify foreign-key relationships.
+- Verify transaction integrity where multiple records are involved.
+
+Create safe database migrations for necessary schema changes.
+
+Requirements:
+
+- Preserve existing records.
+- Preserve historical data.
+- Avoid destructive migrations.
+- Use transactions where appropriate.
+- Add indexes where they materially improve common queries.
+- Maintain SQLite compatibility with the current architecture.
+- Preserve PostgreSQL migration readiness.
+- Avoid duplicate tables or parallel storage for existing features.
+- Ensure migration scripts can be safely applied in the deployment environment.
+
+Do not silently ignore fields when saving data.
+
+If a submission contains a field that is not recognized, handle it through explicit validation and logging rather than silently dropping important information.
+
+## 11. Data integrity and security
+
+Implement proper security across all forms and management endpoints.
+
+- Enforce RBAC on the backend.
+- Validate all public and dashboard submissions on the server.
+- Sanitize user-generated content appropriately.
+- Protect against SQL injection, XSS, CSRF where applicable and mass-assignment vulnerabilities.
+- Enforce file upload restrictions.
+- Protect confidential member and visitor information.
+- Ensure internal notes are never returned through public APIs.
+- Ensure unauthorized users cannot retrieve private submissions.
+- Apply appropriate rate limits and spam protection.
+- Record administrative changes in the Global System Activity Centre.
+- Maintain a reliable audit trail for important edits and status changes.
+
+Never trust frontend validation as the only security layer.
+
+## 12. Preserve workflow-specific business rules
+
+Do not make fields identical simply for the sake of uniformity.
+
+Different workflows have different requirements.
+
+Examples:
+
+**Prayer Requests**
+- Preserve the actual prayer request content.
+- Maintain privacy and any confidentiality preferences.
+- Support relevant prayer categories, status, follow-up and internal notes where applicable.
+
+**Contact and General Inquiries**
+- Preserve the subject, message, contact information and enquiry classification.
+- Keep internal assignment and notes separate from public information.
+
+**Plan Your Visit**
+- Preserve visit date, preferred service or programme, number of visitors and other genuinely required information supported by the workflow.
+
+**Giving and Donations**
+- Preserve amount, original currency, payment method, transaction reference and payment status where applicable.
+- Distinguish giving intentions and pledges from actual received funds.
+- Do not expose sensitive payment credentials.
+
+**Event Registrations**
+- Preserve event association, attendee information, registration status and other applicable fields.
+- Ensure registration records remain linked to the correct event.
+
+**Membership**
+- Preserve member identity, contact details, membership status and any applicable ministry information.
+- Apply appropriate privacy and access restrictions.
+
+Use the existing modules and their established business rules rather than introducing duplicate implementations.
+
+## 13. Synchronization must work in both directions
+
+Ensure that public submissions and dashboard-created records use the same authoritative backend data.
+
+The system must support:
+
+**Public website → Dashboard**
+- A visitor submits a form.
+- The backend validates and saves the complete submission.
+- The correct dashboard module receives the record.
+- The dashboard table displays the appropriate summary.
+- The details view displays all captured information.
+
+**Dashboard → Database → Dashboard**
+- An administrator creates or edits a record.
+- The backend validates and saves it.
+- The updated information is correctly reflected in all relevant dashboard views.
+
+**Dashboard → Public website, where applicable**
+- Approved and publicly displayable changes are reflected in relevant public-facing features.
+- Private notes, confidential information and administrative-only fields remain protected.
+
+Use the existing live synchronization mechanisms where available. Do not introduce unnecessary polling, duplicate WebSocket systems or competing data stores.
+
+## 14. Standardize submission confirmations and error handling
+
+Across all public forms:
+
+- Display a clear confirmation after successful submission.
+- Use the official church name from Site Settings.
+- Provide a meaningful next step where appropriate.
+- Show understandable validation messages.
+- Do not expose raw server errors or database messages.
+- Prevent multiple submissions while a request is processing.
+- Restore the form to a sensible state after success.
+- Preserve entered information after recoverable failures.
+
+Apply the same user-friendly language standards throughout the dashboard.
+
+## 15. Test every complete form-to-dashboard workflow
+
+Do not consider a form synchronized simply because its fields appear on both interfaces.
+
+Perform actual end-to-end tests.
+
+For each form:
+
+1. Open the public website.
+2. Complete all applicable fields.
+3. Submit realistic test information.
+4. Verify the network request payload.
+5. Verify backend validation.
+6. Verify database persistence.
+7. Open the corresponding dashboard module.
+8. Confirm the record appears.
+9. Open the individual record.
+10. Confirm every submitted field is visible.
+11. Edit an allowed field.
+12. Save the update.
+13. Reload the page and verify persistence.
+14. Test search, filtering and sorting.
+15. Test relevant printing and export functions.
+16. Verify that unauthorized users cannot access protected information.
+17. Test the workflow on mobile and desktop.
+
+Also test:
+
+- Empty optional fields.
+- Missing required fields.
+- Invalid email addresses.
+- Invalid phone numbers.
+- Long messages.
+- Special characters.
+- Duplicate submissions.
+- Invalid dates.
+- Large but permitted text.
+- File uploads where supported.
+- Backend and network failures.
+- Existing historical records after migrations.
+
+Use controlled test records and avoid sending test notifications to real visitors or staff without authorization.
+
+## 16. Prevent future field mismatches
+
+Introduce a maintainable approach that makes this type of inconsistency easier to detect.
+
+Where practical:
+
+- Maintain shared, typed field definitions and API contracts.
+- Reuse validation schemas across compatible frontend and backend workflows.
+- Add automated tests that compare submitted payloads with expected persisted fields.
+- Add integration tests for public submission-to-dashboard visibility.
+- Add regression tests for critical forms such as Prayer Requests, Giving, Contact and Membership.
+- Document module-specific field definitions.
+- Detect unused, unmapped or unexpectedly missing fields.
+- Include form and schema consistency checks in the development/build process where practical.
+
+Do not build an unnecessary generic form engine if the existing architecture does not require one.
+
+## 17. User interface and responsive quality
+
+All public and dashboard forms must maintain a consistent, professional interface.
+
+Ensure:
+
+- Clear field grouping.
+- Consistent spacing and alignment.
+- Readable labels and input text.
+- Appropriate field widths.
+- Responsive layouts.
+- Accessible focus states.
+- Clear validation indicators.
+- Well-designed success and error states.
+- Consistent dropdown and date-picker behaviour.
+- No clipped inputs, labels or buttons.
+- No horizontal overflow on mobile.
+- Proper keyboard and screen-reader accessibility.
+
+Dashboard tables must remain usable on smaller screens without forcing users to navigate excessively wide layouts.
+
+## 18. Implementation restrictions
+
+- Do not stop after producing an audit report.
+- Do not fix Prayer Requests alone.
+- Do not modify only the frontend while leaving the backend unchanged.
+- Do not add fields that have no genuine business purpose.
+- Do not remove fields without checking historical and dependent data.
+- Do not create duplicate dashboard modules.
+- Do not create duplicate database tables for existing workflows.
+- Do not break existing APIs or integrations unnecessarily.
+- Do not replace working functionality with mock data.
+- Do not hardcode church identity or configurable business values.
+- Do not mark a workflow complete without testing actual persistence and retrieval.
+- Preserve existing records and operational functionality.
+
+Inspect the actual application architecture and existing implementation before deciding which files, routes, schemas or tables to change.
+
+## 19. Final audit and delivery report
+
+After implementation, provide a detailed report covering:
+
+### A. Complete module inventory
+List every public form and its corresponding dashboard module.
+
+### B. Discrepancies identified
+Document missing, extra, inconsistent, unmapped and obsolete fields.
+
+### C. Changes implemented
+For each module, explain which fields, tables, APIs, validation rules, table columns and detail views were corrected.
+
+### D. Database changes
+List migrations, columns added or modified, indexes and data-preservation measures.
+
+### E. Testing evidence
+Show which public-to-dashboard workflows were tested and their actual results.
+
+### F. Outstanding issues
+Clearly identify any incomplete work, blocked integrations or unverified behaviour.
+
+### G. Production readiness assessment
+Give an honest final assessment based on evidence. Critical security, data integrity or submission failures must block release regardless of the overall score.
+
+Use these final classifications:
+
+- **GO:** All critical workflows verified, with no unresolved critical or high-severity issues.
+- **CONDITIONAL GO:** Core workflows work, but clearly documented non-critical issues remain.
+- **NO-GO:** Critical data loss, security, submission, persistence or synchronization issues remain.
+
+## FINAL EXPECTATION
+
+I want one complete, professionally synchronized form and data-management ecosystem across the entire ChurchOS application.
+
+Every public form must capture the right information. Every dashboard module must receive, display and manage that information correctly. Every relevant database table, API, validation schema, management table, individual record view, report and export must remain consistent.
+
+Start with the Prayer Request mismatch, then systematically inspect and correct every other public form and corresponding dashboard workflow.
+
+**Do not merely make the frontend and dashboard look alike. Make the entire underlying data flow correct, secure, persistent, maintainable and verifiably functional.**
+
+Important implementation principle: The dashboard should not necessarily have exactly the same fields as the public form. It should have all the submitted information plus any legitimate administrative fields. The objective is complete data capture and correct workflow management—not forcing identical interfaces.

@@ -1,0 +1,586 @@
+# MASTER IMPLEMENTATION PROMPT: COMPLETE CHURCH TV & RADIO BROADCASTING MANAGEMENT SYSTEM
+
+Implement a complete, secure, modern and production-grade **TV & Radio Stations Management System** under:
+
+**Public Website → About → TVs & Radio Stations**
+
+The system must allow authorized church administrators to manage television and radio stations from the dashboard, while public visitors can easily watch, listen, scan QR codes, download applications and access complete station information.
+
+This must be fully integrated into the existing ChurchOS architecture, branding, themes, navigation, permissions, media library, database, public page management and global module availability system.
+
+Do not build a disconnected feature or a frontend-only demonstration.
+
+## 1. INSPECT THE EXISTING ARCHITECTURE FIRST
+
+Before implementation, inspect the existing:
+
+- Branches management module.
+- About Us management.
+- Public page and navigation management.
+- Global module availability settings.
+- Media Library and upload infrastructure.
+- Theme and branding configuration.
+- Authentication and RBAC.
+- Public website header and top bar.
+- Existing streaming or media player components, if any.
+- PDF and print infrastructure.
+- Global System Activity Centre.
+
+Use the existing Branches module as the primary reference for the dashboard CRUD experience.
+
+Reuse existing services, components, APIs and database conventions wherever possible. Do not create duplicate infrastructure.
+
+## 2. DASHBOARD MANAGEMENT
+
+Create:
+
+**Dashboard → About Us → TVs & Radio Stations**
+
+Authorized administrators must be able to:
+
+- Add television stations.
+- Add radio stations.
+- View individual records.
+- Edit station information.
+- Delete stations with confirmation.
+- Enable or disable individual stations.
+- Publish or unpublish individual stations.
+- Set display order.
+- Mark stations as featured.
+- Preview the public presentation.
+- Upload and replace station logos, images and QR codes.
+- Configure live streaming.
+- Configure mobile application links.
+- Configure the top broadcast banner.
+- Select the default featured station displayed above the public top bar.
+
+All records and configuration must be saved persistently.
+
+### 2.1 Station information
+
+Each station should support:
+
+**General information**
+- Station name.
+- Station type: TV or Radio.
+- Logo.
+- Cover image.
+- Short description.
+- Full description.
+- Country.
+- City/location.
+- Physical address, where applicable.
+- Telephone.
+- Email.
+- Website.
+- Social media links.
+
+**Broadcast information**
+- Radio frequency, where applicable.
+- TV channel number or platform, where applicable.
+- Broadcast language.
+- Coverage area.
+- Broadcasting schedule.
+- Additional station information.
+
+**Live broadcast configuration**
+- Live stream URL.
+- Alternative stream URL.
+- Streaming provider/platform.
+- Live status.
+- Custom live-stream embed code.
+- Player display preferences.
+
+**QR code information**
+- QR code image.
+- Destination URL.
+- QR code title.
+- QR code description.
+- QR code visibility.
+
+**Mobile applications**
+- Google Play Store URL.
+- Apple App Store URL.
+- Android button label.
+- iOS button label.
+- Application download section visibility.
+
+Ensure the form displays relevant fields based on whether the administrator is creating a TV or radio station. Do not unnecessarily force radio-specific fields onto television records or vice versa.
+
+## 3. IMPORTANT: SUPPORT CUSTOM LIVE-STREAM EMBED CODES
+
+Some radio and television stations provide live-stream player codes rather than ordinary streaming URLs.
+
+This must be supported as a first-class dashboard feature.
+
+For each individual TV or radio station, provide a dedicated section:
+
+**Live Streaming & Player Integration**
+
+Allow the administrator to choose the appropriate integration method:
+
+1. Direct streaming URL.
+2. Supported external player URL.
+3. Custom embed code.
+4. Alternative stream URL or fallback.
+
+### 3.1 Custom embed code management
+
+Provide a dashboard field where authorized administrators can paste the embed code supplied by their streaming provider.
+
+Examples of supported provider integration formats may include:
+
+- Radio streaming player embed codes.
+- HTML5 audio player integrations.
+- HTML5 video player integrations.
+- Provider-generated iframe embed codes.
+- Other supported streaming player integrations.
+
+The system must not assume all providers use the same format.
+
+### 3.2 Secure embed implementation
+
+Custom embed codes must never be blindly injected into the public website.
+
+Implement a secure, controlled embed integration:
+
+- Validate the embed format.
+- Restrict iframe sources to approved HTTPS domains.
+- Apply a configurable provider/domain allowlist.
+- Sanitize or reject unsupported markup.
+- Restrict iframe permissions using appropriate sandbox and allow attributes.
+- Prevent script injection and arbitrary JavaScript execution.
+- Do not allow embed codes to access administrator sessions, application cookies or private dashboard information.
+- Ensure responsive player dimensions.
+- Handle unavailable providers gracefully.
+
+If a supplied embed code cannot be safely supported, explain the issue to the administrator and request a valid supported integration format.
+
+Do not silently discard the administrator's saved configuration.
+
+### 3.3 Station-specific streaming
+
+Every station must maintain its own independent streaming configuration.
+
+For example:
+
+- Radio Station A must use Radio Station A's saved player.
+- Radio Station B must use Radio Station B's saved player.
+- TV Station A must use TV Station A's saved player.
+
+Never accidentally display one station's player on another station's detail page.
+
+The station detail page must display its configured player or streaming action prominently.
+
+## 4. ONE DEFAULT FEATURED LIVE STATION ABOVE THE PUBLIC TOP BAR
+
+This is a particularly important requirement.
+
+Create a compact, attractive and actionable **Live TV & Radio Broadcast Banner** positioned:
+
+**Above the existing public website top bar.**
+
+At any given time, there must be only ONE default featured station selected for this top banner.
+
+The administrator must be able to choose whether the featured station is:
+
+- A television station.
+- A radio station.
+
+The selected station becomes the single default broadcast promoted above the top bar.
+
+Do not display multiple competing default stations in this position.
+
+### 4.1 Dashboard default station selector
+
+Under TV & Radio Stations settings, provide:
+
+**Default Featured Live Station**
+
+The administrator should be able to:
+
+- Select one eligible TV or radio station.
+- Change the selected station at any time.
+- Enable or disable the promotional banner.
+- Change the banner message.
+- Configure the action button label.
+- Configure the station's QR code visibility.
+- Configure application download button visibility.
+- Preview the banner before publishing.
+
+Only enabled and published stations may be selected.
+
+Enforce the single-default-station rule on the backend and in the database/service layer, not merely through a frontend dropdown.
+
+If the selected station is disabled, unpublished or deleted, automatically clear or resolve the selection safely and prevent stale information from appearing.
+
+If the administrator has not selected a default station, do not arbitrarily select one or display a misleading live broadcast banner.
+
+### 4.2 Public banner appearance
+
+The banner should be compact and professionally designed.
+
+Display:
+
+- A clear LIVE or broadcasting label where appropriate.
+- Selected station name.
+- TV or Radio indicator.
+- A short message.
+- One prominent actionable button.
+
+Examples:
+
+For radio:
+**Listen Live – [Station Name]**
+
+For television:
+**Watch Live – [Station Name]**
+
+The button must open the appropriate configured streaming player or station destination.
+
+Where an embedded player is configured and safe to load, support an appropriate listening or viewing experience.
+
+The banner should not force visitors to navigate through multiple pages before accessing the selected broadcast.
+
+Keep the design clean and responsive, without overcrowding the existing top bar or navigation.
+
+### 4.3 Banner QR code and application actions
+
+The banner may additionally display the selected station's QR code and application download links when enabled by the administrator.
+
+Provide responsive presentation so that QR codes remain scannable without taking over the entire header area.
+
+On small mobile screens, use an appropriate compact presentation, with access to the QR code and download information without breaking the header.
+
+The default featured station is singular, but its associated QR code and application links may be presented together when configured.
+
+### 4.4 Do not autoplay
+
+Do not automatically start audio or video when visitors open the website.
+
+Let visitors intentionally click Listen Live or Watch Live.
+
+This avoids unwanted sound, mobile browser restrictions and poor visitor experience.
+
+## 5. PUBLIC TV & RADIO STATIONS PAGE
+
+Create:
+
+**About → TVs & Radio Stations**
+
+The page should present all published and enabled stations in a modern, visually attractive directory.
+
+Include:
+
+- Professional introduction and hero section.
+- Separate TV and Radio sections.
+- Responsive station cards.
+- Station logos.
+- Station names.
+- Descriptions.
+- Locations.
+- Frequency/channel details where applicable.
+- Live status where verified or appropriately managed.
+- Watch Live or Listen Live actions.
+- View Details actions.
+- QR code access.
+- Mobile application download links.
+
+Provide useful filtering or tabs for TV and radio.
+
+Do not overwhelm the page with unnecessary information. Display essential information in cards and provide complete information on individual station pages.
+
+### 5.1 Individual station detail pages
+
+Every station must have its own shareable public detail page.
+
+Example:
+
+`/about/tv-radio-stations/[station-slug]`
+
+Display the full saved station information, including:
+
+- Logo and cover image.
+- Name and station type.
+- Description.
+- Broadcast information.
+- Location and coverage.
+- Streaming player or action.
+- QR code.
+- Google Play Store and Apple App Store links.
+- Contact details.
+- Social media links.
+- Other configured information.
+
+The station's custom embed code must be rendered only on the correct station page and through the secure embed mechanism.
+
+## 6. QR CODE MANAGEMENT
+
+Allow each station to have its own QR code.
+
+Administrators must be able to:
+
+- Upload QR code images directly from a computer.
+- Select QR images from the existing Media Library.
+- Replace an existing QR code.
+- Remove a QR code.
+- Configure the QR code destination and description.
+- Enable or disable public display.
+
+Display QR codes prominently where configured:
+
+- Top broadcast banner.
+- Main stations directory.
+- Individual station details.
+
+Preserve image quality and aspect ratio. Ensure QR codes are sufficiently large and clear for mobile scanning.
+
+Never mix QR codes between stations.
+
+## 7. GOOGLE PLAY STORE AND APP STORE LINKS
+
+For every TV or radio station, allow administrators to configure:
+
+- Google Play Store URL.
+- Apple App Store URL.
+- Custom button labels.
+- Optional application icon.
+- Independent visibility settings.
+
+Only show a button when its corresponding URL is configured, enabled and valid.
+
+Ensure these buttons appear in the appropriate station detail page and, where configured, the top banner.
+
+## 8. PRINT AND DOWNLOAD PDF
+
+Provide two levels of document export.
+
+**Individual station**
+
+- Print station details.
+- Download individual station PDF.
+
+**Complete directory**
+
+- Print all published and enabled TV and radio stations.
+- Download the complete station directory PDF.
+
+Include all relevant station information, QR codes and configured links.
+
+Use dynamic church branding, logo, church name, document headings and page numbering.
+
+Ensure documents are professionally formatted, readable and do not have clipped text, broken images or incorrect page breaks.
+
+Use existing PDF infrastructure.
+
+## 9. GLOBAL AVAILABILITY AND DASHBOARD CONTROLS
+
+Integrate this feature with the existing module and public page availability system.
+
+Provide controls for:
+
+- Entire TV & Radio Stations module.
+- Public directory page.
+- Top broadcast banner.
+- Individual TV stations.
+- Individual radio stations.
+- Individual streaming actions.
+- Individual QR codes.
+- Individual mobile application links.
+
+The default featured station must always be resolved against the latest published and enabled station records.
+
+When the main page is disabled:
+
+- Hide the navigation item.
+- Prevent public access through direct URLs.
+- Remove related promotional elements where appropriate.
+
+When the banner is disabled, remove it completely without leaving unwanted spacing.
+
+When individual stations are disabled or unpublished, they must not appear in public listings, individual public detail pages or the featured banner.
+
+Do not delete station records when disabling features.
+
+## 10. SECURITY AND AUTHORIZATION
+
+Use the existing RBAC system.
+
+Only authorized authenticated users should be allowed to manage station records and settings.
+
+Enforce permissions on the backend for:
+
+- Creating records.
+- Editing records.
+- Deleting records.
+- Uploading images.
+- Configuring embeds.
+- Configuring streaming URLs.
+- Selecting the default featured station.
+- Changing banner settings.
+- Changing publication and availability.
+
+Secure custom embeds and uploads.
+
+Validate all submitted information server-side.
+
+Protect against XSS, unsafe URLs, malicious iframe content, unauthorized file uploads and privilege escalation.
+
+Record important management actions in the existing Global System Activity Centre.
+
+## 11. DATABASE AND BACKEND
+
+Inspect the current database and architecture before making changes.
+
+Implement persistent storage for station records and settings.
+
+Ensure:
+
+- Unique station IDs.
+- Unique and stable slugs.
+- Proper indexes.
+- Safe migrations.
+- Data integrity.
+- Single default featured station enforcement.
+- Server-side validation.
+- Efficient public APIs.
+- Secure administrative APIs.
+- Correct handling of deleted, disabled and unpublished records.
+
+Maintain existing SQLite compatibility and PostgreSQL migration readiness.
+
+Avoid duplicate configuration tables and unnecessary services.
+
+## 12. PROFESSIONAL UI AND RESPONSIVENESS
+
+Follow the existing ChurchOS design system and all seven public themes.
+
+Test:
+
+- Top promotional banner.
+- Top bar.
+- Main navigation.
+- Station cards.
+- Station detail pages.
+- Streaming players.
+- QR code sections.
+- Forms.
+- Modals.
+- Printing.
+- PDF downloads.
+
+Prioritize mobile-first usability while maintaining excellent tablet and desktop presentation.
+
+Ensure no horizontal overflow, clipped content, broken images, overlapping header elements or inaccessible controls.
+
+Use friendly language for all user-facing confirmations, errors and empty states.
+
+## 13. PRODUCTION READINESS: COMPLETE SYSTEM-WIDE VALIDATION
+
+Do not interpret production readiness as simply completing the interface.
+
+Conduct a systematic audit of the entire implementation.
+
+Verify:
+
+**Functionality**
+- All station CRUD operations.
+- Default station selection and replacement.
+- Radio and TV embed integrations.
+- Direct stream integrations.
+- QR code management.
+- Application links.
+- Banner controls.
+- PDF and printing.
+- Public visibility and publication rules.
+
+**Security**
+- RBAC.
+- API authorization.
+- Embed security.
+- Upload validation.
+- URL validation.
+- XSS prevention.
+- Database integrity.
+- Public data exposure.
+
+**Performance**
+- Efficient database queries.
+- Lazy loading of non-critical media and players.
+- Avoid unnecessary streaming initialization.
+- Avoid loading all station media before it is needed.
+- Proper caching and cache invalidation.
+- No unnecessary background polling.
+- No console errors or unhandled API failures.
+
+**Reliability**
+- Graceful handling of unavailable streams.
+- Graceful handling of invalid embed codes.
+- Correct handling of deleted or disabled default stations.
+- Recovery from failed uploads.
+- Reliable PDF generation.
+- No stale banner configuration.
+- No broken public routes.
+
+**Compatibility**
+- All seven themes.
+- Existing website navigation.
+- Existing Branches module.
+- Existing media library.
+- Existing dashboard.
+- Existing public header and footer.
+- Mobile, tablet and desktop.
+
+**Testing**
+Run appropriate unit, integration, API, security and end-to-end tests. Test actual functionality rather than merely checking whether components render.
+
+Do not claim external streaming providers are operational unless their actual integrations have been tested.
+
+## 14. FINAL ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+1. Authorized administrators can fully manage TV and radio station records.
+2. Every station has independent details and streaming configuration.
+3. Custom radio and TV embed codes can be saved and securely displayed.
+4. The dashboard can select exactly one default featured TV or radio station for the banner above the top bar.
+5. The top banner displays the correct selected station and its appropriate Watch Live or Listen Live action.
+6. The banner and all related QR/application actions are centrally configurable.
+7. Every station has a professional public detail page.
+8. QR codes can be uploaded from a computer or selected from Media Library.
+9. Individual and complete station information can be printed and downloaded as PDFs.
+10. Module, page, banner and station availability work consistently.
+11. Backend permissions and security are enforced.
+12. All seven themes and all supported screen sizes work correctly.
+13. Existing ChurchOS features remain functional.
+14. No unresolved critical or high-severity defects remain.
+
+## 15. FINAL IMPLEMENTATION REPORT
+
+Provide:
+
+- Root architecture inspected.
+- Files created and modified.
+- Database changes and migrations.
+- APIs and backend services.
+- Dashboard management functionality.
+- Custom embed implementation and security restrictions.
+- Default featured station logic.
+- Top banner implementation.
+- QR code and application integration.
+- Public station directory and individual pages.
+- PDF and printing functionality.
+- Permissions and security test results.
+- Mobile, tablet and desktop test results.
+- Performance and regression test results.
+- Remaining limitations and external configuration requirements.
+
+Assign a final readiness status:
+
+- GO: All required functionality is implemented and verified, with no unresolved critical or high-severity defects.
+- CONDITIONAL GO: Only clearly documented, non-critical limitations remain.
+- NO-GO: Critical functionality, security, reliability or required testing remains incomplete.
+
+**FINAL DIRECTIVE:** Build this as a cohesive, fully integrated ChurchOS broadcasting management system. The dashboard must be the single authoritative management centre. There must be exactly one selected default featured station above the public top bar at a time, while the complete directory provides access to all other published TV and radio stations. Support real provider-supplied embed codes securely, preserve existing functionality, and verify the complete implementation before declaring it production-ready.
+
+Important design distinction: The top banner promotes one selected station at a time, while the dedicated TV & Radio Stations page remains the complete directory for all the church's broadcasting stations.

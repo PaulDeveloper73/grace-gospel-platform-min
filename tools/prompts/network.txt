@@ -1,0 +1,542 @@
+# MASTER IMPLEMENTATION PROMPT: USER-FRIENDLY NETWORK STATUS, CONNECTION RECOVERY, SERVER ERROR HANDLING & SECURE SYSTEM-WIDE NOTIFICATIONS
+
+## PROJECT OBJECTIVE
+
+Eliminate technical and confusing error messages such as:
+
+- "Failed to fetch"
+- "Network Error"
+- "Internal Server Error"
+- "Database connection failed"
+- "ECONNREFUSED"
+- "Request timeout"
+- "500 Internal Server Error"
+- Raw API responses and backend exception messages.
+
+Implement a centralized, intelligent and user-friendly error-handling and connection-monitoring system across the entire ChurchOS application.
+
+The application must recognize and handle situations where:
+
+1. A user's internet connection is unavailable.
+2. The internet connection becomes unstable.
+3. The internet connection is restored.
+4. The application server is unavailable.
+5. The backend API is temporarily unavailable.
+6. The database is unavailable.
+7. A request times out.
+8. An authentication session expires.
+9. A request fails for another unexpected reason.
+
+**Critical requirement:** Ordinary users must never be exposed to raw backend errors, database errors, stack traces, internal server details or sensitive technical information.
+
+Only authorized Super Admins should have access to detailed diagnostic information through a secure administrative troubleshooting interface.
+
+Do not implement this only on the login page. Apply it consistently throughout the public website, admin dashboard, member portal and all application modules.
+
+---
+
+# PART A: CENTRALIZED CONNECTION MONITORING
+
+## 1. Build One Authoritative Connection Status System
+
+Inspect the existing application architecture and introduce or extend a centralized connection-monitoring service.
+
+Reuse existing application contexts, API clients, notification components and error-handling infrastructure.
+
+The system must distinguish between:
+
+- Internet offline.
+- Internet restored.
+- Server unreachable.
+- API temporarily unavailable.
+- Request timeout.
+- Authentication session expired.
+- Application operational.
+- Individual operation failed.
+
+Do not treat every failed API request as proof that the user's internet is offline.
+
+For example, if the user has an internet connection but the ChurchOS server is unavailable, show an appropriate server availability message rather than incorrectly saying the user is offline.
+
+Use the browser's native online/offline events as useful signals, but verify actual application server reachability through an appropriate lightweight health-check mechanism.
+
+## 2. Monitor Connection Changes
+
+Monitor connection state using appropriate browser events:
+
+- `online`
+- `offline`
+- Application API health-check results.
+- Relevant request failures.
+- Server recovery responses.
+
+Requirements:
+
+- Detect when a user goes offline.
+- Detect when the internet returns.
+- Detect when the application server becomes unavailable.
+- Detect when the server becomes available again.
+- Avoid excessive health-check requests.
+- Use reasonable retry intervals and backoff.
+- Clean up event listeners and subscriptions.
+- Avoid unnecessary polling when the application is already known to be offline.
+- Avoid treating a single failed optional request as a complete application outage.
+
+Implement appropriate request timeouts and retry policies.
+
+Do not automatically retry non-idempotent operations such as giving, payments, registrations or record creation without duplicate-protection mechanisms.
+
+---
+
+# PART B: USER-FRIENDLY NOTIFICATIONS AND ERROR MESSAGES
+
+## 3. Replace Technical Messages Across the Entire Application
+
+Create a centralized user-facing error-message mapping service.
+
+All user-visible application errors must pass through this service.
+
+Do not allow individual components to display raw backend error messages.
+
+The message system must translate technical failures into simple, understandable and actionable language.
+
+### Recommended message examples
+
+| Situation | User-facing message |
+|---|---|
+| Internet unavailable | "You're offline. Please check your internet connection and try again." |
+| Internet restored | "You're back online. You can continue using the app." |
+| Server unavailable | "We can't reach the service right now. Please try again shortly." |
+| Request timed out | "This is taking longer than expected. Please try again." |
+| Temporary application problem | "Something went wrong. Please try again." |
+| Login request failed because of connectivity | "We couldn't sign you in because your connection was interrupted. Check your internet and try again." |
+| Session expired | "Your session has expired. Please sign in again to continue." |
+| Permission denied | "You don't have permission to complete this action. Contact your administrator if you need access." |
+| Invalid form information | "Please check the information you entered and correct the highlighted fields." |
+| File upload failed | "We couldn't upload your file. Check your connection and try again." |
+| Data could not be loaded | "We couldn't load this information right now. Please try again." |
+| Data could not be saved | "We couldn't save your changes. Please try again." |
+| Operation successful | "Your changes have been saved successfully." |
+
+These are examples. Adapt the wording to the actual situation.
+
+Do not tell users that their internet is offline when the actual failure is caused by the application server.
+
+## 4. Use Context-Aware Messages
+
+Messages must explain what happened and what the user can do next.
+
+Examples:
+
+**Login**
+
+"You're offline. Check your internet connection and try signing in again."
+
+**Saving a record**
+
+"We couldn't save your changes because the connection was interrupted. Your changes have not been confirmed as saved. Please reconnect and try again."
+
+**Loading members**
+
+"We couldn't load the member list right now. Please try again."
+
+**Payment or giving**
+
+"We couldn't confirm your payment status. Please check your giving history before trying again to avoid making a duplicate payment."
+
+**Application server unavailable**
+
+"The service is temporarily unavailable. Please try again in a little while."
+
+Never tell users that an operation succeeded unless the backend has confirmed success.
+
+---
+
+# PART C: OFFLINE AND ONLINE RECOVERY EXPERIENCE
+
+## 5. Display a Smooth Offline Notification
+
+When the user loses internet connectivity:
+
+- Display a small, clearly visible offline notification.
+- Use simple wording.
+- Explain that some features may not work until the connection returns.
+- Avoid blocking the entire application unnecessarily.
+- Do not repeatedly display the same alert.
+- Avoid distracting animations or loud sounds.
+- Ensure the notification is accessible to screen readers.
+- Allow users to continue using any safely available local interface features.
+
+Suggested message:
+
+"You're offline. Some features may not work until your connection is restored."
+
+Use the existing notification system where possible.
+
+Do not introduce duplicate notification components.
+
+## 6. Automatically Notify Users When They Come Back Online
+
+When connectivity returns:
+
+- Detect the restored connection.
+- Verify that the application server is reachable before declaring the application fully operational.
+- Dismiss or update the offline indicator.
+- Display a small, non-intrusive confirmation.
+
+Suggested message:
+
+"You're back online. You can continue using the app."
+
+If internet connectivity returns but the application server is still unavailable, use an appropriate message:
+
+"Your internet connection is back, but we're still having trouble connecting to the service. Please try again shortly."
+
+Do not repeatedly display recovery notifications.
+
+Do not interrupt the user's current activity.
+
+## 7. Restore Application Operations Safely
+
+After connectivity returns:
+
+- Allow pending safe read operations to retry.
+- Refresh stale data when appropriate.
+- Revalidate authentication sessions.
+- Restore real-time subscriptions where applicable.
+- Reconnect Live Chat where appropriate.
+- Refresh relevant dashboard information.
+- Preserve unsaved user input where possible.
+- Notify users when an operation requires manual retry.
+
+Do not automatically submit financial transactions, donations, payments or other sensitive operations after reconnection.
+
+Before retrying any operation that may create or modify records, check its transaction state or use appropriate idempotency protection.
+
+Never discard user-entered information simply because the internet connection was interrupted.
+
+---
+
+# PART D: SERVER AND DATABASE ERROR PROTECTION
+
+## 8. Handle Server and Database Failures Centrally
+
+Inspect the Express backend, API routes, database connections and global error-handling middleware.
+
+Implement consistent server-side error classification.
+
+Identify:
+
+- Server unavailable.
+- Database connection failure.
+- Database timeout.
+- Query failure.
+- Unexpected application exception.
+- External service unavailable.
+- Authentication failure.
+- Authorization failure.
+- Validation failure.
+- Rate-limit response.
+
+The backend must return safe, structured error responses.
+
+Example conceptual response:
+
+- `success`: false.
+- `code`: stable application error code.
+- `message`: safe user-facing message.
+- `requestId`: safe support reference.
+- `details`: validation information only when appropriate.
+
+Do not return stack traces, SQL statements, database credentials, filesystem paths, internal IP addresses or exception details to ordinary users.
+
+Ensure production responses do not expose debugging information.
+
+## 9. Distinguish Server Errors from Internet Errors
+
+Implement correct error classification.
+
+For example:
+
+- Browser confirms offline: show offline guidance.
+- Internet available but API server unreachable: show service unavailable.
+- API responds with 500: show a general application problem.
+- API responds with 503: show temporary service unavailability.
+- API responds with 401: handle authentication appropriately.
+- API responds with 403: explain that the user does not have permission.
+- API responds with 422: show appropriate validation feedback.
+- API responds with 429: ask the user to wait before trying again.
+
+Do not translate every error into the same generic message.
+
+Avoid unnecessary logout when a temporary network or server failure occurs.
+
+Only invalidate the application session when the backend confirms that authentication is genuinely invalid or expired.
+
+---
+
+# PART E: SUPER ADMIN DIAGNOSTICS AND PRIVACY
+
+## 10. Provide Detailed Diagnostics Only to Authorized Super Admins
+
+Implement secure diagnostic visibility using the existing RBAC system.
+
+Ordinary users, members, visitors and regular dashboard administrators must receive friendly messages only.
+
+Authorized Super Admins may access additional diagnostic information through the existing Global System Activity Centre or an appropriate existing system-health interface.
+
+Diagnostic information may include:
+
+- Error category.
+- Internal error code.
+- Request ID.
+- Affected module.
+- API endpoint or route identifier.
+- HTTP status code.
+- Server timestamp.
+- Database connection status.
+- External integration failure category.
+- Error occurrence frequency.
+- Relevant sanitized technical details.
+- Recovery and retry information.
+
+Where detailed exception messages or stack traces are required for troubleshooting, keep them in protected server-side logs.
+
+Never expose them through public APIs or ordinary user-facing notifications.
+
+### Super Admin Security Requirements
+
+- Enforce permissions on the backend.
+- Do not rely only on frontend role checks.
+- Do not expose diagnostics through predictable public URLs.
+- Protect sensitive logs.
+- Redact passwords, tokens, cookies, API keys, payment secrets and personal information.
+- Restrict access to authorized Super Admins.
+- Record diagnostic access where appropriate.
+- Apply appropriate log retention and access policies.
+
+Regular administrators must not gain access to Super Admin diagnostics simply because they can access the dashboard.
+
+## 11. Global System Activity Centre Integration
+
+Where appropriate, integrate error events into the existing Global System Activity Centre.
+
+Provide clear distinctions between:
+
+- User action failures.
+- Network interruptions.
+- Application errors.
+- Server outages.
+- Database problems.
+- Integration failures.
+- Recovery events.
+
+Avoid flooding the activity centre with repeated identical errors.
+
+Use appropriate grouping, deduplication and severity levels.
+
+Provide useful troubleshooting context without exposing sensitive information.
+
+---
+
+# PART F: AUTHENTICATION AND LOGIN EXPERIENCE
+
+## 12. Fix the "Failed to Fetch" Login Problem
+
+Specifically inspect the existing login implementation.
+
+Reproduce the offline login scenario and trace:
+
+`Login Form → Frontend API Client → Network → Express Authentication Route → Database → Session Creation → Frontend Authentication State`
+
+Correct the root cause of misleading error messages.
+
+When a user attempts to log in without internet connectivity, display:
+
+"You're offline. Check your internet connection and try again."
+
+When the application server is unavailable, display:
+
+"We can't connect to the service right now. Please try again shortly."
+
+When credentials are incorrect, display an appropriate authentication message without revealing whether a particular account exists.
+
+When a session has expired, guide the user to sign in again.
+
+When a request fails unexpectedly, display a safe message and provide a retry option where appropriate.
+
+## 13. Preserve Authentication State Correctly
+
+Ensure:
+
+- Temporary connectivity failures do not automatically log users out.
+- Valid sessions can recover after a temporary network interruption.
+- Expired sessions are handled securely.
+- Authentication state is refreshed after successful recovery.
+- Login buttons do not trigger duplicate submissions.
+- Form values are preserved where safe.
+- Google Sign-In failures use equally friendly messages.
+- Existing RBAC remains enforced.
+
+---
+
+# PART G: APPLICATION-WIDE IMPLEMENTATION
+
+## 14. Audit Every Module and User Journey
+
+Apply the centralized error-handling and connection-monitoring system to:
+
+- Public website.
+- Dashboard.
+- Member portal.
+- Login and registration.
+- Giving and donations.
+- Accounting and finance.
+- Membership management.
+- Prayer requests.
+- Events and registrations.
+- Sermons and media.
+- Website CMS.
+- Help & Support.
+- Live Chat.
+- Reports and exports.
+- File uploads.
+- Settings and configuration.
+- All other existing modules.
+
+Every module must handle offline, timeout, server failure, validation and recovery states appropriately.
+
+## 15. Maintain Consistent Notifications
+
+Reuse the existing toast, alert, banner and modal notification infrastructure.
+
+Define when each notification type is appropriate:
+
+- Small toast for successful operations.
+- Non-intrusive banner for connection status.
+- Inline message for field validation.
+- Persistent notification for important unresolved problems.
+- Confirmation dialog only when an actual user decision is required.
+
+Avoid opening repeated modal dialogs for ordinary connection changes.
+
+Notifications must:
+
+- Use understandable wording.
+- Explain what happened.
+- Provide a clear next step.
+- Avoid unnecessary technical language.
+- Respect reduced-motion preferences.
+- Be keyboard accessible.
+- Be screen-reader friendly.
+- Avoid obscuring important application content.
+
+---
+
+# PART H: TESTING AND ACCEPTANCE CRITERIA
+
+## 16. Network and Recovery Testing
+
+Test the following scenarios:
+
+1. User opens the application while online.
+2. User opens the application while offline.
+3. User loses connectivity while using the dashboard.
+4. User loses connectivity during login.
+5. User loses connectivity while filling a form.
+6. User loses connectivity while saving a record.
+7. User loses connectivity during a file upload.
+8. User's internet returns.
+9. Internet returns but the application server remains unavailable.
+10. Application server becomes available again.
+11. Database becomes unavailable.
+12. Database connection is restored.
+13. API request times out.
+14. A server returns HTTP 500.
+15. A server returns HTTP 503.
+16. A session expires during an offline period.
+17. Live Chat disconnects and reconnects.
+18. A payment status request fails.
+19. Multiple connection interruptions occur.
+20. Several browser tabs are open during recovery.
+
+Verify that the system does not flood users with repeated notifications or lose important user work.
+
+## 17. Security Testing
+
+Verify:
+
+- No raw backend errors reach ordinary users.
+- No database details are exposed.
+- No stack traces are exposed in production.
+- No credentials or secrets are included in diagnostics.
+- Only authorized Super Admins can view protected diagnostic details.
+- Session security remains intact.
+- Failed requests do not cause unauthorized actions.
+- Payment operations are not duplicated during reconnection.
+- User data is not lost silently.
+
+## 18. Accessibility and Mobile Testing
+
+Verify:
+
+- Offline and online notifications are accessible.
+- Screen readers announce important connection changes appropriately.
+- Notifications do not repeatedly interrupt screen-reader users.
+- Keyboard navigation remains functional.
+- Notifications do not cover important mobile controls.
+- Small-screen layouts remain usable.
+- Reduced-motion preferences are respected.
+
+## 19. Final Implementation Report
+
+Provide:
+
+1. Root cause of the original "Failed to fetch" login message.
+2. Centralized error-handling architecture implemented.
+3. Connection monitoring implementation.
+4. Offline and online notification behaviour.
+5. Server and database error classification.
+6. User-facing error-message mapping.
+7. Super Admin diagnostic implementation.
+8. Global System Activity Centre integration.
+9. Authentication recovery improvements.
+10. Files and components modified.
+11. Automated and manual test results.
+12. Any remaining limitations.
+
+Do not claim a scenario has been tested unless it has actually been tested.
+
+---
+
+# FINAL PRODUCTION ACCEPTANCE CRITERIA
+
+The implementation is complete only when:
+
+- Ordinary users never see raw technical backend errors.
+- Offline users receive simple, actionable guidance.
+- Users are smoothly notified when connectivity returns.
+- Server failures are distinguished from internet failures.
+- Database and internal errors remain protected.
+- Authorized Super Admins can access the diagnostic information needed for troubleshooting.
+- Temporary network problems do not unnecessarily log users out.
+- Application operations recover safely.
+- Financial and sensitive operations are protected from duplicate submissions.
+- Existing user work is preserved wherever possible.
+- Notifications remain consistent across all modules.
+- Mobile and assistive technology users can understand and use the connection-status experience.
+- All relevant scenarios pass verification.
+
+**FINAL EXPECTATION**
+
+Deliver a centralized, intelligent and secure connection and error-management experience.
+
+ChurchOS must communicate with ordinary users in clear, friendly and actionable language while preserving detailed technical diagnostics for authorized Super Admins.
+
+Users should understand what happened, what they can do next and when they can continue working without being exposed to confusing technical messages or unnecessary interruptions.
+
+Do not merely replace the words "Failed to fetch". Fix the underlying network detection, API error classification, session recovery, notification consistency and secure diagnostic architecture across the entire application.
+
+Do not declare production readiness without implementation evidence and successful end-to-end testing.
+
+Important implementation principle: An internet connection returning does not automatically mean the ChurchOS server is available. The system should verify both conditions separately, then notify users appropriately without interrupting their work.
