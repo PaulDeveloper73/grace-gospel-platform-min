@@ -1,0 +1,700 @@
+# MASTER SYSTEM-WIDE PROMPT: ACCIDENTAL ACTION PREVENTION, CONFIRMATION DIALOGUES, DATA PROTECTION & SAFE UPDATE/DELETE GOVERNANCE
+
+## 1. OBJECTIVE
+
+Conduct a complete application-wide audit and enhancement of the Church Management System to ensure that users are always informed before important, destructive, irreversible or data-changing actions are executed.
+
+**Critical issue to fix immediately:**
+
+In the TV & Radio module, clicking the Delete icon on a saved broadcast currently deletes the record without first warning the user or asking for confirmation.
+
+This is unacceptable because users can accidentally click buttons, icons or touch targets, especially when using mobile devices.
+
+A user must never lose important information simply because they accidentally clicked Delete.
+
+Fix this issue in the TV & Radio module, then systematically audit and apply the same protection across the entire application, including all public-facing administrative features, dashboard modules, settings, member management, financial records, communication, media, CMS and other connected functionality.
+
+The objective is to establish one consistent, professional, user-friendly action confirmation and data protection standard across the entire application.
+
+Do not only add confirmation to visible Delete buttons. Audit every actual action, API operation and interface that can modify or remove information.
+
+---
+Key principle: Confirmation must happen before the actual database operation—not after it. A Cancel action must leave the original data completely untouched.
+---
+
+## 2. ESTABLISH A CENTRALIZED CONFIRMATION SYSTEM
+
+First inspect the existing application architecture and identify whether a reusable confirmation dialog, alert component, notification service or modal infrastructure already exists.
+
+Extend and standardize the existing infrastructure rather than introducing duplicate confirmation systems.
+
+Create or improve a centralized, reusable confirmation component/service that all modules can use.
+
+It must support:
+
+- Delete confirmation.
+- Permanent delete confirmation.
+- Bulk delete confirmation.
+- Update confirmation for important changes.
+- Status change confirmation.
+- Enable/Disable confirmation.
+- Publish/Unpublish confirmation.
+- Archive/Restore confirmation.
+- Financial and payment-related confirmations.
+- User account and permission changes.
+- Other sensitive or potentially destructive operations.
+
+Every confirmation must clearly explain:
+
+1. What action the user is about to perform.
+2. Which record or information will be affected.
+3. What will happen if the user continues.
+4. Whether the action can be reversed.
+5. How to cancel safely.
+
+Use simple, friendly language that every user can understand.
+
+Avoid confusing technical messages.
+
+---
+
+## 3. DELETE ACTIONS: MANDATORY CONFIRMATION BEFORE EXECUTION
+
+Audit every Delete icon, Delete button, keyboard shortcut, context-menu action, bulk-delete control and API-triggering delete workflow.
+
+**No delete operation must execute immediately from a single accidental click.**
+
+### Required behaviour
+
+When a user clicks Delete:
+
+1. Do not immediately call the delete API.
+2. Open a confirmation dialog.
+3. Identify the exact record being deleted.
+4. Clearly explain the consequences.
+5. Provide two distinct actions:
+   - Cancel
+   - Delete [Record Name]
+6. Only execute the delete operation after the user deliberately confirms.
+7. If the user cancels, close the dialog without changing anything.
+
+### Example: TV & Radio broadcast
+
+When deleting a saved broadcast, display:
+
+**Delete this broadcast?**
+
+"Are you sure you want to delete this broadcast? It may remove its programme details, schedule and associated information from the system. You can cancel if you clicked by mistake."
+
+Actions:
+
+- **Cancel**
+- **Delete Broadcast**
+
+The record must remain untouched until the user selects Delete Broadcast.
+
+### Important
+
+- Clicking outside the dialog must not confirm deletion.
+- Pressing Escape must cancel the action where appropriate.
+- The default focused action must be Cancel, not Delete.
+- The destructive button must be visually distinct.
+- Prevent double-clicks and duplicate delete requests.
+- Show a loading state while a confirmed operation is processing.
+- Do not close the dialog before the operation has been safely handled.
+- If the delete request fails, retain the record and display a clear error message.
+- Do not display a success message before the backend confirms the deletion.
+
+Apply this behaviour consistently across every module.
+
+---
+
+## 4. UPDATE AND EDIT ACTIONS: INFORM USERS BEFORE IMPORTANT CHANGES
+
+Review all Edit, Save, Update, Submit and Apply Changes workflows.
+
+Do not force users to confirm every ordinary text-field edit unnecessarily. However, important changes that can affect existing data, public visibility, financial records, access permissions, configurations or other users must receive an appropriate confirmation before execution.
+
+Examples include:
+
+- Changing a published broadcast schedule.
+- Replacing a payment gateway configuration.
+- Changing a user's role or permissions.
+- Changing financial settings.
+- Changing member account information with significant consequences.
+- Changing church-wide branding or system configuration.
+- Changing publication visibility.
+- Replacing existing media or important documents.
+- Changing a public website section's availability.
+
+### Update confirmation example
+
+**Confirm these changes?**
+
+"You are about to update this programme. The changes may affect how visitors see its schedule and broadcasting information."
+
+Actions:
+
+- Cancel
+- Confirm Update
+
+Show the relevant record name and a short description of the important changes.
+
+For ordinary, low-risk edits, use a clear Save action and provide a successful-save notification afterwards.
+
+### Unsaved changes protection
+
+When a user edits a form and attempts to:
+
+- Close the modal.
+- Navigate to another page.
+- Switch dashboard sections.
+- Refresh the page.
+- Leave the current workflow.
+
+If unsaved changes exist, display:
+
+**You have unsaved changes**
+
+"Would you like to save your changes before leaving?"
+
+Actions:
+
+- Keep Editing
+- Discard Changes
+- Save Changes, where applicable.
+
+Never silently discard important user input.
+
+---
+
+## 5. AUDIT ALL IMPORTANT ACTIONS ACROSS THE ENTIRE APP
+
+Perform a systematic application-wide audit.
+
+Do not restrict this work to the TV & Radio module.
+
+Review every dashboard module, submenu, modal, table, detail page, toolbar, dropdown, action menu and settings screen.
+
+Include at least the following areas.
+
+### A. Church members and user management
+
+- Delete member.
+- Remove member from a group.
+- Disable/enable member account.
+- Change membership status.
+- Delete user account.
+- Change user role.
+- Change permissions.
+- Reset account access.
+- Remove user from an administrative role.
+
+### B. TV & Radio
+
+- Delete station.
+- Delete programme.
+- Delete broadcast schedule.
+- Remove artwork or stream configuration.
+- Change station ownership type.
+- Disable station.
+- Unpublish programme.
+- Replace important broadcasting configuration.
+
+### C. Events and programmes
+
+- Delete event.
+- Cancel event.
+- Remove registration.
+- Delete programme.
+- Change event date or venue.
+- Disable registration.
+- Remove important event content.
+
+### D. Sermons and media
+
+- Delete sermon.
+- Delete video.
+- Delete audio.
+- Delete gallery image.
+- Delete media library item.
+- Replace published media.
+- Remove attachments.
+- Delete media folders containing files.
+
+### E. Prayer requests and pastoral care
+
+- Delete prayer request.
+- Change request status.
+- Mark a request as answered.
+- Archive or restore requests.
+- Delete pastoral records.
+
+Protect sensitive pastoral information and apply the correct permissions.
+
+### F. Giving, donations and financial management
+
+- Delete or void financial records.
+- Change payment configuration.
+- Remove giving records.
+- Delete expenses.
+- Modify transactions.
+- Change account balances.
+- Reverse transactions.
+- Delete financial reports or related records.
+
+Financial operations must follow proper accounting rules. Never permanently erase posted financial transactions when an auditable reversal or void process is required.
+
+### G. Online store and inventory
+
+- Delete product.
+- Delete product category.
+- Remove stock.
+- Change stock quantities.
+- Cancel orders.
+- Delete customer information.
+- Modify pricing.
+- Disable a product.
+
+Protect existing orders and transaction history.
+
+### H. CMS and public website management
+
+- Delete pages.
+- Delete blog posts.
+- Delete projects.
+- Delete testimonies.
+- Delete partners.
+- Delete branches.
+- Delete public sections.
+- Remove uploaded images.
+- Change navigation.
+- Disable modules.
+- Disable public pages.
+- Change homepage content.
+
+### I. Communication and engagement
+
+- Delete messages.
+- Delete inquiries.
+- Delete chat conversations.
+- Remove attachments.
+- Delete announcements.
+- Delete notifications.
+- Delete subscriber records.
+- Remove communication channels.
+
+### J. System settings and administration
+
+- Change global settings.
+- Reset configurations.
+- Change payment credentials.
+- Remove integrations.
+- Change authentication settings.
+- Modify roles.
+- Delete administrator accounts.
+- Clear system logs.
+- Delete audit records.
+- Reset application data.
+
+For particularly sensitive system operations, require additional authorization and stronger confirmation.
+
+---
+
+## 6. CONFIRMATION LEVELS BASED ON RISK
+
+Do not use the same confirmation dialogue for every operation.
+
+Implement a consistent risk-based approach.
+
+### Level 1: Low-risk actions
+
+Examples:
+
+- Updating an ordinary description.
+- Saving a draft.
+- Changing a non-sensitive display preference.
+
+Use normal Save/Update behaviour with a clear success notification.
+
+### Level 2: Important changes
+
+Examples:
+
+- Publishing a programme.
+- Changing an event schedule.
+- Disabling a public section.
+- Changing a member's status.
+
+Display a confirmation explaining the expected impact before executing.
+
+### Level 3: Destructive actions
+
+Examples:
+
+- Deleting a broadcast.
+- Deleting a member.
+- Removing a published page.
+- Deleting media.
+- Bulk deleting records.
+
+Require an explicit confirmation dialogue.
+
+### Level 4: Critical and high-impact operations
+
+Examples:
+
+- Permanent deletion.
+- Bulk deletion of important records.
+- Resetting system data.
+- Deleting an administrator account.
+- Removing critical integrations.
+- Irreversible financial operations.
+
+Require stronger safeguards, such as:
+
+- Clear explanation of consequences.
+- Explicit typed confirmation where appropriate.
+- Re-authentication for highly sensitive operations.
+- Additional role or permission checks.
+- Backend validation.
+
+Do not make ordinary operations unnecessarily difficult, but protect high-risk operations properly.
+
+---
+
+## 7. PREVENT ACCIDENTAL BULK ACTIONS
+
+Audit every table and management screen that supports selecting multiple records.
+
+Before executing bulk operations:
+
+- Show the number of selected records.
+- Clearly identify the action.
+- Explain what will happen.
+- Require confirmation before processing.
+- Prevent accidental selection from immediately triggering the operation.
+- Provide a Cancel action.
+- Display processing progress where appropriate.
+- Report the result accurately.
+
+Example:
+
+**Delete 12 selected broadcasts?**
+
+"You are about to delete 12 broadcasts. This action may affect their programme information and schedules. Please review your selection before continuing."
+
+Actions:
+
+- Cancel
+- Delete 12 Broadcasts
+
+Where possible, support recovery rather than permanent deletion.
+
+---
+
+## 8. PROTECT DATA WITH ARCHIVE, SOFT DELETE AND RECOVERY
+
+Do not make permanent deletion the default for ordinary business and church records.
+
+Review the existing database architecture and identify where soft deletion, archiving or recovery should be introduced.
+
+Where appropriate, implement:
+
+- `deleted_at`
+- `deleted_by`
+- `deletion_reason`
+- `is_archived`
+- Record restoration.
+- Deleted-record management.
+
+Use the existing architecture and naming conventions where these capabilities already exist.
+
+### Deleted Records / Recycle Bin
+
+Where appropriate, provide an authorized dashboard area where users can:
+
+- View archived or deleted records.
+- See who deleted a record.
+- See when it was deleted.
+- Restore recoverable records.
+- Permanently delete records where authorized.
+
+### Important data protection rules
+
+- Soft-deleted records must not appear in normal public pages or ordinary lists.
+- Restored records must return correctly.
+- Preserve associated information where necessary.
+- Do not accidentally delete shared media used by other pages or modules.
+- Protect financial and audit records according to their retention requirements.
+- Permanent deletion must require stronger confirmation.
+- Never claim that a record is recoverable if it has already been permanently removed.
+
+For existing data, implement safe migrations without destructive changes.
+
+---
+
+## 9. SERVER-SIDE ENFORCEMENT
+
+Confirmation dialogues alone are not enough.
+
+Ensure that the backend safely handles every destructive and sensitive operation.
+
+Requirements:
+
+- Validate authentication.
+- Enforce role-based access control on the server.
+- Confirm that the user has permission for the exact operation.
+- Validate the target record.
+- Validate relationships and dependencies.
+- Prevent unauthorized deletion through direct API calls.
+- Prevent duplicate requests.
+- Use database transactions where appropriate.
+- Handle foreign-key relationships safely.
+- Protect against race conditions.
+- Return clear success and failure responses.
+
+A user must not be able to bypass the confirmation and permission safeguards by calling an API directly.
+
+The confirmation dialogue is a user-experience protection layer; server-side authorization and data integrity remain mandatory.
+
+---
+
+## 10. CENTRALIZED ACTIVITY LOGGING
+
+Integrate important actions with the existing Global System Activity Centre.
+
+Record:
+
+- User who initiated the action.
+- Action type.
+- Affected module.
+- Affected record.
+- Date and time.
+- Previous state where appropriate.
+- New state where appropriate.
+- Whether the operation succeeded or failed.
+- Reason where supplied.
+
+For deletions, record sufficient information to support auditing and restoration where applicable.
+
+Do not expose sensitive information unnecessarily.
+
+Protect audit records against unauthorized modification and deletion.
+
+Avoid logging passwords, authentication tokens, payment credentials or other secrets.
+
+---
+
+## 11. PROFESSIONAL CONFIRMATION DIALOGUE DESIGN
+
+Create a consistent confirmation experience throughout the application.
+
+### Visual requirements
+
+- Clear, readable title.
+- Friendly explanation.
+- Appropriate warning or information icon.
+- Clearly labelled action buttons.
+- Visually distinct destructive action.
+- Consistent spacing and typography.
+- Responsive mobile layout.
+- Accessible keyboard interaction.
+- Correct focus management.
+- Appropriate dark and light theme support.
+- Compatibility with all seven public themes and the dashboard theme system where applicable.
+
+### Button wording
+
+Avoid unclear button labels such as:
+
+- OK.
+- Yes.
+- Proceed.
+- Continue.
+
+Prefer specific wording:
+
+- Cancel.
+- Delete Broadcast.
+- Delete Member.
+- Delete Page.
+- Confirm Update.
+- Publish Programme.
+- Disable Module.
+- Archive Record.
+- Restore Record.
+
+The user should understand exactly what will happen by reading the confirmation button.
+
+### Interaction safeguards
+
+- Default focus must be on the safe action.
+- Escape must cancel where appropriate.
+- Clicking outside must never execute a destructive action.
+- Prevent duplicate submissions.
+- Disable the confirmation button while processing.
+- Restore usable controls if the request fails.
+- Do not close the dialog prematurely.
+- Ensure confirmation dialogues work correctly on touch devices.
+
+---
+
+## 12. NOTIFICATIONS AFTER ACTIONS
+
+After an operation succeeds, show a clear notification.
+
+Examples:
+
+- "Broadcast deleted successfully."
+- "Programme updated successfully."
+- "Member account disabled successfully."
+- "Changes saved successfully."
+- "Record restored successfully."
+
+If the operation fails:
+
+- Keep the record unchanged where possible.
+- Explain that the action could not be completed.
+- Provide an appropriate next step.
+- Do not falsely report success.
+
+If a user cancels:
+
+- Close the confirmation.
+- Keep the original data intact.
+- Do not call the mutation API.
+- Do not show a misleading success notification.
+
+---
+
+## 13. MOBILE-FIRST PROTECTION
+
+Because administrators may operate the system on phones, inspect every action control on mobile devices.
+
+Pay special attention to:
+
+- Small delete icons.
+- Closely positioned edit/delete buttons.
+- Table action menus.
+- Dropdown menus.
+- Touch targets.
+- Modal positioning.
+- Confirmation dialogue buttons.
+- Responsive action toolbars.
+
+Ensure that a tap intended for Edit cannot easily trigger Delete.
+
+Separate destructive actions from ordinary actions visually and spatially.
+
+Never place an immediate destructive action next to a frequently used action without a safe interaction step.
+
+Maintain full usability on mobile, tablet and desktop.
+
+---
+
+## 14. TESTING REQUIREMENTS
+
+Perform a complete automated and manual regression audit.
+
+### Mandatory tests
+
+1. Click Delete on a saved TV & Radio broadcast.
+2. Confirm the confirmation dialogue appears before any API request.
+3. Select Cancel and verify the record remains intact.
+4. Repeat and deliberately confirm deletion.
+5. Verify that the record is removed or archived according to the configured policy.
+6. Test the same process for every module.
+7. Test bulk deletion.
+8. Test permanent deletion.
+9. Test restore functionality where implemented.
+10. Test update confirmation for high-impact changes.
+11. Test unsaved changes when closing modals.
+12. Test unsaved changes when navigating away.
+13. Test double-click protection.
+14. Test failed API requests.
+15. Test network disconnection during an operation.
+16. Test direct API calls without permission.
+17. Test users with different RBAC roles.
+18. Test confirmation dialogues on mobile, tablet and desktop.
+19. Test dark and light themes.
+20. Test shared media and linked-record dependencies.
+21. Test financial record protections.
+22. Test audit logging.
+23. Test keyboard accessibility.
+24. Confirm that no destructive action executes before the required confirmation.
+
+### Search the entire codebase
+
+Systematically search for all destructive and important mutation patterns, including:
+
+- Delete icons and buttons.
+- `onDelete` handlers.
+- Delete API functions.
+- HTTP DELETE requests.
+- Destructive database operations.
+- Bulk mutation functions.
+- Update and status mutation handlers.
+- Keyboard shortcuts that modify or remove records.
+- Context-menu actions.
+- Shared modal and form submission handlers.
+
+Trace each action from the user interface through the frontend service to the backend and database.
+
+Do not assume that finding a confirmation component means the operation is protected. Verify the complete execution flow.
+
+---
+
+## 15. IMPLEMENTATION RULES
+
+1. Fix the TV & Radio broadcast deletion issue first.
+2. Identify the existing confirmation infrastructure and improve it centrally.
+3. Audit every module and mutation workflow.
+4. Apply consistent risk-based confirmation.
+5. Introduce safe deletion and restoration where appropriate.
+6. Enforce all permissions on the backend.
+7. Preserve existing records and functionality.
+8. Avoid duplicate confirmation components.
+9. Avoid unnecessary confirmation for ordinary low-risk editing.
+10. Do not use fake confirmation dialogues that execute the operation before the user confirms.
+11. Do not silently discard unsaved work.
+12. Do not introduce destructive database migrations.
+13. Do not break existing module workflows.
+14. Test the complete application after implementation.
+
+## 16. FINAL ACCEPTANCE CRITERIA
+
+The work is complete only when:
+
+- Every destructive action has the correct confirmation safeguard.
+- Important updates inform users before execution.
+- Accidental clicks cannot immediately delete important records.
+- Cancel always leaves the original record unchanged.
+- Backend permissions cannot be bypassed.
+- High-risk actions have stronger protection.
+- Recoverable records can be restored where appropriate.
+- Financial and audit records retain proper integrity.
+- All confirmation dialogues use friendly and clear language.
+- The experience works across all modules and devices.
+- All existing features continue to work.
+- Automated and manual tests demonstrate that safeguards actually work.
+
+### FINAL DELIVERY REPORT
+
+Provide:
+
+1. Root cause of the TV & Radio accidental deletion issue.
+2. Centralized confirmation system implemented.
+3. Complete list of modules audited.
+4. Destructive actions protected.
+5. Important update actions protected.
+6. Soft-delete/archive/recovery functionality implemented.
+7. Backend RBAC and data-integrity improvements.
+8. Audit logging changes.
+9. Mobile and accessibility improvements.
+10. Automated and manual test results.
+11. Remaining defects or limitations.
+
+**FINAL NON-NEGOTIABLE REQUIREMENT: No user should lose important application data because of one accidental click. Before any destructive or high-impact operation is executed, the system must clearly inform the user, identify what will be affected and provide a safe opportunity to cancel. This protection must be consistent throughout the entire Church Management System, not just the TV & Radio module.**
+
+Key principle: Confirmation must happen before the actual database operation—not after it. A Cancel action must leave the original data completely untouched.

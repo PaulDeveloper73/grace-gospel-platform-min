@@ -1,0 +1,161 @@
+# FIX PROMPT: MOBILE LIVE CHAT MODAL HIDDEN BEHIND THE TOP TV/RADIO BROADCAST BANNER
+
+## 1. Problem Description
+
+Fix the floating Live Chat interface that opens when a visitor clicks the floating Live Chat icon on the public website.
+
+Currently, on mobile devices, the Live Chat modal opens, but its top section/header is hidden behind the top TV/Radio broadcasting banner.
+
+This makes the chat interface look broken and prevents users from comfortably accessing the chat header and its controls.
+
+**Required outcome:** Whenever a visitor clicks the floating Live Chat icon, the complete Live Chat interface must appear clearly above the TV/Radio banner and all other non-modal floating interface elements.
+
+The Live Chat modal must take visual priority while it is open.
+
+## 2. Correct Stacking Order and Z-Index
+
+Inspect the existing stacking contexts across the application, especially:
+
+- Dynamic TV/Radio broadcast banner above the public top app bar.
+- Public website header and navigation.
+- Floating Live Chat launcher.
+- Floating Live Chat modal.
+- Other floating widgets.
+- Dropdowns and popovers.
+- Mobile navigation overlays.
+
+Establish a clear, centralized z-index hierarchy.
+
+The Live Chat modal and its backdrop must appear above the TV/Radio banner, public header and floating launcher whenever the chat is open.
+
+Do not simply assign an extremely large arbitrary z-index without investigating existing stacking contexts.
+
+Check parent elements that create stacking contexts through properties such as:
+
+- `transform`
+- `filter`
+- `opacity`
+- `isolation`
+- `position` and `z-index`
+- `contain`
+- `backdrop-filter`
+
+Where necessary, render the modal through the application's existing modal portal or another correctly positioned top-level overlay container.
+
+Ensure the modal is not trapped inside a lower stacking context.
+
+## 3. Mobile Modal Positioning
+
+On mobile devices, ensure:
+
+- The entire Live Chat modal header is visible.
+- The church/chat identity is visible.
+- Close/minimize controls are accessible.
+- The message area is visible.
+- The message composer is not clipped.
+- The modal does not sit underneath the TV/Radio banner.
+- The modal does not extend beyond the usable screen area.
+- The modal remains properly positioned when the mobile keyboard opens.
+
+Use a responsive viewport-aware layout.
+
+Account for mobile browser safe areas and dynamic viewport height where appropriate.
+
+Use `100dvh` or an equivalent supported approach where necessary, with sensible fallbacks.
+
+Do not hardcode a fixed top offset that only works for one banner height.
+
+## 4. Live Chat Must Take Priority While Open
+
+When the visitor opens Live Chat:
+
+1. Bring the complete chat modal to the foreground.
+2. Ensure the modal header is fully visible.
+3. Ensure the chat backdrop and modal layer are correctly stacked.
+4. Prevent the TV/Radio banner from covering any part of the modal.
+5. Keep the chat close and minimize controls accessible.
+6. Preserve the current conversation and message state.
+
+The TV/Radio banner does not need to be deleted, disabled or permanently hidden.
+
+It simply must not visually overlap the open Live Chat modal.
+
+If the existing design requires temporarily hiding or visually suppressing the banner while chat is open, do so without changing its actual broadcast state.
+
+When the visitor closes or minimizes Live Chat, restore the normal interface automatically.
+
+## 5. Desktop and Tablet Behaviour
+
+Preserve the existing correct desktop and tablet Live Chat experience.
+
+Do not introduce a mobile-only fix that breaks other screen sizes.
+
+Test:
+
+- Small mobile screens.
+- Standard smartphones.
+- Large smartphones.
+- Tablets.
+- Desktop screens.
+
+Ensure the modal always appears in the correct foreground layer.
+
+## 6. Preserve Existing Live Chat Functionality
+
+Do not break existing functionality, including:
+
+- Opening and closing the floating chat.
+- Minimizing and restoring the chat.
+- Sending and receiving messages.
+- Online/offline indicators.
+- Message history.
+- Typing indicators.
+- Notifications.
+- File or attachment handling, if supported.
+- Authentication and visitor identification.
+- Real-time synchronization.
+- Existing chat permissions.
+
+This task is primarily about positioning, layering and responsive modal behaviour.
+
+Do not create a second Live Chat modal or duplicate chat implementation.
+
+## 7. Accessibility and User Experience
+
+Ensure:
+
+- Focus moves appropriately into the open chat.
+- Keyboard users can access chat controls.
+- Escape closes the modal where existing behaviour permits.
+- The modal has an appropriate accessible dialog role and label.
+- Background content does not receive unintended interaction while a modal backdrop is active.
+- Text and controls remain readable in all supported themes.
+
+## 8. Testing and Acceptance Criteria
+
+1. Open the public website on a mobile device.
+2. Confirm the TV/Radio banner is visible.
+3. Click the floating Live Chat icon.
+4. Confirm the entire Live Chat modal opens above the banner.
+5. Confirm the chat header is completely visible.
+6. Confirm the close and minimize buttons are accessible.
+7. Confirm the message composer is visible and usable.
+8. Open the mobile keyboard and confirm the composer remains accessible.
+9. Send a test message and confirm existing chat functionality still works.
+10. Close the chat and confirm the TV/Radio banner returns to its normal appearance.
+11. Repeat the test with different banner heights and broadcast states.
+12. Test the application across mobile, tablet and desktop.
+13. Test all supported themes.
+14. Check for stacking-context conflicts and horizontal or vertical overflow.
+
+## 9. Final Implementation Requirements
+
+- Inspect the actual Live Chat component, modal container and CSS.
+- Identify the exact cause of the header being hidden.
+- Correct the underlying stacking-context or positioning issue.
+- Reuse the existing shared modal and z-index infrastructure.
+- Avoid arbitrary z-index escalation.
+- Preserve existing Live Chat functionality.
+- Run the production build and relevant regression tests.
+
+**FINAL EXPECTATION:** Whenever a visitor opens the floating Live Chat on a mobile device, the complete chat modal must appear clearly in the foreground, with its header fully visible above the TV/Radio broadcast banner. The experience must be clean, responsive and professional without breaking the rest of the website.

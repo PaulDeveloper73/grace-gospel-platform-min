@@ -1,0 +1,576 @@
+# CHURCHOS — TV & RADIO MANAGEMENT: CLEAR STATION OWNERSHIP, EXTERNAL BROADCASTS & HOSTED PROGRAMMES
+
+## 1. OBJECTIVE
+
+Improve the existing TV & Radio management feature to clearly distinguish between:
+
+1. **Church-Owned TV & Radio Stations** — stations owned, operated or officially managed by the church.
+2. **External TV & Radio Stations / Hosted Broadcasts** — stations owned and operated by another organization, broadcaster, ministry or individual, where the church or its representatives are hosting, participating in, appearing as guests or broadcasting a programme through that external station.
+
+The distinction must be immediately understandable to both administrators managing the information from the dashboard and visitors viewing the public TV & Radio page.
+
+This is an enhancement to the existing TV & Radio feature. Do not create a duplicate module, database, page or management system.
+
+The entire implementation must be professional, intuitive, responsive and production-ready.
+
+---
+
+## 2. DASHBOARD — INTRODUCE A CLEAR BROADCAST OWNERSHIP / SOURCE TYPE
+
+Navigate to:
+
+**Dashboard → About Us → TVs & Radio Stations**
+
+When an administrator clicks Add New TV or Radio, the first important selection must be:
+
+**What type of broadcast are you adding?**
+
+Provide two clearly explained options.
+
+### Option A: Church-Owned Station
+
+Description:
+
+"This is a television or radio station owned, operated or officially managed by our church."
+
+Examples:
+- Our church radio station.
+- Our church television station.
+- Our official online radio.
+- Our official online TV channel.
+- A church-operated digital broadcasting station.
+
+When selected, display the station management form with fields appropriate for a church-owned station.
+
+Suggested fields:
+- Station name.
+- Station type: Radio or Television.
+- Church ownership / operating organization.
+- Station logo.
+- Station cover image.
+- Station description.
+- Country.
+- City or location.
+- Physical address, where applicable.
+- Radio frequency, where applicable.
+- TV channel or platform, where applicable.
+- Broadcast languages.
+- Coverage area.
+- Official website.
+- Official social media links.
+- Live streaming URL.
+- Alternative streaming URL.
+- Supported player integration.
+- Custom embed code, where safely supported.
+- Station contact details.
+- Broadcasting schedule.
+- QR code.
+- Google Play application link.
+- Apple App Store application link.
+- Publication and availability settings.
+
+Show a clear dashboard label:
+
+**Church-Owned Station**
+
+### Option B: External Station / Hosted Broadcast
+
+Description:
+
+"This is a TV or radio station owned and operated by another organization or broadcaster. Our church, pastor, ministry leader or representative hosts, participates in or appears on a programme broadcast through this station."
+
+Examples:
+- Our pastor hosts a weekly programme on another radio station.
+- Our church has a weekly broadcast on an external television channel.
+- A church minister is a guest on another broadcaster's programme.
+- Our church has a regular ministry programme hosted by an independent radio station.
+- A church event is broadcast through another organization's TV channel.
+
+When selected, display a form designed specifically for external station and hosted programme information.
+
+Suggested fields:
+
+**A. External Broadcaster Information**
+- External station name.
+- Broadcast type: Radio or Television.
+- External station logo.
+- External station website.
+- External station location.
+- Country.
+- City.
+- Radio frequency, where applicable.
+- TV channel or platform, where applicable.
+- External station social media links.
+- External station contact information, optional.
+
+**B. Church Programme Information**
+- Programme name.
+- Programme description.
+- Programme logo or promotional image, optional.
+- Hosting organization / church name.
+- Programme presenter or host.
+- Pastor, minister or guest name, where applicable.
+- Church representative information.
+- Programme category.
+- Broadcast language.
+- Target audience, optional.
+- Programme schedule.
+- Broadcasting days.
+- Start time.
+- End time.
+- Time zone, defaulting to the church's configured time zone.
+- Programme frequency: Daily, Weekly, Monthly, Occasional or Custom.
+- Programme status: Upcoming, Ongoing, On Break or Ended.
+
+**C. Broadcast Access**
+- External live stream URL.
+- Alternative stream URL.
+- External programme page URL.
+- Custom supported embed code.
+- Recorded programme URL, optional.
+- YouTube or other supported video link, where applicable.
+- QR code, optional.
+- Additional listening or viewing instructions.
+
+**D. Publication Settings**
+- Enable or disable the programme.
+- Publish or unpublish.
+- Set display order.
+- Set featured status, where supported.
+- Set publication date.
+- Set optional end date.
+- Add internal administrative notes, not visible publicly.
+
+Ensure fields that are not applicable to the selected broadcast type are not unnecessarily displayed.
+
+---
+
+## 3. MAKE THE DIFFERENCE OBVIOUS IN THE DASHBOARD
+
+The administrator must never confuse an external broadcaster with a station owned by the church.
+
+Implement a clear selection interface using two professional option cards.
+
+Each option card should include:
+- Appropriate icon.
+- Clear title.
+- Short explanation.
+- A practical example.
+- Select action.
+
+Example:
+
+**Church-Owned Station**
+
+"Our church owns or operates this station."
+
+**External Station / Hosted Programme**
+
+"Our church broadcasts or participates through another organization's station."
+
+After selection, show a persistent ownership/source indicator at the top of the form.
+
+For example:
+- Church-Owned Radio Station.
+- Church-Owned TV Station.
+- External Radio — Hosted Programme.
+- External TV — Guest Programme.
+
+Allow the administrator to go back and change the selection before saving.
+
+If an existing record's source type is changed after publication, require confirmation and preserve the existing data where possible. Never silently discard fields or overwrite important information.
+
+---
+
+## 4. PUBLIC TV & RADIO PAGE — PRESENT THE CONTENT CLEARLY
+
+The public page must communicate the distinction immediately to visitors.
+
+Organize the page into two main content categories.
+
+### Section A: Our Church TV & Radio Stations
+
+Heading:
+
+**Our Church TV & Radio Stations**
+
+Supporting description:
+
+"Explore the television and radio stations operated or officially managed by our church."
+
+Display only published, enabled church-owned stations.
+
+Each station card should display relevant configured information:
+- Station logo.
+- Station name.
+- Church-Owned label.
+- Radio or TV indicator.
+- Short description.
+- Location.
+- Frequency or channel, where applicable.
+- Live availability, where verified.
+- Listen Live or Watch Live action.
+- View Details action.
+- QR code, where configured.
+- Official application links, where configured.
+
+### Section B: Our Programmes on Other TV & Radio Stations
+
+Heading:
+
+**Our Programmes on Other TV & Radio Stations**
+
+Supporting description:
+
+"Stay connected with our pastors, ministers and ministry programmes featured on other television and radio stations."
+
+Display only published, enabled external broadcast programmes.
+
+Each card should show:
+- External broadcaster logo.
+- External station name.
+- External Radio or TV label.
+- Clearly visible **External Station** indicator.
+- Church programme name.
+- Programme host or presenter, where configured.
+- Programme description.
+- Broadcast schedule.
+- Broadcasting frequency or channel, where applicable.
+- Programme status.
+- Listen Live or Watch Live action, when available.
+- View Programme Details action.
+- Recorded programme link, where configured.
+
+Clearly communicate that the external station is not owned by the church.
+
+Do not use language or visual styling that suggests the church owns an external broadcaster.
+
+---
+
+## 5. INDIVIDUAL DETAILS PAGES
+
+Create or extend the existing detail-page functionality so the correct information is displayed according to the record type.
+
+### Church-Owned Station Detail Page
+
+Display:
+- Station identity.
+- Ownership status.
+- Station description.
+- Location.
+- Broadcast information.
+- Live player.
+- Streaming options.
+- QR code.
+- Official application links.
+- Schedule.
+- Contact information.
+- Additional station information.
+
+### External Hosted Programme Detail Page
+
+Display:
+- Programme name.
+- External broadcaster name and logo.
+- Clear external broadcaster notice.
+- Programme host or presenter.
+- Church or ministry affiliation.
+- Programme description.
+- Broadcasting schedule.
+- Radio frequency or TV channel, where applicable.
+- Live streaming player or external destination.
+- Recorded programme, if configured.
+- QR code, if configured.
+- Additional programme information.
+
+Include a friendly explanatory notice:
+
+"This programme is broadcast through an external TV or radio station. The broadcaster is independently operated and is not owned by our church."
+
+Only display this notice on external broadcast records.
+
+Ensure each page loads its own correct stream, images, schedule and details.
+
+---
+
+## 6. LIVE STREAMING AND THE FEATURED TOP BANNER
+
+Integrate this distinction with the existing featured TV & Radio banner above the public top bar.
+
+Preserve the existing rule that only one featured broadcast can be active at a time.
+
+An administrator must be able to feature either:
+- A church-owned TV or radio station.
+- An external hosted TV or radio programme.
+
+The banner must correctly identify the selected source.
+
+Examples:
+
+**Church-owned:**
+"OUR RADIO — Listen Live"
+
+**External:**
+"OUR MINISTRY ON [External Station Name] — Listen Live"
+
+Use appropriate Watch Live or Listen Live actions.
+
+Do not describe an external station as the church's own radio or television station.
+
+The featured banner must:
+- Display the correct station or programme logo.
+- Identify the broadcaster or source.
+- Use the correct streaming destination.
+- Respect publication and availability settings.
+- Hide automatically when the selected record becomes unavailable.
+- Remain responsive on mobile, tablet and desktop.
+- Never autoplay audio or video.
+
+If the existing featured banner supports only station records, extend it safely to support both record types without introducing a second banner system.
+
+---
+
+## 7. PROGRAMME SCHEDULE AND STATUS MANAGEMENT
+
+For external hosted programmes, implement clear schedule and status management.
+
+Administrators should be able to update:
+- Broadcasting days.
+- Start and end times.
+- Programme frequency.
+- Time zone.
+- Start and end dates.
+- Programme status.
+
+The public interface must display schedules in a readable format.
+
+Ensure time-zone handling is consistent and does not produce incorrect broadcasting times for visitors.
+
+Do not display an ended programme as currently live.
+
+Do not display LIVE merely because a schedule indicates that the programme should be airing.
+
+Only show live status when it is supported by a verified live-status source or an authorized, clearly defined administrative status.
+
+---
+
+## 8. DATABASE AND BACKEND ARCHITECTURE
+
+Inspect the existing TV & Radio database schema and service architecture before making changes.
+
+Introduce a clear and maintainable distinction between:
+- Ownership/source type.
+- Broadcast medium.
+- Station information.
+- Hosted programme information.
+- External broadcaster information.
+- Streaming configuration.
+- Publication status.
+- Featured status.
+
+Suggested logical values:
+
+Source type:
+- church_owned
+- external_hosted
+
+Broadcast medium:
+- radio
+- television
+
+Do not create unnecessary duplicate tables or services.
+
+Choose the appropriate schema extension or normalized relationships based on the existing architecture.
+
+Ensure:
+- Existing station records remain intact.
+- Existing stream configurations remain intact.
+- Existing QR codes and application links remain intact.
+- Existing public URLs continue working where possible.
+- Slugs remain unique.
+- Database migrations are safe and reversible where supported.
+- Backend validation is enforced.
+- Relationships are consistent.
+- Existing records receive a sensible, documented classification based on available data.
+
+Do not automatically classify uncertain existing records as church-owned. Flag ambiguous records for administrator review.
+
+---
+
+## 9. SECURITY AND ADMINISTRATIVE PERMISSIONS
+
+Maintain the existing server-side RBAC architecture.
+
+Only authorized administrators may:
+- Create stations.
+- Create external programmes.
+- Edit broadcaster information.
+- Edit programme information.
+- Upload logos and images.
+- Configure streaming.
+- Publish and unpublish records.
+- Enable and disable records.
+- Change featured broadcasts.
+- Delete records.
+
+Validate all user input.
+
+Sanitize custom embed codes using the existing secure integration strategy.
+
+Never blindly inject untrusted HTML or JavaScript.
+
+Only expose published and enabled public information through public APIs.
+
+Internal administrative notes and private contact information must never be exposed publicly unless explicitly intended and authorized.
+
+Log important changes in the Global System Activity Centre.
+
+---
+
+## 10. RESPONSIVE DESIGN AND USER EXPERIENCE
+
+Ensure the feature is fully responsive across:
+- Small mobile phones.
+- Standard smartphones.
+- Large phones.
+- Tablets.
+- Laptops.
+- Desktop screens.
+
+The dashboard form must remain easy to understand on mobile devices.
+
+The public page must display the two categories clearly without overcrowding.
+
+Use:
+- Appropriate icons.
+- Clear category labels.
+- Consistent card layouts.
+- Readable schedules.
+- Responsive logos.
+- Accessible buttons.
+- Friendly empty states.
+- Proper loading states.
+
+Avoid:
+- Confusing technical terminology.
+- Overlapping cards.
+- Excessive text.
+- Horizontal overflow.
+- Unnecessary repeated information.
+- Incorrect station ownership labels.
+
+Maintain consistency with all seven existing ChurchOS public themes and the existing branding system.
+
+---
+
+## 11. SEARCH, FILTERING AND ADMINISTRATIVE MANAGEMENT
+
+Provide appropriate filtering and management tools.
+
+Administrators should be able to filter by:
+- Church-owned stations.
+- External hosted programmes.
+- Radio.
+- Television.
+- Published.
+- Unpublished.
+- Enabled.
+- Disabled.
+- Upcoming.
+- Ongoing.
+- Ended.
+
+Search by:
+- Station name.
+- External broadcaster name.
+- Programme name.
+- Host or presenter.
+
+Make the record type visible in the dashboard list and record details.
+
+Ensure search and filtering use real database records and remain efficient as the dataset grows.
+
+---
+
+## 12. PRINTING, EXPORTS AND REPORTING
+
+Where the existing TV & Radio module supports printing and PDF exports, extend the output to identify record types correctly.
+
+Show:
+- Church-owned station records separately.
+- External broadcaster programmes separately.
+- Correct broadcaster names.
+- Programme names.
+- Broadcast medium.
+- Schedules.
+- Relevant streaming or public links.
+
+Use dynamic church branding and existing PDF infrastructure.
+
+Do not label external stations as church-owned in exported documents.
+
+---
+
+## 13. TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete workflow.
+
+### Church-owned station tests
+- Create a church-owned radio station.
+- Create a church-owned TV station.
+- Edit each record.
+- Publish and unpublish.
+- Enable and disable.
+- Configure streaming.
+- Configure QR and application links.
+- Feature a station.
+- View its public page.
+- Verify its live actions.
+
+### External broadcast tests
+- Create an external radio programme.
+- Create an external TV programme.
+- Enter external broadcaster details.
+- Enter programme and presenter information.
+- Configure schedules.
+- Configure external streaming.
+- Publish and unpublish.
+- Enable and disable.
+- Feature an external programme.
+- View its public details page.
+- Verify that external ownership is clearly communicated.
+
+### Integration tests
+- Only the correct record appears in each public section.
+- Featured banner supports both source types.
+- Only one featured broadcast is selected at a time.
+- Changing source type does not corrupt records.
+- Existing station records remain accessible.
+- Module availability works correctly.
+- All seven themes work.
+- Mobile, tablet and desktop layouts work.
+- Permissions are enforced by the backend.
+- Invalid or malicious embed codes are rejected.
+- Public APIs never expose private administrative data.
+- Search, filtering and exports work correctly.
+
+---
+
+## 14. FINAL EXPECTED RESULT
+
+The administrator must be able to immediately understand whether they are registering:
+
+1. A television or radio station that belongs to and is operated by the church.
+2. A programme or broadcast hosted, presented or featured on an independently owned external TV or radio station.
+
+The public visitor must also immediately understand the difference without needing to contact the church for clarification.
+
+The resulting feature must feel like one professionally integrated TV & Radio management system with two clearly distinguished broadcast categories.
+
+Do not create a separate disconnected feature.
+
+Inspect the existing implementation, reuse the existing architecture, implement the necessary database and interface changes, test every workflow and report the actual files changed, migrations applied, APIs updated and test results.
+
+Do not mark the task complete until both the dashboard and public website communicate the distinction correctly and all related functionality works reliably.
+
+Key design decision: Keep the external broadcaster and the church programme as separate pieces of information. For example, the external station might be Radio XYZ, while the church programme is The Word of Life Hour. This avoids accidentally presenting another organization's station as church property.

@@ -1,0 +1,554 @@
+# MASTER IMPLEMENTATION PROMPT: INTELLIGENT SCHEDULE-DRIVEN TV & RADIO BROADCASTING, AUTOMATIC LIVE PROGRAMME ROTATION, PLAYER & DYNAMIC FOOTER INTEGRATION
+
+## 1. Main Objective
+
+Upgrade the existing TV & Radio Stations and Programmes module into a professional, intelligent and fully synchronized broadcasting platform.
+
+The most important requirement is that the **top TV/Radio banner above the public top app bar must be dynamic and schedule-driven**.
+
+It must never behave like a static banner that permanently displays one manually selected programme.
+
+Instead, the system must automatically identify which published radio or television programme is scheduled to be broadcasting at the current time and dynamically display that programme.
+
+For example:
+
+- When the morning radio programme is scheduled and running, display that morning programme.
+- When it finishes and another programme begins, automatically replace it with the next programme.
+- When a television programme takes over the scheduled broadcasting session, display the television programme.
+- When no programme is currently scheduled, display the appropriate upcoming programme or offline state according to the configured display rules.
+- When a live programme is interrupted or its stream becomes unavailable, update the status and available actions accordingly.
+
+**The programme currently running according to the authoritative broadcasting schedule must always take priority over a static featured selection.**
+
+Apply this same intelligence everywhere the active broadcast is displayed, including the public footer, homepage widgets, TV & Radio directory and relevant programme details.
+
+Do not implement isolated UI changes. Inspect and integrate the complete existing architecture.
+
+## 2. Replace Static Featured Banner Behaviour With Dynamic Broadcast Selection
+
+Redesign the existing featured TV/Radio banner selection logic.
+
+The existing featured setting may remain available as a secondary preference, but it must not override the actual programme schedule.
+
+Introduce a clear distinction between:
+
+1. **Currently Scheduled Broadcast** – the programme that should be displayed now according to its approved schedule.
+2. **Next Scheduled Broadcast** – the next upcoming programme.
+3. **Preferred Featured Broadcast** – an optional administrator preference used only when no programme is currently scheduled and the configured fallback rules permit it.
+
+### Required selection priority
+
+Use the following authoritative selection order:
+
+**Priority 1: Currently scheduled and eligible live programme**
+
+Find the published, enabled programme whose schedule matches the current server-authoritative time and church timezone.
+
+Display this programme in the top banner.
+
+**Priority 2: Next scheduled programme**
+
+If no programme is currently scheduled, identify the nearest upcoming eligible programme and display it as UPCOMING, including its scheduled start time.
+
+**Priority 3: Preferred featured station or programme**
+
+If no current or upcoming programme is available, use the administrator's preferred featured station only if the existing configuration allows an offline featured presentation.
+
+**Priority 4: No eligible broadcast**
+
+If no suitable broadcast exists, hide the dynamic banner or display an appropriate neutral state according to the existing design configuration.
+
+Never continue showing an expired programme as though it were still live.
+
+### Important rules
+
+- A manually selected featured programme must never displace another programme that is actually scheduled to run now.
+- A programme that has ended must automatically leave the LIVE NOW banner.
+- The next eligible scheduled programme must take over automatically.
+- Do not require an administrator to manually change the banner every time a programme starts or ends.
+- Do not require visitors to refresh the page to see the correct programme.
+- Never display two competing featured broadcasts simultaneously.
+
+## 3. Automatic Schedule-Based Programme Rotation
+
+Build reliable automatic programme selection around the actual broadcast schedule.
+
+Each programme must support:
+
+- Programme name.
+- Radio or television classification.
+- Associated station/broadcaster.
+- Programme description.
+- Presenter or host.
+- Broadcasting days.
+- Start time.
+- End time.
+- Church timezone.
+- Frequency.
+- Programme publication status.
+- Programme availability.
+- Configured stream or player destination.
+- Optional programme artwork.
+
+The system must evaluate the current schedule and determine the correct programme.
+
+### Example of expected behaviour
+
+Assume a station has this schedule:
+
+| Programme | Scheduled time | Expected banner |
+|---|---|---|
+| Morning Devotion | 06:00–07:00 | Morning Devotion |
+| Word of Life | 07:00–09:00 | Word of Life |
+| Worship Hour | 09:00–10:00 | Worship Hour |
+| Evening Fellowship | 18:00–19:00 | Evening Fellowship |
+
+When the current time falls within the Word of Life session, the top banner must display Word of Life.
+
+When that session ends, the system must automatically identify the next eligible programme and update the banner.
+
+The example is illustrative. Use actual saved schedules, not hardcoded programme names or times.
+
+### Schedule calculation requirements
+
+- Use the church's configured timezone.
+- Calculate current programme status on the backend.
+- Handle recurring daily and weekly schedules.
+- Handle programmes crossing midnight.
+- Handle overlapping schedules.
+- Handle programmes with special dates or schedule exceptions.
+- Handle cancelled or rescheduled sessions.
+- Respect publication start and end dates.
+- Respect disabled modules and disabled public pages.
+- Avoid treating a programme as live merely because its record exists.
+
+When two programmes overlap, apply a clearly defined administrator-configurable priority rule or flag the conflict for resolution. Never randomly select a programme.
+
+## 4. Live, Offline, Upcoming and Stream Status
+
+Implement separate authoritative status information.
+
+### Schedule status
+
+- LIVE NOW.
+- UPCOMING.
+- OFFLINE.
+- ON BREAK.
+- ENDED.
+- CANCELLED.
+
+### Stream availability
+
+- AVAILABLE.
+- UNAVAILABLE.
+- UNKNOWN.
+- CHECKING.
+
+### Public status
+
+The public interface must combine these appropriately.
+
+| Schedule status | Stream status | Public presentation |
+|---|---|---|
+| Currently scheduled | Available | LIVE NOW |
+| Currently scheduled | Unavailable | STREAM UNAVAILABLE |
+| Upcoming | Available | UPCOMING |
+| No active schedule | Available | OFFLINE |
+| On break | Available | ON BREAK |
+| Cancelled | Any | CANCELLED |
+
+Do not falsely claim a broadcast is successfully live when its stream cannot be verified.
+
+If stream health cannot be checked reliably, distinguish scheduled live status from verified playback availability.
+
+## 5. Automatic Programme Change and Real-Time Updates
+
+When one programme ends and another begins, the system must automatically update:
+
+- Top TV/Radio banner.
+- Programme title.
+- Station identity.
+- Radio or TV icon.
+- Programme artwork.
+- LIVE/UPCOMING/OFFLINE status.
+- Programme description.
+- Broadcasting time.
+- Listen Live or Watch Live action.
+- Footer CTA.
+- Homepage broadcast widgets.
+- Relevant public programme information.
+
+Use the existing WebSocket infrastructure where appropriate.
+
+The system must:
+
+1. Calculate the latest authoritative broadcast state.
+2. Detect actual changes in the selected programme or status.
+3. Publish an update when a meaningful transition occurs.
+4. Update connected public visitors immediately.
+5. Provide a fallback when real-time connections fail.
+6. Recalculate on reconnect and page visibility restoration.
+
+Avoid broadcasting repeated identical updates or making unnecessary database requests.
+
+A visitor who has kept the website open throughout the day should see the banner change automatically as programmes change.
+
+## 6. Intelligent Banner Presentation
+
+The banner must visually communicate what is happening now.
+
+### When radio is live
+
+Display:
+
+- Radio icon.
+- LIVE indicator.
+- Programme name.
+- Radio station name.
+- Presenter, where available.
+- Short programme description where appropriate.
+- **Listen Live** action.
+
+### When television is live
+
+Display:
+
+- Television icon.
+- LIVE indicator.
+- Programme name.
+- TV station name.
+- Presenter, where available.
+- **Watch Live** action.
+
+### When the next programme is upcoming
+
+Display:
+
+- UPCOMING indicator.
+- Next programme name.
+- Station identity.
+- Scheduled start time.
+- Optional countdown.
+- **View Schedule** action.
+
+### When no programme is currently running
+
+If an eligible station or programme is available but no session is active, display a suitable offline presentation or hide the banner according to existing configuration.
+
+Do not display an expired programme as live.
+
+### Visual requirements
+
+- Professional broadcast-style presentation.
+- Subtle live pulse animation.
+- Clear programme identity.
+- Suitable radio/TV icons.
+- Responsive spacing.
+- Theme-aware colors.
+- Smooth programme transitions.
+- No distracting animations.
+- No fake listener/viewer counts.
+- No fake audio or video activity.
+
+## 7. Dynamic Footer TV & Radio CTA
+
+The public website footer must remain synchronized with the dynamic top banner.
+
+Keep the existing footer actions:
+
+- **Plan Your Sunday Visit**
+  `https://ais-dev-x74ku3dyt2u45mjt4yxtrj-209236841651.europe-west2.run.app/visit`
+
+- **GIVE / DONATE**
+  `https://ais-dev-x74ku3dyt2u45mjt4yxtrj-209236841651.europe-west2.run.app/give`
+
+Add the dynamic TV & Radio CTA alongside them.
+
+### Footer behaviour
+
+The footer must use the same currently selected programme as the top banner.
+
+Examples:
+
+| Top banner | Footer CTA |
+|---|---|
+| Morning radio programme LIVE | Listen Live |
+| Television programme LIVE | Watch Live |
+| Next radio programme UPCOMING | View Radio Schedule |
+| Next TV programme UPCOMING | View TV Schedule |
+| No active session, offline featured station permitted | Explore TV & Radio |
+| No eligible broadcast | Hide TV & Radio CTA |
+
+When the top banner changes from one programme to another, the footer CTA must update automatically.
+
+Do not independently select a footer programme.
+
+### Footer CTA action
+
+- For a live radio programme, open the correct radio player or programme destination.
+- For a live television programme, open the correct television player or programme destination.
+- For an upcoming programme, open the appropriate schedule or programme details.
+- For an offline state, open the TV & Radio directory if the CTA is configured to remain visible.
+
+Use the existing public route for TV & Radio. Discover the actual route from the application rather than inventing a new one.
+
+### Footer design
+
+Display the three actions professionally:
+
+- Plan Your Sunday Visit.
+- GIVE / DONATE.
+- Context-aware TV & Radio CTA.
+
+Use consistent button dimensions, typography, spacing and visual hierarchy.
+
+On mobile, allow appropriate stacking or wrapping without overflow. On desktop, use a balanced horizontal arrangement where space permits.
+
+Reuse the shared footer component so that the CTA appears consistently without duplication across public pages.
+
+## 8. Publication Settings & Internal Notes
+
+Improve the existing Publication Settings & Internal Notes section.
+
+Provide:
+
+### Publication settings
+
+- Enable/Disable.
+- Draft/Published.
+- Publication dates.
+- Broadcast availability.
+- Featured preference.
+- Public visibility.
+
+### Broadcast status management
+
+**Automatic Mode (Recommended)**
+
+- Calculate the programme status using its schedule.
+- Automatically update the dynamic banner.
+- Automatically identify the next programme.
+- Automatically update the footer CTA.
+
+**Manual Mode**
+
+- Allow authorized administrators to set a temporary status override.
+- Require an optional reason.
+- Support override expiry.
+- Return to automatic schedule-based selection when the override expires.
+
+Manual override must not create permanent conflicts with the actual programme schedule.
+
+Internal Notes must remain private.
+
+## 9. Multiple Stations and Programme Sessions
+
+Support multiple radio stations, TV stations and hosted programmes.
+
+The system must intelligently identify the current broadcast across all eligible records.
+
+If multiple programmes are running simultaneously on different stations, implement a clear selection mechanism.
+
+Allow administrators to configure a broadcast priority or preferred station where multiple simultaneous sessions are eligible for the single top banner.
+
+Selection must be deterministic, documented and consistent.
+
+Do not randomly alternate between live stations.
+
+Do not confuse:
+
+- Church-owned stations.
+- External broadcasters hosting church programmes.
+
+Maintain their existing ownership distinction in every banner, card and programme detail.
+
+## 10. Live Player Behaviour
+
+When the visitor clicks Listen Live or Watch Live, open the correct player for the currently selected programme.
+
+### Radio
+
+- Station logo/artwork.
+- Programme title.
+- Station name.
+- LIVE/OFFLINE status.
+- Play/Pause.
+- Volume.
+- Audio loading feedback.
+- Connection status.
+- Retry action.
+- Friendly stream error messages.
+
+### Television
+
+- Programme artwork.
+- Station name.
+- Video player.
+- Play/Pause.
+- Volume.
+- Full-screen where supported.
+- Loading state.
+- Connection error handling.
+- Retry action.
+
+Do not autoplay audio or video.
+
+Do not show false playback activity.
+
+If a programme changes while the player is open, handle the transition intelligently. Do not unexpectedly interrupt an active listener without a clear reason. Where a broadcast session ends, notify the visitor and offer the next available programme.
+
+## 11. Dashboard Management
+
+Improve the existing TV & Radio dashboard.
+
+Provide administrators with:
+
+- Current live programme.
+- Next scheduled programme.
+- Station availability.
+- Programme schedules.
+- Schedule conflicts.
+- Stream health where supported.
+- Featured banner configuration.
+- Current banner selection preview.
+- Current footer CTA preview.
+
+Add a useful preview showing what the public top banner and footer will display at the current time.
+
+Provide an appropriate schedule preview so administrators can understand which programme will take over next.
+
+The preview must use real saved programme data and the same selection logic as the public website.
+
+Do not create an independent dashboard-only calculation.
+
+## 12. Backend and Database Architecture
+
+Inspect the existing implementation before making changes.
+
+Reuse the existing TV & Radio database tables, services, routes and components wherever possible.
+
+Implement or extend:
+
+- Authoritative schedule calculation service.
+- Current broadcast selection service.
+- Next programme selection.
+- Stream availability service.
+- Automatic transition handling.
+- Dynamic banner data endpoint.
+- Shared footer CTA data.
+- Real-time broadcast updates.
+
+Persist appropriate information, including:
+
+- Programme schedules.
+- Schedule exceptions.
+- Broadcast status mode.
+- Manual overrides.
+- Override expiry.
+- Publication state.
+- Featured preferences.
+- Last status transition.
+- Stream health information where supported.
+
+Do not persist a stale `LIVE` flag as the only source of truth. Calculate current status from schedules and applicable overrides.
+
+Use database transactions where appropriate, safe migrations and proper indexes.
+
+Preserve existing data and PostgreSQL migration readiness.
+
+## 13. Security and Performance
+
+- Enforce dashboard permissions on the backend.
+- Validate all schedule data.
+- Validate stream URLs.
+- Sanitize embeds.
+- Protect private stream credentials.
+- Keep internal notes private.
+- Prevent unauthorized manual overrides.
+- Avoid expensive schedule calculations on every public request.
+- Cache computed broadcast state appropriately.
+- Invalidate cache when schedules or publication settings change.
+- Use efficient background scheduling where necessary.
+- Prevent duplicate transitions.
+- Recover correctly after server restarts.
+- Avoid excessive external stream health checks.
+
+The public banner and footer must load quickly without delaying the rest of the website.
+
+## 14. Themes and Responsiveness
+
+Maintain all seven existing public themes.
+
+Ensure the dynamic banner, player, cards and footer CTA adapt correctly to each theme.
+
+Test:
+
+- Mobile phones.
+- Tablets.
+- Desktop screens.
+- Light and dark appearances where supported.
+- Different banner programme lengths.
+- Long station names.
+- Long programme titles.
+- Missing artwork.
+- Unavailable streams.
+
+Prevent horizontal overflow, clipped text and overlapping controls.
+
+## 15. Mandatory End-to-End Acceptance Tests
+
+1. Create multiple radio programmes with different schedules.
+2. Confirm the correct currently scheduled programme appears in the top banner.
+3. Confirm the banner automatically changes when the current programme ends.
+4. Confirm the next programme takes over without manual intervention.
+5. Create a TV programme and confirm it appears when its schedule becomes active.
+6. Confirm a live radio programme displays Listen Live.
+7. Confirm a live TV programme displays Watch Live.
+8. Confirm an upcoming programme displays its correct scheduled time.
+9. Confirm an expired programme is never displayed as LIVE.
+10. Confirm an unpublished programme never takes over the banner.
+11. Confirm disabled stations and programmes are excluded.
+12. Confirm overlapping sessions follow the defined priority rules.
+13. Confirm midnight-crossing schedules work correctly.
+14. Confirm schedule changes immediately update the selected broadcast.
+15. Confirm the footer always reflects the same selected programme as the top banner.
+16. Confirm the footer CTA changes when the live programme changes.
+17. Confirm the footer CTA disappears when no eligible broadcast exists.
+18. Confirm manual overrides expire correctly.
+19. Confirm the system recovers its broadcast state after server restart.
+20. Confirm connected visitors see changes without refreshing.
+21. Confirm reconnecting visitors receive the current correct programme.
+22. Confirm all seven themes work correctly.
+23. Confirm mobile, tablet and desktop layouts work correctly.
+24. Confirm Plan Your Sunday Visit and GIVE / DONATE retain their correct destinations.
+25. Confirm the dashboard preview matches the actual public banner and footer.
+
+## 16. Final Implementation and Delivery
+
+Before completing the task:
+
+- Inspect the entire existing TV & Radio implementation.
+- Trace the existing featured banner selection logic.
+- Identify and remove the root cause of static programme display.
+- Replace static selection with authoritative schedule-based selection.
+- Ensure the top banner and footer share the same broadcast selection service.
+- Preserve existing TV & Radio records and functionality.
+- Do not create duplicate modules or independent selection logic.
+- Run automated tests and production builds.
+- Resolve critical and high-priority defects.
+- Document external broadcaster limitations honestly.
+
+Provide a final report covering:
+
+1. Root cause of the static banner behaviour.
+2. Schedule-based selection implementation.
+3. Automatic programme transitions.
+4. Backend and database changes.
+5. Real-time synchronization.
+6. Footer CTA integration.
+7. Player integration.
+8. Security and permissions.
+9. Test results.
+10. Any remaining limitations.
+
+**FINAL NON-NEGOTIABLE REQUIREMENT: The top TV/Radio banner must always represent the correct programme for the current broadcasting session according to the saved schedule and configured selection rules. It must dynamically change as programmes start, end, are rescheduled or become unavailable. The footer CTA, homepage widgets, dashboard preview and public TV & Radio experience must all use the same authoritative broadcast state. No permanently static featured programme, hardcoded schedule, fake LIVE indicator or manual daily banner switching is acceptable.**
